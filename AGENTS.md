@@ -37,6 +37,22 @@ The user compared episode 1 v1 with an earlier opening and wants the faster vers
 - **Ending**: the last shot is a cliffhanger look/line, then the end card (PÂTISSIER / patissierclo.com / Always cooking.).
 - 8–16 shots, 10–16 lines, 45–75 s is the sweet spot (90 s max).
 
+## Shot rules (hard – the owner rejected episode 1 v2 for breaking them)
+
+- **No cut into nothing.** Every shot shows its subject clearly from its first frame to its last:
+  a face, a person, or a readable object (cash in a hand, croissants in the oven). Never a frame filled by an arm,
+  a back, a wall, a door or a glowing blob.
+- **Nobody half hidden.** A person who talks or reacts is fully visible: not behind a door frame, a wall edge,
+  a fridge or another person. A character in the `door` mark of the kitchen stands in the frame of the door:
+  use `door` only for the entrance moment, then `doorway` (inside the room) for every shot after it.
+- **Inserts** (`insert`, `custom`) must show one object that reads at a glance on a phone. `insert` aims at the
+  held prop automatically; a `custom` shot needs a clear line of sight to `look` (keep 0.3 m away from any body).
+- `move: "snap"` is a lens punch-in (the camera stays put), so it is safe; do not fake it with custom positions.
+- The build enforces this: `node tools/render.mjs <ep> --vis` casts rays from the camera to sample points on every
+  subject at the start, middle and end of each shot (`qa/vis.json`); `qa.py --vis-only` fails below 85 % (close,
+  medium, OTS, insert), 70 % (wide/two), 60 % (custom), 50 % (fit). `build.sh` stops before rendering if it fails.
+  The check cannot judge readability: still look at the contact sheet and the first frame of every shot.
+
 ## Fresh session setup
 
 ```bash
@@ -65,9 +81,11 @@ Push with `git -c push.negotiate=true push origin main`.
    `{"<line id>": {"url": "<media url>", "words": [[text, start, end], ...]}}` and run
    `python3 -I tools/voices.py fetch episodes/NNN`. The media URLs expire after about a day: fetch immediately.
 5. **Build.** `tools/build.sh episodes/NNN work/products.json` (timeline → audio → render → mp4 → QA, ~5–10 min).
-   QA must print `QA PASSED`. Then LOOK at `episodes/NNN/qa/sheet.png` and, for doubtful shots,
-   `node tools/render.mjs episodes/NNN --snap 3.2,10.5` (PNGs in `snaps/`). Fix framing in episode.json and rebuild.
-   Check: faces visible, no one cut off by a wall/door, popup readable, subtitles inside the frame.
+   It stops early with `FAIL shot N …` when a subject is hidden (see "Shot rules"): fix episode.json and rerun.
+   QA must print `QA PASSED`. Then LOOK at `episodes/NNN/qa/sheet.png` AND at the first, middle and last frame of
+   every shot (`node tools/render.mjs episodes/NNN --snap <t0+0.05>,<mid>,<t1-0.05>,…` with the times from
+   timeline.json; PNGs in `snaps/`). Fix framing in episode.json and rebuild until every frame passes the shot rules.
+   Also check: popup readable, subtitles inside the frame.
 6. **Publish** (see "Publishing"). One episode per day at **18:00 Europe/Berlin**. Check Buffer `list_posts`
    for the TikTok channel: schedule the new episode for the earliest day from today on whose 18:00 slot has no
    Pâtissier post (normally tomorrow, so one finished episode is always in reserve). If tomorrow is already
@@ -162,7 +180,6 @@ Publisher; then `publisher_continue_approved_upload` with the same `request_id`.
 
 The weekly Writers Room run fixes one item per week, tests it with `episodes/test` and commits it.
 
-- OTS shots: the shoulder in front can cover the face behind; check every OTS snap.
 - Close-ups are soft at 540×960; sharper face textures or a closer FOV would help.
 - Sleeve textures from tex.py can look slightly bent when the shop photo shows folded arms.
 - Only six sets: U-Bahn, Hinterhof, Barbershop and the later Backstube from the bible do not exist yet.

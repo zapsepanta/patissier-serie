@@ -50,6 +50,7 @@ function place(id, A, shot, set, t) {
   return walk;
 }
 const headOf = (id) => { const C = chars[id]; return V(0, 1.68 * (C.L.h || 1), 0).add(C.g.position); };
+const heldProp = (id) => { const C = chars[id]; if (!C) return null; for (const k in C.props) if (k !== 'phone' && C.props[k].visible) return C.props[k]; return null; };
 
 // ---------------------------------------------------------------- camera presets
 const cpos = V(), ctgt = V(), tmp = V();
@@ -74,7 +75,15 @@ function camFor(shot, set, t) {
       case 'medium': fromFront(1.55 - 0.18 * k * push, 1.55 * h0); ctgt.copy(C0.g.position); ctgt.y = 1.45 * h0; fov = 46; break;
       case 'fit': { const up = smooth(0.05, 1.35, st); fromFront(1.75 - 0.3 * k * push, lerp(0.55, 1.4, up) * h0); ctgt.copy(C0.g.position); ctgt.y = lerp(0.35, 1.25, up) * h0; fov = 54; break; }
       case 'low': fromFront(1.4 - 0.15 * k * push, 0.5); ctgt.copy(C0.g.position); ctgt.y = 1.45 * h0; fov = 52; break;
-      case 'insert': fromFront(0.55, 1.2 * h0); ctgt.copy(C0.g.position).addScaledVector(fwd, 0.3); ctgt.y = 1.05 * h0; fov = 40; break;
+      case 'insert': {   // aim at the held prop, from the side it is held on, so no arm or body fills the frame
+        const p = heldProp(id0);
+        if (p) {
+          const tp = p.getWorldPosition(V()), loc = p.position.x, left = V(fwd.z, 0, -fwd.x);
+          const dir = fwd.clone().addScaledVector(left, Math.sign(loc || 1) * 0.75).normalize();
+          ctgt.copy(tp); cpos.copy(tp).addScaledVector(dir, 0.62 - 0.08 * k * push); cpos.y = tp.y + 0.2; fov = 42;
+        } else { fromFront(0.75, 1.15 * h0); ctgt.copy(C0.g.position).addScaledVector(fwd, 0.3); ctgt.y = 1.05 * h0; fov = 44; }
+        break;
+      }
       case 'ots': {
         const B = chars[c.from], a = headOf(id0), b = headOf(c.from), d = tmp.subVectors(a, b).setY(0).normalize(), r = V(d.z, 0, -d.x);
         cpos.copy(b).addScaledVector(d, -0.55).addScaledVector(r, (c.side ?? 1) * 0.3); cpos.y = b.y + 0.02; ctgt.copy(a); ctgt.y -= 0.05; fov = Math.max(26, Math.min(42, 60 / a.distanceTo(b) * 1.0));
@@ -100,12 +109,12 @@ function camFor(shot, set, t) {
       }
     }
   }
-  if (c.move === 'snap') cpos.lerp(ctgt, -0.9 * (1 - smooth(0, 0.3, st)));   // punch-in at the cut
   const b = set.bounds; cpos.x = clamp(cpos.x, b.x[0], b.x[1]); cpos.y = clamp(cpos.y, b.y[0], b.y[1]); cpos.z = clamp(cpos.z, b.z[0], b.z[1]);
   const shake = (c.shake || 0) * Math.max(0, 1 - st / 0.5);
   cam.position.set(cpos.x + hand + shake * Math.sin(t * 90) * 0.03, cpos.y + hand * 0.7 + shake * Math.cos(t * 77) * 0.03, cpos.z); cam.lookAt(ctgt);
   cam.rotation.z += (c.dutch || 0) + 0.004 * Math.sin(t * 0.9);
-  cam.fov = c.fov || fov; cam.updateProjectionMatrix();
+  // snap = lens punch-in at the cut; the camera stays put, so it can never start behind a wall or inside someone
+  cam.fov = Math.min(100, (c.fov || fov) * (c.move === 'snap' ? 1 + 0.6 * (1 - smooth(0, 0.3, st)) : 1)); cam.updateProjectionMatrix();
 }
 
 // ---------------------------------------------------------------- overlays
@@ -171,5 +180,49 @@ function renderAt(t) {
 window.renderAt = renderAt;
 // QA hooks
 window.__qa = () => ({ sub: subEl.getBoundingClientRect().height, pop: popEl.getBoundingClientRect() });
+
+// Visibility check: is the shot's subject actually in frame and not hidden behind a wall, a door or someone's arm?
+// Rays both ways between the camera and sample points on each subject; a point counts when it is inside the
+// frame and no other mesh lies between. Returns one entry per subject with the visible fraction.
+const ray = new THREE.Raycaster();
+const shown = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+const inside = (o, root) => { for (; o; o = o.parent) if (o === root) return true; return false; };
+function clear(from, to, root, scene) {
+  const d = to.clone().sub(from), dist = d.length(); d.normalize();
+  ray.set(from, d); ray.far = dist - 0.03; ray.near = 0.01;
+  return !ray.intersectObjects(scene.children, true).some((h) => h.object.isMesh && shown(h.object) && !(root && inside(h.object, root)) && h.distance < dist - 0.06);
+}
+function pointVis(pts, root, scene) {
+  let ok = 0;
+  for (const p of pts) {
+    const n = p.clone().project(cam);
+    if (n.z > 1 || Math.abs(n.x) > 0.96 || Math.abs(n.y) > 0.96) continue;
+    if (clear(cam.position, p, root, scene) && clear(p, cam.position, root, scene)) ok++;
+  }
+  return ok / pts.length;
+}
+window.__vis = (t) => {
+  renderAt(t);
+  const shot = shotAt(t), set = sets[shot.set], c = shot.cam || {}, out = [];
+  if (c.preset === 'establish') return out;
+  const r = V(1, 0, 0).applyQuaternion(cam.quaternion), u = V(0, 1, 0).applyQuaternion(cam.quaternion);
+  const around = (p, s) => [p, p.clone().addScaledVector(r, s), p.clone().addScaledVector(r, -s), p.clone().addScaledVector(u, s), p.clone().addScaledVector(u, -s)];
+  if (c.preset === 'custom') { const p = V().fromArray(c.look); out.push({ who: 'look', vis: pointVis(around(p, 0.05), null, set.scene) }); return out; }
+  const on = c.on ? (Array.isArray(c.on) ? c.on : [c.on]) : Object.keys(shot.actors || {});
+  if (c.preset === 'insert') {
+    const p = heldProp(on[0]);
+    if (p) { out.push({ who: on[0] + ':prop', vis: pointVis(around(p.getWorldPosition(V()), 0.03), p, set.scene) }); return out; }
+  }
+  const grid = (p, sx, sy, n) => { const g = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) g.push(p.clone().addScaledVector(r, sx * (2 * i / (n - 1) - 1)).addScaledVector(u, sy * (2 * j / (n - 1) - 1))); return g; };
+  for (const id of on) {
+    const C = chars[id]; if (!C || !C.g.visible) continue;
+    const hh = C.L.h || 1, h = headOf(id); h.y -= 0.07 * hh;
+    // fit = tilt-up from the shoes: the whole body counts; everything else: the face counts most
+    const pts = c.preset === 'fit' ? [0.15, 0.5, 0.9, 1.25, 1.6].map((y) => V(0, y * hh, 0).add(C.g.position)) : grid(h, 0.08, 0.09, 5);
+    if (!['close', 'ots', 'insert', 'fit'].includes(c.preset)) pts.push(...grid(V(0, 1.2 * hh, 0).add(C.g.position), 0.12, 0.15, 3));
+    out.push({ who: id, vis: pointVis(pts, C.g, set.scene) });
+  }
+  return out;
+};
 renderAt(0);
 window.__ready = true;

@@ -9,6 +9,9 @@ TITLE=$(python3 -c "import json;print(json.load(open('$EP/episode.json'))['title
 OUT="$EP/Patissier - Folge $N - $TITLE.mp4"
 python3 -I tools/timeline.py "$EP"
 python3 -I tools/audio.py "$EP"
+# fail fast: every shot must show its subject before spending ~5 min on frames
+node tools/render.mjs "$EP" --vis --port "${PORT:-8771}"
+python3 -I tools/qa.py "$EP" "$PRODUCTS" --vis-only
 rm -rf "$EP/frames"
 node tools/render.mjs "$EP" --port "${PORT:-8771}"
 ffmpeg -v error -y -framerate 30 -i "$EP/frames/f%05d.jpg" -i "$EP/mix.wav" -c:v libx264 -preset slow -crf 22 \

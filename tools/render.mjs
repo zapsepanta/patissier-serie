@@ -49,6 +49,21 @@ if (snap) {
   process.exit(process.exitCode || 0);
 }
 
+if (args.includes('--vis')) {   // visibility check per shot -> <ep>/qa/vis.json
+  const page = await openPage();
+  const TL = JSON.parse(require('fs').readFileSync(`${ep}/timeline.json`, 'utf8'));
+  const res = [];
+  for (const [i, s] of TL.shots.entries()) {
+    const ts = [s.t0 + 0.04, s.t0 + 0.2, (s.t0 + s.t1) / 2, s.t1 - 0.08].filter((t) => t > s.t0 && t < s.t1);
+    for (const t of ts) res.push({ shot: i + 1, t: +t.toFixed(2), preset: s.cam?.preset, subjects: await page.evaluate((t) => window.__vis(t), t) });
+  }
+  mkdirSync(`${ep}/qa`, { recursive: true });
+  require('fs').writeFileSync(`${ep}/qa/vis.json`, JSON.stringify(res, null, 1));
+  await browser.close(); server.close();
+  console.log('vis written');
+  process.exit(process.exitCode || 0);
+}
+
 const FPS = 30;
 const first = await openPage();
 const dur = await first.evaluate(() => window.__DUR);

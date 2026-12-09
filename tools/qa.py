@@ -14,6 +14,23 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def vis_errors(ep_dir):
+    """Every shot must show its subject: not out of frame, not behind a wall, door frame or someone's arm."""
+    vis_path = os.path.join(ep_dir, 'qa', 'vis.json')
+    if not os.path.exists(vis_path):
+        return ['qa/vis.json missing: run node tools/render.mjs <ep> --vis']
+    need, errors = {'fit': 0.5, 'custom': 0.6, 'wide': 0.7, 'two': 0.7}, []
+    for r in json.load(open(vis_path)):
+        if r['preset'] == 'establish':
+            continue
+        if not r['subjects']:
+            errors.append(f"shot {r['shot']} at {r['t']}s shows no subject")
+        for v in r['subjects']:
+            if v['vis'] < need.get(r['preset'], 0.85):
+                errors.append(f"shot {r['shot']} at {r['t']}s ({r['preset']}): {v['who']} only {v['vis']:.0%} visible")
+    return errors
+
+
 def main(ep_dir, products_path):
     tl = json.load(open(os.path.join(ep_dir, 'timeline.json')))
     ep = json.load(open(os.path.join(ep_dir, 'episode.json')))
@@ -35,6 +52,7 @@ def main(ep_dir, products_path):
         errors.append('outfits set but no popup shown (wearer never on screen?)')
     if not ep.get('outfits'):
         errors.append('no Pâtissier piece in this episode')
+    errors += vis_errors(ep_dir)
     for s in tl['subs']:
         txt = ' '.join(w for w, _ in s['w'])
         if len(txt) > 34:
@@ -66,4 +84,8 @@ def main(ep_dir, products_path):
 
 
 if __name__ == '__main__':
+    if '--vis-only' in sys.argv:
+        errs = vis_errors(sys.argv[1])
+        print('\n'.join('FAIL ' + e for e in errs) or 'vis ok')
+        sys.exit(1 if errs else 0)
     sys.exit(main(sys.argv[1], sys.argv[2]))

@@ -128,7 +128,18 @@ export function kitchen() {
   box(s, 3.05, 0.86, 0.58, K.cab, -0.875, 0.43, -1.71); plane(s, 3.05, 0.86, K.cab, -0.875, 0.43, -1.418, 0, 0, 5, 1);
   box(s, 3.1, 0.04, 0.62, K.granite, -0.875, 0.88, -1.69);
   plane(s, 0.5, 0.86, lam({ map: T2.oven }), 0.05, 0.43, -1.415);
-  const ovenWin = basic({ color: 0x1a1c22 }); plane(s, 0.37, 0.24, ovenWin, 0.05, 0.36, -1.412);
+  // oven glass: glowing chamber with a tray of croissants, so the insert reads as "something is baking"
+  const winTex = tex(48, 32, (g) => {
+    for (let y = 0; y < 32; y++) px(g, 0, y, col(0xffb04a, 1.05 - y * 0.012), 48, 1);
+    px(g, 0, 0, col(0x9a4a12), 48, 2); px(g, 2, 3, col(0xffe0a0), 44, 1);   // heating element
+    px(g, 3, 24, col(0x4a3420), 42, 2); px(g, 3, 26, col(0x2a1e14), 42, 1);  // tray
+    for (let k = 0; k < 4; k++) {
+      const x = 5 + k * 10, y = 17;
+      px(g, x + 1, y, col(0x8a4512), 6, 6); px(g, x, y + 2, col(0x8a4512), 8, 3); px(g, x - 1, y + 4, col(0x7a3c10), 2, 3); px(g, x + 7, y + 4, col(0x7a3c10), 2, 3);
+      px(g, x + 2, y + 1, col(0xc8782a), 4, 1); px(g, x + 3, y + 3, col(0x6a3410), 1, 2); px(g, x + 5, y + 2, col(0x6a3410), 1, 2);
+    }
+  }, false);
+  const ovenWin = basic({ map: winTex, color: 0x1a1c22 }); plane(s, 0.37, 0.24, ovenWin, 0.05, 0.36, -1.412);
   const ovenL = new THREE.PointLight(0xff9a3a, 0, 0, 2); ovenL.position.set(0.05, 0.4, -1.1); s.add(ovenL); plane(s, 0.5, 0.5, lam({ map: T2.stove }), 0.05, 0.902, -1.72, -P / 2);
   plane(s, 0.5, 0.4, M(0x5a5e66), -0.57, 0.903, -1.72, -P / 2);
   box(s, 0.03, 0.3, 0.03, K.steel, -0.57, 1.05, -1.93); box(s, 0.03, 0.03, 0.18, K.steel, -0.57, 1.19, -1.86);
@@ -150,7 +161,7 @@ export function kitchen() {
     scene: s, amb: 'room',
     marks: { oven: { x: 0.05, z: -1.42, ry: 0 }, stove: { x: 0.06, z: -0.98, ry: -0.18 }, sink: { x: -0.6, z: -1.05, ry: 0.1 }, door: { x: 1.18, z: -2.55, ry: 0 }, doorway: { x: 1.15, z: -1.6, ry: -0.35 }, table: { x: 0.95, z: 0.62, ry: -2.6 }, mid: { x: 0.35, z: -0.25, ry: -0.4 }, fridge: { x: 1.45, z: 1.05, ry: 1.2 } },
     bounds: { x: [-2.3, 2.3], y: [0.25, 2.4], z: [-1.9, 3.4] },
-    update(t, ctx) { const on = ctx.occupied('door') || ctx.occupied('doorway'); hall.intensity = on ? 3.4 : 0; bulbM.color.setHex(on ? 0xfff0c8 : 0x6a6458); const ov = ctx.flag('oven') ? 0.85 + 0.15 * Math.sin(t * 9) : 0; ovenL.intensity = 3 * ov; ovenWin.color.setHex(ov ? 0xff8a2a : 0x1a1c22); },
+    update(t, ctx) { const on = ctx.occupied('door') || ctx.occupied('doorway'); hall.intensity = on ? 3.4 : 0; bulbM.color.setHex(on ? 0xfff0c8 : 0x6a6458); const ov = ctx.flag('oven') ? 0.85 + 0.15 * Math.sin(t * 9) : 0; ovenL.intensity = 3 * ov; if (ov) ovenWin.color.setScalar(ov); else ovenWin.color.setHex(0x1a1c22); },
   };
 }
 

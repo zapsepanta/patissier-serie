@@ -68,8 +68,10 @@ Push with `git -c push.negotiate=true push origin main`.
    QA must print `QA PASSED`. Then LOOK at `episodes/NNN/qa/sheet.png` and, for doubtful shots,
    `node tools/render.mjs episodes/NNN --snap 3.2,10.5` (PNGs in `snaps/`). Fix framing in episode.json and rebuild.
    Check: faces visible, no one cut off by a wall/door, popup readable, subtitles inside the frame.
-6. **Publish** (see "Publishing"). The episode built today is scheduled for **tomorrow 18:00 Europe/Berlin**,
-   so there is always one finished episode in reserve.
+6. **Publish** (see "Publishing"). One episode per day at **18:00 Europe/Berlin**. Check Buffer `list_posts`
+   for the TikTok channel: schedule the new episode for the earliest day from today on whose 18:00 slot has no
+   Pâtissier post (normally tomorrow, so one finished episode is always in reserve). If tomorrow is already
+   taken, do not build a new episode today (shop pieces stay fresh).
 7. **Commit** `episodes/NNN` (episode.json, timeline.json, vo/) and any engine fixes; push to main.
 8. **Log** the episode in the Serienbibel "Folgen-Log": Nr, Titel, Datum, outfits, platforms + post ids, status.
 
@@ -155,6 +157,16 @@ Publisher; then `publisher_continue_approved_upload` with the same `request_id`.
 
 **Caption:** 1–2 teaser sentences without spoilers, then `Pâtissier · Folge N: <Titel>`, then
 `<Name> trägt: <pieces + colorway>. patissierclo.com`, then `#pâtissier #patissier #serie #streetwear #lowpoly #ps1 #fyp`.
+
+## Known issues (engine backlog)
+
+The weekly Writers Room run fixes one item per week, tests it with `episodes/test` and commits it.
+
+- OTS shots: the shoulder in front can cover the face behind; check every OTS snap.
+- Close-ups are soft at 540×960; sharper face textures or a closer FOV would help.
+- Sleeve textures from tex.py can look slightly bent when the shop photo shows folded arms.
+- Only six sets: U-Bahn, Hinterhof, Barbershop and the later Backstube from the bible do not exist yet.
+- No sitting pose yet.
 
 ## Files
 

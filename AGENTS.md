@@ -154,28 +154,24 @@ Every episode goes to:
 |---|---|---|---|
 | TikTok | patissierclo | TikTok | **Buffer** channel `6add0057778b240e2fb2d11e` (org `6adcfff7812d91152e90e527`) |
 | Instagram | @patissierclo | Reel **and** Trial Reel | Series Publisher `patissier_instagram_trial` and `patissier_instagram_reel` |
-| Instagram | @zap.sepanta (private) | **Trial Reel only, never a normal Reel** | Series Publisher `personal_instagram_trial` (hold until verified) |
 | YouTube | Pâtissier | Short | Series Publisher `patissier_youtube_short` |
 
-Never post the series to `personal_tiktok` / Buffer `sepanta.zap` or to `thezapeffect_youtube`.
+Never post this series to Instagram @zap.sepanta, including Trial, or to `personal_tiktok` / Buffer `sepanta.zap` or `thezapeffect_youtube`. Its public name is **Pâtissier**.
 
 **Buffer (TikTok):** `upload_asset` (video, filename) → `curl -sS -X PUT --data-binary @"<mp4>" -H "Content-Type: video/mp4" "<uploadUrl>"`
 → `list_assets` until ready → `create_post` with `mode: customScheduled`, `dueAt` tomorrow 18:00 in `+01:00`/`+02:00`
 (Berlin), `assets: [<id>]`, `metadata.tiktok: {isAiGenerated: true, isBrandOrganic: true}`. File must be < 100 MB.
 
-**Publisher (Instagram, YouTube):** Only for the owner's approved daily series `immer-am-kochen`, use the dedicated tools below. Do not use the generic draft/approval tools for this series. They remain unchanged for other uploads.
+**Publisher (Instagram, YouTube):** Only for the owner's approved daily series **Pâtissier** (internal routing slug `immer-am-kochen`; never display the slug or its former name publicly), use the dedicated tools below. Do not use the generic draft/approval tools for this series. They remain unchanged for other uploads.
 1. Keep the existing Buffer TikTok step and the 18:00 Europe/Berlin slot exactly as before. Use the same final, QA-passed vertical MP4. Read the actual dimensions and duration with ffprobe, the exact byte count, and a lowercase SHA-256 from the final file. Record the episode number and its actual planned Berlin publication date. Do not call reserve until QA has passed.
-2. Check `publisher_series_status({day})` before staging. Reserve only the exact episode currently scheduled for that day via `publisher_series_reserve({series:"immer-am-kochen",day,episode,sha256,size,width,height,duration_seconds,qa_passed:true,title,caption})`. Use a YouTube title at most 100 characters and ending in `#Shorts`; use the final caption.
-   The Publisher rejects other formats ("Use the authorized Immer am Kochen title and plain caption."). Accepted for
-   episode 1: title `Immer am Kochen – Folge N: <Titel> #Shorts`, caption = one plain paragraph without line breaks
-   and without hashtags (teaser sentences, then `Kai trägt <pieces> in <colorway>. patissierclo.com`).
+2. Check `publisher_series_status({day})` before staging. Reserve only the exact episode currently scheduled for that day via `publisher_series_reserve({series:"immer-am-kochen",day,episode,sha256,size,width,height,duration_seconds,qa_passed:true,title,caption})`. Use a YouTube title at most 100 characters, `Pâtissier – Folge N: <Titel> #Shorts`, and pass the exact caption below.
    `day` must be today or tomorrow (Berlin). Use 9:16 with at least 540×960 and 3–180 seconds. Maximum video size is 90 MiB; do not lower quality or shorten the video silently to fit.
 3. If the returned status requires an upload, immediately PUT the final MP4 to the exact short-lived `upload.url` using the returned `upload.grant`: `curl --fail-with-body --upload-file "$FINAL_MP4" -H 'Content-Type: video/mp4' -H "X-Series-Upload: $GRANT" "$UPLOAD_URL"`. Treat the grant as a temporary secret. Never put it in Git, Claude Docs, chat, logs or diagnostic output. No public Drive links, Buffer CDN links, generic draft or test post. Check the same day's status again and record the episode ID; reuse it rather than submitting a replacement.
-4. The existing `Pâtissier · Publisher-Freigaben` evening task checks the current Berlin day. It calls `publisher_series_deliver({episode_id,destination})` once for each eligible target starting at 18:00 Europe/Berlin, using the existing 18:07 run: `patissier_instagram_trial`, `patissier_instagram_reel`, `patissier_youtube_short`. For `personal_instagram_trial`, only use it if the Publisher reports it enabled and verified. Never substitute a normal Reel on @zap.sepanta, never add other targets, never republish TikTok through the Publisher. If a matching old Publisher draft already has a verified post or an uncertain provider outcome, do not send a new series job for the same target. A provider outcome of `unknown` may only be reconciled via the same job; never restart the upload or replace it. Follow the tool's safe continuation instructions for the same provider job when processing/resumable; use status to distinguish standing authority, staged media, and verified publication. Record per-target result/ID/link only where actually verified.
+4. The existing `Pâtissier · Publisher-Freigaben` evening task checks the current Berlin day. It calls `publisher_series_deliver({episode_id,destination})` once for each eligible target starting at 18:00 Europe/Berlin, using the existing 18:07 run: `patissier_instagram_trial`, `patissier_instagram_reel`, `patissier_youtube_short`. Do not use any personal Instagram destination, including Trial; never add other targets or republish TikTok through the Publisher. If a matching old Publisher draft already has a verified post or an uncertain provider outcome, do not send a new series job for the same target. A provider outcome of `unknown` may only be reconciled via the same job; never restart the upload or replace it. Follow the tool's safe continuation instructions for the same provider job when processing/resumable; use status to distinguish standing authority, staged media, and verified publication. Record per-target result/ID/link only where actually verified.
 5. For episode 1, use the existing TikTok post and exact final corrected video already used for it if available. If unavailable, do not resurrect an earlier cut or create a second TikTok post. No early publication or catch-up burst; report unavailable assets, provider blocks or partially published days accurately.
 
-**Caption:** 1–2 teaser sentences without spoilers, then `Pâtissier · Folge N: <Titel>`, then
-`<Name> trägt: <pieces + colorway>. patissierclo.com`, then `#pâtissier #patissier #serie #streetwear #lowpoly #ps1 #fyp`.
+**Caption (all platforms, including YouTube description):** `Freshe Fits auf www.patissierclo.com 🤞`
+No hashtags, extra text or line breaks. The YouTube title is separate. Keep native AI labels and TikTok own-brand disclosure.
 
 ## Known issues (engine backlog)
 

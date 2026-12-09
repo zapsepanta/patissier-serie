@@ -23,10 +23,13 @@ def vis_errors(ep_dir):
     for r in json.load(open(vis_path)):
         if r['preset'] == 'establish':
             continue
-        if not r['subjects']:
-            errors.append(f"shot {r['shot']} at {r['t']}s shows no subject")
+        lim = need.get(r['preset'], 0.85)
+        if not any(v['vis'] >= lim for v in r['subjects']):
+            errors.append(f"shot {r['shot']} at {r['t']}s ({r['preset']}) shows no subject clearly")
         for v in r['subjects']:
-            if v['vis'] < need.get(r['preset'], 0.85):
+            if v.get('walking'):   # someone walking into the shot may start outside the frame
+                continue
+            if v['vis'] < lim:
                 errors.append(f"shot {r['shot']} at {r['t']}s ({r['preset']}): {v['who']} only {v['vis']:.0%} visible")
     return errors
 

@@ -220,7 +220,8 @@ window.__vis = (t) => {
     // fit = tilt-up from the shoes: the whole body counts; everything else: the face counts most
     const pts = c.preset === 'fit' ? [0.15, 0.5, 0.9, 1.25, 1.6].map((y) => V(0, y * hh, 0).add(C.g.position)) : grid(h, 0.08, 0.09, 5);
     if (!['close', 'ots', 'insert', 'fit'].includes(c.preset)) pts.push(...grid(V(0, 1.2 * hh, 0).add(C.g.position), 0.12, 0.15, 3));
-    out.push({ who: id, vis: pointVis(pts, C.g, set.scene) });
+    const A = shot.actors?.[id] || {}, w1 = (A.walk || [0.2, 2.0])[1];
+    out.push({ who: id, vis: pointVis(pts, C.g, set.scene), walking: !!A.to && t - shot.t0 < w1 });
   }
   return out;
 };

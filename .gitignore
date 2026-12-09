@@ -1,0 +1,9 @@
+__pycache__/
+node_modules/
+work/
+episodes/*/frames/
+episodes/*/snaps/
+episodes/*/qa/
+episodes/*/tex/
+episodes/*/mix.wav
+episodes/*/*.mp4

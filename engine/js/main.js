@@ -1,0 +1,175 @@
+// Plays a timeline.json: sets, characters, camera presets, overlays. Stateless per frame: renderAt(t).
+import { THREE, RW, RH, V, clamp, smooth, lerp, renderer } from './core.js';
+import { makeChar, poseChar } from './chars.js';
+import { SETS } from './sets.js';
+
+const q = new URLSearchParams(location.search);
+const EP = q.get('ep') || 'episodes/001';
+await Promise.all(['700 40px Inter', '800 40px InterTight', '700 40px Pixel', '20px Script'].map((f) => document.fonts.load(f)));
+const TL = await (await fetch(`/${EP}/timeline.json`)).json();
+const CAST = await (await fetch('/cast.json')).json();
+const FPS = TL.fps || 30;
+window.__DUR = TL.dur;
+
+// ---------------------------------------------------------------- build
+const sets = {};
+for (const sh of TL.shots) if (!sets[sh.set]) { if (!SETS[sh.set]) throw new Error('unknown set ' + sh.set); sets[sh.set] = SETS[sh.set](); }
+const chars = {};
+for (const id of new Set(TL.shots.flatMap((s) => Object.keys(s.actors || {})))) {
+  if (!CAST[id]) throw new Error('unknown character ' + id);
+  chars[id] = await makeChar(id, CAST[id], TL.cast?.[id]?.outfit, `/${EP}/`);
+}
+const cam = new THREE.PerspectiveCamera(50, RW / RH, 0.05, 250);
+
+// ---------------------------------------------------------------- helpers
+const shotAt = (t) => { for (const s of TL.shots) if (t >= s.t0 && t < s.t1) return s; return TL.shots[TL.shots.length - 1]; };
+function talkOf(id, t) {
+  for (const L of TL.lines) if (L.who === id && t >= L.t0 && t < L.t1) { const i = Math.floor((t - L.t0) * FPS); return L.env[clamp(i, 0, L.env.length - 1)] || 0; }
+  return 0;
+}
+const speakerAt = (t, shot) => { let best = null; for (const L of TL.lines) if (L.t0 - 0.25 <= t && L.t0 >= shot.t0 - 0.01 && L.t0 < shot.t1) best = L; return best && t < best.t1 + 1.2 ? best.who : null; };
+const markOf = (set, name) => { const m = set.marks[name]; if (!m) throw new Error(`mark ${name} missing`); return m; };
+const facing = (ry) => V(Math.sin(ry), 0, Math.cos(ry));
+
+// actor placement for this frame
+function place(id, A, shot, set, t) {
+  const C = chars[id], st = t - shot.t0, m = markOf(set, A.at);
+  let x = m.x, z = m.z, ry = A.ry ?? m.ry, y = m.y || 0, walk = null;
+  if (A.to) {
+    const m2 = markOf(set, A.to), [w0, w1] = A.walk || [0.2, 2.0];
+    const k = smooth(w0, w1, st), dx = m2.x - m.x, dz = m2.z - m.z, dist = Math.hypot(dx, dz);
+    x = lerp(m.x, m2.x, k); z = lerp(m.z, m2.z, k); y = lerp(m.y || 0, m2.y || 0, k);
+    const moving = st > w0 && st < w1, dir = Math.atan2(dx, dz);
+    const endRy = A.ry ?? m2.ry;
+    ry = st <= w0 ? lerp(m.ry, dir, smooth(w0 - 0.3, w0, st)) : st < w1 ? dir : lerp(dir, endRy, smooth(w1, w1 + 0.4, st));
+    walk = { amt: moving ? Math.min(smooth(w0, w0 + 0.25, st), 1 - smooth(w1 - 0.25, w1, st)) : 0, phase: (k * dist) / 0.34 * Math.PI };
+  }
+  if (A.dx) { x += A.dx; } if (A.dz) { z += A.dz; }
+  C.g.position.set(x, y, z); C.g.rotation.set(0, ry, 0);
+  C.g.visible = !(A.enter != null && st < A.enter) && !(A.exit != null && st >= A.exit);
+  return walk;
+}
+const headOf = (id) => { const C = chars[id]; return V(0, 1.68 * (C.L.h || 1), 0).add(C.g.position); };
+
+// ---------------------------------------------------------------- camera presets
+const cpos = V(), ctgt = V(), tmp = V();
+function camFor(shot, set, t) {
+  const c = shot.cam || { preset: 'wide' }, k = clamp((t - shot.t0) / Math.max(0.1, shot.t1 - shot.t0), 0, 1), st = t - shot.t0;
+  const move = c.move || 'push', push = move === 'static' ? 0 : move === 'pull' ? -1 : 1;
+  const hand = 0.006 * Math.sin(t * 1.3) + 0.004 * Math.sin(t * 2.7 + 1);
+  let fov = 50;
+  const on = c.on ? (Array.isArray(c.on) ? c.on : [c.on]) : Object.keys(shot.actors || {});
+  if (c.preset === 'establish' && set.establish) { set.establish(k, cam, t); cam.updateProjectionMatrix(); return; }
+  if (c.preset === 'custom') { cpos.fromArray(c.pos); ctgt.fromArray(c.look); fov = c.fov || 50; cpos.lerp(ctgt, 0.08 * k * push); }
+  else {
+    const A = on.filter((id) => chars[id] && chars[id].g.visible);
+    const ids = A.length ? A : on.filter((id) => chars[id]);
+    const ctr = V(); ids.forEach((id) => ctr.add(chars[id].g.position)); if (ids.length) ctr.divideScalar(ids.length);
+    const id0 = ids[0], C0 = id0 && chars[id0], h0 = C0 ? (C0.L.h || 1) : 1;
+    const fwd = C0 ? facing(C0.g.rotation.y) : V(0, 0, 1);
+    const side = c.side ?? 0.35;   // swing around the subject toward the camera side; 0 = straight on
+    const fromFront = (dist, y) => { tmp.copy(fwd); const s2 = fwd.z >= 0 ? 1 : -1; tmp.applyAxisAngle(V(0, 1, 0), side * s2 * 0.75); cpos.copy(C0.g.position).addScaledVector(tmp, dist); cpos.y = y; };
+    switch (c.preset) {
+      case 'close': fromFront(1.3 - 0.14 * k * push, 1.6 * h0 + 0.02); ctgt.copy(C0.g.position); ctgt.y = 1.6 * h0; fov = 40; break;
+      case 'medium': fromFront(1.55 - 0.18 * k * push, 1.55 * h0); ctgt.copy(C0.g.position); ctgt.y = 1.45 * h0; fov = 46; break;
+      case 'fit': { const up = smooth(0.05, 1.35, st); fromFront(1.75 - 0.3 * k * push, lerp(0.55, 1.4, up) * h0); ctgt.copy(C0.g.position); ctgt.y = lerp(0.35, 1.25, up) * h0; fov = 54; break; }
+      case 'low': fromFront(1.4 - 0.15 * k * push, 0.5); ctgt.copy(C0.g.position); ctgt.y = 1.45 * h0; fov = 52; break;
+      case 'insert': fromFront(0.55, 1.2 * h0); ctgt.copy(C0.g.position).addScaledVector(fwd, 0.3); ctgt.y = 1.05 * h0; fov = 40; break;
+      case 'ots': {
+        const B = chars[c.from], a = headOf(id0), b = headOf(c.from), d = tmp.subVectors(a, b).setY(0).normalize(), r = V(d.z, 0, -d.x);
+        cpos.copy(b).addScaledVector(d, -0.55).addScaledVector(r, (c.side ?? 1) * 0.3); cpos.y = b.y + 0.02; ctgt.copy(a); ctgt.y -= 0.05; fov = Math.max(26, Math.min(42, 60 / a.distanceTo(b) * 1.0));
+        cpos.lerp(ctgt, 0.06 * k * push); break;
+      }
+      default: {   // wide / two: frame everyone from the set's open side (+z), widen the lens if the room is too small
+        let lo = V(1e9, 0, 1e9), hi = V(-1e9, 0, -1e9);
+        ids.forEach((id) => { const p = chars[id].g.position; lo.min(p); hi.max(p); });
+        if (!ids.length) { lo.set(-0.5, 0, -0.5); hi.set(0.5, 0, 0.5); }
+        const span = hi.clone().sub(lo); span.y = 0;
+        let dir = V(0, 0, 1);
+        if (c.axis === 'side' && ids.length > 1 && span.length() > 0.3) { dir.set(-span.z, 0, span.x).normalize(); if (dir.z < 0) dir.negate(); }
+        dir.applyAxisAngle(V(0, 1, 0), (c.side ?? 0.25) * 0.5).normalize();
+        const W = Math.max(1.0, span.length() + 0.9), want = c.preset === 'two' ? 46 : 52;
+        const hf = (f) => 2 * Math.atan(Math.tan(f * Math.PI / 360) * RW / RH);
+        let dist = (W / 2) / Math.tan(hf(want) / 2) * (1 - 0.08 * k * push);
+        cpos.copy(ctr).addScaledVector(dir, dist); cpos.y = 1.5;
+        const b0 = set.bounds, cl = V(clamp(cpos.x, b0.x[0], b0.x[1]), cpos.y, clamp(cpos.z, b0.z[0], b0.z[1]));
+        const real = cl.distanceTo(V(ctr.x, 1.5, ctr.z));
+        fov = want;
+        if (real < dist - 0.05) { const h = 2 * Math.atan((W / 2) / Math.max(0.5, real)); fov = Math.min(80, 2 * Math.atan(Math.tan(h / 2) * RH / RW) * 180 / Math.PI); }
+        cpos.copy(cl); ctgt.copy(ctr); ctgt.y = 1.22;
+      }
+    }
+  }
+  if (c.move === 'snap') cpos.lerp(ctgt, -0.9 * (1 - smooth(0, 0.3, st)));   // punch-in at the cut
+  const b = set.bounds; cpos.x = clamp(cpos.x, b.x[0], b.x[1]); cpos.y = clamp(cpos.y, b.y[0], b.y[1]); cpos.z = clamp(cpos.z, b.z[0], b.z[1]);
+  const shake = (c.shake || 0) * Math.max(0, 1 - st / 0.5);
+  cam.position.set(cpos.x + hand + shake * Math.sin(t * 90) * 0.03, cpos.y + hand * 0.7 + shake * Math.cos(t * 77) * 0.03, cpos.z); cam.lookAt(ctgt);
+  cam.rotation.z += (c.dutch || 0) + 0.004 * Math.sin(t * 0.9);
+  cam.fov = c.fov || fov; cam.updateProjectionMatrix();
+}
+
+// ---------------------------------------------------------------- overlays
+const $ = (id) => document.getElementById(id);
+const hookEl = $('hook'), titleEl = $('title'), ttEl = $('tt'), tsEl = $('ts'), subEl = $('sub'), popEl = $('pop'), endEl = $('end'), flashEl = $('flash');
+hookEl.textContent = TL.hook || '';
+const TITLE = 'PÂTISSIER', TSUB = `FOLGE ${TL.n} · ${(TL.title || '').toUpperCase()}`;
+
+function overlays(t) {
+  const tc = TL.title_card || { t0: 0.5, t1: 2.9 };
+  hookEl.style.visibility = TL.hook && t >= 0.12 && t < (TL.hook_t1 || 2.95) ? 'visible' : 'hidden';
+  titleEl.style.visibility = t >= tc.t0 && t < tc.t1 ? 'visible' : 'hidden';
+  ttEl.textContent = TITLE.slice(0, Math.round(clamp((t - tc.t0) / 0.7, 0, 1) * TITLE.length));
+  tsEl.textContent = TSUB.slice(0, Math.round(clamp((t - tc.t0 - 0.6) / 0.7, 0, 1) * TSUB.length)) || ' ';
+  let sub = '';
+  for (const ch of TL.subs) if (t >= ch.t0 && t < ch.t1) sub = ch.w.filter((w) => t >= w[1]).map((w) => w[0]).join(' ');
+  subEl.textContent = sub; subEl.style.visibility = sub ? 'visible' : 'hidden';
+  let shown = false;
+  for (const p of TL.popups) {
+    const v = smooth(p.t0, p.t0 + 0.25, t) * (1 - smooth(p.t1 - 0.25, p.t1, t));
+    if (v > 0.01) {
+      if (popEl.dataset.k !== String(p.t0)) {
+        popEl.dataset.k = String(p.t0);
+        popEl.querySelector('.h').textContent = `${p.name} TRÄGT`;
+        popEl.querySelector('.items').innerHTML = p.items.map(([n, c]) => `<div class="it">${n}<span>${c}</span></div>`).join('');
+      }
+      popEl.style.transform = `translateX(${(1 - v) * 720}px)`; shown = true;
+    }
+  }
+  popEl.style.visibility = shown ? 'visible' : 'hidden';
+  const e = TL.end; const ev = e ? smooth(e.t0, e.t0 + 0.35, t) : 0;
+  endEl.style.visibility = ev > 0 ? 'visible' : 'hidden'; endEl.style.opacity = ev;
+  let fl = 0; for (const s of TL.shots) if (s.trans === 'flash') fl = Math.max(fl, 0.92 * (1 - Math.abs(t - s.t0) / 0.22));
+  flashEl.style.opacity = clamp(fl, 0, 1);
+}
+
+// ---------------------------------------------------------------- frame
+function renderAt(t) {
+  const shot = shotAt(t), set = sets[shot.set];
+  const spk = speakerAt(t, shot);
+  for (const id in chars) chars[id].g.visible = false;
+  const walks = {};
+  for (const [id, A] of Object.entries(shot.actors || {})) { set.scene.add(chars[id].g); walks[id] = place(id, A, shot, set, t); }
+  for (const [id, A] of Object.entries(shot.actors || {})) {
+    const C = chars[id]; if (!C.g.visible) continue;
+    let look = null;
+    const others = Object.keys(shot.actors).filter((o) => o !== id && chars[o].g.visible);
+    if (A.look === 'cam') look = cam.position.clone();
+    else if (A.look && chars[A.look]) look = headOf(A.look);
+    else if (A.look && set.marks[A.look]) { const m = set.marks[A.look]; look = V(m.x, 1.5, m.z); }
+    else if (A.look === 'none') look = null;
+    else if (spk && spk !== id && chars[spk]?.g.visible) look = headOf(spk);
+    else if (others.length) look = headOf(others[0]);
+    const lineMood = TL.lines.find((L) => L.who === id && t >= L.t0 - 0.2 && t < L.t1 + 0.6);
+    poseChar(C, t, { pose: A.pose, hold: A.hold, talk: talkOf(id, t), look, walk: walks[id], brow: lineMood?.brow || A.brow, mood: lineMood?.mood || A.mood, eyes: A.eyes, tilt: A.tilt });
+  }
+  camFor(shot, set, t);
+  const occ = (mark) => Object.entries(shot.actors || {}).some(([id, A]) => (A.at === mark || A.to === mark) && chars[id].g.visible);
+  set.update?.(t, { cam, shotT: t - shot.t0, flag: (f) => (shot.flags || []).includes(f), occupied: occ });
+  overlays(t);
+  renderer.render(set.scene, cam);
+}
+window.renderAt = renderAt;
+// QA hooks
+window.__qa = () => ({ sub: subEl.getBoundingClientRect().height, pop: popEl.getBoundingClientRect() });
+renderAt(0);
+window.__ready = true;

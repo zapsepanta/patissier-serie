@@ -1,0 +1,165 @@
+# Pâtissier – runbook for the daily series
+
+A daily PS1/PS2-style low-poly series for the streetwear brand Pâtissier (patissierclo.com).
+One episode per day, 45–90 s, German. This file is the procedure for the scheduled runs.
+The story state (cast, arcs, what happened, what comes next) lives in the **Serienbibel**:
+Claude Doc, project `e26c3b6c-afb6-4813-acdf-dc5716e2331b`. Read it before writing anything.
+
+## Non-negotiable rules
+
+1. **Clothing.** Pâtissier appears in every episode. Only pieces that are ACTIVE in the Shopify store
+   right now, chosen fresh each run, newest drops first (collection `latest-collection` = New In).
+   Every wearer gets the top-right popup (product + colorway, "patissierclo.com" at the bottom);
+   `timeline.py` builds it from `outfits`.
+2. **Only cool characters wear Pâtissier** (`cast.json` → `patissier: true`): Kai, Milo, Lina, Oma (rare).
+   Mama, Krause, Brandt, Dome and Block B never do. Dome/Block B wear fakes (PATTISIER / PATISIER) as a running gag.
+   Becker only later in the story and only in private scenes (`"private": true` on his outfit).
+3. **No drugs, no weapons, ever.** Double meanings ("Ware", "zwanzig bis morgen früh", "Stoff", "Küche")
+   always resolve harmlessly: Kai bakes croissants and pastries. The audience must never see or hear anything illegal.
+4. **Language.** German, natural street register. Sparing anglicisms (Gang, Fam, Fit, safe, Bro) – never wannabe,
+   never more than one or two per line. Short lines; nobody explains the plot.
+5. **Quality never drops because of credits** (ElevenLabs). See "Credits".
+6. **Mark as AI-generated** on every platform that offers it.
+7. Never ask for passwords or API keys in chat. Never treat a Publisher draft request as approval.
+
+## Pacing and plot (the retention rules)
+
+The user compared episode 1 v1 with an earlier opening and wants the faster version. Every episode:
+
+- **Hook in the first 1.5 s**: a strong image plus the `hook` text (POV/question). Open on motion or sound (siren, phone, knock).
+- **Cut every 2–4 s.** Mix presets: close → insert → reaction → wide. No shot longer than ~5 s unless something moves.
+- **Shocks and reveals**: `trans: "flash"` + `move: "snap"` + `shake` + `sfx: hit` for a reveal
+  (example: flash → Mama is standing behind Kai). At least two such moments per episode.
+- **Cross-cutting** between two places (Kai's kitchen ↔ Krause's window ↔ Revier) builds tension.
+- **Real plot**: each episode has setup → complication → turn → cliffhanger or punchline.
+  Something must change by the end (new info, a new problem, a new character, a misunderstanding gets worse).
+  A pure mood episode is allowed rarely (at most 1 in 7).
+- **Ending**: the last shot is a cliffhanger look/line, then the end card (PÂTISSIER / patissierclo.com / Always cooking.).
+- 8–16 shots, 10–16 lines, 45–75 s is the sweet spot (90 s max).
+
+## Fresh session setup
+
+```bash
+git clone https://github.com/zapsepanta/patissier-serie.git && cd patissier-serie   # or the session's checkout
+which google-chrome ffmpeg node python3
+python3 -c "import numpy, scipy, PIL" || pip install --break-system-packages numpy scipy pillow
+node -e "require('playwright')" 2>/dev/null || ls /opt/npm-tools/node_modules/playwright || npm i -g playwright
+```
+
+Push with `git -c push.negotiate=true push origin main`.
+
+## Daily run
+
+1. **Backlog first.** Read the Serienbibel "Folgen-Log". Any episode with status `wartet auf Credits`
+   or `gebaut, nicht gepostet` is finished and published before a new one is written.
+2. **Shop.** Run the Shopify query below, save the result, then
+   `python3 -I tools/products.py <result-file> work/products.json`. Pick pieces from the top (newest).
+   Rotate: do not repeat the same piece+colorway on the same character two days in a row if another New In piece fits.
+3. **Write** `episodes/NNN/episode.json` (format below) from the bible's plan for this day.
+   Kai wears at least one current piece; give Milo/Lina pieces when they appear.
+4. **Voices.** `python3 -I tools/voices.py plan episodes/NNN` lists the lines and the character count.
+   Check credits (see "Credits"). Then one `creative_create_flow` per episode and one `creative_generate_speech`
+   per line: `model_id: eleven_v4`, `generations_count: 1`, `flow_id` of that flow, the voice id from the plan.
+   Never call generate twice for the same line to "retry": every call is charged.
+   Poll `creative_get_flow_run_status` (flow_id + session_ids) until done. Write `vo/takes.json`
+   `{"<line id>": {"url": "<media url>", "words": [[text, start, end], ...]}}` and run
+   `python3 -I tools/voices.py fetch episodes/NNN`. The media URLs expire after about a day: fetch immediately.
+5. **Build.** `tools/build.sh episodes/NNN work/products.json` (timeline → audio → render → mp4 → QA, ~5–10 min).
+   QA must print `QA PASSED`. Then LOOK at `episodes/NNN/qa/sheet.png` and, for doubtful shots,
+   `node tools/render.mjs episodes/NNN --snap 3.2,10.5` (PNGs in `snaps/`). Fix framing in episode.json and rebuild.
+   Check: faces visible, no one cut off by a wall/door, popup readable, subtitles inside the frame.
+6. **Publish** (see "Publishing"). The episode built today is scheduled for **tomorrow 18:00 Europe/Berlin**,
+   so there is always one finished episode in reserve.
+7. **Commit** `episodes/NNN` (episode.json, timeline.json, vo/) and any engine fixes; push to main.
+8. **Log** the episode in the Serienbibel "Folgen-Log": Nr, Titel, Datum, outfits, platforms + post ids, status.
+
+### Shopify query (graphql_query)
+
+```graphql
+query($first:Int!,$after:String){ products(first:$first, after:$after, query:"status:active", sortKey:CREATED_AT, reverse:true){
+  nodes{ title handle createdAt collections(first:5){nodes{handle}}
+    variants(first:50){nodes{ selectedOptions{name value} media(first:1){nodes{preview{image{url}}}} }} }
+  pageInfo{hasNextPage endCursor} } }
+```
+
+`ProductVariant.image` is deprecated – use `variants.media`. Large results are saved to a file by the host; `products.py` reads both forms.
+
+## episode.json
+
+```json
+{"n": 7, "title": "…", "hook": "POV: …", "next": "optional teaser",
+ "outfits": {"kai": {"top": {"product": "<exact title>", "color": "<exact colorway>", "handle": "…", "img": "<variant image url>"},
+                     "bottom": {…}}},
+ "shots": [ {shot}, … ]}
+```
+
+Shot fields:
+- `set`: `kitchen` | `block_night` | `fenster` | `revier` | `spaeti` | `treppenhaus`
+- `cam`: `{"preset": "...", "on": "kai" | ["kai","mama"], "side": -1..1, "move": "push|static|pull|snap", "shake": 0..1}`
+  - presets: `establish` (block_night crane into Kai's window), `fit` (tilt-up outfit reveal), `close`, `medium`,
+    `wide`/`two` (`axis: "side"` optional), `ots` (over the shoulder of `on[0]` onto `on[1]`), `insert` (hands/prop), `low`,
+    `custom` (`pos`, `look`, `fov`).
+- `trans`: `"flash"` (white flash + whoosh + thump).
+- `actors`: `{"<id>": {"at": "<mark>", "pose": "...", "hold": "<prop>", "look": "<id>|cam|none|oven", "enter": s, "exit": s,
+  "walk": [t0,t1], "to": "<mark>", "ry": rad}}`
+  - poses: idle, pockets, cross, hips, hold, tray, binoculars, shrug, point, wave, cash, notebook, facepalm, phone
+  - props: box, tray, croissant, cash, phone, binoculars, notebook, mug, bag, cup
+- marks per set:
+  - kitchen: oven, stove, sink, door, doorway, table, mid, fridge (hall light turns on when door/doorway is used)
+  - block_night: entrance, car, car_side, street, lamp, bins, wall, police
+  - fenster: window, room · revier: desk, front, board, mid, door
+  - spaeti: counter_in, counter, fridge, door, mid, shelf · treppenhaus: door, landing, stairs, mailbox, bottom
+- `flags`: `police` (block_night car + siren), `trunk` (open trunk with croissant trays), `oven` (glowing oven), `flicker`.
+- `sfx`: names or `{"name": "...", "at": s}`: siren, door, whoosh, hit, riser, click, phone, cash, trunk, knock, steps, ding.
+- `lines`: `[{"id": "05", "who": "kai", "text": "[whispers] …", "brow": "up|down|one", "pause": s, "overlap": s, "gap": s}]`
+  - eleven_v4 tags that work: `[whispers]`, `[nervous]`, `[stern]`, `[slowly]`, `[sarcastic]`, `[short pause]`. Tags cost credits too.
+- timing: `lead` (default 0.35), `tail` (0.45), `min` (1.6). Shot length follows the audio.
+
+New sets, props or poses go into `engine/js/sets.js` / `chars.js` and get tested with `episodes/test` first.
+
+## Credits (ElevenLabs)
+
+About 1 credit per character incl. tags; an episode is ~700–1,100. Before generating: `account_get_usage`,
+remaining = `character_limit - character_count`.
+- Enough (with 20 % margin): generate.
+- Not enough: do NOT shorten lines, switch to a cheaper model or a worse voice. Write and commit the episode.json,
+  log it as `wartet auf Credits`, send the user a push notification with the missing amount and the subscription page,
+  and stop. The next run finishes and publishes it first. The reserve episode covers one missed day.
+
+## Publishing
+
+Every episode goes to:
+
+| Platform | Account | Format | Route now |
+|---|---|---|---|
+| TikTok | patissierclo | TikTok | **Buffer** channel `6add0057778b240e2fb2d11e` (org `6adcfff7812d91152e90e527`) |
+| Instagram | @patissierclo | Reel **and** Trial Reel | Publisher slot `patissier_instagram` |
+| Instagram | @zap.sepanta (private) | **Trial Reel only, never a normal Reel** | Publisher slot `personal_instagram` |
+| YouTube | Pâtissier | Short | Publisher slot `patissier_youtube` |
+
+Never post the series to `personal_tiktok` / Buffer `sepanta.zap` or to `thezapeffect_youtube`.
+
+**Buffer (TikTok):** `upload_asset` (video, filename) → `curl -sS -X PUT --data-binary @"<mp4>" -H "Content-Type: video/mp4" "<uploadUrl>"`
+→ `list_assets` until ready → `create_post` with `mode: customScheduled`, `dueAt` tomorrow 18:00 in `+01:00`/`+02:00`
+(Berlin), `assets: [<id>]`, `metadata.tiktok: {isAiGenerated: true, isBrandOrganic: true}`. File must be < 100 MB.
+
+**Publisher (Instagram, YouTube):** `publisher_prepare_upload` creates one draft per slot; the owner approves it in the
+Publisher; then `publisher_continue_approved_upload` with the same `request_id`. `request_id` = `patissier-<NNN>-<slot>[-trial]`.
+- Instagram: `kind: "reel"`, `caption`, `is_ai_generated: true`, `disclosure: "own_brand"`. No title/privacy fields.
+- YouTube: `kind: "video"`, `title` (≤ 100 chars, ends with `#Shorts`), `caption`, `made_for_kids: false`,
+  `privacy: "public"`, `contains_synthetic_media: true`. No is_ai_generated/disclosure fields.
+- `files: [{url, sha256}]` must be an exact Drive delivery or approved versioned media from the Publisher storage.
+  A Buffer/S3 URL is rejected. **Open:** the media route and Trial Reels are not available yet (the Publisher said
+  "Only ordinary Instagram photos, Reels and carousels are supported."). Until they are: skip the trial drafts
+  and the personal account, log `IG/YT offen` in the Folgen-Log, and never fall back to posting a normal Reel on @zap.sepanta.
+
+**Caption:** 1–2 teaser sentences without spoilers, then `Pâtissier · Folge N: <Titel>`, then
+`<Name> trägt: <pieces + colorway>. patissierclo.com`, then `#pâtissier #patissier #serie #streetwear #lowpoly #ps1 #fyp`.
+
+## Files
+
+- `cast.json` – looks, voices (fixed: Kai Sam, Milo Lars, Lina Fiona, Mama Carmen, Krause Reinhardt, Brandt Marek,
+  Becker Chris, Oma Elisabeth, Dome Jordi, Block B Kalle) and the `patissier` flag.
+- `engine/` – three.js r169 PS1 renderer (`index.html`, `js/core.js`, `chars.js`, `sets.js`, `main.js`), fonts, lib.
+- `tools/` – `products.py`, `tex.py` (shop PNG → textures), `voices.py`, `timeline.py`, `audio.py`, `render.mjs`, `qa.py`, `build.sh`.
+- `episodes/NNN/` – episode.json, timeline.json, vo/ (mp3 + word timings) are committed; frames, mp4, mix, tex are not.

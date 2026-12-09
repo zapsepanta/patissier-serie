@@ -1,0 +1,69 @@
+"""Quality gate for a finished episode. Exit code 1 = do not publish.
+
+    python3 -I tools/qa.py episodes/005 work/products.json
+
+Checks: length 45-90 s (+ end card), every popup piece is active in the shop with that colorway,
+every Pâtissier wearer is allowed to wear it, subtitles short enough, video/audio present and matching.
+Writes qa/sheet.png (12 frames) - LOOK at it before publishing.
+"""
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def main(ep_dir, products_path):
+    tl = json.load(open(os.path.join(ep_dir, 'timeline.json')))
+    ep = json.load(open(os.path.join(ep_dir, 'episode.json')))
+    cast = json.load(open(os.path.join(ROOT, 'cast.json')))
+    prods = json.load(open(products_path))
+    errors, warns = [], []
+    body = tl['end']['t0']
+    if not 45 <= body <= 90:
+        errors.append(f'length {body:.1f}s outside 45-90 s')
+    active = {(p['title'], c) for p in prods for c in p['colors']}
+    for p in tl['popups']:
+        for prod, color in p['items']:
+            if (prod, color) not in active:
+                errors.append(f'popup piece not active in shop: {prod} / {color}')
+    for who, fit in (ep.get('outfits') or {}).items():
+        if not cast[who].get('patissier') and not fit.get('private'):
+            errors.append(f'{who} must not wear Pâtissier')
+    if not tl['popups'] and ep.get('outfits'):
+        errors.append('outfits set but no popup shown (wearer never on screen?)')
+    if not ep.get('outfits'):
+        errors.append('no Pâtissier piece in this episode')
+    for s in tl['subs']:
+        txt = ' '.join(w for w, _ in s['w'])
+        if len(txt) > 34:
+            warns.append(f'long subtitle: {txt}')
+    mp4 = [f for f in os.listdir(ep_dir) if f.endswith('.mp4') and f.startswith('Patissier')]
+    if not mp4:
+        errors.append('no final mp4')
+    else:
+        f = os.path.join(ep_dir, mp4[0])
+        dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout or 0)
+        if abs(dur - tl['dur']) > 0.5:
+            errors.append(f'video {dur:.1f}s != timeline {tl["dur"]:.1f}s')
+        streams = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.split()
+        if 'audio' not in streams:
+            errors.append('no audio stream')
+        if os.path.getsize(f) > 95e6:
+            errors.append('file > 95 MB (Buffer limit 100 MB): re-encode with higher crf')
+        os.makedirs(os.path.join(ep_dir, 'qa'), exist_ok=True)
+        ts = [0.8 + i * (tl['dur'] - 1.6) / 11 for i in range(12)]
+        for i, t in enumerate(ts):
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', f, '-frames:v', '1', '-vf', 'scale=270:480', os.path.join(ep_dir, 'qa', f'q{i:02d}.png')], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(ep_dir, 'qa', 'q%02d.png'), '-vf', 'tile=6x2', os.path.join(ep_dir, 'qa', 'sheet.png')], check=True)
+    for w in warns:
+        print('WARN', w)
+    for e in errors:
+        print('FAIL', e)
+    print('QA', 'FAILED' if errors else 'PASSED', f'({body:.1f}s + end card)')
+    return 1 if errors else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1], sys.argv[2]))

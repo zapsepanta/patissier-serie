@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Inter';font-weight:700;src:url(fonts/inter-700-normal.woff2) format('woff2')}
+@font-face{font-family:'InterTight';font-weight:800;src:url(fonts/inter-tight-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Pixel';font-weight:700;src:url(fonts/PixelifySans-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Script';src:url(fonts/yellowtail.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.ol{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#vig{background:radial-gradient(ellipse 75% 60% at 50% 46%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+#flash{background:#ffd8a0;opacity:0}
+.cap{position:absolute;left:40px;width:1000px;text-align:center;visibility:hidden;
+  text-shadow:-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,4px 4px 0 #000,0 -4px 0 #000,0 4px 0 #000,-4px 0 0 #000,4px 0 0 #000,0 7px 0 #000}
+#sub{top:1250px;color:#fff21a;font:700 60px/1.12 'Inter';letter-spacing:.02em}
+#hook{top:300px;color:#fff;font:800 62px/1.1 'InterTight'}
+#title{top:1290px;color:#ffe14a;font:700 104px/1 'Pixel';letter-spacing:.04em}
+#title small{display:block;margin-top:18px;color:#fff;font:700 42px/1.2 'Pixel';letter-spacing:.06em}
+#pop{position:absolute;right:36px;top:236px;max-width:620px;padding:16px 22px 16px;background:rgba(8,10,8,.78);border:4px solid #ffe14a;box-shadow:6px 6px 0 rgba(0,0,0,.55);font:700 34px/1.2 'Pixel';color:#fff;visibility:hidden;text-align:left}
+#pop .h{color:#ffe14a;font-size:30px;letter-spacing:.08em;margin-bottom:8px}
+#pop .it{margin:4px 0 8px;font:700 31px/1.15 'Inter'}
+#pop .it span{display:block;color:#9fd8b4;font:700 26px/1.2 'Inter'}
+#pop .f{margin-top:6px;padding-top:8px;border-top:3px solid rgba(255,225,74,.5);color:#ffe14a;font:800 30px/1.1 'InterTight';letter-spacing:.01em}
+#end{background:#070807;visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#end .b{color:#ffe14a;font:700 150px/1 'Pixel';letter-spacing:.05em;text-shadow:8px 8px 0 #3a2c00}
+#end .u{margin-top:44px;color:#fff;font:800 66px/1 'InterTight';letter-spacing:.01em}
+#end .n{margin-top:56px;color:#9fd8b4;font:800 46px/1.2 'InterTight';letter-spacing:.01em}
+</style>
+</head>
+<body>
+<div id="root">
+<canvas id="c" width="540" height="960"></canvas>
+<div class="ol" id="vig"></div>
+<div class="ol" id="flash"></div>
+<div class="cap" id="hook"></div>
+<div class="cap" id="title"><span id="tt"></span><small id="ts"></small></div>
+<div class="cap" id="sub"></div>
+<div id="pop"><div class="h"></div><div class="items"></div><div class="f">patissierclo.com</div></div>
+<div class="ol" id="end"><div class="b">PÂTISSIER</div><div class="u">patissierclo.com</div><div class="n">Always cooking.</div></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body></html>

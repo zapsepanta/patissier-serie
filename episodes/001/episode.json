@@ -1,0 +1,452 @@
+{
+ "n": 1,
+ "title": "Der Anruf",
+ "hook": "POV: keiner weiß, womit Kai sein Geld macht",
+ "outfits": {
+  "kai": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Dark Green",
+    "handle": "new-era-v1-zipper-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/a364c340bd6d4cecbbff168fa99ace16.png?v=1792155952"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Dark Green",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/7a4a0a001e1f4869bfb421323f3d3934.png?v=1791907402"
+   }
+  }
+ },
+ "shots": [
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "establish"
+   },
+   "min": 3.3,
+   "sfx": [
+    "siren"
+   ]
+  },
+  {
+   "set": "kitchen",
+   "trans": "flash",
+   "cam": {
+    "preset": "fit",
+    "on": "kai",
+    "side": 0.3
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "pose": "phone",
+     "hold": "cash",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "02",
+     "who": "kai",
+     "text": "[whispers] Wie viel brauchst du?"
+    }
+   ],
+   "lead": 0.6,
+   "min": 3.2,
+   "tail": 0.25
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "insert",
+    "on": "kai",
+    "move": "snap"
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "pose": "phone",
+     "hold": "cash"
+    }
+   },
+   "sfx": [
+    "cash"
+   ],
+   "min": 1.1
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.5
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "pose": "phone",
+     "hold": "cash",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "03",
+     "who": "kai",
+     "text": "[whispers] Zwanzig? [short pause] Bro, das ist viel Ware.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "medium",
+    "on": "krause",
+    "move": "snap"
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "binoculars"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "k1",
+     "who": "krause",
+     "text": "[whispers] Da ist er wieder. [short pause] Im Trainingsanzug. Jede Nacht."
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.3
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "medium",
+    "on": "kai",
+    "side": -0.4
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "pose": "phone",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "05",
+     "who": "kai",
+     "text": "[whispers] Gib mir bis morgen früh. [short pause] Frisch. Wie immer."
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.25
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "close",
+    "on": "krause",
+    "side": 0.3
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "notebook",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "k2",
+     "who": "krause",
+     "text": "[sarcastic] Frisch. Natürlich. [short pause] Das melde ich.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.35
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "kai",
+     "mama"
+    ],
+    "side": -0.15
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "pose": "phone",
+     "look": "none"
+    },
+    "mama": {
+     "at": "door",
+     "pose": "cross",
+     "enter": 1.2,
+     "look": "kai"
+    }
+   },
+   "sfx": [
+    {
+     "name": "click",
+     "at": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "id": "06",
+     "who": "kai",
+     "text": "[whispers] Safe. [short pause] Und kein Wort zu meiner Mutter.",
+     "pause": 0.1
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.4
+  },
+  {
+   "set": "kitchen",
+   "trans": "flash",
+   "cam": {
+    "preset": "close",
+    "on": "mama",
+    "side": 0.2,
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "pose": "phone"
+    },
+    "mama": {
+     "at": "door",
+     "pose": "cross",
+     "look": "kai"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "07",
+     "who": "mama",
+     "text": "[stern] Kai.",
+     "brow": "one"
+    }
+   ],
+   "lead": 0.35,
+   "tail": 0.6
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.1,
+    "move": "snap"
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "ry": 2.45,
+     "pose": "idle",
+     "hold": "cash",
+     "look": "mama"
+    },
+    "mama": {
+     "at": "door",
+     "pose": "cross"
+    }
+   },
+   "lines": [
+    {
+     "id": "08",
+     "who": "kai",
+     "text": "[nervous] Mama. [short pause] Seit wann stehst du da?",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "ots",
+    "on": "mama",
+    "from": "kai",
+    "side": -1
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "ry": 2.45,
+     "pose": "idle",
+     "look": "mama"
+    },
+    "mama": {
+     "at": "door",
+     "pose": "cross",
+     "look": "kai"
+    }
+   },
+   "lines": [
+    {
+     "id": "09",
+     "who": "mama",
+     "text": "Seit „zwanzig“.",
+     "brow": "one"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.4
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": -0.2
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "ry": 2.45,
+     "pose": "shrug",
+     "look": "mama"
+    },
+    "mama": {
+     "at": "door",
+     "pose": "cross"
+    }
+   },
+   "lines": [
+    {
+     "id": "10",
+     "who": "kai",
+     "text": "[nervous] Das… ist nicht, wie es klingt."
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.2
+  },
+  {
+   "set": "kitchen",
+   "flags": [
+    "oven"
+   ],
+   "cam": {
+    "preset": "custom",
+    "pos": [
+     0.62,
+     0.5,
+     -1.02
+    ],
+    "look": [
+     0.05,
+     0.42,
+     -1.42
+    ],
+    "fov": 50,
+    "move": "snap"
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "ry": 2.45
+    },
+    "mama": {
+     "at": "door",
+     "pose": "cross"
+    }
+   },
+   "sfx": [
+    "ding"
+   ],
+   "min": 1.4
+  },
+  {
+   "set": "kitchen",
+   "flags": [
+    "oven"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "mama",
+    "side": -0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "ry": 2.45
+    },
+    "mama": {
+     "at": "door",
+     "pose": "cross",
+     "look": "oven"
+    }
+   },
+   "sfx": [
+    "riser"
+   ],
+   "lines": [
+    {
+     "id": "11",
+     "who": "mama",
+     "text": "[slowly] Kai. [short pause] Wer war das?",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.4
+  },
+  {
+   "set": "kitchen",
+   "flags": [
+    "oven"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.0,
+    "move": "push"
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "ry": 2.45,
+     "pose": "idle",
+     "look": "cam"
+    },
+    "mama": {
+     "at": "door",
+     "pose": "cross"
+    }
+   },
+   "lines": [
+    {
+     "id": "w1",
+     "who": "kai",
+     "text": "[whispers] …die Ware.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.5,
+   "tail": 0.7
+  }
+ ]
+}

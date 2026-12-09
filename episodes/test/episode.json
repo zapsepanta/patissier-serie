@@ -1,0 +1,227 @@
+{
+ "n": 0,
+ "title": "Test",
+ "hook": "POV: Engine-Test",
+ "next": "Folge 1 morgen 18 Uhr",
+ "outfits": {
+  "kai": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Dark Green",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/a364c340bd6d4cecbbff168fa99ace16.png?v=1792155952"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Dark Green",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/7a4a0a001e1f4869bfb421323f3d3934.png?v=1791907402"
+   }
+  },
+  "lina": {
+   "top": {
+    "product": "Script Club Jacket",
+    "color": "Navy Blue with White",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/e68eb66ddd834079914a6cb68b3e0ea5.png?v=1791906349"
+   },
+   "bottom": {
+    "product": "Basic Shorts",
+    "color": "Olive Green",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/BasicShorts-mockups-5.png?v=1791905662"
+   }
+  },
+  "milo": {
+   "top": {
+    "product": "New Era v1 Tee",
+    "color": "Black",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/ad1e7e1e1c6941a592a32d02c061a02a.png?v=1791906987"
+   }
+  }
+ },
+ "shots": [
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "establish"
+   },
+   "min": 3.2
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "fit",
+    "on": "kai"
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "pose": "phone",
+     "hold": "cash"
+    }
+   },
+   "lines": [
+    {
+     "id": "01",
+     "who": "kai",
+     "text": "[whispers] Wie viel brauchst du? Zwanzig?"
+    }
+   ]
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "mama"
+   },
+   "actors": {
+    "mama": {
+     "at": "door",
+     "pose": "cross"
+    },
+    "kai": {
+     "at": "stove",
+     "pose": "phone"
+    }
+   },
+   "lines": [
+    {
+     "id": "02",
+     "who": "mama",
+     "text": "Kai. Wer war das?",
+     "brow": "one"
+    }
+   ]
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "two",
+    "on": [
+     "brandt",
+     "becker"
+    ]
+   },
+   "actors": {
+    "brandt": {
+     "at": "board",
+     "pose": "point"
+    },
+    "becker": {
+     "at": "mid",
+     "pose": "notebook"
+    }
+   },
+   "lines": [
+    {
+     "id": "03",
+     "who": "brandt",
+     "text": "Wir haben Hinweise auf Backwaren in nicht geringer Menge."
+    }
+   ]
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "ots",
+    "on": "lina",
+    "from": "milo"
+   },
+   "actors": {
+    "lina": {
+     "at": "counter_in"
+    },
+    "milo": {
+     "at": "counter",
+     "pose": "hold",
+     "hold": "box"
+    }
+   },
+   "lines": [
+    {
+     "id": "04",
+     "who": "lina",
+     "text": "Digga, die haben Pâtissier falsch geschrieben."
+    }
+   ]
+  },
+  {
+   "set": "treppenhaus",
+   "cam": {
+    "preset": "wide"
+   },
+   "flags": [
+    "flicker"
+   ],
+   "actors": {
+    "krause": {
+     "at": "door",
+     "pose": "hips"
+    },
+    "kai": {
+     "at": "bottom",
+     "to": "landing",
+     "walk": [
+      0.2,
+      2.2
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "05",
+     "who": "krause",
+     "text": "Das melde ich. Das melde ich alles."
+    }
+   ]
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "medium",
+    "on": "krause"
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "binoculars"
+    }
+   },
+   "lines": [
+    {
+     "id": "06",
+     "who": "krause",
+     "text": "Da! Schon wieder Kisten."
+    }
+   ]
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "two",
+    "on": [
+     "milo",
+     "kai"
+    ]
+   },
+   "flags": [
+    "police",
+    "trunk"
+   ],
+   "actors": {
+    "milo": {
+     "at": "car",
+     "pose": "shrug"
+    },
+    "kai": {
+     "at": "car_side",
+     "pose": "pockets"
+    }
+   },
+   "lines": [
+    {
+     "id": "07",
+     "who": "milo",
+     "text": "Bro, die Ware ist fertig!"
+    }
+   ]
+  }
+ ]
+}

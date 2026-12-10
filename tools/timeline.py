@@ -156,18 +156,25 @@ def build(ep_dir):
             k += dur + L.get('gap', 0.2)
         end = max(k - 0.2 + s.get('tail', 0.45) if s.get('lines') else k, t0 + s.get('min', 1.6))
         cur = end
+        if s.get('lines') and lines[-1]['t1'] <= end:   # no subtitle of this shot over the next one (a negative tail = J-cut keeps it)
+            subs[-1]['t1'] = min(subs[-1]['t1'], round(end, 3))
         shots.append({'t0': round(t0, 3), 't1': round(end, 3), 'set': s['set'], 'cam': s.get('cam', {'preset': 'wide'}),
                       'actors': s.get('actors', {}), 'flags': s.get('flags', []), 'trans': s.get('trans'),
                       'sfx': s.get('sfx', [])})
-    # popups: first visible appearance of every Pâtissier wearer
+    # hook + title stay up until 3 s, or until the first line needs the subtitle space
+    intro = min(3.0, lines[0]['t0'] - 0.1 if lines else 3.0)
+    # popups: first shot about every Pâtissier wearer, once the hook text (same corner) is gone
     popups = []
     outfits = ep.get('outfits') or {}
     for who, fit in outfits.items():
         for sh in shots:
             A = sh['actors'].get(who)
-            if not A:
+            on = sh['cam'].get('on')
+            if not A or (on and who not in on):   # on: one id or a list of ids
                 continue
             t0 = max(sh['t0'] + 0.35, sh['t0'] + (A.get('enter') or 0) + 0.3)
+            if t0 < intro:
+                continue
             if popups and t0 < popups[-1]['t1'] + 0.15:
                 t0 = popups[-1]['t1'] + 0.15
             items = [[fit[p]['product'], fit[p]['color']] for p in ('top', 'bottom') if fit.get(p)]
@@ -177,8 +184,8 @@ def build(ep_dir):
     tl = {
         'n': ep['n'], 'title': ep['title'], 'hook': ep.get('hook', ''), 'next': ep.get('next', ''), 'fps': FPS,
         'cast': textures(ep_dir, ep, cast), 'shots': shots, 'lines': lines, 'subs': subs, 'popups': popups,
-        'title_card': {'t0': 0.5, 't1': min(3.0, shots[0]['t1'] - 0.05)},
-        'hook_t1': min(3.0, shots[0]['t1'] - 0.1),
+        'title_card': {'t0': 0.5, 't1': intro},
+        'hook_t1': intro,
         'end': {'t0': round(last, 3), 't1': round(last + 2.4, 3)},
         'dur': round(last + 2.4, 3),
     }

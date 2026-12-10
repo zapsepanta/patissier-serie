@@ -123,7 +123,7 @@ Shot fields:
 - `actors`: `{"<id>": {"at": "<mark>", "pose": "...", "hold": "<prop>", "look": "<id>|cam|none|oven", "enter": s, "exit": s,
   "walk": [t0,t1], "to": "<mark>", "ry": rad}}`
   - poses: idle, pockets, cross, hips, hold, tray, binoculars, shrug, point, wave, cash, notebook, facepalm, phone
-  - props: box, tray, croissant, cash, phone, binoculars, notebook, mug, bag, cup
+  - props: box, franz (open box, 20 Franzbrötchen with one missing), tray, croissant, cash, phone, binoculars, notebook, mug, bag, cup
 - marks per set:
   - kitchen: oven, stove, sink, door, doorway, table, mid, fridge (hall light turns on when door/doorway is used)
   - block_night: entrance, car, car_side, street, lamp, bins, wall, police
@@ -134,6 +134,10 @@ Shot fields:
 - `lines`: `[{"id": "05", "who": "kai", "text": "[whispers] …", "brow": "up|down|one", "pause": s, "overlap": s, "gap": s}]`
   - eleven_v4 tags that work: `[whispers]`, `[nervous]`, `[stern]`, `[slowly]`, `[sarcastic]`, `[short pause]`. Tags cost credits too.
 - timing: `lead` (default 0.35), `tail` (0.45), `min` (1.6). Shot length follows the audio.
+  A negative `tail` is a J-cut: the line keeps running over the next shot (give that shot a `min` long enough for the rest).
+- `insert` takes `side` (swing around the prop) and `up` (camera height above it, default 0.2; 0.5 looks into a box), plus `fov`.
+- Faces: `look: "<id>"` turns the head fully toward that person, often into a profile. For a readable face in a close-up use
+  `look: "none"` or a mark near the camera (kitchen: `table`) and turn the body with `ry`.
 
 New sets, props or poses go into `engine/js/sets.js` / `chars.js` and get tested with `episodes/test` first.
 

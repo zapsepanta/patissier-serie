@@ -92,6 +92,7 @@ export function kitchen() {
   const win = new THREE.DirectionalLight(0x86a2ff, 0.7); win.position.set(-0.6, 2.2, -4); s.add(win); win.target.position.set(0, 1.2, -0.9); s.add(win.target);
   const fill = new THREE.PointLight(0xffc89a, 2.6, 0, 2); fill.position.set(0.75, 1.95, 0.6); s.add(fill);
   const hall = new THREE.PointLight(0xffd79a, 0, 0, 2); hall.position.set(1.18, 2.25, -2.75); s.add(hall);
+  const key = new THREE.DirectionalLight(0xdfe9ff, 0.6); key.position.set(0.5, 2.0, 3.4); s.add(key);   // neutral front light: garment colours stay true under the warm lamps
   const T2 = {
     tiles: tex(32, 32, (g) => { for (let ty = 0; ty < 4; ty++) for (let tx = 0; tx < 4; tx++) { const x0 = tx * 8, y0 = ty * 8; noise(g, x0, y0, 8, 8, 0xe6d6b2, .03); px(g, x0 + 3, y0 + 2, col(0xb5652a), 2, 1); px(g, x0 + 2, y0 + 3, col(0xb5652a), 4, 2); px(g, x0 + 3, y0 + 5, col(0xb5652a), 2, 1); px(g, x0 + 3, y0 + 3, col(0xe0a040), 2, 2); for (let i = 0; i < 8; i++) { px(g, x0 + i, y0, col(0xb3a487)); px(g, x0, y0 + i, col(0xb3a487)); } } }),
     cab: tex(32, 32, (g) => { for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) px(g, x, y, col(0xc4a06a, .92 + rnd() * .1 + .04 * Math.sin(x * .9))); for (let i = 0; i < 32; i++) { px(g, i, 0, col(0x7a5a34)); px(g, 0, i, col(0x7a5a34)); px(g, 31, i, col(0x8a6a40)); px(g, i, 1, col(0xdcbc88)); } px(g, 10, 5, col(0x4a3a2c), 12, 2); px(g, 0, 28, col(0x2c241c), 32, 4); }),

@@ -1,0 +1,811 @@
+{
+ "n": 2,
+ "title": "Die Ausrede",
+ "hook": "POV: Mama hat dein Telefonat gehört",
+ "outfits": {
+  "kai": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Haze Blue",
+    "handle": "new-era-v1-zipper-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/8720b4596c0044a5bdda4f285f9db443.png?v=1792155953"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Haze Blue",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/3ee70ff3c45d44b78eb52a6b79f506b8.png?v=1791907402"
+   }
+  },
+  "milo": {
+   "top": {
+    "product": "Basic Quarter Zip",
+    "color": "Beige",
+    "handle": "basic-quarter-zip",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/3bf0e4c89f71466ba8a84e754ecff430.png?v=1791907236"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Coffee",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/c81c8b0d125a492e9c3cfc0ea4014df6.png?v=1791907460"
+   }
+  }
+ },
+ "shots": [
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "mama",
+    "side": 0.2,
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {
+    "mama": {
+     "at": "doorway",
+     "pose": "cross",
+     "look": "stove",
+     "brow": "down"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "min": 1.15
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "insert",
+    "on": "kai",
+    "move": "snap"
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "ry": 0.9,
+     "pose": "cash",
+     "hold": "cash",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "cash"
+   ],
+   "min": 0.95
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": -0.2,
+    "move": "snap"
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "ry": 0.3,
+     "look": "table",
+     "brow": "up"
+    }
+   },
+   "min": 1.1
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "two",
+    "on": [
+     "kai",
+     "mama"
+    ],
+    "side": -0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "ry": 0.5,
+     "look": "table",
+     "brow": "up"
+    },
+    "mama": {
+     "at": "doorway",
+     "pose": "cross",
+     "ry": -0.45,
+     "look": "mid"
+    }
+   },
+   "lines": [
+    {
+     "id": "01",
+     "who": "mama",
+     "text": "[stern] Zwanzig was, Kai?",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "fit",
+    "on": "kai",
+    "side": -0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "ry": 0.15,
+     "look": "table"
+    }
+   },
+   "lines": [
+    {
+     "id": "02",
+     "who": "kai",
+     "text": "[nervous] Zwanzig… [short pause] Kniebeugen. Ich trainier jetzt.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.5,
+   "tail": 0.3,
+   "min": 3.2
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "mama",
+    "side": -0.1
+   },
+   "actors": {
+    "mama": {
+     "at": "doorway",
+     "pose": "cross",
+     "look": "stove"
+    }
+   },
+   "lines": [
+    {
+     "id": "03",
+     "who": "mama",
+     "text": "[sarcastic] Nachts um zwei. [short pause] Im frischen Trainingsanzug.",
+     "brow": "one"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "medium",
+    "on": "kai",
+    "side": -0.2
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "ry": 0.3,
+     "pose": "shrug",
+     "look": "table"
+    }
+   },
+   "lines": [
+    {
+     "id": "04",
+     "who": "kai",
+     "text": "Der ist neu. [short pause] Den muss man einlaufen."
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.3
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "medium",
+    "on": "krause",
+    "move": "snap"
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "binoculars"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "k1",
+     "who": "krause",
+     "text": "[whispers] Da kommt noch einer. [short pause] Mit einer Kiste."
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.25
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "fit",
+    "on": "milo",
+    "side": 0.2
+   },
+   "actors": {
+    "milo": {
+     "at": "car",
+     "to": "lamp",
+     "walk": [
+      0.0,
+      6.5
+     ],
+     "pose": "hold",
+     "hold": "box",
+     "look": "none"
+    }
+   },
+   "min": 3.25
+  },
+  {
+   "set": "treppenhaus",
+   "cam": {
+    "preset": "medium",
+    "on": "milo",
+    "side": 0.1
+   },
+   "actors": {
+    "milo": {
+     "at": "door",
+     "to": "landing",
+     "walk": [
+      0.0,
+      3.0
+     ],
+     "pose": "hold",
+     "hold": "box",
+     "look": "none"
+    }
+   },
+   "min": 1.5
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "two",
+    "on": [
+     "mama",
+     "kai"
+    ],
+    "side": 0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "dx": 0.1,
+     "dz": 0.15,
+     "ry": 0.2,
+     "look": "table",
+     "brow": "up"
+    },
+    "mama": {
+     "at": "sink",
+     "dx": -0.2,
+     "ry": 0.45,
+     "pose": "hips",
+     "look": "table"
+    }
+   },
+   "sfx": [
+    "knock"
+   ],
+   "lines": [
+    {
+     "id": "05",
+     "who": "mama",
+     "text": "[stern] Erwartest du jemanden?",
+     "brow": "one"
+    }
+   ],
+   "lead": 0.75,
+   "tail": 0.5
+  },
+  {
+   "set": "kitchen",
+   "trans": "flash",
+   "cam": {
+    "preset": "medium",
+    "on": "milo",
+    "side": 0.1,
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {
+    "milo": {
+     "at": "doorway",
+     "ry": -0.5,
+     "pose": "hold",
+     "hold": "box",
+     "look": "kai",
+     "mood": "smile"
+    },
+    "kai": {
+     "at": "stove",
+     "dx": 0.1,
+     "dz": 0.15,
+     "ry": 0.1
+    }
+   },
+   "sfx": [
+    "hit",
+    "door"
+   ],
+   "lines": [
+    {
+     "id": "06",
+     "who": "milo",
+     "text": "Bro! [short pause] Die Ware ist fertig! Noch warm!",
+     "brow": "up",
+     "mood": "smile"
+    }
+   ],
+   "lead": 0.35,
+   "tail": 0.3
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "dx": 0.1,
+     "dz": 0.15,
+     "ry": 0.1,
+     "look": "cam",
+     "brow": "down"
+    }
+   },
+   "min": 0.9
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "mama",
+    "side": 0.1,
+    "move": "snap"
+   },
+   "actors": {
+    "mama": {
+     "at": "sink",
+     "dx": -0.2,
+     "ry": 0.75,
+     "pose": "cross",
+     "look": "doorway"
+    }
+   },
+   "lines": [
+    {
+     "id": "07",
+     "who": "mama",
+     "text": "[slowly] Die Ware.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.4
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "mama",
+     "kai",
+     "milo"
+    ],
+    "side": 0.0
+   },
+   "actors": {
+    "mama": {
+     "at": "sink",
+     "dx": -0.2,
+     "ry": 0.4,
+     "pose": "hips",
+     "look": "table"
+    },
+    "kai": {
+     "at": "stove",
+     "dx": 0.1,
+     "dz": 0.15,
+     "ry": -0.1,
+     "look": "none"
+    },
+    "milo": {
+     "at": "doorway",
+     "ry": -0.5,
+     "pose": "hold",
+     "hold": "box",
+     "look": "mid",
+     "brow": "up"
+    }
+   },
+   "lines": [
+    {
+     "id": "08",
+     "who": "mama",
+     "text": "[stern] Aufmachen.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.3,
+   "sfx": [
+    "riser"
+   ]
+  },
+  {
+   "set": "kitchen",
+   "trans": "flash",
+   "cam": {
+    "preset": "insert",
+    "on": "milo",
+    "up": 0.5,
+    "side": 0.2,
+    "fov": 50,
+    "shake": 0.6
+   },
+   "actors": {
+    "milo": {
+     "at": "doorway",
+     "ry": -0.5,
+     "pose": "hold",
+     "hold": "franz",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "ding"
+   ],
+   "lines": [
+    {
+     "id": "09",
+     "who": "kai",
+     "text": "Franzbrötchen. [short pause] Zwanzig Stück. Für den Schulbasar."
+    }
+   ],
+   "lead": 0.5,
+   "tail": -2.95
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "medium",
+    "on": "kai",
+    "side": 0.35
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "dx": 0.1,
+     "dz": 0.15,
+     "ry": -0.3,
+     "look": "none"
+    },
+    "mama": {
+     "at": "sink",
+     "dx": -0.2,
+     "ry": 0.75,
+     "pose": "cross"
+    }
+   },
+   "min": 3.35
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "mama",
+    "side": 0.2
+   },
+   "actors": {
+    "mama": {
+     "at": "sink",
+     "dx": -0.2,
+     "ry": 0.75,
+     "pose": "cross",
+     "look": "stove"
+    }
+   },
+   "lines": [
+    {
+     "id": "10",
+     "who": "mama",
+     "text": "Und warum flüsterst du dann am Telefon?",
+     "brow": "one"
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.35
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "dx": 0.1,
+     "dz": 0.15,
+     "ry": -0.3,
+     "look": "none"
+    },
+    "mama": {
+     "at": "sink",
+     "dx": -0.2,
+     "ry": 0.75,
+     "pose": "cross"
+    }
+   },
+   "lines": [
+    {
+     "id": "11",
+     "who": "kai",
+     "text": "[whispers] Damit du nicht aufwachst.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.4
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "medium",
+    "on": "mama",
+    "side": 0.1
+   },
+   "actors": {
+    "mama": {
+     "at": "sink",
+     "dx": -0.2,
+     "ry": 0.75,
+     "pose": "hips",
+     "look": "doorway"
+    }
+   },
+   "lines": [
+    {
+     "id": "12",
+     "who": "mama",
+     "text": "[slowly] Das sind neunzehn.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.3,
+   "tail": -1.25
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "insert",
+    "on": "milo",
+    "up": 0.5,
+    "side": -0.1,
+    "fov": 44,
+    "move": "snap"
+   },
+   "actors": {
+    "milo": {
+     "at": "doorway",
+     "ry": -0.5,
+     "pose": "hold",
+     "hold": "franz",
+     "look": "none"
+    }
+   },
+   "min": 1.75
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "milo",
+    "side": 0.1,
+    "move": "snap"
+   },
+   "actors": {
+    "milo": {
+     "at": "doorway",
+     "ry": -0.5,
+     "pose": "hold",
+     "hold": "franz",
+     "look": "stove"
+    }
+   },
+   "lines": [
+    {
+     "id": "13",
+     "who": "milo",
+     "text": "[nervous] Qualitätskontrolle.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.45,
+   "tail": 0.35
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "two",
+    "on": [
+     "kai",
+     "milo"
+    ],
+    "side": 0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "dx": 0.1,
+     "dz": 0.15,
+     "ry": 0.0,
+     "look": "none",
+     "brow": "up"
+    },
+    "milo": {
+     "at": "doorway",
+     "ry": -0.5,
+     "pose": "hold",
+     "hold": "franz",
+     "look": "mid"
+    }
+   },
+   "sfx": [
+    "phone"
+   ],
+   "min": 1.3
+  },
+  {
+   "set": "kitchen",
+   "trans": "flash",
+   "cam": {
+    "preset": "medium",
+    "on": "mama",
+    "side": -0.4,
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {
+    "mama": {
+     "at": "sink",
+     "dx": -0.2,
+     "ry": 0.6,
+     "pose": "phone",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "14",
+     "who": "mama",
+     "text": "Ja, bitte? [short pause] Dreihundert?",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.35,
+   "tail": 0.4
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "two",
+    "on": [
+     "kai",
+     "milo"
+    ],
+    "side": 0.0,
+    "move": "snap"
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "dx": 0.1,
+     "dz": 0.15,
+     "ry": -0.35,
+     "look": "none",
+     "brow": "up"
+    },
+    "milo": {
+     "at": "doorway",
+     "ry": -0.5,
+     "pose": "hold",
+     "hold": "franz",
+     "look": "mid",
+     "brow": "up"
+    },
+    "mama": {
+     "at": "sink",
+     "dx": -0.2,
+     "ry": 0.75,
+     "pose": "phone"
+    }
+   },
+   "min": 1.1
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "mama",
+    "side": 0.0
+   },
+   "actors": {
+    "mama": {
+     "at": "sink",
+     "dx": -0.2,
+     "ry": 0.75,
+     "pose": "idle",
+     "look": "stove"
+    }
+   },
+   "sfx": [
+    "riser"
+   ],
+   "lines": [
+    {
+     "id": "15",
+     "who": "mama",
+     "text": "[slowly] Kai. [short pause] Wer war das?",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.35
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.0,
+    "move": "push"
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "dx": 0.1,
+     "dz": 0.15,
+     "ry": 0.1,
+     "look": "cam"
+    }
+   },
+   "lines": [
+    {
+     "id": "16",
+     "who": "kai",
+     "text": "[whispers] …Großkunde.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.5,
+   "tail": 0.8
+  }
+ ]
+}

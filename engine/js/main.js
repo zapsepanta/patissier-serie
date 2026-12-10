@@ -73,14 +73,14 @@ function camFor(shot, set, t) {
     switch (c.preset) {
       case 'close': fromFront(1.3 - 0.14 * k * push, 1.6 * h0 + 0.02); ctgt.copy(C0.g.position); ctgt.y = 1.6 * h0; fov = 40; break;
       case 'medium': fromFront(1.55 - 0.18 * k * push, 1.55 * h0); ctgt.copy(C0.g.position); ctgt.y = 1.45 * h0; fov = 46; break;
-      case 'fit': { const up = smooth(0.05, 1.35, st); fromFront(1.75 - 0.3 * k * push, lerp(0.55, 1.4, up) * h0); ctgt.copy(C0.g.position); ctgt.y = lerp(0.35, 1.25, up) * h0; fov = 54; break; }
+      case 'fit': { const up = smooth(0.05, 1.35, st); fromFront(1.75 - 0.3 * k * push, lerp(0.55, 1.4, up) * h0); ctgt.copy(C0.g.position); ctgt.y = lerp(0.35, 1.52, up) * h0; fov = 54; break; }   // ends with the face below the outfit popup
       case 'low': fromFront(1.4 - 0.15 * k * push, 0.5); ctgt.copy(C0.g.position); ctgt.y = 1.45 * h0; fov = 52; break;
       case 'insert': {   // aim at the held prop, from the side it is held on, so no arm or body fills the frame
         const p = heldProp(id0);
         if (p) {
           const tp = p.getWorldPosition(V()), loc = p.position.x, left = V(fwd.z, 0, -fwd.x);
-          const dir = fwd.clone().addScaledVector(left, Math.sign(loc || 1) * 0.75).normalize();
-          ctgt.copy(tp); cpos.copy(tp).addScaledVector(dir, 0.62 - 0.08 * k * push); cpos.y = tp.y + 0.2; fov = 42;
+          const dir = fwd.clone().addScaledVector(left, c.side ?? Math.sign(loc || 1) * 0.75).normalize();
+          ctgt.copy(tp); cpos.copy(tp).addScaledVector(dir, 0.62 - 0.08 * k * push); cpos.y = tp.y + (c.up ?? 0.2); fov = 42;
         } else { fromFront(0.75, 1.15 * h0); ctgt.copy(C0.g.position).addScaledVector(fwd, 0.3); ctgt.y = 1.05 * h0; fov = 44; }
         break;
       }
@@ -158,6 +158,7 @@ function renderAt(t) {
   for (const id in chars) chars[id].g.visible = false;
   const walks = {};
   for (const [id, A] of Object.entries(shot.actors || {})) { set.scene.add(chars[id].g); walks[id] = place(id, A, shot, set, t); }
+  camFor(shot, set, t);   // look: 'cam' needs this frame's camera, not the one before the cut
   for (const [id, A] of Object.entries(shot.actors || {})) {
     const C = chars[id]; if (!C.g.visible) continue;
     let look = null;

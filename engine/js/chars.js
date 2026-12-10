@@ -129,6 +129,24 @@ export function makeProp(kind) {
     box(g, 0.42, 0.02, 0.3, solid('#9aa0a6'), 0, 0, 0);
     const cr = lam({ color: 0xd8963a });
     for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.06, 2, 5), cr); m.rotation.z = Math.PI / 2; m.position.set(-0.13 + (i % 3) * 0.13, 0.035, -0.07 + (i >> 1 & 1) * 0.14 + (i > 2 ? 0 : 0)); g.add(m); }
+  } else if (kind === 'franz') {   // open pastry box, 5 x 4 Franzbrötchen with one missing, lid up toward the holder
+    const card = solid('#f2ece0'), side = solid('#a85f24');
+    const top = lam({ map: tex(24, 24, (q) => {
+      noise(q, 0, 0, 24, 24, 0xd08a3c, .07);
+      for (const cx of [4, 20]) for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) { const d = Math.hypot(x - cx, (y - 12) * .8); if (Math.abs(d - 3) < .6 || Math.abs(d - 6.2) < .6) px(q, x, y, col(0x6a3210)); }
+      px(q, 11, 1, col(0x8a4a1c), 3, 22); px(q, 12, 2, col(0x5a2a0c), 1, 20);   // groove of the wooden spoon
+      for (let k = 0; k < 8; k++) px(q, rnd() * 24 | 0, rnd() * 24 | 0, col(0xf6dca4));
+    }, false) });
+    box(g, 0.31, 0.01, 0.28, card, 0, 0, 0);
+    for (const s of [-1, 1]) { box(g, 0.01, 0.05, 0.28, card, s * 0.15, 0.025, 0); box(g, 0.31, 0.05, 0.01, card, 0, 0.025, s * 0.135); }
+    const m = textMask('Pâtissier', '27px Script', 92, 38, 110);
+    const lid = lam({ map: tex(104, 84, (q) => { noise(q, 0, 0, 104, 84, 0xf2ece0, .02); stamp(q, m, 7, 20, col(0x141414)); }, false) });
+    box(g, 0.31, 0.25, 0.01, [card, card, card, card, lid, card], 0, 0.17, -0.175, -0.3);
+    for (let i = 0; i < 20; i++) {
+      const x = -0.118 + (i % 5) * 0.059, z = -0.1 + (i / 5 | 0) * 0.066;
+      if (i === 13) { for (let k = 0; k < 5; k++) box(g, 0.006, 0.004, 0.006, side, x + (rnd() - .5) * 0.04, 0.008, z + (rnd() - .5) * 0.04); continue; }   // only crumbs left
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.029, 0.034, 9), [side, top, side]); b.rotation.y = 0.2 * Math.sin(i * 5); b.position.set(x, 0.022, z); g.add(b);
+    }
   } else if (kind === 'croissant') {
     const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.07, 2, 5), lam({ color: 0xd8963a })); m.rotation.z = Math.PI / 2; g.add(m);
   } else if (kind === 'cash') {
@@ -382,6 +400,7 @@ export function poseChar(C, t, S) {
     const p = C.prop(hold); p.visible = true; p.rotation.set(0, 0, 0);
     if (hold === 'binoculars') { p.position.copy(tC.set(0, C.EY, C.FZ + 0.07).applyMatrix4(C.head.matrix)); p.quaternion.copy(C.head.quaternion); }
     else if (hold === 'box' || hold === 'tray') p.position.set(0, 1.06, 0.38);
+    else if (hold === 'franz') p.position.set(0, 1.11, 0.42);   // rests on the hands, so they do not cover the corners
     else if (hold === 'cash') { p.position.set(0.15, 1.12, 0.29); p.rotation.set(0.35, 0.5, 0.05); }
     else if (hold === 'notebook') { p.position.set(0.06, 1.24, 0.31); p.rotation.set(-0.6, 0, 0); }
     else if (hold === 'bag') { p.position.set(Math.abs(C.SR.x) + 0.06, 0.86, 0.06); }

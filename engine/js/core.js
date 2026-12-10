@@ -2,7 +2,7 @@
 import * as THREE from '../lib/three.module.js';
 export { THREE };
 
-export const RW = 540, RH = 960;
+export const RW = 1080, RH = 1920;   // native 1080p; the PS1 feel comes from the 540×960 snap/dither grid below
 let seed = 405;
 export const setSeed = (s) => { seed = s | 0; };
 export const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -15,7 +15,7 @@ export const hex = (s) => typeof s === 'number' ? s : parseInt(String(s).replace
 export const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(RW, RH, false);
 
-const SNX = (RW / 2).toFixed(1), SNY = (RH / 2).toFixed(1);
+const SNX = '270.0', SNY = '480.0', DB = (540 / RW).toFixed(4);   // vertex grid and 2 px dither blocks, independent of RW
 export function ps1(m) {
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
@@ -23,7 +23,7 @@ export function ps1(m) {
         gl_Position.xy = floor(gl_Position.xy / gl_Position.w * sn + 0.5) / sn * gl_Position.w; }`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
       { const float BY[16] = float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);
-        ivec2 q = ivec2(mod(gl_FragCoord.xy, 4.0));
+        ivec2 q = ivec2(mod(floor(gl_FragCoord.xy * ${DB}), 4.0));
         float th = (BY[q.x + q.y * 4] + 0.5) / 16.0 - 0.5;
         gl_FragColor.rgb = clamp(floor(gl_FragColor.rgb * 31.0 + th + 0.5) / 31.0, 0.0, 1.0); }`);
   };

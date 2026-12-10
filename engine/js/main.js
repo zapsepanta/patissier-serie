@@ -121,7 +121,7 @@ function camFor(shot, set, t) {
 const $ = (id) => document.getElementById(id);
 const hookEl = $('hook'), titleEl = $('title'), ttEl = $('tt'), tsEl = $('ts'), subEl = $('sub'), popEl = $('pop'), endEl = $('end'), flashEl = $('flash');
 hookEl.textContent = TL.hook || '';
-const TITLE = 'PÂTISSIER', TSUB = `FOLGE ${TL.n} · ${(TL.title || '').toUpperCase()}`;
+const TITLE = 'ALWAYS COOKING', TSUB = `FOLGE ${TL.n} · ${(TL.title || '').toUpperCase()}`;
 
 function overlays(t) {
   const tc = TL.title_card || { t0: 0.5, t1: 2.9 };

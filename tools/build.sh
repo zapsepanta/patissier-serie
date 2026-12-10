@@ -14,7 +14,10 @@ node tools/render.mjs "$EP" --vis --port "${PORT:-8771}"
 python3 -I tools/qa.py "$EP" "$PRODUCTS" --vis-only
 rm -rf "$EP/frames"
 node tools/render.mjs "$EP" --port "${PORT:-8771}"
-ffmpeg -v error -y -framerate 30 -i "$EP/frames/f%05d.jpg" -i "$EP/mix.wav" -c:v libx264 -preset slow -crf 22 \
-  -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT"
+# high quality, capped so the file stays under 85 MiB (Publisher limit 90 MiB, Buffer 100 MB) at any length
+MAXRATE=$(python3 -c "import json;print(int(85*8*1048576/json.load(open('$EP/timeline.json'))['dur']))")
+ffmpeg -v error -y -framerate 30 -i "$EP/frames/f%05d.jpg" -i "$EP/mix.wav" -c:v libx264 -preset slow -tune animation -crf 16 \
+  -maxrate "$MAXRATE" -bufsize "$((MAXRATE * 2))" \
+  -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart "$OUT"
 python3 -I tools/qa.py "$EP" "$PRODUCTS"
 echo "built: $OUT"

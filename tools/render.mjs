@@ -77,7 +77,7 @@ const t0 = Date.now();
 await Promise.all(pages.map(async (page, w) => {
   for (let f = w * per; f < Math.min(N, (w + 1) * per); f++) {
     await page.evaluate((t) => window.renderAt(t), f / FPS);
-    await page.screenshot({ path: `${ep}/frames/f${String(f).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 94 });
+    await page.screenshot({ path: `${ep}/frames/f${String(f).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 100 });
     if (++done % 150 === 0) console.log(`${done}/${N} frames, ${((Date.now() - t0) / done).toFixed(0)} ms/frame`);
   }
 }));

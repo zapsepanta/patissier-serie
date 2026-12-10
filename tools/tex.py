@@ -3,9 +3,9 @@
     python3 -I tools/tex.py <out_dir> top <image_url_or_path> [--back]
     python3 -I tools/tex.py <out_dir> bottom <image_url_or_path> [--short]
 
-Top   -> top_front.png 128x152, top_back.png, top_fab.png 32x32,
-         sl_R_up.png / sl_R_lo.png / sl_L_up.png / sl_L_lo.png 48x80, top.json
-Bottom-> bot_R_thigh.png / bot_R_shin.png / bot_L_thigh.png / bot_L_shin.png 64x112,
+Top   -> top_front.png 256x304, top_back.png, top_fab.png 32x32,
+         sl_R_up.png / sl_R_lo.png / sl_L_up.png / sl_L_lo.png 96x160, top.json
+Bottom-> bot_R_thigh.png / bot_R_shin.png / bot_L_thigh.png / bot_L_shin.png 128x224,
          bot_fab.png 32x32, bot.json
 
 The flat lay faces the viewer, so the image's left sleeve/leg is the wearer's RIGHT.
@@ -111,8 +111,8 @@ def top(im, out, back=False):
         front_img.paste(torso.crop((0, 0, torso.width, int(torso.height * 0.07))), (0, 0))
     else:
         front_img, back_img = torso, plain
-    small(front_img, 128, 152).save(f'{out}/top_front.png')
-    small(back_img, 128, 152).save(f'{out}/top_back.png')
+    small(front_img, 256, 304).save(f'{out}/top_front.png')
+    small(back_img, 256, 304).save(f'{out}/top_back.png')
     Image.new('RGB', (32, 32), fab).save(f'{out}/top_fab.png')
     # sleeves: whatever lies outside the torso columns
     lens = []
@@ -121,8 +121,8 @@ def top(im, out, back=False):
         reg[:, sl] = m[:, sl]
         if reg.sum() < 200:
             lens.append(0)
-            Image.new('RGB', (48, 80), fab).save(f'{out}/sl_{side}_up.png')
-            Image.new('RGB', (48, 80), fab).save(f'{out}/sl_{side}_lo.png')
+            Image.new('RGB', (96, 160), fab).save(f'{out}/sl_{side}_up.png')
+            Image.new('RGB', (96, 160), fab).save(f'{out}/sl_{side}_lo.png')
             continue
         root = (x0, y0) if side == 'R' else (x1, y0)
         sleeve, L = straighten(im, reg, root)
@@ -131,11 +131,11 @@ def top(im, out, back=False):
         long_ = L > 0.55 * (y1 - y0)
         if long_:
             hcut = int(sl_img.height * 0.5)
-            small(sl_img.crop((0, 0, sl_img.width, hcut)), 48, 80).save(f'{out}/sl_{side}_up.png')
-            small(sl_img.crop((0, hcut, sl_img.width, sl_img.height)), 48, 80).save(f'{out}/sl_{side}_lo.png')
+            small(sl_img.crop((0, 0, sl_img.width, hcut)), 96, 160).save(f'{out}/sl_{side}_up.png')
+            small(sl_img.crop((0, hcut, sl_img.width, sl_img.height)), 96, 160).save(f'{out}/sl_{side}_lo.png')
         else:
-            small(sl_img, 48, 80).save(f'{out}/sl_{side}_up.png')
-            small(sl_img, 48, 80).save(f'{out}/sl_{side}_lo.png')
+            small(sl_img, 96, 160).save(f'{out}/sl_{side}_up.png')
+            small(sl_img, 96, 160).save(f'{out}/sl_{side}_lo.png')
     long_sleeve = max(lens) > 0.55 * (y1 - y0)
     meta = {'sleeve': 'long' if long_sleeve else 'short', 'fabric': '#%02x%02x%02x' % fab, 'back_print': back,
             'aspect': round((x1 - x0) / (y1 - y0), 3)}
@@ -158,12 +158,12 @@ def bottom(im, out, short=None):
         leg, L = straighten(im, reg, (cx, y0b))
         img = fill_bg(leg, fab)
         if short:
-            small(img, 64, 112).save(f'{out}/bot_{side}_thigh.png')
-            Image.new('RGB', (64, 112), fab).save(f'{out}/bot_{side}_shin.png')
+            small(img, 128, 224).save(f'{out}/bot_{side}_thigh.png')
+            Image.new('RGB', (128, 224), fab).save(f'{out}/bot_{side}_shin.png')
         else:
             hcut = int(img.height * 0.5)
-            small(img.crop((0, 0, img.width, hcut)), 64, 112).save(f'{out}/bot_{side}_thigh.png')
-            small(img.crop((0, hcut, img.width, img.height)), 64, 112).save(f'{out}/bot_{side}_shin.png')
+            small(img.crop((0, 0, img.width, hcut)), 128, 224).save(f'{out}/bot_{side}_thigh.png')
+            small(img.crop((0, hcut, img.width, img.height)), 128, 224).save(f'{out}/bot_{side}_shin.png')
     Image.new('RGB', (32, 32), fab).save(f'{out}/bot_fab.png')
     meta = {'length': 'short' if short else 'long', 'fabric': '#%02x%02x%02x' % fab}
     json.dump(meta, open(f'{out}/bot.json', 'w'))

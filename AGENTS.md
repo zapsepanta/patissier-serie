@@ -80,7 +80,7 @@ Push with `git -c push.negotiate=true push origin main`.
    Poll `creative_get_flow_run_status` (flow_id + session_ids) until done. Write `vo/takes.json`
    `{"<line id>": {"url": "<media url>", "words": [[text, start, end], ...]}}` and run
    `python3 -I tools/voices.py fetch episodes/NNN`. The media URLs expire after about a day: fetch immediately.
-5. **Build.** `tools/build.sh episodes/NNN work/products.json` (timeline → audio → render → mp4 → QA, ~5–10 min).
+5. **Build.** `tools/build.sh episodes/NNN work/products.json` (timeline → audio → render → mp4 → QA, ~8–10 min).
    It stops early with `FAIL shot N …` when a subject is hidden (see "Shot rules"): fix episode.json and rerun.
    QA must print `QA PASSED`. Then LOOK at `episodes/NNN/qa/sheet.png` AND at the first, middle and last frame of
    every shot (`node tools/render.mjs episodes/NNN --snap <t0+0.05>,<mid>,<t1-0.05>,…` with the times from
@@ -181,7 +181,7 @@ Owner decision (2026-12-10): keep the AI label, never set TikTok's "Promotional 
 
 The weekly Writers Room run fixes one item per week, tests it with `episodes/test` and commits it.
 
-- Close-ups are soft at 540×960; sharper face textures or a closer FOV would help.
+- Face textures are 40×48 px: fine for the PS1 look, but the faces are the softest part of a close-up now.
 - Sleeve textures from tex.py can look slightly bent when the shop photo shows folded arms.
 - Only six sets: U-Bahn, Hinterhof, Barbershop and the later Backstube from the bible do not exist yet.
 - No sitting pose yet.
@@ -190,6 +190,6 @@ The weekly Writers Room run fixes one item per week, tests it with `episodes/tes
 
 - `cast.json` – looks, voices (fixed: Kai Sam, Milo Lars, Lina Fiona, Mama Carmen, Krause Reinhardt, Brandt Marek,
   Becker Chris, Oma Elisabeth, Dome Jordi, Block B Kalle) and the `patissier` flag.
-- `engine/` – three.js r169 PS1 renderer (`index.html`, `js/core.js`, `chars.js`, `sets.js`, `main.js`), fonts, lib.
+- `engine/` – three.js r169 PS1 renderer at native 1080×1920 (vertex snap and dither on a 540×960 grid keep the PS1 feel) (`index.html`, `js/core.js`, `chars.js`, `sets.js`, `main.js`), fonts, lib.
 - `tools/` – `products.py`, `tex.py` (shop PNG → textures), `voices.py`, `timeline.py`, `audio.py`, `render.mjs`, `qa.py`, `build.sh`.
 - `episodes/NNN/` – episode.json, timeline.json, vo/ (mp3 + word timings) are committed; frames, mp4, mix, tex are not.

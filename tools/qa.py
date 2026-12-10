@@ -71,8 +71,8 @@ def main(ep_dir, products_path):
         streams = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.split()
         if 'audio' not in streams:
             errors.append('no audio stream')
-        if os.path.getsize(f) > 95e6:
-            errors.append('file > 95 MB (Buffer limit 100 MB): re-encode with higher crf')
+        if os.path.getsize(f) > 90 * 1048576:
+            errors.append('file > 90 MiB (Publisher limit): lower the -maxrate in build.sh')
         os.makedirs(os.path.join(ep_dir, 'qa'), exist_ok=True)
         ts = [0.8 + i * (tl['dur'] - 1.6) / 11 for i in range(12)]
         for i, t in enumerate(ts):

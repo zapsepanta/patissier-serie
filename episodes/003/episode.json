@@ -1,0 +1,614 @@
+{
+ "n": 3,
+ "title": "Fernglas",
+ "hook": "POV: Dein Nachbar hat ein Fernglas",
+ "outfits": {
+  "kai": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Flower Gray",
+    "handle": "new-era-v1-zipper",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/ef591ca8bd5346d6a5b28ac59930018e.png?v=1791907236"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Flower Gray",
+    "handle": "new-era-v1-open-leg-jogger-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/1d02d7fcb50e4f938cca5367e7ccd189.png?v=1791907460"
+   }
+  },
+  "milo": {
+   "top": {
+    "product": "Basic Waffle Long Sleeve Tee",
+    "color": "Khaki Camo",
+    "handle": "basic-long-sleeve-tee",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/9185a177ec1f4bcdb9218286e446bb4f.png?v=1791906836"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Black",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/009a1dfb1ae54055b143ccefe0f68012.png?v=1791907402"
+   }
+  }
+ },
+ "shots": [
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "medium",
+    "on": "krause",
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "binoculars"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "min": 1.3
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "kai",
+     "milo"
+    ],
+    "side": 0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "car",
+     "dx": 0.45,
+     "ry": -0.3,
+     "pose": "hold",
+     "hold": "box",
+     "look": "none"
+    },
+    "milo": {
+     "at": "car",
+     "dx": -0.55,
+     "ry": -0.3,
+     "pose": "hold",
+     "hold": "box",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "min": 1.75
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "close",
+    "on": "krause",
+    "side": 0.2
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "binoculars"
+    }
+   },
+   "lines": [
+    {
+     "id": "01",
+     "who": "krause",
+     "text": "[whispers] Vier Uhr früh. Schon wieder Betrieb da unten."
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "fit",
+    "on": "kai",
+    "side": 0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "car_side",
+     "to": "car",
+     "dx": 0.45,
+     "walk": [
+      0.0,
+      2.4
+     ],
+     "ry": -0.45,
+     "pose": "hold",
+     "hold": "box",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "min": 3.2
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "medium",
+    "on": "milo",
+    "side": 0.1
+   },
+   "actors": {
+    "milo": {
+     "at": "car",
+     "dx": -0.55,
+     "ry": -0.45,
+     "pose": "hold",
+     "hold": "box",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "02",
+     "who": "milo",
+     "text": "Dreihundert Stück, Bro. Wer bestellt so viel?",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.35,
+   "min": 3.0
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "car",
+     "dx": 0.45,
+     "ry": -0.45,
+     "pose": "hold",
+     "hold": "box",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "03",
+     "who": "kai",
+     "text": "[whispers] Großkunde. Und jetzt leise.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.35
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "medium",
+    "on": "krause",
+    "side": -0.2
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "binoculars"
+    }
+   },
+   "lines": [
+    {
+     "id": "04",
+     "who": "krause",
+     "text": "[slowly] Kisten. Nachts. In einen Kofferraum."
+    }
+   ],
+   "lead": 0.2,
+   "tail": -1.61
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "insert",
+    "on": "milo",
+    "up": 0.3
+   },
+   "actors": {
+    "milo": {
+     "at": "car",
+     "dx": -0.55,
+     "ry": -0.45,
+     "pose": "hold",
+     "hold": "box",
+     "look": "none"
+    }
+   },
+   "min": 1.95
+  },
+  {
+   "set": "block_night",
+   "trans": "flash",
+   "cam": {
+    "preset": "medium",
+    "on": "milo",
+    "side": 0.1,
+    "move": "snap",
+    "shake": 1,
+    "fov": 58
+   },
+   "actors": {
+    "milo": {
+     "at": "street",
+     "pose": "wave",
+     "look": "none",
+     "mood": "smile"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "05",
+     "who": "milo",
+     "text": "Guten Morgen, Herr Krause!",
+     "brow": "up",
+     "mood": "smile"
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.3
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "close",
+    "on": "krause",
+    "side": 0.1,
+    "move": "snap",
+    "shake": 0.5
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "idle",
+     "look": "none",
+     "brow": "up"
+    }
+   },
+   "min": 1.0
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": -0.2
+   },
+   "actors": {
+    "kai": {
+     "at": "car",
+     "dx": 0.45,
+     "ry": -0.3,
+     "pose": "hold",
+     "hold": "box",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "06",
+     "who": "kai",
+     "text": "[stern] Bist du dumm? Nicht winken.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "medium",
+    "on": "milo",
+    "side": 0.2
+   },
+   "actors": {
+    "milo": {
+     "at": "street",
+     "pose": "shrug",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "07",
+     "who": "milo",
+     "text": "Was denn? Der ist doch nett.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "medium",
+    "on": "krause",
+    "side": 0.1
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "phone",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "click"
+   ],
+   "lines": [
+    {
+     "id": "08",
+     "who": "krause",
+     "text": "Polizei? Krause hier. Ich melde einen Großtransport."
+    }
+   ],
+   "lead": 0.25,
+   "tail": 0.3
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "medium",
+    "on": "brandt",
+    "side": -0.4
+   },
+   "actors": {
+    "brandt": {
+     "at": "desk",
+     "pose": "phone",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "09",
+     "who": "brandt",
+     "text": "Großtransport. [short pause] Von was?",
+     "brow": "one"
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.3
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "close",
+    "on": "krause",
+    "side": 0.2
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "phone",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "10",
+     "who": "krause",
+     "text": "[whispers] Unklar. Aber auf dem Ärmel steht: Pâtissier."
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "close",
+    "on": "brandt",
+    "side": -0.3,
+    "move": "snap"
+   },
+   "actors": {
+    "brandt": {
+     "at": "desk",
+     "pose": "phone",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "riser"
+   ],
+   "lines": [
+    {
+     "id": "11",
+     "who": "brandt",
+     "text": "[slowly] Pâtissier. [short pause] Klingt nach Organisation. Wir kommen.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.3,
+   "tail": -0.76
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "close",
+    "on": "krause",
+    "side": 0.1
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "idle",
+     "look": "none",
+     "mood": "smile"
+    }
+   },
+   "min": 1.45
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "medium",
+    "on": "kai",
+    "side": 0.15
+   },
+   "actors": {
+    "kai": {
+     "at": "car",
+     "dx": 0.45,
+     "ry": -0.45,
+     "pose": "idle",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    {
+     "name": "trunk",
+     "at": 0.05
+    }
+   ],
+   "lines": [
+    {
+     "id": "12",
+     "who": "kai",
+     "text": "Letzte Kiste. Los, bevor Mama aufwacht."
+    }
+   ],
+   "lead": 0.45,
+   "tail": 0.3
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "two",
+    "on": [
+     "milo",
+     "kai"
+    ],
+    "side": 0.1
+   },
+   "actors": {
+    "milo": {
+     "at": "car",
+     "dx": -0.55,
+     "ry": -0.35,
+     "pose": "pockets",
+     "look": "none",
+     "mood": "smile"
+    },
+    "kai": {
+     "at": "car",
+     "dx": 0.45,
+     "ry": -0.35,
+     "pose": "idle",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "13",
+     "who": "milo",
+     "text": "Entspann dich. Was soll schon passieren?",
+     "mood": "smile"
+    }
+   ],
+   "lead": 0.25,
+   "tail": 0.2
+  },
+  {
+   "set": "block_night",
+   "trans": "flash",
+   "flags": [
+    "police"
+   ],
+   "cam": {
+    "preset": "custom",
+    "pos": [
+     5.8,
+     3.0,
+     5.6
+    ],
+    "look": [
+     -0.5,
+     1.15,
+     1.0
+    ],
+    "fov": 36,
+    "shake": 1
+   },
+   "actors": {
+    "kai": {
+     "at": "car",
+     "dx": 0.26,
+     "ry": 0.84,
+     "pose": "idle",
+     "look": "none",
+     "brow": "up",
+     "dz": -0.145
+    },
+    "milo": {
+     "at": "car",
+     "dx": -0.36,
+     "ry": 0.97,
+     "pose": "idle",
+     "look": "none",
+     "brow": "up",
+     "dz": 0.645
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "min": 2.4
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.0,
+    "move": "push"
+   },
+   "actors": {
+    "kai": {
+     "at": "car",
+     "dx": 0.26,
+     "ry": -0.3,
+     "pose": "idle",
+     "look": "cam",
+     "dz": -0.145
+    }
+   },
+   "lines": [
+    {
+     "id": "14",
+     "who": "kai",
+     "text": "[whispers] Milo. [short pause] Die werden kalt.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.5,
+   "tail": 0.8
+  }
+ ]
+}

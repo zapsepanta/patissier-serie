@@ -1,6 +1,7 @@
 {
  "n": 2,
  "title": "Die Ausrede",
+ "continues": true,
  "hook": "POV: Mama hat dein Telefonat gehört",
  "outfits": {
   "kai": {

@@ -70,7 +70,12 @@ Push with `git -c push.negotiate=true push origin main`.
    or `gebaut, nicht gepostet` is finished and published before a new one is written.
 2. **Shop.** Run the Shopify query below, save the result, then
    `python3 -I tools/products.py <result-file> work/products.json`. Pick pieces from the top (newest).
-   Rotate: do not repeat the same piece+colorway on the same character two days in a row if another New In piece fits.
+   **Continuity beats rotation.** If the episode plays right after the previous one (same night, same scene, a few hours
+   later without anyone going home), every character keeps exactly the outfit from the previous episode.json:
+   set `"continues": true` and copy their `outfits` entries. Nobody changes clothes mid-conversation.
+   New outfits only after a clear time jump (next day, "Am nächsten Morgen", a new place after sleeping): `"continues": false`.
+   Only then rotate: do not repeat the same piece+colorway on the same character two days in a row if another New In piece fits.
+   If a carried-over piece is no longer active in the shop, write a time jump instead. `qa.py` enforces all of this.
 3. **Write** `episodes/NNN/episode.json` (format below) from the bible's plan for this day.
    Kai wears at least one current piece; give Milo/Lina pieces when they appear.
 4. **Voices.** `python3 -I tools/voices.py plan episodes/NNN` lists the lines and the character count.
@@ -107,11 +112,14 @@ query($first:Int!,$after:String){ products(first:$first, after:$after, query:"st
 ## episode.json
 
 ```json
-{"n": 7, "title": "…", "hook": "POV: …", "next": "optional teaser",
+{"n": 7, "title": "…", "hook": "POV: …", "next": "optional teaser", "continues": true,
  "outfits": {"kai": {"top": {"product": "<exact title>", "color": "<exact colorway>", "handle": "…", "img": "<variant image url>"},
                      "bottom": {…}}},
  "shots": [ {shot}, … ]}
 ```
+
+`continues` (required from episode 2 on): `true` = plays directly after the previous episode, outfits must match it;
+`false` = time jump, new outfits allowed.
 
 Shot fields:
 - `set`: `kitchen` | `block_night` | `fenster` | `revier` | `spaeti` | `treppenhaus`
@@ -177,6 +185,15 @@ Owner decision (2026-12-10): keep the AI label, never set TikTok's "Promotional 
 
 **Caption (all platforms, including YouTube description):** The owner’s existing Trial Reels `caption.txt` is the canonical source. Use `publisher_series_caption({day})` only, not a Drive folder or cached hard-coded text. The same pinned revision is used for TikTok text, both brand Instagram captions, and the YouTube description. Preserve the source text, interior line breaks, and hashtags; no added teaser or title. Read back the day’s pinned caption after reservation before scheduling the one existing Buffer slot. New edits to the file apply to the next unpinned episode. Keep native AI labels; no promotional-content label.
 
+## Quality chain (do not loosen)
+
+- Frames are lossless PNG (`render.mjs`), polygon edges 4x MSAA (`core.js`).
+- Encode (`build.sh`): RGB → BT.709 YUV with accurate rounding, colour tags set, x264 high/4.2, crf 12, `aq-mode=3`
+  against banding in night scenes, capped at 85 MiB. AAC 320 kbps, 48 kHz.
+- Audio (`audio.py`): no saturation, voices high-passed with a little presence, light rooms, glue compressor,
+  mastered to −14 LUFS with true peak ≤ −1 dBTP (the playback level of TikTok, Instagram and YouTube). `qa.py` checks it.
+- ElevenLabs via the MCP delivers 128 kbps MP3 voices; there is no format option. That is the voice ceiling: never re-encode the mp3s.
+
 ## Known issues (engine backlog)
 
 The weekly Writers Room run fixes one item per week, tests it with `episodes/test` and commits it.
@@ -190,6 +207,6 @@ The weekly Writers Room run fixes one item per week, tests it with `episodes/tes
 
 - `cast.json` – looks, voices (fixed: Kai Sam, Milo Lars, Lina Fiona, Mama Carmen, Krause Reinhardt, Brandt Marek,
   Becker Chris, Oma Elisabeth, Dome Jordi, Block B Kalle) and the `patissier` flag.
-- `engine/` – three.js r169 PS1 renderer at native 1080×1920 (vertex snap and dither on a 540×960 grid keep the PS1 feel) (`index.html`, `js/core.js`, `chars.js`, `sets.js`, `main.js`), fonts, lib.
+- `engine/` – three.js r169 PS1 renderer at native 1080×1920 with 4x MSAA (vertex snap and dither on a 540×960 grid keep the PS1 feel) (`index.html`, `js/core.js`, `chars.js`, `sets.js`, `main.js`), fonts, lib.
 - `tools/` – `products.py`, `tex.py` (shop PNG → textures), `voices.py`, `timeline.py`, `audio.py`, `render.mjs`, `qa.py`, `build.sh`.
 - `episodes/NNN/` – episode.json, timeline.json, vo/ (mp3 + word timings) are committed; frames, mp4, mix, tex are not.

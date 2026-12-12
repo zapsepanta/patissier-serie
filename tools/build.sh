@@ -16,8 +16,12 @@ rm -rf "$EP/frames"
 node tools/render.mjs "$EP" --port "${PORT:-8771}"
 # high quality, capped so the file stays under 85 MiB (Publisher limit 90 MiB, Buffer 100 MB) at any length
 MAXRATE=$(python3 -c "import json;print(int(85*8*1048576/json.load(open('$EP/timeline.json'))['dur']))")
-ffmpeg -v error -y -framerate 30 -i "$EP/frames/f%05d.jpg" -i "$EP/mix.wav" -c:v libx264 -preset slow -tune animation -crf 16 \
+# lossless PNG -> BT.709 YUV (accurate rounding, tagged, so phones show the colours we rendered); aq-mode 3 keeps night scenes free of banding
+ffmpeg -v error -y -framerate 30 -i "$EP/frames/f%05d.png" -i "$EP/mix.wav" \
+  -vf "scale=out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int+full_chroma_inp,format=yuv420p" \
+  -c:v libx264 -preset slow -tune animation -crf 12 -x264-params aq-mode=3 -profile:v high -level 4.2 \
   -maxrate "$MAXRATE" -bufsize "$((MAXRATE * 2))" \
-  -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart "$OUT"
+  -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
+  -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart "$OUT"
 python3 -I tools/qa.py "$EP" "$PRODUCTS"
 echo "built: $OUT"

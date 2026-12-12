@@ -1,6 +1,6 @@
 """Mix an episode: set ambience, voices (with room sound), sfx and a quiet synthesized beat ducked under dialogue.
 
-    python3 -I tools/audio.py episodes/001     -> episodes/001/mix.wav (48 kHz stereo)
+    python3 -I tools/audio.py episodes/001     -> episodes/001/mix.wav (48 kHz stereo, 24 bit, -14 LUFS)
 
 Everything is synthesized (no samples, no downloads) except the ElevenLabs voice files.
 Shot sfx names: siren, door, whoosh, hit, riser, click, phone, cash, trunk, knock, steps, ding.
@@ -20,6 +20,14 @@ SR = 48000
 def bp(x, lo, hi, o=4): return sosfilt(butter(o, [lo, hi], 'bandpass', fs=SR, output='sos'), x)
 def lp(x, f, o=4): return sosfilt(butter(o, f, 'lowpass', fs=SR, output='sos'), x)
 def hp(x, f, o=2): return sosfilt(butter(o, f, 'highpass', fs=SR, output='sos'), x)
+
+
+def high_shelf(x, f0, gain_db, q=0.7):
+    """RBJ biquad high shelf"""
+    A = 10 ** (gain_db / 40); w = 2 * np.pi * f0 / SR; al = np.sin(w) / (2 * q); c = np.cos(w); r = 2 * np.sqrt(A) * al
+    b = [A * ((A + 1) + (A - 1) * c + r), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - r)]
+    a = [(A + 1) - (A - 1) * c + r, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - r]
+    return sosfilt(np.array([b + a]) / a[0], x)
 
 
 def smooth(a, b, x):
@@ -42,12 +50,13 @@ def load_voice(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'],
                          capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.int16).astype(np.float64) / 32768
+    x = high_shelf(hp(x, 85), 3500, 2.5)   # no rumble, a little presence so lines cut through on phone speakers
     rms = np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2) + 1e-9) if np.any(np.abs(x) > 0.01) else 0.1
     return x * (0.12 / rms)   # same loudness for every line
 
 
-ROOM = {'kitchen': (0.45, 0.12), 'revier': (0.6, 0.14), 'spaeti': (0.5, 0.12), 'treppenhaus': (1.4, 0.32),
-        'fenster': (0.3, 0.06), 'block_night': (0.9, 0.07)}
+ROOM = {'kitchen': (0.45, 0.07), 'revier': (0.6, 0.08), 'spaeti': (0.5, 0.07), 'treppenhaus': (1.4, 0.18),
+        'fenster': (0.3, 0.04), 'block_night': (0.9, 0.04)}   # light rooms: dry voices stay clear after platform re-encode
 
 
 def ambience(kind, n, rng, t):
@@ -206,10 +215,32 @@ def mix(ep_dir):
     m = hp(bed + voice + fx + mus, 25)
     L = m + 0.08 * hp(bed, 2000); R = m - 0.08 * hp(bed, 2000)
     st = np.stack([L, R], 1)
-    st = np.tanh(st * 1.4) / np.tanh(1.4)
-    st *= 0.89 / (np.max(np.abs(st)) + 1e-9)
+    st *= 0.5 / (np.max(np.abs(st)) + 1e-9)   # clean headroom; no saturation (the old tanh distorted every peak)
     fade = (np.clip(t / 0.05, 0, 1) * np.clip((dur - t) / 0.15, 0, 1))[:, None]
-    wavfile.write(os.path.join(ep_dir, 'mix.wav'), SR, (st * fade * 32767).astype(np.int16))
+    raw = os.path.join(ep_dir, 'mix_raw.wav')
+    wavfile.write(raw, SR, (st * fade).astype(np.float32))
+    master(raw, os.path.join(ep_dir, 'mix.wav'))
+
+
+# gentle glue, then gain to -14 LUFS (TikTok/Instagram/YouTube playback level) and a peak limiter below -1 dBTP
+GLUE = 'acompressor=threshold=-20dB:ratio=2:attack=8:release=160:makeup=1'
+
+
+def loudness(path, af=''):
+    out = subprocess.run(['ffmpeg', '-v', 'info', '-nostats', '-i', path, '-af', (af + ',' if af else '') + 'ebur128=peak=true', '-f', 'null', '-'],
+                         capture_output=True, text=True).stderr
+    summ = out[out.rfind('Summary:'):]
+    i = float(summ.split('I:')[1].split('LUFS')[0]); tp = float(summ.split('Peak:')[1].split('dBFS')[0])
+    return i, tp
+
+
+def master(src, dst, target=-14.0):
+    i, _ = loudness(src, GLUE)
+    af = f'{GLUE},volume={target - i:.2f}dB,alimiter=limit=0.82:attack=4:release=80:level=disabled'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', af, '-ar', str(SR), '-c:a', 'pcm_s24le', dst], check=True)
+    os.remove(src)
+    i2, tp2 = loudness(dst)
+    print(f'master: {i2:.1f} LUFS, true peak {tp2:.1f} dBTP')
 
 
 if __name__ == '__main__':

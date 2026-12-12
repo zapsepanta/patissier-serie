@@ -12,7 +12,7 @@ export const lerp = (a, b, k) => a + (b - a) * k;
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const hex = (s) => typeof s === 'number' ? s : parseInt(String(s).replace('#', ''), 16);
 
-export const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: false, preserveDrawingBuffer: true });
+export const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });   // 4x MSAA: clean polygon edges, no stair-step crawl; textures stay pixel-sharp
 renderer.setPixelRatio(1); renderer.setSize(RW, RH, false);
 
 const SNX = '270.0', SNY = '480.0', DB = (540 / RW).toFixed(4);   // vertex grid and 2 px dither blocks, independent of RW

@@ -3,7 +3,8 @@
     python3 -I tools/qa.py episodes/005 work/products.json
 
 Checks: length 45-90 s (+ end card), every popup piece is active in the shop with that colorway,
-every Pâtissier wearer is allowed to wear it, subtitles short enough, video/audio present and matching.
+every Pâtissier wearer is allowed to wear it, outfits carry over when the episode continues the previous one,
+subtitles short enough, video/audio present and matching, audio at -14 LUFS.
 Writes qa/sheet.png (12 frames) - LOOK at it before publishing.
 """
 import json
@@ -12,6 +13,36 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def fit_key(fit):
+    return {slot: (p['product'], p['color']) for slot, p in fit.items() if isinstance(p, dict) and 'product' in p}
+
+
+def continuity_errors(ep):
+    """An episode that plays right after the previous one keeps every character's outfit (nobody changes mid-scene)."""
+    if ep['n'] <= 1:
+        return []
+    if 'continues' not in ep:
+        return [f'episode.json needs "continues": true (plays right after Folge {ep["n"] - 1}, same night/scene) '
+                'or false (time jump, e.g. next day: new outfits allowed)']
+    if not ep['continues']:
+        return []
+    prev_path = os.path.join(ROOT, 'episodes', f'{ep["n"] - 1:03d}', 'episode.json')
+    if not os.path.exists(prev_path):
+        return [f'"continues": true but {prev_path} is missing']
+    prev = (json.load(open(prev_path)).get('outfits') or {})
+    cur = ep.get('outfits') or {}
+    on_screen = {w for s in ep['shots'] for w in s.get('actors', {})}
+    errors = []
+    for who, fit in prev.items():
+        if who not in on_screen:
+            continue
+        a, b = fit_key(fit), fit_key(cur.get(who, {}))
+        if a != b:
+            errors.append(f'continuity: {who} wore {a} in Folge {ep["n"] - 1}, here {b or "nothing"}. '
+                          'Copy the outfit from the previous episode.json, or set "continues": false and make the time jump clear')
+    return errors
 
 
 def vis_errors(ep_dir):
@@ -55,6 +86,7 @@ def main(ep_dir, products_path):
         errors.append('outfits set but no popup shown (wearer never on screen?)')
     if not ep.get('outfits'):
         errors.append('no Pâtissier piece in this episode')
+    errors += continuity_errors(ep)
     errors += vis_errors(ep_dir)
     for s in tl['subs']:
         txt = ' '.join(w for w, _ in s['w'])
@@ -71,6 +103,16 @@ def main(ep_dir, products_path):
         streams = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.split()
         if 'audio' not in streams:
             errors.append('no audio stream')
+        else:
+            summ = subprocess.run(['ffmpeg', '-v', 'info', '-nostats', '-i', f, '-map', '0:a', '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+                                  capture_output=True, text=True).stderr
+            summ = summ[summ.rfind('Summary:'):]
+            lufs = float(summ.split('I:')[1].split('LUFS')[0]); tp = float(summ.split('Peak:')[1].split('dBFS')[0])
+            print(f'audio: {lufs:.1f} LUFS, true peak {tp:.1f} dBTP')
+            if not -15.5 <= lufs <= -12.5:
+                errors.append(f'audio loudness {lufs:.1f} LUFS, target -14 (tools/audio.py masters it)')
+            if tp > -0.5:
+                errors.append(f'audio true peak {tp:.1f} dBTP: will clip after platform re-encode')
         if os.path.getsize(f) > 90 * 1048576:
             errors.append('file > 90 MiB (Publisher limit): lower the -maxrate in build.sh')
         os.makedirs(os.path.join(ep_dir, 'qa'), exist_ok=True)

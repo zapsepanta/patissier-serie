@@ -1,7 +1,7 @@
 # Always cooking – runbook for the daily series
 
 A daily PS1/PS2-style low-poly series for the streetwear brand Pâtissier (patissierclo.com).
-One episode per day, 45–90 s, German. This file is the procedure for the scheduled runs.
+One episode every 16 hours on TikTok (owner decision 2026-12-12), 45–90 s, German. This file is the procedure for the scheduled runs.
 The story state (cast, arcs, what happened, what comes next) lives in the **Serienbibel**:
 Claude Doc, project `e26c3b6c-afb6-4813-acdf-dc5716e2331b`. Read it before writing anything.
 
@@ -91,10 +91,12 @@ Push with `git -c push.negotiate=true push origin main`.
    every shot (`node tools/render.mjs episodes/NNN --snap <t0+0.05>,<mid>,<t1-0.05>,…` with the times from
    timeline.json; PNGs in `snaps/`). Fix framing in episode.json and rebuild until every frame passes the shot rules.
    Also check: popup readable, subtitles inside the frame.
-6. **Publish** (see "Publishing"). One episode per day at **18:00 Europe/Berlin**. Check Buffer `list_posts`
-   for the TikTok channel: schedule the new episode for the earliest day from today on whose 18:00 slot has no
-   Pâtissier post (normally tomorrow, so one finished episode is always in reserve). If tomorrow is already
-   taken, do not build a new episode today (shop pieces stay fresh).
+6. **Publish** (see "Publishing"). **TikTok slots are a fixed 16-hour grid:** `2026-12-12T17:00:00Z + k × 16 h`
+   (Berlin in winter: 18:00 → 10:00 → 02:00 → 18:00 …; the grid is in UTC, so it shifts by an hour in summer time).
+   Check Buffer `list_posts` for the TikTok channel. If two or more future grid slots already hold a series post,
+   do not build (one episode always in reserve, shop pieces stay fresh). Otherwise the new episode takes the
+   earliest grid slot that is free and at least 1 hour away. A slot that passed without an episode stays empty:
+   never post off-grid or catch up.
 7. **Commit** `episodes/NNN` (episode.json, timeline.json, vo/) and any engine fixes; push to main.
 8. **Log** the episode in the Serienbibel "Folgen-Log": Nr, Titel, Datum, outfits, platforms + post ids, status.
 
@@ -171,12 +173,18 @@ Every episode goes to:
 Never post this series to Instagram @zap.sepanta, including Trial, or to `personal_tiktok` / Buffer `sepanta.zap` or `thezapeffect_youtube`. Its public name is **Always cooking**. Pâtissier remains the brand.
 
 **Buffer (TikTok):** `upload_asset` (video, filename) → `curl -sS -X PUT --data-binary @"<mp4>" -H "Content-Type: video/mp4" "<uploadUrl>"`
-→ `list_assets` until ready → `create_post` with `mode: customScheduled`, `dueAt` tomorrow 18:00 in `+01:00`/`+02:00`
-(Berlin), `assets: [<id>]`, `metadata.tiktok: {isAiGenerated: true, isBrandOrganic: false, isBrandedContent: false}`. File must be < 100 MB.
+→ `list_assets` until ready → `create_post` with `mode: customScheduled`, `dueAt` = the grid slot from "Daily run" step 6 (in `+01:00`/`+02:00`, Berlin), `assets: [<id>]`, `metadata.tiktok: {isAiGenerated: true, isBrandOrganic: false, isBrandedContent: false}`. File must be < 100 MB.
 Owner decision (2026-12-10): keep the AI label, never set TikTok's "Promotional content" label.
 
 **Publisher (Instagram, YouTube):** Only for the owner's approved daily series **Always cooking** (internal routing slug `immer-am-kochen`; never display the slug or its former name publicly), use the dedicated tools below. Do not use the generic draft/approval tools for this series. They remain unchanged for other uploads.
-1. Keep the existing Buffer TikTok route and the 18:00 Europe/Berlin slot. Do not write to Buffer until the exact caption revision is pinned by step 2. Use the same final, QA-passed vertical MP4. Read the actual dimensions and duration with ffprobe, the exact byte count, and a lowercase SHA-256 from the final file. Record the episode number and its actual planned Berlin publication date. Do not call reserve until QA has passed.
+0. **Cadence differs from TikTok.** The Publisher holds one episode per Berlin day and releases it at 18:00; it cannot
+   follow the 16-hour grid and refuses to replace a reservation. So Instagram/YouTube get the episodes **in order,
+   one per Berlin day**: each production run checks `publisher_series_status` for today and tomorrow and, for a free
+   day, stages the oldest episode that is not staged yet (Folgen-Log). If that episode's final MP4 is not in the
+   checkout, rebuild it with `tools/build.sh` (voices are in the repo, no credits) and stage that file.
+   Instagram/YouTube therefore run behind TikTok; log the gap. For TikTok, take the caption from
+   `publisher_series_caption({day})` for the Berlin day of the TikTok slot, unchanged (pinned snapshot if there is one).
+1. Keep the existing Buffer TikTok route on its grid slot. Do not write to Buffer until the caption is read as in step 0. Use the same final, QA-passed vertical MP4. Read the actual dimensions and duration with ffprobe, the exact byte count, and a lowercase SHA-256 from the final file. Record the episode number and its actual planned Berlin publication date. Do not call reserve until QA has passed.
 2. Check `publisher_series_status({day})` before staging. Reserve only the exact episode currently scheduled for that day via `publisher_series_reserve({series:"immer-am-kochen",day,episode,sha256,size,width,height,duration_seconds,qa_passed:true,title,caption})`. Use a YouTube title at most 100 characters, `Always cooking – Folge N: <Titel> #Shorts`. Before any Buffer write, read `publisher_series_caption({day})`, then reserve the episode with the exact returned `caption` to pin this revision. If the file is unavailable, the tool is not ready, or the reservation rejects the caption because it changed, re-read only the scoped tool or log the blocker. Never substitute old copy.
    `day` must be today or tomorrow (Berlin). Use 9:16 with at least 540×960 and 3–180 seconds. Maximum video size is 90 MiB; do not lower quality or shorten the video silently to fit.
 3. If the returned status requires an upload, immediately PUT the final MP4 to the exact short-lived `upload.url` using the returned `upload.grant`: `curl --fail-with-body --upload-file "$FINAL_MP4" -H 'Content-Type: video/mp4' -H "X-Series-Upload: $GRANT" "$UPLOAD_URL"`. Treat the grant as a temporary secret. Never put it in Git, Claude Docs, chat, logs or diagnostic output. No public Drive links, Buffer CDN links, generic draft or test post. Check the same day's status again and record the episode ID; reuse it rather than submitting a replacement.

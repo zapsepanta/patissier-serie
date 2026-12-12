@@ -1,0 +1,538 @@
+{
+ "n": 4,
+ "title": "Das Kartell",
+ "hook": "POV: Die Polizei hält dich für ein Kartell",
+ "continues": false,
+ "outfits": {
+  "kai": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Apricot",
+    "handle": "new-era-v1-zipper",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/fb4b726fcfd644d18421de37da729e2b.png?v=1791907235"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Apricot",
+    "handle": "new-era-v1-open-leg-jogger-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/18615df5185c4a188f92e8f770d9556a.png?v=1791907460"
+   }
+  },
+  "lina": {
+   "top": {
+    "product": "Basic Waffle Long Sleeve Tee",
+    "color": "Khaki Camo",
+    "handle": "basic-long-sleeve-tee",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/9185a177ec1f4bcdb9218286e446bb4f.png?v=1791906836"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Black",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/009a1dfb1ae54055b143ccefe0f68012.png?v=1791907402"
+   }
+  }
+ },
+ "shots": [
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "custom",
+    "pos": [
+     -0.55,
+     1.55,
+     0.7
+    ],
+    "look": [
+     -1.2,
+     1.45,
+     -2.05
+    ],
+    "fov": 74,
+    "shake": 1
+   },
+   "actors": {
+    "brandt": {
+     "at": "board",
+     "pose": "point",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "min": 1.4
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "custom",
+    "pos": [
+     -0.6,
+     1.3,
+     0.6
+    ],
+    "look": [
+     -0.6,
+     1.35,
+     -2.47
+    ],
+    "fov": 68,
+    "move": "push"
+   },
+   "actors": {},
+   "sfx": [
+    "riser"
+   ],
+   "min": 1.6
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "close",
+    "on": "brandt",
+    "side": 0.1
+   },
+   "actors": {
+    "brandt": {
+     "at": "board",
+     "pose": "cross",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "01",
+     "who": "brandt",
+     "text": "[stern] Meine Herren. Das Kartell Pâtissier.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.25,
+   "tail": 0.3
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "medium",
+    "on": "becker",
+    "side": 0.1
+   },
+   "actors": {
+    "becker": {
+     "at": "mid",
+     "pose": "idle",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "02",
+     "who": "becker",
+     "text": "Chef. [short pause] Wir sind zu zweit.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "close",
+    "on": "brandt",
+    "side": -0.1
+   },
+   "actors": {
+    "brandt": {
+     "at": "board",
+     "pose": "cross",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "03",
+     "who": "brandt",
+     "text": "Letzte Nacht, vier Uhr. Kisten in einen Kofferraum. [short pause] Als wir kamen: weg."
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "kitchen",
+   "flags": [
+    "oven"
+   ],
+   "cam": {
+    "preset": "fit",
+    "on": "kai",
+    "side": 0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "oven",
+     "look": "none",
+     "pose": "tray",
+     "hold": "tray"
+    }
+   },
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.1
+    }
+   ],
+   "min": 3.2
+  },
+  {
+   "set": "kitchen",
+   "flags": [
+    "oven"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.15
+   },
+   "actors": {
+    "kai": {
+     "at": "oven",
+     "look": "none",
+     "pose": "phone",
+     "ry": 0.15
+    }
+   },
+   "lines": [
+    {
+     "id": "04",
+     "who": "kai",
+     "text": "[whispers] Gleiche Menge wie letzte Nacht? [short pause] Geht klar. Samstag früh."
+    }
+   ],
+   "lead": 0.25,
+   "tail": 0.3
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "close",
+    "on": "brandt",
+    "side": 0.15,
+    "move": "snap"
+   },
+   "actors": {
+    "brandt": {
+     "at": "board",
+     "pose": "cross",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "05",
+     "who": "brandt",
+     "text": "[slowly] Der Kopf nennt sich nur: der Pâtissier.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "medium",
+    "on": "becker",
+    "side": 0.1
+   },
+   "actors": {
+    "becker": {
+     "at": "mid",
+     "pose": "notebook",
+     "hold": "handy",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "06",
+     "who": "becker",
+     "text": "Ich google den mal."
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.25
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "insert",
+    "on": "becker",
+    "up": 0.3
+   },
+   "actors": {
+    "becker": {
+     "at": "mid",
+     "pose": "notebook",
+     "hold": "handy",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "click"
+   ],
+   "min": 1.5
+  },
+  {
+   "set": "revier",
+   "trans": "flash",
+   "cam": {
+    "preset": "close",
+    "on": "becker",
+    "side": 0.1,
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {
+    "becker": {
+     "at": "mid",
+     "pose": "notebook",
+     "hold": "handy",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "07",
+     "who": "becker",
+     "text": "[nervous] Chef. [short pause] Die haben einen Onlineshop.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.3
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "close",
+    "on": "brandt",
+    "side": -0.15,
+    "move": "snap"
+   },
+   "actors": {
+    "brandt": {
+     "at": "board",
+     "pose": "cross",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "08",
+     "who": "brandt",
+     "text": "[slowly] Dreist. [short pause] Die verkaufen ganz offen.",
+     "brow": "one"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "close",
+    "on": "becker",
+    "side": -0.1
+   },
+   "actors": {
+    "becker": {
+     "at": "mid",
+     "pose": "notebook",
+     "hold": "handy",
+     "look": "none",
+     "mood": "smile"
+    }
+   },
+   "lines": [
+    {
+     "id": "09",
+     "who": "becker",
+     "text": "[whispers] Der Zipper ist aber echt sauber.",
+     "mood": "smile"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "medium",
+    "on": "brandt",
+    "side": 0.1
+   },
+   "actors": {
+    "brandt": {
+     "at": "board",
+     "pose": "hips",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "10",
+     "who": "brandt",
+     "text": "[stern] Becker. Was machen Sie da?",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "close",
+    "on": "becker",
+    "side": 0.1
+   },
+   "actors": {
+    "becker": {
+     "at": "mid",
+     "pose": "notebook",
+     "hold": "handy",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "11",
+     "who": "becker",
+     "text": "Ermitteln, Chef. [short pause] Gründlich.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.35
+  },
+  {
+   "set": "kitchen",
+   "trans": "flash",
+   "cam": {
+    "preset": "medium",
+    "on": "lina",
+    "side": 0.1,
+    "shake": 1
+   },
+   "actors": {
+    "lina": {
+     "at": "doorway",
+     "ry": -0.35,
+     "pose": "notebook",
+     "hold": "handy",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "hit",
+    {
+     "name": "ding",
+     "at": 0.35
+    }
+   ],
+   "lines": [
+    {
+     "id": "12",
+     "who": "lina",
+     "text": "Kai. Neue Bestellung. [short pause] Ein Zipper."
+    }
+   ],
+   "lead": 0.45,
+   "tail": 0.3
+  },
+  {
+   "set": "kitchen",
+   "flags": [
+    "oven"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.2
+   },
+   "actors": {
+    "kai": {
+     "at": "oven",
+     "look": "none",
+     "ry": 0.4
+    }
+   },
+   "lines": [
+    {
+     "id": "13",
+     "who": "kai",
+     "text": "Safe. Wohin?"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "close",
+    "on": "lina",
+    "side": 0.0
+   },
+   "actors": {
+    "lina": {
+     "at": "doorway",
+     "ry": -0.35,
+     "pose": "notebook",
+     "hold": "handy",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "14",
+     "who": "lina",
+     "text": "[sarcastic] Polizeirevier. [short pause] Zu Händen Becker."
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.35
+  },
+  {
+   "set": "kitchen",
+   "flags": [
+    "oven"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.1,
+    "move": "snap",
+    "shake": 0.5
+   },
+   "actors": {
+    "kai": {
+     "at": "oven",
+     "look": "cam",
+     "ry": 0.2,
+     "brow": "up"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "min": 1.9
+  }
+ ]
+}

@@ -296,7 +296,7 @@ export function revier() {
   // pinboard: OPERATION CROISSANT
   const board = tex(96, 56, (g) => {
     noise(g, 0, 0, 96, 56, 0xb08a5a, .12); for (let i = 0; i < 96; i++) { px(g, i, 0, col(0x5a4030)); px(g, i, 55, col(0x5a4030)); } for (let i = 0; i < 56; i++) { px(g, 0, i, col(0x5a4030)); px(g, 95, i, col(0x5a4030)); }
-    px(g, 18, 3, col(0xf4f0e4), 60, 10); sign(g, 'OPERATION CROISSANT', 19, 4, 58, 8, col(0xb02020), '700 8px Inter', 100);
+    px(g, 18, 2, col(0xf4f0e4), 60, 15); sign(g, 'OPERATION', 19, 3, 58, 7, col(0xb02020), '700 7px Inter', 100); sign(g, 'CROISSANT', 19, 10, 58, 7, col(0xb02020), '700 7px Inter', 100);   // two lines: one line at 8px was clipped to 'IATION CROISS'
     const ph = (x, y, c, lbl) => { px(g, x, y, col(0xf2f2ee), 18, 20); px(g, x + 2, y + 2, col(c), 14, 12); if (lbl) sign(g, lbl, x, y + 14, 18, 6, col(0x1a1a1a), '700 6px Inter', 90); };
     ph(8, 18, 0x2a2a2e, 'KAI?'); ph(38, 22, 0xd8963a, ''); ph(68, 16, 0x15161b, 'B PA'); ph(52, 38, 0x6c7282, 'BLOCK');
     for (let k = 0; k < 4; k++) px(g, 10 + k * 22, 18 + (k & 1) * 4, col(0xd02020), 2, 2);

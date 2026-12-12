@@ -155,6 +155,9 @@ export function makeProp(kind) {
     box(g, 0.16, 0.045, 0.08, [ns, ns, nt, ns, ns, ns], 0, 0, 0); box(g, 0.014, 0.05, 0.084, solid('#c8a070'), 0.02, 0, 0);
   } else if (kind === 'phone') {
     box(g, 0.072, 0.15, 0.012, solid('#e8e4dc'), 0, 0, 0); box(g, 0.06, 0.13, 0.002, basic({ color: 0x9ec4ff }), 0, 0, 0.007);
+  } else if (kind === 'handy') {   // phone held in both hands, screen up: a shop page (header bar, one apricot hoodie tile)
+    const scr = basic({ map: tex(12, 24, (q) => { noise(q, 0, 0, 12, 24, 0xf4f2ee, .02); px(q, 0, 0, col(0x1a1a1a), 12, 3); px(q, 2, 5, col(0xe8a070), 8, 9); px(q, 4, 5, col(0xf4f2ee), 4, 2); px(q, 2, 16, col(0x2a2a2a), 8, 1); px(q, 2, 18, col(0x8a8a8a), 5, 1); px(q, 2, 21, col(0x2a7a4a), 8, 2); }, false) });
+    box(g, 0.08, 0.16, 0.012, solid('#1c1d22'), 0, 0, 0); box(g, 0.068, 0.14, 0.002, scr, 0, 0, 0.007);
   } else if (kind === 'binoculars') {
     const b = solid('#1c1d22');
     for (const s of [-1, 1]) { const c = cyl(g, 0.028, 0.032, 0.12, 6, b, s * 0.038, 0, 0); c.rotation.x = Math.PI / 2; }
@@ -402,7 +405,7 @@ export function poseChar(C, t, S) {
     else if (hold === 'box' || hold === 'tray') p.position.set(0, 1.06, 0.38);
     else if (hold === 'franz') p.position.set(0, 1.11, 0.42);   // rests on the hands, so they do not cover the corners
     else if (hold === 'cash') { p.position.set(0.15, 1.12, 0.29); p.rotation.set(0.35, 0.5, 0.05); }
-    else if (hold === 'notebook') { p.position.set(0.06, 1.24, 0.31); p.rotation.set(-0.6, 0, 0); }
+    else if (hold === 'notebook' || hold === 'handy') { p.position.set(0.06, 1.24, 0.31); p.rotation.set(-0.6, 0, 0); }
     else if (hold === 'bag') { p.position.set(Math.abs(C.SR.x) + 0.06, 0.86, 0.06); }
     else { p.position.copy(armHand(C, 'R')); }   // croissant, mug, cup: in the right hand
   }

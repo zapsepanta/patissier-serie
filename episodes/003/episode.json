@@ -6,29 +6,29 @@
   "kai": {
    "top": {
     "product": "New Era v1 Boxy Zipper",
-    "color": "Flower Gray",
-    "handle": "new-era-v1-zipper",
-    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/ef591ca8bd5346d6a5b28ac59930018e.png?v=1791907236"
+    "color": "Haze Blue",
+    "handle": "new-era-v1-zipper-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/8720b4596c0044a5bdda4f285f9db443.png?v=1792155953"
    },
    "bottom": {
     "product": "New Era v1 Open Leg Jogger",
-    "color": "Flower Gray",
-    "handle": "new-era-v1-open-leg-jogger-1",
-    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/1d02d7fcb50e4f938cca5367e7ccd189.png?v=1791907460"
+    "color": "Haze Blue",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/3ee70ff3c45d44b78eb52a6b79f506b8.png?v=1791907402"
    }
   },
   "milo": {
    "top": {
-    "product": "Basic Waffle Long Sleeve Tee",
-    "color": "Khaki Camo",
-    "handle": "basic-long-sleeve-tee",
-    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/9185a177ec1f4bcdb9218286e446bb4f.png?v=1791906836"
+    "product": "Basic Quarter Zip",
+    "color": "Beige",
+    "handle": "basic-quarter-zip",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/3bf0e4c89f71466ba8a84e754ecff430.png?v=1791907236"
    },
    "bottom": {
     "product": "New Era v1 Open Leg Jogger",
-    "color": "Black",
+    "color": "Coffee",
     "handle": "new-era-v1-open-leg-jogger",
-    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/009a1dfb1ae54055b143ccefe0f68012.png?v=1791907402"
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/c81c8b0d125a492e9c3cfc0ea4014df6.png?v=1791907460"
    }
   }
  },
@@ -610,5 +610,6 @@
    "lead": 0.5,
    "tail": 0.8
   }
- ]
+ ],
+ "continues": true
 }

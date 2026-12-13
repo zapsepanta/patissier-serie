@@ -164,7 +164,7 @@ def build(ep_dir):
     # hook + title stay up until 3 s, or until the first line needs the subtitle space
     intro = min(3.0, lines[0]['t0'] - 0.1 if lines else 3.0)
     # popups: first shot about every Pâtissier wearer, once the hook text (same corner) is gone
-    popups = []
+    first = []
     outfits = ep.get('outfits') or {}
     for who, fit in outfits.items():
         for sh in shots:
@@ -175,11 +175,14 @@ def build(ep_dir):
             t0 = max(sh['t0'] + 0.35, sh['t0'] + (A.get('enter') or 0) + 0.3)
             if t0 < intro:
                 continue
-            if popups and t0 < popups[-1]['t1'] + 0.15:
-                t0 = popups[-1]['t1'] + 0.15
-            items = [[fit[p]['product'], fit[p]['color']] for p in ('top', 'bottom') if fit.get(p)]
-            popups.append({'who': who, 'name': cast[who]['name'].split()[-1].upper(), 't0': round(t0, 3), 't1': round(t0 + 2.8, 3), 'items': items})
+            first.append((t0, who, fit))
             break
+    popups = []
+    for t0, who, fit in sorted(first, key=lambda x: x[0]):   # screen order: an early wearer never waits behind a later one
+        if popups and t0 < popups[-1]['t1'] + 0.15:
+            t0 = popups[-1]['t1'] + 0.15
+        items = [[fit[p]['product'], fit[p]['color']] for p in ('top', 'bottom') if fit.get(p)]
+        popups.append({'who': who, 'name': cast[who]['name'].split()[-1].upper(), 't0': round(t0, 3), 't1': round(t0 + 2.8, 3), 'items': items})
     last = shots[-1]['t1']
     tl = {
         'n': ep['n'], 'title': ep['title'], 'hook': ep.get('hook', ''), 'next': ep.get('next', ''), 'fps': FPS,

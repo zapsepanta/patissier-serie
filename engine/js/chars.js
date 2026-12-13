@@ -1,6 +1,6 @@
 // Characters: built from a look spec (cast.json) + the episode's outfit (shop textures or procedural).
 // Body-local frame: origin on the floor between the feet, +z forward, the character's RIGHT is -x.
-import { THREE, V, lam, basic, tex, loadTex, col, px, noise, hex, rnd, setSeed, hashSeed, box, cyl, headGeo, bone, limb, textMask, stamp, clamp, smooth, lerp } from './core.js';
+import { THREE, V, lam, basic, tex, loadTex, col, px, noise, hex, rnd, setSeed, hashSeed, box, cyl, headGeo, bone, limb, textMask, stamp, clamp, smooth, lerp, croissant } from './core.js';
 
 const mats = {};
 const solid = (c) => mats[c] || (mats[c] = lam({ color: hex(c) }));
@@ -148,7 +148,7 @@ export function makeProp(kind) {
       const b = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.029, 0.034, 9), [side, top, side]); b.rotation.y = 0.2 * Math.sin(i * 5); b.position.set(x, 0.022, z); g.add(b);
     }
   } else if (kind === 'croissant') {
-    const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.07, 2, 5), lam({ color: 0xd8963a })); m.rotation.z = Math.PI / 2; g.add(m);
+    g.add(croissant(lam({ color: 0xd99a45 }), lam({ color: 0xb8722c }), 1.15));
   } else if (kind === 'cash') {
     const ns = lam({ map: tex(16, 4, (q) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 16; x++) px(q, x, y, col(y % 2 ? 0xd8884a : 0xf0e2c8)); }, false) });
     const nt = lam({ map: tex(16, 8, (q) => { noise(q, 0, 0, 16, 8, 0xe89a54, .06); px(q, 1, 1, col(0xf2c48a), 4, 6); px(q, 10, 2, col(0xb86a30), 4, 4); }, false) });

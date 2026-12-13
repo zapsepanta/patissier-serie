@@ -1,0 +1,625 @@
+{
+ "n": 5,
+ "title": "Die Kontrolle",
+ "hook": "POV: Polizeikontrolle um 5 Uhr früh",
+ "continues": false,
+ "outfits": {
+  "kai": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Light Purple",
+    "handle": "new-era-v1-zipper-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/c93438e2c1664b11a6a6df7b48c17700.png?v=1792155952"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Light Purple",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/186290009e0348c7b2ea8db834ec96ec.png?v=1791907403"
+   }
+  },
+  "milo": {
+   "top": {
+    "product": "New Era v1 Tee",
+    "color": "White",
+    "handle": "new-era-v1-tee-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/f6b721b4b0654865855cca400c787d8d.png?v=1791906988"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Dark Gray",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/5454d94e09304810be1b72d181ce098c.png?v=1791907402"
+   }
+  }
+ },
+ "shots": [
+  {
+   "set": "block_night",
+   "flags": [
+    "police"
+   ],
+   "cam": {
+    "preset": "two",
+    "on": [
+     "milo",
+     "kai"
+    ],
+    "side": 0.1,
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {
+    "kai": {
+     "at": "car",
+     "dx": 0.45,
+     "ry": 0.3,
+     "pose": "idle",
+     "look": "none"
+    },
+    "milo": {
+     "at": "car",
+     "dx": -0.55,
+     "ry": 0.45,
+     "pose": "idle",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "siren",
+    "hit"
+   ],
+   "min": 1.5
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police"
+   ],
+   "cam": {
+    "preset": "medium",
+    "on": "brandt",
+    "side": 0.4
+   },
+   "actors": {
+    "brandt": {
+     "at": "street",
+     "dx": -0.4,
+     "dz": -0.2,
+     "ry": -2.79,
+     "pose": "hips",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "door",
+    {
+     "name": "steps",
+     "at": 0.3
+    }
+   ],
+   "lines": [
+    {
+     "id": "01",
+     "who": "brandt",
+     "text": "[stern] Guten Morgen. Allgemeine Verkehrskontrolle.",
+     "brow": "down"
+    }
+   ],
+   "lead": 1.4,
+   "tail": 0.3
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police"
+   ],
+   "cam": {
+    "preset": "medium",
+    "on": "milo",
+    "side": 0.1
+   },
+   "actors": {
+    "milo": {
+     "at": "car",
+     "dx": -0.55,
+     "ry": 0.45,
+     "pose": "idle",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "02",
+     "who": "milo",
+     "text": "[nervous] Um fünf Uhr früh?",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "min": 3.2
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "becker",
+    "side": 0.1
+   },
+   "actors": {
+    "becker": {
+     "at": "street",
+     "dx": -1.4,
+     "dz": 0.0,
+     "ry": -3.0,
+     "pose": "point",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "03",
+     "who": "becker",
+     "text": "[whispers] Chef. Sein Zipper. [short pause] Pâtissier.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police"
+   ],
+   "trans": "flash",
+   "cam": {
+    "preset": "close",
+    "on": "brandt",
+    "side": 0.1,
+    "move": "snap",
+    "shake": 0.6
+   },
+   "actors": {
+    "brandt": {
+     "at": "street",
+     "dx": -0.4,
+     "dz": -0.2,
+     "ry": -2.79,
+     "pose": "point",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "04",
+     "who": "brandt",
+     "text": "[stern] Kofferraum auf. Sofort.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.3
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "close",
+    "on": "krause",
+    "side": 0.2
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "binoculars",
+     "mood": "smile"
+    }
+   },
+   "lines": [
+    {
+     "id": "05",
+     "who": "krause",
+     "text": "[whispers] Na endlich. Jetzt hab ich euch.",
+     "mood": "smile"
+    }
+   ],
+   "lead": 0.25,
+   "tail": 0.3
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police"
+   ],
+   "cam": {
+    "preset": "fit",
+    "on": "kai",
+    "side": 0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "car",
+     "dx": 0.45,
+     "ry": 0.3,
+     "pose": "idle",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "06",
+     "who": "kai",
+     "text": "Mach auf, Milo."
+    }
+   ],
+   "lead": 1.35,
+   "tail": 0.35
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police",
+    "trunk",
+    "slow"
+   ],
+   "cam": {
+    "preset": "custom",
+    "pos": [
+     0.57,
+     1.25,
+     1.72
+    ],
+    "look": [
+     -0.85,
+     1.1,
+     -0.11
+    ],
+    "fov": 50
+   },
+   "actors": {},
+   "sfx": [
+    "trunk",
+    "riser"
+   ],
+   "min": 2.6
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police",
+    "trunk_open"
+   ],
+   "trans": "flash",
+   "cam": {
+    "preset": "custom",
+    "pos": [
+     -0.45,
+     1.75,
+     0.85
+    ],
+    "look": [
+     -0.9,
+     1.02,
+     -0.25
+    ],
+    "fov": 44,
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {},
+   "sfx": [
+    "hit",
+    {
+     "name": "ding",
+     "at": 0.4
+    }
+   ],
+   "min": 1.6
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police",
+    "trunk_open"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "brandt",
+    "side": 0.15,
+    "move": "push"
+   },
+   "actors": {
+    "brandt": {
+     "at": "street",
+     "dx": -0.4,
+     "dz": -0.2,
+     "ry": -2.79,
+     "pose": "cross",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "07",
+     "who": "brandt",
+     "text": "[slowly] Dreihundert Croissants. [short pause] Mit Butter?",
+     "brow": "one"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police",
+    "trunk_open"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": -0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "car",
+     "dx": 0.45,
+     "ry": 0.3,
+     "pose": "idle",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "08",
+     "who": "kai",
+     "text": "Nur echte Butter."
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.35
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police",
+    "trunk_open"
+   ],
+   "cam": {
+    "preset": "insert",
+    "on": "becker",
+    "up": 0.45
+   },
+   "actors": {
+    "becker": {
+     "at": "car",
+     "dx": 1.2,
+     "dz": 0.3,
+     "ry": 0.25,
+     "pose": "hold",
+     "hold": "croissant",
+     "look": "none",
+     "mood": "smile"
+    }
+   },
+   "sfx": [
+    {
+     "name": "click",
+     "at": 0.2
+    }
+   ],
+   "min": 1.6
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police",
+    "trunk_open"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "brandt",
+    "side": -0.1,
+    "move": "snap",
+    "shake": 0.5
+   },
+   "actors": {
+    "brandt": {
+     "at": "street",
+     "dx": -0.4,
+     "dz": -0.2,
+     "ry": -2.79,
+     "pose": "point",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "09",
+     "who": "brandt",
+     "text": "[stern] Becker! Das ist Beweismaterial.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police",
+    "trunk_open"
+   ],
+   "cam": {
+    "preset": "medium",
+    "on": "becker",
+    "side": -0.1
+   },
+   "actors": {
+    "becker": {
+     "at": "car",
+     "dx": 1.2,
+     "dz": 0.3,
+     "ry": 0.25,
+     "pose": "hold",
+     "hold": "croissant",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "10",
+     "who": "becker",
+     "text": "Ich ermittle, Chef. [short pause] Gründlich.",
+     "mood": "smile"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police",
+    "trunk_open"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "brandt",
+    "side": 0.1,
+    "move": "push"
+   },
+   "actors": {
+    "brandt": {
+     "at": "street",
+     "dx": -0.4,
+     "dz": -0.2,
+     "ry": -2.79,
+     "pose": "cross",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "11",
+     "who": "brandt",
+     "text": "[slowly] Clever. Sehr clever. [short pause] Alles nur Tarnung.",
+     "brow": "one"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.35
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police",
+    "trunk_open"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "becker",
+    "side": 0.1
+   },
+   "actors": {
+    "becker": {
+     "at": "car",
+     "dx": 1.2,
+     "dz": 0.3,
+     "ry": 0.25,
+     "pose": "idle",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "12",
+     "who": "becker",
+     "text": "[whispers] Und mein Zipper? [short pause] Kommt der heute noch?",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police",
+    "trunk_open"
+   ],
+   "trans": "flash",
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.1,
+    "move": "snap",
+    "shake": 0.5
+   },
+   "actors": {
+    "kai": {
+     "at": "car",
+     "dx": 0.45,
+     "ry": 0.3,
+     "pose": "idle",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "13",
+     "who": "kai",
+     "text": "[whispers] Montag. [short pause] Zu Händen Becker."
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.3
+  },
+  {
+   "set": "block_night",
+   "flags": [
+    "police",
+    "trunk_open"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "milo",
+    "side": 0.1,
+    "move": "snap"
+   },
+   "actors": {
+    "milo": {
+     "at": "car",
+     "dx": -0.55,
+     "ry": 0.45,
+     "pose": "idle",
+     "look": "none",
+     "brow": "up"
+    }
+   },
+   "lines": [
+    {
+     "id": "14",
+     "who": "milo",
+     "text": "[whispers] Bro. [short pause] Der Cop ist Kunde?",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.6
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // Sets. Each returns { scene, marks, bounds, amb, update(t, ctx), establish?(k, cam) }.
 // marks: name -> { x, z, ry, y? }  (ry: the way the character faces; 0 = +z)
-import { THREE, V, lam, basic, tex, col, px, noise, rnd, setSeed, box, plane, cyl, sign, textMask, stamp, clamp, smooth, lerp } from './core.js';
+import { THREE, V, lam, basic, tex, col, px, noise, rnd, setSeed, box, plane, cyl, sign, textMask, stamp, clamp, smooth, lerp, croissant } from './core.js';
 
 const P = Math.PI;
 const M = (c) => lam({ color: c });
@@ -76,7 +76,11 @@ function policeCar(parent, x, z, ry) {
   const la = box(car, 0.3, 0.1, 0.2, bA, -0.25, 1.38, -0.15), lb = box(car, 0.3, 0.1, 0.2, bB, 0.25, 1.38, -0.15);
   const LA = new THREE.PointLight(0x3060ff, 0, 0, 2), LB = new THREE.PointLight(0x3060ff, 0, 0, 2);
   LA.position.set(-0.4, 1.6, 0); LB.position.set(0.4, 1.6, 0); car.add(LA); car.add(LB);
+  // headlights (local +z end): a warm key light, so faces stay readable under the blue lights
+  for (const sx of [-0.62, 0.62]) box(car, 0.3, 0.1, 0.02, basic({ color: 0xfff2d0 }), sx, 0.66, 2.205);
+  const head = new THREE.SpotLight(0xfff0d8, 12, 0, 0.6, 0.7, 2); head.position.set(0, 1.0, 2.3); head.target.position.set(0, 1.1, 6); car.add(head); car.add(head.target);
   return (t, on = true) => {
+    head.intensity = on ? 12 : 0;
     const a = on && (Math.floor(t * 6) % 2 === 0), b = on && !a;
     bA.color.setHex(a ? 0x6a9aff : 0x102050); bB.color.setHex(b ? 0x6a9aff : 0x102050);
     LA.intensity = a ? 30 : 0; LB.intensity = b ? 30 : 0;
@@ -208,9 +212,14 @@ export function blockNight() {
   // trunk lid (opens for the 'trunk' prop)
   const lid = new THREE.Group(); lid.position.set(0, 0.86, 1.3); car.add(lid);
   box(lid, 1.78, 0.05, 0.9, ctop, 0, 0, 0.45);
-  const trunkGlow = new THREE.PointLight(0xffe6b0, 0, 0, 2); trunkGlow.position.set(0, 0.95, 1.7); car.add(trunkGlow);
+  const trunkGlow = new THREE.PointLight(0xffe6b0, 0, 0, 2); trunkGlow.position.set(0, 1.5, 1.75); car.add(trunkGlow);
   const trays = new THREE.Group(); trays.visible = false; car.add(trays);
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { box(trays, 0.5, 0.02, 0.36, M(0x9aa0a6), -0.5 + i * 0.5, 0.86 + j * 0.06, 1.75); for (let k = 0; k < 4; k++) { const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.06, 2, 5), M(0xd8963a)); c.rotation.z = P / 2; c.position.set(-0.64 + i * 0.5 + (k % 2) * 0.24, 0.9 + j * 0.06, 1.66 + (k >> 1) * 0.16); trays.add(c); } }
+  const trayM = M(0x9aa0a6), crA = M(0xd99a45), crB = M(0xb8722c);
+  for (let i = 0; i < 3; i++) for (let r = 0; r < 2; r++) {
+    const tx = -0.56 + i * 0.56, tz = 1.62 + r * 0.37;
+    for (let j = 0; j < 3; j++) box(trays, 0.52, 0.02, 0.36, trayM, tx, 0.87 + j * 0.05, tz);   // a stack of trays
+    for (let k = 0; k < 6; k++) { const c = croissant(crA, crB); c.position.set(tx - 0.16 + (k % 3) * 0.16, 1.0, tz - 0.08 + (k / 3 | 0) * 0.16); c.rotation.y = 0.3 * Math.sin(i * 3 + r * 5 + k); trays.add(c); }
+  }
   for (const [x, c] of [[4.4, 0x2f5a36], [5.6, 0x3a3e48], [6.8, 0x2f5a36]]) { box(s, 1.0, 1.15, 0.9, M(c), x, 0.58, -10.6); box(s, 1.06, 0.08, 0.96, M(0x22242a), x, 1.19, -10.6, 0.06); }
   box(s, 0.3, 2.2, 0.3, M(0x2a2018), -7.5, 1.1, -5.5);
   for (const [x, y, z, r] of [[-7.5, 3.6, -5.5, 1.9], [-6.8, 4.8, -5.2, 1.3], [-8.3, 4.4, -6.1, 1.4]]) { const l = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), M(0x18301f)); l.position.set(x, y, z); s.add(l); }
@@ -225,8 +234,9 @@ export function blockNight() {
     update(t, ctx) {
       rain(t, ctx.cam);
       const pol = ctx.flag('police'); polG.visible = pol; police(t, pol);
-      const trunk = ctx.flag('trunk');
-      lid.rotation.x = trunk ? -1.15 * smooth(0, 1.4, ctx.shotT) : 0; trays.visible = trunk; trunkGlow.intensity = trunk ? 2.5 * smooth(0, 1.4, ctx.shotT) : 0;
+      // trunk: opens during the shot (slow: over 2.6 s); trunk_open: already open (shots after the reveal)
+      const open = ctx.flag('trunk_open'), trunk = open || ctx.flag('trunk'), k = open ? 1 : smooth(0, ctx.flag('slow') ? 2.6 : 1.4, ctx.shotT);
+      lid.rotation.x = trunk ? -1.15 * k : 0; trays.visible = trunk && k > 0.2; trays.position.y = -0.24 * (1 - smooth(0.3, 1, k)); trunkGlow.intensity = trunk ? 1.4 * k : 0;   // trays rise out of the body as the lid lifts, never through it
     },
     // crane up the block and dive into Kai's window (k: 0..1 over the shot)
     establish(k, cam, t) {

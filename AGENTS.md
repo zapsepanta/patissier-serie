@@ -139,7 +139,7 @@ Shot fields:
   - block_night: entrance, car, car_side, street, lamp, bins, wall, police
   - fenster: window, room · revier: desk, front, board, mid, door
   - spaeti: counter_in, counter, fridge, door, mid, shelf · treppenhaus: door, landing, stairs, mailbox, bottom
-- `flags`: `police` (block_night car + siren), `trunk` (open trunk with croissant trays), `oven` (glowing oven), `flicker`.
+- `flags`: `police` (block_night car + siren), `trunk` (trunk opens during the shot, add `slow` for 2.6 s), `trunk_open` (already open, for every shot after the reveal), `oven` (glowing oven), `flicker`.
 - `sfx`: names or `{"name": "...", "at": s}`: siren, door, whoosh, hit, riser, click, phone, cash, trunk, knock, steps, ding.
 - `lines`: `[{"id": "05", "who": "kai", "text": "[whispers] …", "brow": "up|down|one", "pause": s, "overlap": s, "gap": s}]`
   - eleven_v4 tags that work: `[whispers]`, `[nervous]`, `[stern]`, `[slowly]`, `[sarcastic]`, `[short pause]`. Tags cost credits too.

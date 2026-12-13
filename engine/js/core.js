@@ -94,3 +94,9 @@ export const limb = (parent, w, d, mat) => { const m = new THREE.Mesh(new THREE.
 
 // deterministic per-name random stream
 export function hashSeed(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+// crescent croissant: a fat middle and two bent tips (trunk trays, held prop)
+export function croissant(a = lam({ color: 0xd99a45 }), b = lam({ color: 0xb8722c }), s = 1) {
+  const g = new THREE.Group(), cap = (r, l, m, x, z, ry) => { const c = new THREE.Mesh(new THREE.CapsuleGeometry(r * s, l * s, 2, 6), m); c.rotation.set(0, ry, Math.PI / 2, 'YXZ'); c.position.set(x * s, r * s * 0.8, z * s); g.add(c); };
+  cap(0.034, 0.05, a, 0, 0, 0); cap(0.022, 0.035, b, -0.055, 0.022, -0.65); cap(0.022, 0.035, b, 0.055, 0.022, 0.65);
+  return g;
+}

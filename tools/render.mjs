@@ -53,9 +53,25 @@ if (args.includes('--vis')) {   // visibility check per shot -> <ep>/qa/vis.json
   const page = await openPage();
   const TL = JSON.parse(require('fs').readFileSync(`${ep}/timeline.json`, 'utf8'));
   const res = [];
+  // same thresholds as qa.py vis_errors
+  const need = (p) => ({ fit: 0.5, custom: 0.6, wide: 0.7, two: 0.7 })[p] ?? 0.85;
+  const passes = (rows) => rows.every((r) => r.preset === 'establish' || (r.subjects.some((v) => v.vis >= need(r.preset)) && r.subjects.every((v) => v.walking || v.vis >= need(r.preset))));
+  let swapped = 0;
   for (const [i, s] of TL.shots.entries()) {
     const ts = [s.t0 + 0.04, s.t0 + 0.2, (s.t0 + s.t1) / 2, s.t1 - 0.08].filter((t) => t > s.t0 && t < s.t1);
-    for (const t of ts) res.push({ shot: i + 1, t: +t.toFixed(2), preset: s.cam?.preset, subjects: await page.evaluate((t) => window.__vis(t), t) });
+    let rows = [];
+    for (const [ai, c] of (s.alts || [s.cam]).entries()) {   // auto cuts: keep the first angle that shows its subject clearly
+      if (s.alts) await page.evaluate(([i, c]) => window.__setCam(i, c), [i, c]);
+      rows = [];
+      for (const t of ts) rows.push({ shot: i + 1, t: +t.toFixed(2), preset: c?.preset, subjects: await page.evaluate((t) => window.__vis(t), t) });
+      if (passes(rows)) { if (ai) swapped++; s.cam = c; break; }
+    }
+    res.push(...rows);
+  }
+  if (TL.shots.some((s) => s.alts)) {   // write the chosen angles back so the frame render uses them
+    for (const s of TL.shots) delete s.alts;
+    require('fs').writeFileSync(`${ep}/timeline.json`, JSON.stringify(TL));
+    console.log(`auto cuts: ${swapped} angle(s) swapped for a clearer one`);
   }
   mkdirSync(`${ep}/qa`, { recursive: true });
   require('fs').writeFileSync(`${ep}/qa/vis.json`, JSON.stringify(res, null, 1));

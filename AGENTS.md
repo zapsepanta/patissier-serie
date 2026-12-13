@@ -10,7 +10,8 @@ Claude Doc, project `e26c3b6c-afb6-4813-acdf-dc5716e2331b`. Read it before writi
 1. **Clothing.** Pâtissier appears in every episode. Only pieces that are ACTIVE in the Shopify store
    right now, chosen fresh each run, newest drops first (collection `latest-collection` = New In).
    Every wearer gets the top-right popup (product + colorway, "patissierclo.com" at the bottom);
-   `timeline.py` builds it from `outfits`.
+   `timeline.py` builds it from `outfits` and places each popup where its wearer stays on screen for most of its 2.8 s
+   (with fast cuts it spans several shots; it must never sit on a non-wearer, least of all a fake).
 2. **Only cool characters wear Pâtissier** (`cast.json` → `patissier: true`): Kai, Milo, Lina, Oma (rare).
    Mama, Krause, Brandt, Dome and Block B never do. Dome/Block B wear fakes (PATTISIER / PATISIER) as a running gag.
    Becker only later in the story and only in private scenes (`"private": true` on his outfit).
@@ -27,7 +28,15 @@ Claude Doc, project `e26c3b6c-afb6-4813-acdf-dc5716e2331b`. Read it before writi
 The user compared episode 1 v1 with an earlier opening and wants the faster version. Every episode:
 
 - **Hook in the first 1.5 s**: a strong image plus the `hook` text (POV/question). Open on motion or sound (siren, phone, knock).
-- **Cut every 2–4 s.** Mix presets: close → insert → reaction → wide. No shot longer than ~5 s unless something moves.
+- **Fast cutting (owner, 2026-12-13: "way more fast paced, more camera cuts").** On screen the average shot is ≤ 2 s
+  and no shot runs over 3 s (establish, custom and insert excepted); `qa.py` fails the episode otherwise.
+  You do not have to write every cut: `timeline.py` splits every shot longer than 2.1 s on pauses and line starts into
+  sub-shots of 0.8–2.1 s (≤ 1.4 s in the first 6 s: TikTok viewers leave before second 6) that alternate speaker → reaction → punch-in/out (medium ↔ close ↔ tight 30° lens, a lens
+  snap on every third cut). `render.mjs --vis` then keeps the first angle of each new cut that passes the shot rules.
+  Your job: give it material. Put the listener in the shot's `actors` (then it can cut to their reaction), prefer
+  `two`/`ots` for dialogue, use `[short pause]` where a cut should land, and still mix close → insert → reaction → wide.
+- **Air.** `lead`, `tail` and `gap` are scaled by 0.6 (`PACE` in timeline.py); leads over 0.6 s (a `fit` tilt-up) and
+  negative tails (J-cuts) stay as written. Lines may overlap across a cut (J-cut) – that reads faster than a pause.
 - **Shocks and reveals**: `trans: "flash"` + `move: "snap"` + `shake` + `sfx: hit` for a reveal
   (example: flash → Mama is standing behind Kai). At least two such moments per episode.
 - **Cross-cutting** between two places (Kai's kitchen ↔ Krause's window ↔ Revier) builds tension.
@@ -35,7 +44,7 @@ The user compared episode 1 v1 with an earlier opening and wants the faster vers
   Something must change by the end (new info, a new problem, a new character, a misunderstanding gets worse).
   A pure mood episode is allowed rarely (at most 1 in 7).
 - **Ending**: the last shot is a cliffhanger look/line, then the end card (PÂTISSIER / patissierclo.com / Always cooking.).
-- 8–16 shots, 10–16 lines, 45–75 s is the sweet spot (90 s max).
+- 8–16 written shots (≈ 30–45 cuts after the coverage pass), 10–16 lines, 45–75 s is the sweet spot (90 s max).
 
 ## Shot rules (hard – the owner rejected episode 1 v2 for breaking them)
 
@@ -52,6 +61,9 @@ The user compared episode 1 v1 with an earlier opening and wants the faster vers
   subject at the start, middle and end of each shot (`qa/vis.json`); `qa.py --vis-only` fails below 85 % (close,
   medium, OTS, insert), 70 % (wide/two), 60 % (custom), 50 % (fit). `build.sh` stops before rendering if it fails.
   The check cannot judge readability: still look at the contact sheet and the first frame of every shot.
+- Auto cuts (`"auto": true` in timeline.json) obey the same rules. Each carries alternative angles; `--vis` writes the
+  first one that passes back into timeline.json. If none passes, QA fails on that shot: give the written shot a
+  different preset/side or more room, or split it yourself in episode.json.
 
 ## Fresh session setup
 
@@ -148,7 +160,8 @@ Shot fields:
 - `sfx`: names or `{"name": "...", "at": s}`: siren, door, whoosh, hit, riser, click, phone, cash, trunk, knock, steps, ding.
 - `lines`: `[{"id": "05", "who": "kai", "text": "[whispers] …", "brow": "up|down|one", "pause": s, "overlap": s, "gap": s}]`
   - eleven_v4 tags that work: `[whispers]`, `[nervous]`, `[stern]`, `[slowly]`, `[sarcastic]`, `[short pause]`. Tags cost credits too.
-- timing: `lead` (default 0.35), `tail` (0.45), `min` (1.6). Shot length follows the audio.
+- timing: `lead` (default 0.35), `tail` (0.45), `gap` between lines (0.2) – all three × 0.6 PACE – and `min` (1.0).
+  Shot length follows the audio; long shots are then cut up automatically (see "Pacing and plot").
   A negative `tail` is a J-cut: the line keeps running over the next shot (give that shot a `min` long enough for the rest).
 - `insert` takes `side` (swing around the prop) and `up` (camera height above it, default 0.2; 0.5 looks into a box), plus `fov`.
 - Faces: `look: "<id>"` turns the head fully toward that person, often into a profile. For a readable face in a close-up use

@@ -27,13 +27,13 @@ function talkOf(id, t) {
   for (const L of TL.lines) if (L.who === id && t >= L.t0 && t < L.t1) { const i = Math.floor((t - L.t0) * FPS); return L.env[clamp(i, 0, L.env.length - 1)] || 0; }
   return 0;
 }
-const speakerAt = (t, shot) => { let best = null; for (const L of TL.lines) if (L.t0 - 0.25 <= t && L.t0 >= shot.t0 - 0.01 && L.t0 < shot.t1) best = L; return best && t < best.t1 + 1.2 ? best.who : null; };
+const speakerAt = (t, shot) => { let best = null; for (const L of TL.lines) if (L.t0 - 0.25 <= t && L.t0 >= shot.t0 - (shot.off || 0) - 0.01 && L.t0 < shot.t1) best = L; return best && t < best.t1 + 1.2 ? best.who : null; };
 const markOf = (set, name) => { const m = set.marks[name]; if (!m) throw new Error(`mark ${name} missing`); return m; };
 const facing = (ry) => V(Math.sin(ry), 0, Math.cos(ry));
 
 // actor placement for this frame
 function place(id, A, shot, set, t) {
-  const C = chars[id], st = t - shot.t0, m = markOf(set, A.at);
+  const C = chars[id], st = t - shot.t0 + (shot.off || 0), m = markOf(set, A.at);   // off: auto sub-shot keeps the original staging clock
   let x = m.x, z = m.z, ry = A.ry ?? m.ry, y = m.y || 0, walk = null;
   if (A.to) {
     const m2 = markOf(set, A.to), [w0, w1] = A.walk || [0.2, 2.0];
@@ -174,11 +174,12 @@ function renderAt(t) {
   }
   camFor(shot, set, t);
   const occ = (mark) => Object.entries(shot.actors || {}).some(([id, A]) => (A.at === mark || A.to === mark) && chars[id].g.visible);
-  set.update?.(t, { cam, shotT: t - shot.t0, flag: (f) => (shot.flags || []).includes(f), occupied: occ });
+  set.update?.(t, { cam, shotT: t - shot.t0 + (shot.off || 0), flag: (f) => (shot.flags || []).includes(f), occupied: occ });
   overlays(t);
   renderer.render(set.scene, cam);
 }
 window.renderAt = renderAt;
+window.__setCam = (i, c) => { TL.shots[i].cam = c; };   // render.mjs --vis tries the alternative angles of auto cuts
 // QA hooks
 window.__qa = () => ({ sub: subEl.getBoundingClientRect().height, pop: popEl.getBoundingClientRect() });
 
@@ -222,7 +223,7 @@ window.__vis = (t) => {
     const pts = c.preset === 'fit' ? [0.15, 0.5, 0.9, 1.25, 1.6].map((y) => V(0, y * hh, 0).add(C.g.position)) : grid(h, 0.08, 0.09, 5);
     if (!['close', 'ots', 'insert', 'fit'].includes(c.preset)) pts.push(...grid(V(0, 1.2 * hh, 0).add(C.g.position), 0.12, 0.15, 3));
     const A = shot.actors?.[id] || {}, w1 = (A.walk || [0.2, 2.0])[1];
-    out.push({ who: id, vis: pointVis(pts, C.g, set.scene), walking: !!A.to && t - shot.t0 < w1 });
+    out.push({ who: id, vis: pointVis(pts, C.g, set.scene), walking: !!A.to && t - shot.t0 + (shot.off || 0) < w1 });
   }
   return out;
 };

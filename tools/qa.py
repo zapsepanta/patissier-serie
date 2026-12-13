@@ -4,7 +4,7 @@
 
 Checks: length 45-90 s (+ end card), every popup piece is active in the shop with that colorway,
 every Pâtissier wearer is allowed to wear it, outfits carry over when the episode continues the previous one,
-subtitles short enough, video/audio present and matching, audio at -14 LUFS.
+subtitles short enough, pacing (average shot <= 2 s), video/audio present and matching, audio at -14 LUFS.
 Writes qa/sheet.png (12 frames) - LOOK at it before publishing.
 """
 import json
@@ -65,6 +65,20 @@ def vis_errors(ep_dir):
     return errors
 
 
+def pace_errors(tl):
+    """Owner, 2026-12-13: way faster, more cuts. Average shot <= 2.0 s, no shot over 3.0 s
+    (establish, custom and insert play whole). timeline.py splits long shots on its own; a failure here means a shot
+    has no words or pauses to cut on: split it in episode.json or give it a different preset."""
+    shots = tl['shots']
+    asl = tl['end']['t0'] / max(1, len(shots))
+    errors = [f'pacing: average shot {asl:.2f}s (max 2.0 s)'] if asl > 2.0 else []
+    for i, s in enumerate(shots, 1):
+        d = s['t1'] - s['t0']
+        if d > 3.0 and s.get('cam', {}).get('preset') not in ('establish', 'custom', 'insert'):
+            errors.append(f'pacing: shot {i} ({s["cam"].get("preset")}) runs {d:.1f}s (max 3.0 s)')
+    return errors
+
+
 def main(ep_dir, products_path):
     tl = json.load(open(os.path.join(ep_dir, 'timeline.json')))
     ep = json.load(open(os.path.join(ep_dir, 'episode.json')))
@@ -88,6 +102,7 @@ def main(ep_dir, products_path):
         errors.append('no Pâtissier piece in this episode')
     errors += continuity_errors(ep)
     errors += vis_errors(ep_dir)
+    errors += pace_errors(tl)
     for s in tl['subs']:
         txt = ' '.join(w for w, _ in s['w'])
         if len(txt) > 34:
@@ -130,7 +145,7 @@ def main(ep_dir, products_path):
 
 if __name__ == '__main__':
     if '--vis-only' in sys.argv:
-        errs = vis_errors(sys.argv[1])
+        errs = vis_errors(sys.argv[1]) + pace_errors(json.load(open(os.path.join(sys.argv[1], 'timeline.json'))))
         print('\n'.join('FAIL ' + e for e in errs) or 'vis ok')
         sys.exit(1 if errs else 0)
     sys.exit(main(sys.argv[1], sys.argv[2]))

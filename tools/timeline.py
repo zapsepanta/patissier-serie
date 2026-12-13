@@ -18,6 +18,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 30
 TAG = re.compile(r'\[[^\]]*\]')
 
+# Tempo (owner, 2026-12-13: "way more fast paced, more camera cuts"). Air around the lines is scaled by PACE;
+# every shot longer than MAXSEG is split into sub-shots that cut between angles (see cover()).
+PACE = 0.6                      # lead/tail/gap multiplier (deliberate leads > 0.6 s and J-cuts stay as written)
+MINSEG, MAXSEG, TARGET = 0.8, 2.1, 1.5
+OPEN, OPEN_MAX = 6.0, 1.4      # TikTok viewers leave before second 6 (bible, 13.12.): cut even faster there
+SPLIT = {'close', 'medium', 'two', 'wide', 'low', 'ots', 'fit'}   # establish, custom and insert play whole
+LADDER = ['medium', 'tight', 'close']                            # tight = close with a 30 degree lens
+
 
 def probe(path):
     out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
@@ -129,15 +137,123 @@ def textures(ep_dir, ep, cast):
     return out
 
 
+def cut_points(t0, t1, cands, first):
+    """Cut times inside [t0, t1]: segments MINSEG..MAXSEG long, preferring pauses and line starts near TARGET."""
+    pts, s = [], t0
+    mx = lambda s: OPEN_MAX if s < OPEN - 0.5 else MAXSEG
+    while t1 - s > mx(s):
+        lo = s + (first if not pts else MINSEG)
+        hi, tgt = s + mx(s), min(TARGET, mx(s) - 0.2)
+        ok = [(c, w) for c, w in cands if lo <= c <= hi and t1 - c >= MINSEG]
+        if ok:
+            c = max(ok, key=lambda x: x[1] - 0.3 * abs(x[0] - s - tgt))[0]
+        else:
+            later = [c for c, _ in cands if hi < c <= hi + 0.4 and t1 - c >= MINSEG]
+            if later:
+                c = min(later)
+            elif t1 - lo >= MINSEG:
+                c = max(lo, s + min(tgt, (t1 - s) / 2))   # no pause near: cut on time, mid-phrase (the voice runs on)
+            else:
+                break
+        pts.append(round(c, 3))
+        s = c
+    return pts
+
+
+def present(A, a, b):
+    """Is this actor on screen for the whole sub-shot [a, b] (seconds since the shot started)?"""
+    return (A.get('enter') or 0) <= a + 0.05 and (A.get('exit') is None or A['exit'] >= b)
+
+
+def cam_of(base, kind, who, side=None):
+    c = {k: v for k, v in base.items() if k not in ('shake', 'move', 'fov', 'from', 'axis', 'up', 'pos', 'look')}
+    c['on'] = who
+    if kind == 'tight':
+        c.update(preset='close', fov=30)
+    else:
+        c['preset'] = kind
+    if side is not None:
+        c['side'] = side
+    return c
+
+
+def cover(shots, lines, cands):
+    """Split long shots into sub-shots with alternating angles: speaker, reaction, punch-in/out.
+    Each sub-shot keeps the original staging (`off` = seconds into the original shot, so walks, entrances and
+    the trunk keep their timing) and lists `alts`; `render.mjs --vis` keeps the first angle that passes."""
+    out, remap = [], {}
+    for i, s in enumerate(shots):
+        remap[i] = len(out)
+        c = s['cam']
+        pre = c.get('preset', 'wide')
+        if pre not in SPLIT or s['t1'] - s['t0'] <= (OPEN_MAX if s['t0'] < OPEN - 0.5 else MAXSEG):
+            out.append(s)
+            continue
+        pts = cut_points(s['t0'], s['t1'], [x for x in cands if s['t0'] < x[0] < s['t1']], 1.6 if pre == 'fit' else MINSEG)
+        if not pts:
+            out.append(s)
+            continue
+        edges = [s['t0'], *pts, s['t1']]
+        on = c.get('on')
+        on = on if isinstance(on, list) else [on] if on else list(s['actors'])
+        group = len(on) >= 2 or pre in ('two', 'wide')
+        out.append({**s, 't1': edges[1]})
+        for j in range(1, len(edges) - 1):
+            a, b = edges[j], edges[j + 1]
+            off = a - s['t0']
+            avail = [x for x, A in s['actors'].items() if present(A, off, b - s['t0'])]
+            L = max(lines, key=lambda L: min(b, L['t1']) - max(a, L['t0']), default=None)
+            if L and min(b, L['t1']) - max(a, L['t0']) <= 0:
+                L = None
+            spk = L['who'] if L and L['who'] in avail else None
+            starts = bool(L) and abs(L['t0'] - a) <= 0.35
+            listeners = [x for x in avail if x != spk]
+            subj = on[0] if on[0] in avail else (avail[0] if avail else None)
+            side = c.get('side', 0.35)
+            if not subj:
+                out.append({**s, 't0': a, 't1': b, 'off': round(off, 3), 'trans': None, 'sfx': [], 'auto': True})
+                continue
+            if group:                        # speaker on a new line or every other cut, the listener's reaction in between
+                if spk and (starts or j % 2):
+                    who, kind = spk, 'close'
+                elif listeners:
+                    who, kind = listeners[j % len(listeners)], 'close'
+                else:
+                    who, kind = subj, 'medium'
+            elif pre == 'ots':
+                who, kind = (spk if spk in (on[0], c.get('from')) else on[0]), 'close'
+            elif listeners and spk == subj and not starts and j % 2 == 0:
+                who, kind = listeners[0], 'close'   # reaction mid-line
+            else:
+                who = subj
+                lad = [x for x in LADDER if x != pre] if pre in LADDER else ['close', 'medium']
+                kind = lad[(j - 1) % len(lad)]
+            pick = cam_of(c, kind, who)
+            if j % 3 == 0:
+                pick['move'] = 'snap'   # lens punch-in on every third cut
+            alts = [pick, cam_of(c, kind, who, -side if abs(side) > 0.05 else 0.4)]
+            alts += [cam_of(c, k, who) for k in LADDER if k != kind]
+            if who == subj:
+                alts.append({k: v for k, v in c.items() if k != 'shake'})
+            out.append({**s, 't0': a, 't1': b, 'cam': pick, 'alts': alts, 'off': round(off, 3),
+                        'trans': None, 'sfx': [], 'auto': True})
+    for L in lines:
+        L['shot'] = remap[L['shot']]
+    return out
+
+
 def build(ep_dir):
     ep = json.load(open(os.path.join(ep_dir, 'episode.json')))
     cast = json.load(open(os.path.join(ROOT, 'cast.json')))
-    shots, lines, subs = [], [], []
+    shots, lines, subs, cands = [], [], [], []
     cur = 0.0
+    tight = lambda v: v * PACE if 0 < v <= 0.6 else v
     for si, s in enumerate(ep['shots']):
         t0 = cur
-        k = t0 + s.get('lead', 0.35 if s.get('lines') else 0)
+        k = t0 + tight(s.get('lead', 0.35 if s.get('lines') else 0))
         for li, L in enumerate(s.get('lines', [])):
+            if li:
+                cands.append((k + L.get('pause', 0) - L.get('overlap', 0) - 0.05, 1.3 if L['who'] != s['lines'][li - 1]['who'] else 1.0))
             vo = os.path.join(ep_dir, 'vo', f"{L['id']}.mp3")
             if not os.path.exists(vo):
                 raise SystemExit(f'missing voice file {vo}')
@@ -146,6 +262,9 @@ def build(ep_dir):
             words = json.load(open(wj)).get('words') if os.path.exists(wj) else None
             k += L.get('pause', 0) - L.get('overlap', 0)
             ws = [(w, k + a, k + b) for w, a, b in spoken_words(L['text'], words, dur)]
+            for (w, _, e), (_, s2, _) in zip(ws, ws[1:]):   # cut on a pause, just before the next phrase
+                gap = s2 - e
+                cands.append((s2 - 0.05 if gap >= 0.08 else (e + s2) / 2, min(gap, 0.6) + (0.4 if w[-1:] in '.?!…,' else 0)))
             line = {'who': L['who'], 'id': L['id'], 't0': round(k, 3), 't1': round(k + dur, 3), 'shot': si,
                     'env': envelope(vo), 'text': TAG.sub('', L['text']).strip()}
             for key in ('brow', 'mood'):
@@ -153,36 +272,57 @@ def build(ep_dir):
                     line[key] = L[key]
             lines.append(line)
             subs += chunks(ws, k + dur)
-            k += dur + L.get('gap', 0.2)
-        end = max(k - 0.2 + s.get('tail', 0.45) if s.get('lines') else k, t0 + s.get('min', 1.6))
+            k += dur + tight(L.get('gap', 0.2))
+        tail = s.get('tail', 0.45)
+        end = max(k - tight(s['lines'][-1].get('gap', 0.2)) + tight(tail) if s.get('lines') else k, t0 + s.get('min', 1.0))
         cur = end
         if s.get('lines') and lines[-1]['t1'] <= end:   # no subtitle of this shot over the next one (a negative tail = J-cut keeps it)
             subs[-1]['t1'] = min(subs[-1]['t1'], round(end, 3))
         shots.append({'t0': round(t0, 3), 't1': round(end, 3), 'set': s['set'], 'cam': s.get('cam', {'preset': 'wide'}),
                       'actors': s.get('actors', {}), 'flags': s.get('flags', []), 'trans': s.get('trans'),
                       'sfx': s.get('sfx', [])})
+    shots = cover(shots, lines, cands)
     # hook + title stay up until 3 s, or until the first line needs the subtitle space
     intro = min(3.0, lines[0]['t0'] - 0.1 if lines else 3.0)
-    # popups: first shot about every Pâtissier wearer, once the hook text (same corner) is gone
-    first = []
-    outfits = ep.get('outfits') or {}
-    for who, fit in outfits.items():
+    # popups: one per Pâtissier wearer, placed where the wearer stays on screen for most of its 2.8 s
+    # (with cuts every 1-2 s a popup spans several shots; it must never sit on someone else, least of all a fake)
+    def on_cam(sh, who):
+        on = sh['cam'].get('on')
+        on = on if isinstance(on, list) else [on] if on else list(sh['actors'])
+        return who in on and who in sh['actors']
+
+    def frac(t0, who):
+        return sum(max(0, min(t0 + 2.8, sh['t1']) - max(t0, sh['t0'])) for sh in shots if on_cam(sh, who)) / 2.8
+
+    def starts(who):
         for sh in shots:
-            A = sh['actors'].get(who)
-            on = sh['cam'].get('on')
-            if not A or (on and who not in on):   # on: one id or a list of ids
-                continue
-            t0 = max(sh['t0'] + 0.35, sh['t0'] + (A.get('enter') or 0) + 0.3)
-            if t0 < intro:
-                continue
-            first.append((t0, who, fit))
+            if on_cam(sh, who):
+                e = (sh['actors'][who].get('enter') or 0) - sh.get('off', 0)
+                yield sh['t0'] + max(0.2, e + 0.3)
+
+    def best(who, busy):
+        ok = [t for t in starts(who) if t >= busy + 0.15 and t + 2.8 <= last_t]
+        return next((t for t in ok if frac(t, who) >= 0.6), max(ok, key=lambda t: frac(t, who), default=None))
+
+    outfits = ep.get('outfits') or {}
+    popups, busy, last_t, todo = [], intro, shots[-1]['t1'], list(outfits)
+    while todo:   # whoever has the earliest good moment goes first
+        cand = [(t, w) for w in todo if (t := best(w, busy)) is not None]
+        if not cand:
             break
-    popups = []
-    for t0, who, fit in sorted(first, key=lambda x: x[0]):   # screen order: an early wearer never waits behind a later one
-        if popups and t0 < popups[-1]['t1'] + 0.15:
-            t0 = popups[-1]['t1'] + 0.15
+        t0, who = min(cand)
+        todo.remove(who)
+        fit = outfits[who]
         items = [[fit[p]['product'], fit[p]['color']] for p in ('top', 'bottom') if fit.get(p)]
         popups.append({'who': who, 'name': cast[who]['name'].split()[-1].upper(), 't0': round(t0, 3), 't1': round(t0 + 2.8, 3), 'items': items})
+        busy = t0 + 2.8
+    for p in popups:   # an auto cut inside a popup goes to the wearer (a reaction) when they are in the shot
+        for sh in shots:
+            if sh.get('auto') and sh['t1'] > p['t0'] and sh['t0'] < p['t1'] and not on_cam(sh, p['who']) \
+                    and p['who'] in sh['actors'] and present(sh['actors'][p['who']], sh['off'], sh['off'] + sh['t1'] - sh['t0']):
+                w = cam_of(sh['cam'], 'close', p['who'])
+                sh['alts'] = [w, cam_of(sh['cam'], 'medium', p['who'])] + sh.get('alts', [sh['cam']])
+                sh['cam'] = w
     last = shots[-1]['t1']
     tl = {
         'n': ep['n'], 'title': ep['title'], 'hook': ep.get('hook', ''), 'next': ep.get('next', ''), 'fps': FPS,

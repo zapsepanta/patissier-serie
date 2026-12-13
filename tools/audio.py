@@ -169,11 +169,17 @@ def mix(ep_dir):
     amb_kind = {'kitchen': 'room', 'block_night': 'rain', 'fenster': 'rain', 'revier': 'office', 'spaeti': 'shop', 'treppenhaus': 'stair', 'backstube': 'shop'}
     bed = np.zeros(n)
     amb_cache = {}
+    runs = []   # one ambience run per stretch in the same set: cuts inside a place must not pump the room tone
     for s in tl['shots']:
         k = amb_kind.get(s['set'], 'room')
+        if runs and runs[-1][0] == k and abs(runs[-1][2] - s['t0']) < 1e-3:
+            runs[-1][2] = s['t1']
+        else:
+            runs.append([k, s['t0'], s['t1']])
+    for k, a, b in runs:
         if k not in amb_cache:
             amb_cache[k] = ambience(k, n, rng, t)
-        g = np.clip((t - s['t0']) / 0.06 + 1, 0, 1) * np.clip((s['t1'] - t) / 0.06 + 1, 0, 1) * ((t >= s['t0'] - 0.06) & (t < s['t1'] + 0.06))
+        g = np.clip((t - a) / 0.06 + 1, 0, 1) * np.clip((b - t) / 0.06 + 1, 0, 1) * ((t >= a - 0.06) & (t < b + 0.06))
         bed += amb_cache[k] * g
     bed *= np.clip((tl['end']['t0'] + 0.4 - t) / 0.4, 0, 1)
     # voices
@@ -197,6 +203,8 @@ def mix(ep_dir):
             put(s['t0'] + at, clip)
         if s.get('trans') == 'flash':
             put(s['t0'] - 0.6, sfx('whoosh', n, rng)); put(s['t0'], np.sin(2 * np.pi * 70 * np.arange(SR // 3) / SR) * np.exp(-np.arange(SR // 3) / SR * 14) * 0.3)
+        if s.get('off'):   # auto sub-shot: steps and siren already started with the original shot
+            continue
         for A in s['actors'].values():
             if A.get('to'):
                 w0, w1 = A.get('walk', [0.2, 2.0]); st = sfx('steps', n, rng)[:int((w1 - w0) * SR)]

@@ -410,4 +410,4 @@ export function poseChar(C, t, S) {
     else { p.position.copy(armHand(C, 'R')); }   // croissant, mug, cup: in the right hand
   }
 }
-const armHand = (C, side) => { const m = C.arm[side][2]; return V(0, 0.5, 0).applyMatrix4(m.matrix); };
+const armHand = (C, side) => { const m = C.arm[side][2]; m.updateMatrix(); return V(0, 0.5, 0).applyMatrix4(m.matrix); };   // bone() does not refresh .matrix: without this the prop used the last frame's hand (inside the body on a fresh page)

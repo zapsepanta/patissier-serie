@@ -222,6 +222,235 @@
      "text": "Bro, die Ware ist fertig!"
     }
    ]
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "wide"
+   },
+   "actors": {
+    "oma": {
+     "at": "door",
+     "pose": "idle"
+    },
+    "kai": {
+     "at": "doorway",
+     "pose": "pockets"
+    }
+   },
+   "min": 2.0,
+   "flags": [
+    "empty",
+    "flicker"
+   ]
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "close",
+    "on": "krause"
+   },
+   "actors": {
+    "krause": {
+     "at": "door",
+     "pose": "hips",
+     "look": "none"
+    }
+   },
+   "min": 2.0,
+   "flags": [
+    "empty"
+   ]
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "close",
+    "on": "oma"
+   },
+   "actors": {
+    "oma": {
+     "at": "oven",
+     "pose": "cross",
+     "look": "none"
+    }
+   },
+   "min": 2.0,
+   "flags": [
+    "oven",
+    "full"
+   ]
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "medium",
+    "on": "kai"
+   },
+   "actors": {
+    "kai": {
+     "at": "table",
+     "pose": "tray",
+     "hold": "tray"
+    }
+   },
+   "min": 2.0,
+   "flags": [
+    "full",
+    "oven"
+   ]
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "insert",
+    "on": "kai"
+   },
+   "actors": {
+    "kai": {
+     "at": "table",
+     "pose": "hold",
+     "hold": "croissant"
+    }
+   },
+   "min": 2.0,
+   "flags": [
+    "full"
+   ]
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "two",
+    "on": [
+     "lina",
+     "milo"
+    ]
+   },
+   "actors": {
+    "lina": {
+     "at": "counter_in",
+     "pose": "hips"
+    },
+    "milo": {
+     "at": "counter",
+     "pose": "shrug"
+    }
+   },
+   "min": 2.0,
+   "flags": [
+    "full"
+   ]
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "ots",
+    "on": "lina",
+    "from": "milo"
+   },
+   "actors": {
+    "lina": {
+     "at": "counter_in",
+     "pose": "cross"
+    },
+    "milo": {
+     "at": "counter"
+    }
+   },
+   "min": 2.0,
+   "flags": [
+    "full"
+   ]
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "fit",
+    "on": "oma"
+   },
+   "actors": {
+    "oma": {
+     "at": "mid",
+     "pose": "hips",
+     "look": "none"
+    }
+   },
+   "min": 2.0,
+   "flags": [
+    "oven"
+   ]
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "custom",
+    "pos": [
+     0.6,
+     1.7,
+     -0.9
+    ],
+    "look": [
+     2.18,
+     1.75,
+     -1.75
+    ],
+    "fov": 40
+   },
+   "actors": {},
+   "min": 2.0,
+   "flags": [
+    "oven"
+   ]
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "wide",
+    "move": "snap",
+    "shake": 0.6
+   },
+   "actors": {
+    "brandt": {
+     "at": "doorway",
+     "pose": "point"
+    },
+    "becker": {
+     "at": "mid",
+     "pose": "notebook"
+    },
+    "kai": {
+     "at": "rack",
+     "pose": "cross"
+    }
+   },
+   "min": 2.0,
+   "flags": [
+    "oven",
+    "full"
+   ],
+   "trans": "flash"
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "wide",
+    "side": 0.2
+   },
+   "actors": {
+    "lina": {
+     "at": "counter_in",
+     "pose": "cross"
+    },
+    "milo": {
+     "at": "counter",
+     "pose": "pockets"
+    }
+   },
+   "min": 2.0,
+   "flags": [
+    "empty"
+   ]
   }
  ]
 }

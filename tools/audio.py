@@ -56,7 +56,7 @@ def load_voice(path):
 
 
 ROOM = {'kitchen': (0.45, 0.07), 'revier': (0.6, 0.08), 'spaeti': (0.5, 0.07), 'treppenhaus': (1.4, 0.18),
-        'fenster': (0.3, 0.04), 'block_night': (0.9, 0.04)}   # light rooms: dry voices stay clear after platform re-encode
+        'fenster': (0.3, 0.04), 'block_night': (0.9, 0.04), 'backstube': (0.7, 0.09)}   # light rooms: dry voices stay clear after platform re-encode
 
 
 def ambience(kind, n, rng, t):
@@ -166,7 +166,7 @@ def mix(ep_dir):
     n = int(dur * SR) + SR // 10
     t = np.arange(n) / SR
     rng = np.random.default_rng(tl['n'] * 7919 + 13)
-    amb_kind = {'kitchen': 'room', 'block_night': 'rain', 'fenster': 'rain', 'revier': 'office', 'spaeti': 'shop', 'treppenhaus': 'stair'}
+    amb_kind = {'kitchen': 'room', 'block_night': 'rain', 'fenster': 'rain', 'revier': 'office', 'spaeti': 'shop', 'treppenhaus': 'stair', 'backstube': 'shop'}
     bed = np.zeros(n)
     amb_cache = {}
     for s in tl['shots']:

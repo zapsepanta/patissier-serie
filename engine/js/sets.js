@@ -411,4 +411,100 @@ export function treppenhaus() {
   };
 }
 
-export const SETS = { kitchen, block_night: blockNight, fenster, revier, spaeti, treppenhaus };
+// ================================================================== BACKSTUBE (Omas alte Bäckerei an der Blockecke)
+// flags: empty = abandoned (dust sheet over the counter, ZU VERMIETEN in the window, dimmer) · full = croissants on the
+// rack, in the display and on the bench · oven = deck oven glowing · flicker = old tube flickers
+export function backstube() {
+  shared(); setSeed(707);
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x07090f);
+  const hemi = new THREE.HemisphereLight(0xe8e4d8, 0x2a2420, 1.0); s.add(hemi);
+  const tube = new THREE.PointLight(0xf4f8ff, 3.2, 0, 2); tube.position.set(0.1, 2.5, -0.3); s.add(tube);
+  const warm = new THREE.PointLight(0xffc88a, 2.2, 0, 2); warm.position.set(-0.9, 1.95, 0.6); s.add(warm);   // lamp over the workbench
+  const ovenL = new THREE.PointLight(0xff9a3a, 0, 0, 2); ovenL.position.set(-0.2, 1.0, -1.1); s.add(ovenL);
+  const street = new THREE.PointLight(0x8aa8ff, 1.6, 0, 2); street.position.set(-2.7, 1.8, 0.6); s.add(street);   // street light through the shop window
+  const key = new THREE.DirectionalLight(0xdfe9ff, 0.5); key.position.set(0.4, 2.0, 3.4); s.add(key);   // neutral front light: garment colours stay true
+  const tiles = lam({ map: tex(32, 32, (g) => { noise(g, 0, 0, 32, 32, 0xe8e6de, .03); for (let i = 0; i < 32; i++) for (const k of [0, 8, 16, 24]) { px(g, i, k, col(0xb8b4aa)); px(g, k, i, col(0xb8b4aa)); } }) });
+  const plaster = lam({ map: tex(32, 32, (g) => noise(g, 0, 0, 32, 32, 0xe2d6b0, .05)) });
+  const floor = lam({ map: tex(32, 32, (g) => { noise(g, 0, 0, 32, 32, 0x9a9488, .08); for (let k = 0; k < 70; k++) px(g, rnd() * 32 | 0, rnd() * 32 | 0, col([0x5a564e, 0xc8c2b4, 0x7a6a5a][k % 3])); }) });
+  const frame = M(0x3a4a3e), steel = M(0xa8acb2), wood = M(0x9a7048), dark = M(0x2a2a2e);
+  // room: floor, ceiling, tiled walls with plaster above
+  plane(s, 4.4, 4.8, floor, 0, 0, -0.2, -P / 2, 0, 9, 10); plane(s, 4.4, 4.8, M(0xe4e0d4), 0, 2.7, -0.2, P / 2);
+  plane(s, 4.4, 1.5, tiles, 0, 0.75, -2.6, 0, 0, 11, 3.75); plane(s, 4.4, 1.2, plaster, 0, 2.1, -2.6, 0, 0, 4, 1);
+  plane(s, 4.8, 1.5, tiles, 2.2, 0.75, -0.2, 0, -P / 2, 12, 3.75); plane(s, 4.8, 1.2, plaster, 2.2, 2.1, -0.2, 0, -P / 2, 4, 1);
+  plane(s, 4.4, 1.5, tiles, 0, 0.75, 2.2, 0, P, 11, 3.75); plane(s, 4.4, 1.2, plaster, 0, 2.1, 2.2, 0, P, 4, 1);
+  // shop front = left wall: glass door near the back (z -1.9..-1.0, seen in wide shots), shop window z -0.7..2.2
+  plane(s, 0.7, 2.7, plaster, -2.2, 1.35, -2.25, 0, P / 2, 1, 2); plane(s, 0.3, 2.7, plaster, -2.2, 1.35, -0.85, 0, P / 2, 0.5, 2);
+  plane(s, 0.9, 0.55, plaster, -2.2, 2.425, -1.45, 0, P / 2);
+  plane(s, 0.9, 2.15, basic({ map: T.night }), -2.21, 1.075, -1.45, 0, P / 2);
+  box(s, 0.08, 2.15, 0.06, frame, -2.18, 1.075, -1.9); box(s, 0.08, 2.15, 0.06, frame, -2.18, 1.075, -1.0); box(s, 0.08, 0.06, 0.9, frame, -2.18, 2.15, -1.45);
+  box(s, 0.05, 0.04, 0.6, steel, -2.14, 1.05, -1.45); cyl(s, 0.04, 0.05, 0.06, 6, M(0xc8a040), -2.12, 2.05, -1.05);   // push bar, door bell
+  plane(s, 2.9, 0.9, tiles, -2.2, 0.45, 0.75, 0, P / 2, 7, 2.25); plane(s, 2.9, 0.5, plaster, -2.2, 2.45, 0.75, 0, P / 2, 3, 0.5);
+  plane(s, 2.9, 1.3, basic({ map: T.night }), -2.205, 1.55, 0.75, 0, P / 2);
+  box(s, 0.25, 0.06, 2.9, frame, -2.12, 0.9, 0.75); box(s, 0.1, 0.06, 2.9, frame, -2.17, 2.2, 0.75);
+  for (const z of [-0.67, 0.75, 2.17]) box(s, 0.08, 1.3, 0.06, frame, -2.17, 1.55, z);
+  const zv = plane(s, 0.56, 0.34, lam({ map: tex(32, 20, (g) => { noise(g, 0, 0, 32, 20, 0xf4f0e4, .03); sign(g, 'ZU', 2, 1, 28, 8, col(0xc02020)); sign(g, 'VERMIETEN', 1, 10, 30, 8, col(0xc02020), '700 7px Inter', 100); }, false) }), -2.19, 1.5, 0.0, 0, P / 2);
+  // deck oven (3 decks) on the back wall, BÄCKEREI sign above it
+  const front = tex(48, 48, (g) => {
+    noise(g, 0, 0, 48, 48, 0xb0b4b8, .03);
+    for (const y0 of [3, 17, 31]) { px(g, 4, y0, col(0x8a8e94), 32, 13); px(g, 5, y0 + 1, col(0xc4c8cc), 30, 11); px(g, 8, y0 + 1, col(0x3a3a40), 24, 2); px(g, 6, y0 + 4, col(0x1a1c22), 28, 7); }
+    px(g, 38, 3, col(0x2a2c30), 8, 42);
+    for (let k = 0; k < 3; k++) for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (Math.hypot(x - 2, y - 2) < 2.6) px(g, 40 + x, 6 + k * 12 + y, col(y === 1 && x === 2 ? 0x1a1a1a : 0xd8d8d0));
+    px(g, 41, 41, col(0xc02020), 2, 2);
+  });
+  box(s, 1.7, 1.75, 0.75, [steel, steel, steel, dark, lam({ map: front }), steel], -0.2, 1.025, -2.225);
+  for (const x of [-1.0, 0.6]) box(s, 0.06, 0.15, 0.6, dark, x, 0.075, -2.225);
+  const glow = tex(48, 12, (g) => {
+    for (let y = 0; y < 12; y++) px(g, 0, y, col(0xffb04a, 1.05 - y * 0.03), 48, 1);
+    px(g, 0, 0, col(0x9a4a12), 48, 1); px(g, 2, 9, col(0x4a3420), 44, 2);
+    for (let k = 0; k < 5; k++) { const x = 3 + k * 9; px(g, x + 1, 5, col(0x8a4512), 5, 4); px(g, x, 7, col(0x7a3c10), 7, 2); px(g, x + 2, 6, col(0xc8782a), 3, 1); }
+  }, false);
+  const ovenWin = basic({ map: glow, color: 0x1a1c22 });
+  for (const y of [1.52, 1.01, 0.5]) plane(s, 0.99, 0.25, ovenWin, -0.34, y, -1.845);
+  plane(s, 1.5, 0.26, lam({ map: tex(96, 16, (g) => { px(g, 0, 0, col(0x1f4a32), 96, 16); px(g, 0, 0, col(0xc8a040), 96, 1); px(g, 0, 15, col(0xc8a040), 96, 1); sign(g, 'BÄCKEREI', 3, 1, 90, 14, col(0xf0e6c8), '700 13px Inter', 110); }, false) }), -0.2, 2.25, -2.59);
+  // old photo on the right wall: young Oma in front of the shop
+  plane(s, 0.5, 0.38, lam({ map: tex(24, 18, (g) => { px(g, 0, 0, col(0x4a3020), 24, 18); px(g, 1, 1, col(0xc8b48a), 22, 16); px(g, 2, 3, col(0x6a5a40), 20, 3); px(g, 3, 7, col(0x8a7a5a), 18, 10); px(g, 5, 9, col(0x3a3020), 6, 6); px(g, 15, 8, col(0xe8dcc0), 3, 2); px(g, 14, 10, col(0xf4ecd8), 5, 6); px(g, 15, 16, col(0x3a3020), 3, 1); }, false) }), 2.19, 1.75, -1.75, 0, -P / 2);
+  // rack trolley (back right)
+  const chrome = M(0xc8ccd0), rx = 1.45, rz = -2.1;
+  for (const dx of [-0.3, 0.3]) for (const dz of [-0.24, 0.24]) box(s, 0.03, 1.75, 0.03, chrome, rx + dx, 0.95, rz + dz);
+  for (let k = 0; k < 7; k++) box(s, 0.6, 0.015, 0.48, M(0x8a8e94), rx, 0.35 + k * 0.21, rz);
+  // display counter (right), glass case on top; a dust sheet over it when the shop stands empty
+  box(s, 0.6, 0.9, 2.0, [wood, lam({ map: tex(16, 32, (g) => { noise(g, 0, 0, 16, 32, 0x9a7048, .06); for (let y = 0; y < 32; y += 8) px(g, 0, y, col(0x6a4a30), 16, 1); px(g, 0, 0, col(0xc8a040), 16, 1); }) }), wood, wood, wood, wood], 1.25, 0.45, -0.3);
+  box(s, 0.66, 0.04, 2.06, M(0xd8d4cc), 1.25, 0.92, -0.3);
+  const glass = new THREE.Group(); s.add(glass);
+  const pane = basic({ color: 0xbfd8e8, transparent: true, opacity: 0.22, depthWrite: false });
+  plane(glass, 0.6, 2.0, pane, 1.25, 1.2, -0.3, -P / 2); plane(glass, 2.0, 0.26, pane, 0.96, 1.07, -0.3, 0, -P / 2);
+  for (const z of [-1.29, 0.69]) for (const x of [0.96, 1.54]) box(glass, 0.02, 0.28, 0.02, steel, x, 1.07, z);
+  const sheet = box(s, 0.72, 0.62, 2.12, lam({ map: tex(16, 16, (g) => { noise(g, 0, 0, 16, 16, 0xd8d4c8, .05); for (let k = 0; k < 6; k++) px(g, rnd() * 16 | 0, 0, col(0xa8a294), 1, 16); }) }), 1.25, 1.0, -0.3);   // drapes over the front, folds run down
+  // workbench (middle left) with flour dust; sacks of flour in the back corner
+  box(s, 1.2, 0.07, 0.7, M(0xc8a070), -0.9, 0.9, 0.35); box(s, 1.1, 0.03, 0.6, wood, -0.9, 0.25, 0.35);
+  for (const dx of [-0.55, 0.55]) for (const dz of [-0.3, 0.3]) box(s, 0.05, 0.87, 0.05, steel, -0.9 + dx, 0.435, 0.35 + dz);
+  plane(s, 1.0, 0.55, basic({ map: tex(64, 32, (g) => { g.clearRect(0, 0, 64, 32); for (let k = 0; k < 90; k++) px(g, 8 + rnd() * 48 | 0, 4 + rnd() * 24 | 0, 'rgba(236,230,214,0.9)'); }, false), transparent: true, alphaTest: 0.5 }), -0.85, 0.937, 0.35, -P / 2);
+  const sack = tex(16, 24, (g) => { noise(g, 0, 0, 16, 24, 0xd8c292, .05); px(g, 0, 0, col(0xb8a070), 16, 3); px(g, 2, 6, col(0xf2ead6), 12, 12); sign(g, 'MEHL', 2, 7, 12, 6, col(0x2a4a8a)); sign(g, '405', 3, 12, 10, 5, col(0xc0302a)); });
+  const sackM = M(0xc8b282), sackF = lam({ map: sack });
+  box(s, 0.5, 0.3, 0.36, [sackM, sackM, sackM, sackM, sackF, sackM], -1.85, 0.15, -2.3, 0, 0.2); box(s, 0.5, 0.3, 0.36, [sackM, sackM, sackM, sackM, sackF, sackM], -1.8, 0.45, -2.28, 0, -0.15);
+  // ceiling tubes
+  const tubeM = basic({ color: 0xf0f8ff });
+  for (const x of [-0.8, 0.8]) { box(s, 1.2, 0.05, 0.2, M(0xd8dcd4), x, 2.67, -0.3); plane(s, 1.1, 0.12, tubeM, x, 2.64, -0.3, P / 2); }
+  // baked goods (flag full): rack trays, display, a tray on the bench
+  const goods = new THREE.Group(); s.add(goods);
+  const crA = M(0xd99a45), crB = M(0xb8722c), put = (x, y, z, r) => { const c = croissant(crA, crB); c.position.set(x, y, z); c.rotation.y = r; goods.add(c); };
+  for (let k = 1; k < 6; k++) for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) put(rx - 0.18 + i * 0.18, 0.36 + k * 0.21, rz - 0.1 + j * 0.2, 0.4 * Math.sin(k + i * 2 + j));
+  for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) put(1.25 - 0.13 + j * 0.26, 0.94, -1.15 + i * 0.22, 1.2 + 0.3 * Math.sin(i * 3 + j));
+  box(goods, 0.6, 0.02, 0.4, M(0x9aa0a6), -0.7, 0.945, 0.4);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) put(-0.87 + i * 0.17, 0.955, 0.3 + j * 0.18, 0.3 * Math.sin(i * 5 + j));
+  return {
+    scene: s, amb: 'shop',
+    marks: { oven: { x: -0.2, z: -1.35, ry: 0 }, table: { x: -0.9, z: -0.3, ry: 0.15 }, rack: { x: 1.2, z: -1.55, ry: -0.5 }, counter_in: { x: 1.9, z: -0.3, ry: -P / 2 }, counter: { x: 0.45, z: -0.3, ry: P / 2 }, mid: { x: 0.25, z: 0.6, ry: -0.2 }, door: { x: -1.8, z: -1.45, ry: P / 2 }, doorway: { x: -1.2, z: -0.95, ry: 1.0 } },
+    bounds: { x: [-2.1, 2.1], y: [0.3, 2.6], z: [-1.75, 2.1] },
+    update(t, ctx) {
+      const empty = ctx.flag('empty'), flick = ctx.flag('flicker') && (Math.sin(t * 23) > 0.7 || Math.sin(t * 5.3) > 0.94);
+      const ov = ctx.flag('oven') ? 0.85 + 0.15 * Math.sin(t * 9) : 0;
+      tube.intensity = flick ? 0.5 : empty ? 2.2 : 3.2; tubeM.color.setHex(flick ? 0x6a6e70 : 0xf0f8ff);
+      warm.intensity = empty ? 0 : 2.2; hemi.intensity = empty ? 0.75 : 1.0;
+      sheet.visible = empty; zv.visible = empty; glass.visible = !empty; goods.visible = ctx.flag('full') && !empty;
+      ovenL.intensity = 3.2 * ov; if (ov) ovenWin.color.setScalar(ov); else ovenWin.color.setHex(0x1a1c22);
+    },
+  };
+}
+
+export const SETS = { kitchen, block_night: blockNight, fenster, revier, spaeti, treppenhaus, backstube };

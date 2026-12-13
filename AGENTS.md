@@ -124,7 +124,7 @@ query($first:Int!,$after:String){ products(first:$first, after:$after, query:"st
 `false` = time jump, new outfits allowed.
 
 Shot fields:
-- `set`: `kitchen` | `block_night` | `fenster` | `revier` | `spaeti` | `treppenhaus`
+- `set`: `kitchen` | `block_night` | `fenster` | `revier` | `spaeti` | `treppenhaus` | `backstube`
 - `cam`: `{"preset": "...", "on": "kai" | ["kai","mama"], "side": -1..1, "move": "push|static|pull|snap", "shake": 0..1}`
   - presets: `establish` (block_night crane into Kai's window), `fit` (tilt-up outfit reveal), `close`, `medium`,
     `wide`/`two` (`axis: "side"` optional), `ots` (over the shoulder of `on[0]` onto `on[1]`), `insert` (hands/prop), `low`,
@@ -139,7 +139,12 @@ Shot fields:
   - block_night: entrance, car, car_side, street, lamp, bins, wall, police
   - fenster: window, room · revier: desk, front, board, mid, door
   - spaeti: counter_in, counter, fridge, door, mid, shelf · treppenhaus: door, landing, stairs, mailbox, bottom
-- `flags`: `police` (block_night car + siren), `trunk` (trunk opens during the shot, add `slow` for 2.6 s), `trunk_open` (already open, for every shot after the reveal), `oven` (glowing oven), `flicker`.
+  - backstube (Oma's old bakery at the corner of the block): oven (deck oven), table (behind the workbench: no `fit` there,
+    the bench hides the legs), rack, counter_in (behind the display counter), counter (customer side), mid,
+    door (shop door, back left: entrance moment only), doorway (inside, after entering)
+- `flags`: `police` (block_night car + siren), `trunk` (trunk opens during the shot, add `slow` for 2.6 s), `trunk_open` (already open, for every shot after the reveal), `oven` (glowing oven; kitchen and backstube), `flicker`;
+  backstube only: `empty` (shop stands empty: dust sheet over the counter, ZU VERMIETEN in the window, dimmer),
+  `full` (croissants on the rack, in the display and on the bench).
 - `sfx`: names or `{"name": "...", "at": s}`: siren, door, whoosh, hit, riser, click, phone, cash, trunk, knock, steps, ding.
 - `lines`: `[{"id": "05", "who": "kai", "text": "[whispers] …", "brow": "up|down|one", "pause": s, "overlap": s, "gap": s}]`
   - eleven_v4 tags that work: `[whispers]`, `[nervous]`, `[stern]`, `[slowly]`, `[sarcastic]`, `[short pause]`. Tags cost credits too.
@@ -208,7 +213,7 @@ The weekly Writers Room run fixes one item per week, tests it with `episodes/tes
 
 - Face textures are 40×48 px: fine for the PS1 look, but the faces are the softest part of a close-up now.
 - Sleeve textures from tex.py can look slightly bent when the shop photo shows folded arms.
-- Only six sets: U-Bahn, Hinterhof, Barbershop and the later Backstube from the bible do not exist yet.
+- Seven sets: U-Bahn, Hinterhof and Barbershop from the bible do not exist yet.
 - No sitting pose yet.
 
 ## Files

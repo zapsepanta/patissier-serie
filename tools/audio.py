@@ -170,7 +170,7 @@ def beat(n, seed, dur):
     return low, out
 
 
-MUSIC = 0.6   # music gain (was 0.32 with 65 % ducking and a muffled opening)
+MUSIC = 0.4   # music gain (0.32 with 65 % ducking and a muffled opening until 13.12.; 0.6 on 14.12. was too loud against the voices)
 
 
 def mix(ep_dir):
@@ -235,8 +235,8 @@ def mix(ep_dir):
         if s.get('trans') == 'flash' and s['t0'] > 0.5:
             gate *= 1 - smooth(s['t0'] - 0.34, s['t0'] - 0.3, t) * (1 - smooth(s['t0'] - 0.01, s['t0'], t))
     env = gate * np.clip((tl['end']['t1'] - t) / 0.5, 0, 1)
-    low *= (1 - 0.25 * venv) * env * MUSIC
-    top *= (1 - 0.6 * venv) * env * MUSIC
+    low *= (1 - 0.55 * venv) * env * MUSIC
+    top *= (1 - 0.8 * venv) * env * MUSIC
     m = hp(bed + voice + fx + low + top, 25)
     side = 0.08 * hp(bed, 2000) + 0.35 * hp(top, 3500)   # width: room tone and the hats/bell spread out, voices stay centre
     L = m + side; R = m - side

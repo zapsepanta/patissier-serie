@@ -218,9 +218,9 @@ Owner decision (2026-12-10): keep the AI label, never set TikTok's "Promotional 
   against banding in night scenes, capped at 85 MiB. AAC 320 kbps, 48 kHz.
 - Audio (`audio.py`): no saturation, voices high-passed with a little presence, light rooms, glue compressor,
   mastered to −14 LUFS with true peak ≤ −1 dBTP (the playback level of TikTok, Instagram and YouTube). `qa.py` checks it.
-- Music up front (owner, 2026-12-14): the beat plays at full strength from the first frame (`MUSIC` 0.6). Voices duck
-  only its top band (snare, hats, pad, bell) by 60 % and kick/808 by 25 %, which keeps it about 15 dB under the voices in
-  the speech band. It stops 0.3 s before every `trans: "flash"` and drops back in on the reveal. The bell `MOTIF` is the
+- Music up front (owner, 2026-12-14): the beat plays at full strength from the first frame (`MUSIC` 0.4). Voices duck
+  its top band (snare, hats, pad, bell) by 80 % and kick/808 by 55 %, which keeps it about 20 dB under the voices in
+  the speech band. The owner found 0.6 with lighter ducking too loud against the dialogue: never raise it under speech. It stops 0.3 s before every `trans: "flash"` and drops back in on the reveal. The bell `MOTIF` is the
   series theme: keep it. Auto cuts snap to the beat's 8th-note grid (140 BPM, `BEAT` in timeline.py).
 - ElevenLabs via the MCP delivers 128 kbps MP3 voices; there is no format option. That is the voice ceiling: never re-encode the mp3s.
 

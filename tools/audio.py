@@ -262,7 +262,7 @@ def loudness(path, af=''):
 
 def master(src, dst, target=-14.0):
     i, _ = loudness(src, GLUE)
-    af = f'{GLUE},volume={target - i:.2f}dB,alimiter=limit=0.82:attack=4:release=80:level=disabled'
+    af = f'{GLUE},volume={target - i:.2f}dB,aresample={4 * SR},alimiter=limit=0.82:attack=4:release=80:level=disabled,aresample={SR}'   # limit at 4x: catches inter-sample (true) peaks
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', af, '-ar', str(SR), '-c:a', 'pcm_s24le', dst], check=True)
     os.remove(src)
     i2, tp2 = loudness(dst)

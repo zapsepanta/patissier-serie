@@ -1,4 +1,4 @@
-"""Mix an episode: set ambience, voices (with room sound), sfx and a quiet synthesized beat ducked under dialogue.
+"""Mix an episode: set ambience, voices (with room sound), sfx and a synthesized beat that stays up front.
 
     python3 -I tools/audio.py episodes/001     -> episodes/001/mix.wav (48 kHz stereo, 24 bit, -14 LUFS)
 
@@ -121,22 +121,28 @@ def sfx(name, n, rng):
     return np.zeros(m)
 
 
+BPM = 140   # timeline.py snaps auto cuts to this grid (8th notes from t = 0)
+MOTIF = [(0, 12), (3, 15), (6, 19), (10, 17)]   # "Always cooking" bell theme: (16th step, semitones over the root)
+
+
 def beat(n, seed, dur):
-    """dark half-time trap bed, ~70 bpm feel (140 bpm grid)"""
+    """dark half-time trap, ~70 bpm feel (140 bpm grid). Returns (low, top): kick + 808, and snare/hats/pad/bell,
+    so the voices can duck the top hard and leave the low end punching."""
     rng = np.random.default_rng(seed)
     out = np.zeros(n)
-    spb = 60 / 140  # 16th = spb/4
+    low = np.zeros(n)
+    spb = 60 / BPM  # 16th = spb/4
     s16 = spb / 4
     roots = [55.0, 43.65, 49.0, 41.2]   # A1 F1 G1 E1
     rng.shuffle(roots[1:])
     bar = spb * 4
     tt = lambda m: np.arange(m) / SR
 
-    def add(at, clip, g=1.0):
+    def add(at, clip, g=1.0, to=out):
         i = int(at * SR)
         if i >= n:
             return
-        j = min(n, i + len(clip)); out[i:j] += clip[:j - i] * g
+        j = min(n, i + len(clip)); to[i:j] += clip[:j - i] * g
 
     kick_pat = [0, 10] if seed % 2 else [0, 7, 10]
     hat_rolls = rng.integers(0, 4)
@@ -145,9 +151,9 @@ def beat(n, seed, dur):
         root = roots[b % 4]
         for s in kick_pat:
             m = int(0.5 * SR); x = tt(m); f = 110 * np.exp(-x * 30) + root
-            add(b0 + s * s16, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 6), 0.55)
+            add(b0 + s * s16, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 6), 0.55, low)
             m = int(1.1 * SR); x = tt(m)
-            add(b0 + s * s16, np.tanh(2 * np.sin(2 * np.pi * root * x)) * np.exp(-x * 2.2) * 0.5, 0.45)
+            add(b0 + s * s16, np.tanh(2 * np.sin(2 * np.pi * root * x)) * np.exp(-x * 2.2) * 0.5, 0.45, low)
         m = int(0.25 * SR); x = tt(m)
         add(b0 + 8 * s16, bp(rng.standard_normal(m), 900, 6000) * np.exp(-x * 22) + np.sin(2 * np.pi * 190 * x) * np.exp(-x * 30) * .4, 0.35)
         for h in range(16):
@@ -157,7 +163,14 @@ def beat(n, seed, dur):
         m = int(bar * SR); x = tt(m)   # pad: minor triad on the root, slow attack
         ch = sum(np.sin(2 * np.pi * root * 4 * r * x + k) for k, r in enumerate([1, 1.189, 1.498]))
         add(b0, lp(ch, 1200) * smooth(0, 0.6, x) * (1 - smooth(bar - 0.3, bar, x)) * 0.05)
-    return out
+        if b % 4 != 3:   # theme bell, rests every fourth bar
+            for step, semi in MOTIF:
+                f = root * 4 * 2 ** (semi / 12); m = int(0.9 * SR); x = tt(m)
+                add(b0 + step * s16, np.sin(2 * np.pi * f * x + 1.3 * np.sin(2 * np.pi * f * 2.76 * x) * np.exp(-x * 9)) * np.exp(-x * 4.5), 0.075)
+    return low, out
+
+
+MUSIC = 0.6   # music gain (was 0.32 with 65 % ducking and a muffled opening)
 
 
 def mix(ep_dir):
@@ -212,16 +225,21 @@ def mix(ep_dir):
         if 'police' in s.get('flags', []):
             put(s['t0'], sfx('siren', n, rng), 0.8)
     put(tl['end']['t0'], sfx('hit', n, rng), 0.8)
-    # music bed, ducked under the voices, muffled during the opening
-    mus = beat(n, tl['n'], dur)
+    # music up front (owner, 2026-12-14: "more emphasis on music"): full beat from the first frame, the voices duck
+    # the top band (where speech lives) and barely touch kick/808; it stops dead before every flash reveal and drops back in on it
+    low, top = beat(n, tl['n'], dur)
     venv = lp(np.abs(voice), 8)
     venv = np.clip(venv / (np.percentile(venv[venv > 1e-4], 70) + 1e-9) if np.any(venv > 1e-4) else venv, 0, 1)
-    duck = 1 - 0.65 * venv
-    open_ = smooth(1.0, 3.2, t)
-    mus = lp(mus, 400) * (1 - open_) + mus * open_
-    mus *= duck * 0.32 * np.clip((tl['end']['t1'] - t) / 0.5, 0, 1)
-    m = hp(bed + voice + fx + mus, 25)
-    L = m + 0.08 * hp(bed, 2000); R = m - 0.08 * hp(bed, 2000)
+    gate = np.ones(n)
+    for s in tl['shots']:
+        if s.get('trans') == 'flash' and s['t0'] > 0.5:
+            gate *= 1 - smooth(s['t0'] - 0.34, s['t0'] - 0.3, t) * (1 - smooth(s['t0'] - 0.01, s['t0'], t))
+    env = gate * np.clip((tl['end']['t1'] - t) / 0.5, 0, 1)
+    low *= (1 - 0.25 * venv) * env * MUSIC
+    top *= (1 - 0.6 * venv) * env * MUSIC
+    m = hp(bed + voice + fx + low + top, 25)
+    side = 0.08 * hp(bed, 2000) + 0.35 * hp(top, 3500)   # width: room tone and the hats/bell spread out, voices stay centre
+    L = m + side; R = m - side
     st = np.stack([L, R], 1)
     st *= 0.5 / (np.max(np.abs(st)) + 1e-9)   # clean headroom; no saturation (the old tanh distorted every peak)
     fade = (np.clip(t / 0.05, 0, 1) * np.clip((dur - t) / 0.15, 0, 1))[:, None]

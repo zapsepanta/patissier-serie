@@ -22,6 +22,7 @@ TAG = re.compile(r'\[[^\]]*\]')
 # every shot longer than MAXSEG is split into sub-shots that cut between angles (see cover()).
 PACE = 0.6                      # lead/tail/gap multiplier (deliberate leads > 0.6 s and J-cuts stay as written)
 MINSEG, MAXSEG, TARGET = 0.8, 2.1, 1.5
+BEAT = 60 / 140 / 2               # 8th note of the beat in audio.py (BPM 140)
 OPEN, OPEN_MAX = 6.0, 1.4      # TikTok viewers leave before second 6 (bible, 13.12.): cut even faster there
 SPLIT = {'close', 'medium', 'two', 'wide', 'low', 'ots', 'fit'}   # establish, custom and insert play whole
 LADDER = ['medium', 'tight', 'close']                            # tight = close with a 30 degree lens
@@ -155,6 +156,9 @@ def cut_points(t0, t1, cands, first):
                 c = max(lo, s + min(tgt, (t1 - s) / 2))   # no pause near: cut on time, mid-phrase (the voice runs on)
             else:
                 break
+        g = round(c / BEAT) * BEAT   # cut on the music's 8th-note grid when it is close
+        if abs(g - c) <= 0.09 and g - s >= MINSEG * 0.85 and t1 - g >= MINSEG * 0.85:
+            c = g
         pts.append(round(c, 3))
         s = c
     return pts

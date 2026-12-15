@@ -103,6 +103,8 @@ def main(ep_dir, products_path):
     errors += continuity_errors(ep)
     errors += vis_errors(ep_dir)
     errors += pace_errors(tl)
+    if ep.get('hook') and tl.get('hook_t1', 2.95) < 1.6:   # engine shows the hook from 0.12 s
+        errors.append(f'hook text only up until {tl.get("hook_t1"):.2f}s: it must be readable in the first 1.5 s')
     for s in tl['subs']:
         txt = ' '.join(w for w, _ in s['w'])
         if len(txt) > 34:

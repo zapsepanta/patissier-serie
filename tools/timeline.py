@@ -288,6 +288,9 @@ def build(ep_dir):
     shots = cover(shots, lines, cands)
     # hook + title stay up until 3 s, or until the first line needs the subtitle space
     intro = min(3.0, lines[0]['t0'] - 0.1 if lines else 3.0)
+    # the POV hook sits at the top, clear of the subtitles: it stays up for the first seconds even when the first
+    # line starts at once (Writers Room 13.12.: first line within 0.5 s); popups wait for it (same corner)
+    hook_t1 = max(intro, 2.6)
     # popups: one per Pâtissier wearer, placed where the wearer stays on screen for most of its 2.8 s
     # (with cuts every 1-2 s a popup spans several shots; it must never sit on someone else, least of all a fake)
     def on_cam(sh, who):
@@ -304,12 +307,16 @@ def build(ep_dir):
                 e = (sh['actors'][who].get('enter') or 0) - sh.get('off', 0)
                 yield sh['t0'] + max(0.2, e + 0.3)
 
+    def in_fit(t, who):   # the wearer's own `fit` tilt-up is the outfit reveal: the popup belongs there
+        return any(sh['cam'].get('preset') == 'fit' and sh['t0'] <= t < sh['t1'] and on_cam(sh, who) for sh in shots)
+
     def best(who, busy):
         ok = [t for t in starts(who) if t >= busy + 0.15 and t + 2.8 <= last_t]
-        return next((t for t in ok if frac(t, who) >= 0.6), max(ok, key=lambda t: frac(t, who), default=None))
+        good = [t for t in ok if frac(t, who) >= 0.6]
+        return next((t for t in good if in_fit(t, who)), next(iter(good), max(ok, key=lambda t: frac(t, who), default=None)))
 
     outfits = ep.get('outfits') or {}
-    popups, busy, last_t, todo = [], intro, shots[-1]['t1'], list(outfits)
+    popups, busy, last_t, todo = [], hook_t1, shots[-1]['t1'], list(outfits)
     while todo:   # whoever has the earliest good moment goes first
         cand = [(t, w) for w in todo if (t := best(w, busy)) is not None]
         if not cand:
@@ -332,7 +339,7 @@ def build(ep_dir):
         'n': ep['n'], 'title': ep['title'], 'hook': ep.get('hook', ''), 'next': ep.get('next', ''), 'fps': FPS,
         'cast': textures(ep_dir, ep, cast), 'shots': shots, 'lines': lines, 'subs': subs, 'popups': popups,
         'title_card': {'t0': 0.5, 't1': intro},
-        'hook_t1': intro,
+        'hook_t1': hook_t1,
         'end': {'t0': round(last, 3), 't1': round(last + 2.4, 3)},
         'dur': round(last + 2.4, 3),
     }

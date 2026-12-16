@@ -398,10 +398,12 @@ export function poseChar(C, t, S) {
   // props
   for (const k in C.props) C.props[k].visible = false;
   const hold = S.hold || (pose === 'phone' ? 'phone' : pose === 'binoculars' ? 'binoculars' : pose === 'notebook' ? 'notebook' : pose === 'cash' ? 'cash' : null);
-  if (pose === 'phone') { const p = C.prop('phone'); p.visible = true; p.position.copy(tC.set(-0.118, 0.095, 0.035).applyMatrix4(C.head.matrix)); p.quaternion.copy(C.head.quaternion); p.rotateY(-Math.PI / 2); p.rotateX(-0.5); }
+  const ear = pose === 'phone' && S.hold === 'mug';   // pose phone + mug: a glass pressed to the ear (eavesdropping at the wall)
+  if (pose === 'phone' && !ear) { const p = C.prop('phone'); p.visible = true; p.position.copy(tC.set(-0.118, 0.095, 0.035).applyMatrix4(C.head.matrix)); p.quaternion.copy(C.head.quaternion); p.rotateY(-Math.PI / 2); p.rotateX(-0.5); }
   if (hold && hold !== 'phone') {
-    const p = C.prop(hold); p.visible = true; p.rotation.set(0, 0, 0);
-    if (hold === 'binoculars') { p.position.copy(tC.set(0, C.EY, C.FZ + 0.07).applyMatrix4(C.head.matrix)); p.quaternion.copy(C.head.quaternion); }
+    const p = C.prop(hold); p.visible = true; p.rotation.set(0, 0, 0); p.scale.setScalar(1);
+    if (ear) { p.position.copy(tC.set(-0.2, 0.08, 0.04).applyMatrix4(C.head.matrix)); p.quaternion.copy(C.head.quaternion); p.rotateZ(Math.PI / 2); p.scale.setScalar(1.35); }
+    else if (hold === 'binoculars') { p.position.copy(tC.set(0, C.EY, C.FZ + 0.07).applyMatrix4(C.head.matrix)); p.quaternion.copy(C.head.quaternion); }
     else if (hold === 'box' || hold === 'tray') p.position.set(0, 1.06, 0.38);
     else if (hold === 'franz') p.position.set(0, 1.11, 0.42);   // rests on the hands, so they do not cover the corners
     else if (hold === 'cash') { p.position.set(0.15, 1.12, 0.29); p.rotation.set(0.35, 0.5, 0.05); }

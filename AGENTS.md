@@ -139,13 +139,14 @@ Shot fields:
 - `set`: `kitchen` | `block_night` | `fenster` | `revier` | `spaeti` | `treppenhaus` | `backstube`
 - `cam`: `{"preset": "...", "on": "kai" | ["kai","mama"], "side": -1..1, "move": "push|static|pull|snap", "shake": 0..1}`
   - presets: `establish` (block_night crane into Kai's window), `fit` (tilt-up outfit reveal), `close`, `medium`,
-    `wide`/`two` (`axis: "side"` optional), `ots` (over the shoulder of `on[0]` onto `on[1]`), `insert` (hands/prop), `low`,
+    `wide`/`two` (`axis: "side"` optional), `ots` (`on`: the face, `from`: whose shoulder), `insert` (hands/prop), `low`,
     `custom` (`pos`, `look`, `fov`).
 - `trans`: `"flash"` (white flash + whoosh + thump).
 - `actors`: `{"<id>": {"at": "<mark>", "pose": "...", "hold": "<prop>", "look": "<id>|cam|none|oven", "enter": s, "exit": s,
   "walk": [t0,t1], "to": "<mark>", "ry": rad}}`
   - poses: idle, pockets, cross, hips, hold, tray, binoculars, shrug, point, wave, cash, notebook, facepalm, phone
-  - props: box, franz (open box, 20 Franzbrötchen with one missing), tray, croissant, cash, phone, binoculars, notebook, mug, bag, cup, handy (phone read in both hands, use with pose `notebook`; `insert` aims at it)
+  - props: box, franz (open box, 20 Franzbrötchen with one missing), tray, croissant, cash, phone, binoculars, notebook, mug, bag, cup, handy (phone read in both hands, use with pose `notebook`; `insert` aims at it);
+    pose `phone` + hold `mug` = a glass pressed to the ear (eavesdropping at the wall), no phone shown
 - marks per set:
   - kitchen: oven, stove, sink, door, doorway, table, mid, fridge (hall light turns on when door/doorway is used)
   - block_night: entrance, car, car_side, street, lamp, bins, wall, police

@@ -1,0 +1,543 @@
+{
+ "n": 12,
+ "title": "Frau Elli",
+ "hook": "POV: Oma betritt den Späti",
+ "continues": true,
+ "outfits": {
+  "kai": {
+   "top": {
+    "product": "Basic Waffle Long Sleeve Tee",
+    "color": "Black",
+    "handle": "basic-long-sleeve-tee",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/7049ded99d8a4f86a8140fd7db59ac5b.png?v=1791906835"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Dark Gray",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/5454d94e09304810be1b72d181ce098c.png?v=1791907402"
+   }
+  },
+  "milo": {
+   "top": {
+    "product": "Script Tech Zipper",
+    "color": "Camel",
+    "handle": "script-timeless-tech-zipper-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/46640679514a4857be635d5677b3b66c.png?v=1791906669"
+   },
+   "bottom": {
+    "product": "Script Open Leg Jogger",
+    "color": "Coffee",
+    "handle": "script-timeless-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/5a94609f4a6a45d2830a56687a048899.png?v=1795382026"
+   }
+  }
+ },
+ "shots": [
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "close",
+    "on": "dome",
+    "side": 0.1,
+    "move": "push"
+   },
+   "actors": {
+    "dome": {
+     "at": "counter",
+     "pose": "cross",
+     "look": "none",
+     "ry": 0.8
+    },
+    "milo": {
+     "at": "mid",
+     "dx": 0.9,
+     "dz": -0.3,
+     "pose": "idle",
+     "look": "none",
+     "ry": 0.25
+    }
+   },
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.0
+    }
+   ],
+   "lines": [
+    {
+     "id": "01",
+     "who": "dome",
+     "text": "[sarcastic] Na, Milo? [short pause] Wer soll dir jetzt noch helfen?"
+    }
+   ],
+   "lead": 0.1,
+   "tail": 0.15
+  },
+  {
+   "set": "spaeti",
+   "trans": "flash",
+   "cam": {
+    "preset": "close",
+    "on": "oma",
+    "side": 0.1,
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {
+    "oma": {
+     "at": "door",
+     "dz": -0.2,
+     "pose": "hips",
+     "look": "none"
+    },
+    "dome": {
+     "at": "counter",
+     "pose": "cross",
+     "look": "none",
+     "ry": 0.8
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "02",
+     "who": "oma",
+     "text": "[slowly] Guten Abend, die Herren."
+    }
+   ],
+   "lead": 0.35,
+   "tail": 0.25
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "medium",
+    "on": "blockb",
+    "side": 0.1,
+    "move": "push"
+   },
+   "actors": {
+    "blockb": {
+     "at": "shelf",
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none",
+     "ry": 0.3
+    },
+    "milo": {
+     "at": "mid",
+     "dx": 0.9,
+     "dz": -0.3,
+     "pose": "idle",
+     "look": "none",
+     "ry": 0.25
+    }
+   },
+   "lines": [
+    {
+     "id": "03",
+     "who": "blockb",
+     "text": "[sarcastic] Eine Oma? [short pause] Ernsthaft, Digga?"
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.2
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "fit",
+    "on": "milo",
+    "side": 0.1
+   },
+   "actors": {
+    "milo": {
+     "at": "mid",
+     "dx": 0.9,
+     "dz": -0.3,
+     "pose": "pockets",
+     "look": "none",
+     "ry": 0.25
+    },
+    "dome": {
+     "at": "counter",
+     "pose": "cross",
+     "look": "none",
+     "ry": 0.8
+    }
+   },
+   "lines": [
+    {
+     "id": "04",
+     "who": "milo",
+     "text": "[sarcastic] Nicht irgendeine Oma."
+    }
+   ],
+   "lead": 0.8,
+   "tail": 0.2,
+   "min": 3.1
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "close",
+    "on": "oma",
+    "side": 0.1,
+    "move": "push"
+   },
+   "actors": {
+    "oma": {
+     "at": "mid",
+     "dx": -0.1,
+     "dz": 0.5,
+     "pose": "cross",
+     "look": "none",
+     "ry": 2.9
+    },
+    "dome": {
+     "at": "counter",
+     "pose": "cross",
+     "look": "none",
+     "ry": 0.8
+    }
+   },
+   "lines": [
+    {
+     "id": "05",
+     "who": "oma",
+     "text": "[stern] Dominik. [short pause] Nimm die Mütze ab."
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.2
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "close",
+    "on": "dome",
+    "side": -0.1,
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {
+    "dome": {
+     "at": "counter",
+     "pose": "cross",
+     "look": "none",
+     "ry": 0.8
+    },
+    "oma": {
+     "at": "mid",
+     "dx": -0.1,
+     "dz": 0.5,
+     "pose": "cross",
+     "look": "none",
+     "ry": 2.9
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "06",
+     "who": "dome",
+     "text": "[nervous] Frau... [short pause] Elli?",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.25,
+   "tail": 0.25
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "two",
+    "on": [
+     "dome",
+     "blockb"
+    ],
+    "side": 0.1,
+    "move": "push"
+   },
+   "actors": {
+    "dome": {
+     "at": "counter",
+     "pose": "cross",
+     "look": "none",
+     "ry": 0.8
+    },
+    "blockb": {
+     "at": "shelf",
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none",
+     "ry": 0.3
+    }
+   },
+   "lines": [
+    {
+     "id": "07",
+     "who": "dome",
+     "text": "[whispers] Die hat meiner Mutter das Backen beigebracht.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.2
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "insert",
+    "on": "blockb",
+    "up": 0.35,
+    "side": 0.0,
+    "move": "static",
+    "fov": 56
+   },
+   "actors": {
+    "blockb": {
+     "at": "shelf",
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none",
+     "ry": 0.3
+    }
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.05
+    }
+   ],
+   "min": 1.1
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "close",
+    "on": "oma",
+    "side": -0.1,
+    "move": "push"
+   },
+   "actors": {
+    "oma": {
+     "at": "mid",
+     "dx": -0.1,
+     "dz": 0.5,
+     "pose": "cross",
+     "look": "none",
+     "ry": 2.9
+    },
+    "dome": {
+     "at": "counter",
+     "pose": "cross",
+     "look": "none",
+     "ry": 0.8
+    }
+   },
+   "lines": [
+    {
+     "id": "08",
+     "who": "oma",
+     "text": "Zwanzig Kilo. Zum Einkaufspreis. [short pause] Und ihr tragt."
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.2
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "close",
+    "on": "dome",
+    "side": 0.1,
+    "move": "snap"
+   },
+   "actors": {
+    "dome": {
+     "at": "counter",
+     "pose": "cross",
+     "look": "none",
+     "ry": 0.8
+    },
+    "blockb": {
+     "at": "shelf",
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none",
+     "ry": 0.3
+    }
+   },
+   "lines": [
+    {
+     "id": "09",
+     "who": "dome",
+     "text": "[nervous] Ja, Frau Elli."
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "two",
+    "on": [
+     "dome",
+     "blockb"
+    ],
+    "side": 0.1,
+    "move": "push"
+   },
+   "actors": {
+    "dome": {
+     "at": "entrance",
+     "dx": -0.45,
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none"
+    },
+    "blockb": {
+     "at": "entrance",
+     "dx": 0.45,
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    {
+     "name": "steps",
+     "at": 0.0
+    }
+   ],
+   "min": 1.4
+  },
+  {
+   "set": "fenster",
+   "cam": {
+    "preset": "close",
+    "on": "krause",
+    "side": 0.2,
+    "move": "snap"
+   },
+   "actors": {
+    "krause": {
+     "at": "window",
+     "pose": "binoculars"
+    }
+   },
+   "lines": [
+    {
+     "id": "10",
+     "who": "krause",
+     "text": "[whispers] Die Fälscher tragen Kisten zu Kai. [short pause] Jetzt arbeiten die zusammen."
+    }
+   ],
+   "lead": 0.25,
+   "tail": 0.25
+  },
+  {
+   "set": "treppenhaus",
+   "cam": {
+    "preset": "fit",
+    "on": "kai",
+    "side": 0.1
+   },
+   "actors": {
+    "kai": {
+     "at": "landing",
+     "pose": "pockets",
+     "look": "none",
+     "dz": -1.3
+    }
+   },
+   "sfx": [
+    {
+     "name": "steps",
+     "at": 0.0
+    }
+   ],
+   "lines": [
+    {
+     "id": "11",
+     "who": "kai",
+     "text": "Dome trägt meine Butter?",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.8,
+   "tail": 0.25,
+   "min": 3.1
+  },
+  {
+   "set": "treppenhaus",
+   "cam": {
+    "preset": "close",
+    "on": "oma",
+    "side": 0.1,
+    "move": "push"
+   },
+   "actors": {
+    "oma": {
+     "at": "landing",
+     "dx": 0.6,
+     "dz": -1.1,
+     "pose": "cross",
+     "look": "none",
+     "ry": -0.5
+    },
+    "dome": {
+     "at": "landing",
+     "dx": -0.55,
+     "dz": -1.0,
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none",
+     "ry": 0.35
+    }
+   },
+   "lines": [
+    {
+     "id": "12",
+     "who": "oma",
+     "text": "[slowly] Und zieh das aus. [short pause] Das ist falsch geschrieben."
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3
+  },
+  {
+   "set": "treppenhaus",
+   "cam": {
+    "preset": "close",
+    "on": "dome",
+    "side": 0.0,
+    "move": "snap",
+    "shake": 0.4
+   },
+   "actors": {
+    "dome": {
+     "at": "landing",
+     "dx": -0.55,
+     "dz": -1.0,
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none",
+     "ry": 0.35,
+     "brow": "up"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "min": 1.7
+  }
+ ]
+}

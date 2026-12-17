@@ -1,0 +1,523 @@
+{
+ "n": 11,
+ "title": "Butter",
+ "hook": "POV: Die Konkurrenz kauft dir die Butter weg",
+ "continues": false,
+ "outfits": {
+  "kai": {
+   "top": {
+    "product": "Basic Waffle Long Sleeve Tee",
+    "color": "Black",
+    "handle": "basic-long-sleeve-tee",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/7049ded99d8a4f86a8140fd7db59ac5b.png?v=1791906835"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Dark Gray",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/5454d94e09304810be1b72d181ce098c.png?v=1791907402"
+   }
+  },
+  "milo": {
+   "top": {
+    "product": "Script Tech Zipper",
+    "color": "Camel",
+    "handle": "script-timeless-tech-zipper-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/46640679514a4857be635d5677b3b66c.png?v=1791906669"
+   },
+   "bottom": {
+    "product": "Script Open Leg Jogger",
+    "color": "Coffee",
+    "handle": "script-timeless-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/5a94609f4a6a45d2830a56687a048899.png?v=1795382026"
+   }
+  }
+ },
+ "shots": [
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "close",
+    "on": "milo",
+    "side": 0.1,
+    "move": "push"
+   },
+   "actors": {
+    "milo": {
+     "at": "mid",
+     "dx": 0.9,
+     "dz": -0.3,
+     "pose": "phone",
+     "look": "none",
+     "ry": 0.25
+    }
+   },
+   "sfx": [
+    {
+     "name": "phone",
+     "at": 0.0
+    }
+   ],
+   "lines": [
+    {
+     "id": "01",
+     "who": "milo",
+     "text": "[whispers] Bro. Keine Butter. [short pause] Das Kühlregal ist leer.",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.1,
+   "tail": 0.15
+  },
+  {
+   "set": "spaeti",
+   "trans": "flash",
+   "cam": {
+    "preset": "medium",
+    "on": "blockb",
+    "side": 0.1,
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {
+    "blockb": {
+     "at": "shelf",
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none",
+     "ry": 0.3
+    },
+    "milo": {
+     "at": "mid",
+     "dx": 0.9,
+     "dz": -0.3,
+     "pose": "idle",
+     "look": "none",
+     "ry": 0.25
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "03",
+     "who": "blockb",
+     "text": "Suchst du die, Digga?"
+    }
+   ],
+   "lead": 0.35,
+   "tail": 0.3
+  },
+  {
+   "set": "kitchen",
+   "flags": [
+    "oven"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.1,
+    "move": "snap"
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "pose": "phone",
+     "look": "none",
+     "ry": -0.25
+    }
+   },
+   "lines": [
+    {
+     "id": "02",
+     "who": "kai",
+     "text": "[whispers] Ich brauch zwanzig Kilo. Bis morgen früh."
+    }
+   ],
+   "lead": 0.1,
+   "tail": 0.15
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "close",
+    "on": "milo",
+    "side": -0.5,
+    "move": "push"
+   },
+   "actors": {
+    "milo": {
+     "at": "mid",
+     "dx": 0.9,
+     "dz": -0.3,
+     "pose": "idle",
+     "look": "none",
+     "ry": 0.25
+    },
+    "blockb": {
+     "at": "shelf",
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none",
+     "ry": 0.3
+    }
+   },
+   "lines": [
+    {
+     "id": "04",
+     "who": "milo",
+     "text": "[nervous] Ihr habt die ganze Butter gekauft?",
+     "brow": "up"
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.25
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "close",
+    "on": "dome",
+    "side": 0.1,
+    "move": "push"
+   },
+   "actors": {
+    "dome": {
+     "at": "counter",
+     "pose": "cross",
+     "look": "none",
+     "ry": 0.8
+    },
+    "milo": {
+     "at": "mid",
+     "dx": 0.9,
+     "dz": -0.3,
+     "pose": "idle",
+     "look": "none",
+     "ry": 0.25
+    }
+   },
+   "lines": [
+    {
+     "id": "05",
+     "who": "dome",
+     "text": "Tausend Croissants? [short pause] Ohne Butter? Viel Glück."
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.25
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "insert",
+    "on": "blockb",
+    "up": 0.35,
+    "side": 0.0,
+    "move": "static",
+    "fov": 56
+   },
+   "actors": {
+    "blockb": {
+     "at": "shelf",
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none",
+     "ry": 0.3
+    }
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.05
+    }
+   ],
+   "min": 1.2
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "fit",
+    "on": "milo",
+    "side": 0.1
+   },
+   "actors": {
+    "milo": {
+     "at": "mid",
+     "dx": 0.9,
+     "dz": -0.3,
+     "pose": "pockets",
+     "look": "none",
+     "ry": 0.25
+    },
+    "dome": {
+     "at": "counter",
+     "pose": "cross",
+     "look": "none",
+     "ry": 0.8
+    }
+   },
+   "lines": [
+    {
+     "id": "06",
+     "who": "milo",
+     "text": "[sarcastic] Auf euren Pullis fehlt ein S."
+    }
+   ],
+   "lead": 0.8,
+   "tail": 0.2
+  },
+  {
+   "set": "spaeti",
+   "cam": {
+    "preset": "close",
+    "on": "blockb",
+    "side": -0.1,
+    "move": "snap"
+   },
+   "actors": {
+    "blockb": {
+     "at": "shelf",
+     "pose": "tray",
+     "hold": "butter",
+     "look": "none",
+     "ry": 0.3
+    },
+    "milo": {
+     "at": "mid",
+     "dx": 0.9,
+     "dz": -0.3,
+     "pose": "idle",
+     "look": "none",
+     "ry": 0.25
+    }
+   },
+   "lines": [
+    {
+     "id": "07",
+     "who": "blockb",
+     "text": "Ist limitiert."
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.3
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "close",
+    "on": "brandt",
+    "side": 0.1,
+    "move": "push"
+   },
+   "actors": {
+    "brandt": {
+     "at": "board",
+     "pose": "cross",
+     "look": "none"
+    },
+    "becker": {
+     "at": "mid",
+     "pose": "idle",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "08",
+     "who": "brandt",
+     "text": "[stern] Den Verdächtigen aus dem Späti musste ich laufen lassen. [short pause] Croissants sind nicht verboten.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.25
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "close",
+    "on": "becker",
+    "side": -0.1
+   },
+   "actors": {
+    "becker": {
+     "at": "mid",
+     "pose": "idle",
+     "look": "none"
+    },
+    "brandt": {
+     "at": "board",
+     "pose": "cross",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "09",
+     "who": "becker",
+     "text": "[nervous] Zum Glück, Chef."
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.2
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "close",
+    "on": "brandt",
+    "side": -0.15,
+    "move": "snap",
+    "shake": 0.5
+   },
+   "actors": {
+    "brandt": {
+     "at": "board",
+     "pose": "point",
+     "look": "none"
+    },
+    "becker": {
+     "at": "mid",
+     "pose": "idle",
+     "look": "none"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "10",
+     "who": "brandt",
+     "text": "[slowly] Noch nicht.",
+     "brow": "down"
+    }
+   ],
+   "lead": 0.25,
+   "tail": 0.35
+  },
+  {
+   "set": "block_night",
+   "cam": {
+    "preset": "close",
+    "on": "milo",
+    "side": 0.1,
+    "move": "push"
+   },
+   "actors": {
+    "milo": {
+     "at": "street",
+     "pose": "phone",
+     "look": "none"
+    }
+   },
+   "lines": [
+    {
+     "id": "11",
+     "who": "milo",
+     "text": "[whispers] Die haben alles aufgekauft, Bro. [short pause] Jede Packung im Kiez."
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.15
+  },
+  {
+   "set": "kitchen",
+   "flags": [
+    "oven"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": -0.1,
+    "move": "push"
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "pose": "phone",
+     "look": "none",
+     "ry": -0.25
+    }
+   },
+   "lines": [
+    {
+     "id": "12",
+     "who": "kai",
+     "text": "[whispers] Noch vier Nächte. [short pause] Ohne Butter kein Croissant."
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.0
+  },
+  {
+   "set": "kitchen",
+   "flags": [
+    "oven"
+   ],
+   "trans": "flash",
+   "cam": {
+    "preset": "close",
+    "on": "oma",
+    "side": 0.0,
+    "move": "snap",
+    "shake": 1
+   },
+   "actors": {
+    "oma": {
+     "at": "mid",
+     "pose": "phone",
+     "look": "none",
+     "ry": -1.15
+    },
+    "kai": {
+     "at": "stove",
+     "pose": "idle",
+     "look": "none",
+     "ry": -0.25
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "id": "13",
+     "who": "oma",
+     "text": "[stern] Dann holen wir sie uns."
+    }
+   ],
+   "lead": 0.35,
+   "tail": 0.3,
+   "min": 1.3
+  },
+  {
+   "set": "kitchen",
+   "flags": [
+    "oven"
+   ],
+   "cam": {
+    "preset": "close",
+    "on": "kai",
+    "side": 0.0,
+    "move": "snap",
+    "shake": 0.4
+   },
+   "actors": {
+    "kai": {
+     "at": "stove",
+     "pose": "idle",
+     "look": "none",
+     "ry": -0.25,
+     "brow": "up"
+    }
+   },
+   "sfx": [
+    "hit"
+   ],
+   "min": 1.7
+  }
+ ]
+}

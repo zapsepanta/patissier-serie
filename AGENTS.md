@@ -145,7 +145,7 @@ Shot fields:
 - `actors`: `{"<id>": {"at": "<mark>", "pose": "...", "hold": "<prop>", "look": "<id>|cam|none|oven", "enter": s, "exit": s,
   "walk": [t0,t1], "to": "<mark>", "ry": rad}}`
   - poses: idle, pockets, cross, hips, hold, tray, binoculars, shrug, point, wave, cash, notebook, facepalm, phone
-  - props: box, franz (open box, 20 Franzbrötchen with one missing), tray, croissant, cash, phone, binoculars, notebook, mug, bag, cup, handy (phone read in both hands, use with pose `notebook`; `insert` aims at it);
+  - props: box, franz (open box, 20 Franzbrötchen with one missing), butter (open crate of gold butter packs, BUTTER on the front; pose `tray`), tray, croissant, cash, phone, binoculars, notebook, mug, bag, cup, handy (phone read in both hands, use with pose `notebook`; `insert` aims at it);
     pose `phone` + hold `mug` = a glass pressed to the ear (eavesdropping at the wall), no phone shown
 - marks per set:
   - kitchen: oven, stove, sink, door, doorway, table, mid, fridge (hall light turns on when door/doorway is used)

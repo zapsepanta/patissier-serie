@@ -147,6 +147,17 @@ export function makeProp(kind) {
       if (i === 13) { for (let k = 0; k < 5; k++) box(g, 0.006, 0.004, 0.006, side, x + (rnd() - .5) * 0.04, 0.008, z + (rnd() - .5) * 0.04); continue; }   // only crumbs left
       const b = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.029, 0.034, 9), [side, top, side]); b.rotation.y = 0.2 * Math.sin(i * 5); b.position.set(x, 0.022, z); g.add(b);
     }
+  } else if (kind === 'butter') {   // open crate, 2 x 4 gold butter packs, BUTTER on the front (away from the holder)
+    const card = solid('#b88a52');
+    const m = textMask('BUTTER', '700 11px Inter', 44, 12, 100);
+    const front = lam({ map: tex(48, 16, (q) => { noise(q, 0, 0, 48, 16, 0xb88a52, .04); stamp(q, m, 2, 2, col(0x2a1a0c)); }, false) });
+    const foil = lam({ map: tex(8, 12, (q) => { noise(q, 0, 0, 8, 12, 0xe8c04a, .08); px(q, 1, 4, col(0xf6f0dc), 6, 4); px(q, 2, 5, col(0x2a5ac8), 4, 2); }, false) });
+    const fs = solid('#c8a038');
+    box(g, 0.33, 0.01, 0.25, card, 0, 0, 0);
+    for (const s of [-1, 1]) { box(g, 0.01, 0.07, 0.25, card, s * 0.16, 0.035, 0); }
+    box(g, 0.33, 0.07, 0.01, card, 0, 0.035, -0.12);
+    box(g, 0.33, 0.07, 0.01, [card, card, card, card, front, card], 0, 0.035, 0.12);
+    for (let i = 0; i < 8; i++) box(g, 0.068, 0.04, 0.105, [fs, fs, foil, fs, fs, fs], -0.115 + (i % 4) * 0.077, 0.03, -0.056 + (i >> 2) * 0.112);
   } else if (kind === 'croissant') {
     g.add(croissant(lam({ color: 0xd99a45 }), lam({ color: 0xb8722c }), 1.15));
   } else if (kind === 'cash') {
@@ -405,7 +416,7 @@ export function poseChar(C, t, S) {
     if (ear) { p.position.copy(tC.set(-0.2, 0.08, 0.04).applyMatrix4(C.head.matrix)); p.quaternion.copy(C.head.quaternion); p.rotateZ(Math.PI / 2); p.scale.setScalar(1.35); }
     else if (hold === 'binoculars') { p.position.copy(tC.set(0, C.EY, C.FZ + 0.07).applyMatrix4(C.head.matrix)); p.quaternion.copy(C.head.quaternion); }
     else if (hold === 'box' || hold === 'tray') p.position.set(0, 1.06, 0.38);
-    else if (hold === 'franz') p.position.set(0, 1.11, 0.42);   // rests on the hands, so they do not cover the corners
+    else if (hold === 'franz' || hold === 'butter') p.position.set(0, 1.11, 0.42);   // rests on the hands, so they do not cover the corners
     else if (hold === 'cash') { p.position.set(0.15, 1.12, 0.29); p.rotation.set(0.35, 0.5, 0.05); }
     else if (hold === 'notebook' || hold === 'handy') { p.position.set(0.06, 1.24, 0.31); p.rotation.set(-0.6, 0, 0); }
     else if (hold === 'bag') { p.position.set(Math.abs(C.SR.x) + 0.06, 0.86, 0.06); }

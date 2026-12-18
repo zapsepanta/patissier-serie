@@ -403,11 +403,13 @@ export function treppenhaus() {
   box(s, 0.08, 0.1, 0.02, basic({ color: 0xff9a3a }), 1.58, 1.3, 1.2, 0, -P / 2);
   const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.18, 7, 3, 0, P * 2, 0, P / 2), basic({ color: 0xfff0d0 })); bowl.rotation.x = P; bowl.position.set(0.2, 2.9, -0.2); s.add(bowl);
   plane(s, 0.5, 0.6, basic({ map: T.night }), -1.58, 2.2, -1.2, 0, P / 2);
+  // flag day: morning light through the window up the stairs
+  const dayWin = plane(s, 0.5, 0.6, basic({ color: 0xdcecff }), -1.575, 2.2, -1.2, 0, P / 2), dayL = new THREE.DirectionalLight(0xe4eeff, 0); dayL.position.set(-2.2, 2.6, 2.4); s.add(dayL);
   return {
     scene: s, amb: 'stair',
     marks: { door: { x: 0.55, z: -1.75, ry: 0 }, landing: { x: 0.35, z: 0.2, ry: -0.3 }, stairs: { x: -1.08, z: -0.1, ry: 0.2, y: 1.02 }, mailbox: { x: 1.1, z: 0.5, ry: P / 2 }, bottom: { x: -0.8, z: 2.2, ry: P } },
     bounds: { x: [-1.5, 1.5], y: [0.3, 2.8], z: [-2.1, 3.3] },
-    update(t, ctx) { const flick = ctx.flag('flicker') && (Math.sin(t * 23) > 0.6 || Math.sin(t * 7.3) > 0.9); lampL.intensity = flick ? 0.3 : 3.0; bowl.material.color.setHex(flick ? 0x5a5448 : 0xfff0d0); },
+    update(t, ctx) { const flick = ctx.flag('flicker') && (Math.sin(t * 23) > 0.6 || Math.sin(t * 7.3) > 0.9); lampL.intensity = flick ? 0.3 : 3.0; bowl.material.color.setHex(flick ? 0x5a5448 : 0xfff0d0); const day = ctx.flag('day'); dayWin.visible = day; dayL.intensity = day ? 1.3 : 0; },
   };
 }
 
@@ -442,7 +444,7 @@ export function backstube() {
   plane(s, 2.9, 1.3, basic({ map: T.night }), -2.205, 1.55, 0.75, 0, P / 2);
   box(s, 0.25, 0.06, 2.9, frame, -2.12, 0.9, 0.75); box(s, 0.1, 0.06, 2.9, frame, -2.17, 2.2, 0.75);
   for (const z of [-0.67, 0.75, 2.17]) box(s, 0.08, 1.3, 0.06, frame, -2.17, 1.55, z);
-  const zv = plane(s, 0.56, 0.34, lam({ map: tex(32, 20, (g) => { noise(g, 0, 0, 32, 20, 0xf4f0e4, .03); sign(g, 'ZU', 2, 1, 28, 8, col(0xc02020)); sign(g, 'VERMIETEN', 1, 10, 30, 8, col(0xc02020), '700 7px Inter', 100); }, false) }), -2.19, 1.5, 0.0, 0, P / 2);
+  const zv = plane(s, 0.56, 0.34, lam({ map: tex(112, 68, (g) => { noise(g, 0, 0, 112, 68, 0xf4f0e4, .03); sign(g, 'ZU', 40, 5, 40, 26, col(0xc02020), '800 24px Inter', 110); sign(g, 'VERMIETEN', 4, 34, 106, 26, col(0xc02020), '800 17px Inter', 110); }, false) }), -2.19, 1.5, 0.0, 0, P / 2);
   // deck oven (3 decks) on the back wall, BÄCKEREI sign above it
   const front = tex(48, 48, (g) => {
     noise(g, 0, 0, 48, 48, 0xb0b4b8, .03);
@@ -457,6 +459,10 @@ export function backstube() {
     for (let y = 0; y < 12; y++) px(g, 0, y, col(0xffb04a, 1.05 - y * 0.03), 48, 1);
     px(g, 0, 0, col(0x9a4a12), 48, 1); px(g, 2, 9, col(0x4a3420), 44, 2);
     for (let k = 0; k < 5; k++) { const x = 3 + k * 9; px(g, x + 1, 5, col(0x8a4512), 5, 4); px(g, x, 7, col(0x7a3c10), 7, 2); px(g, x + 2, 6, col(0xc8782a), 3, 1); }
+  }, false);
+  const glowEmpty = tex(48, 12, (g) => {   // empty shop: the oven glows, nothing is baking yet
+    for (let y = 0; y < 12; y++) px(g, 0, y, col(0xffa03a, 1.05 - y * 0.03), 48, 1);
+    px(g, 0, 0, col(0x9a4a12), 48, 1); for (const y of [3, 7]) px(g, 0, y, col(0xffe08a), 48, 1); px(g, 2, 10, col(0x7a3c10), 44, 1);
   }, false);
   const ovenWin = basic({ map: glow, color: 0x1a1c22 });
   for (const y of [1.52, 1.01, 0.5]) plane(s, 0.99, 0.25, ovenWin, -0.34, y, -1.845);
@@ -500,9 +506,9 @@ export function backstube() {
       const empty = ctx.flag('empty'), flick = ctx.flag('flicker') && (Math.sin(t * 23) > 0.7 || Math.sin(t * 5.3) > 0.94);
       const ov = ctx.flag('oven') ? 0.85 + 0.15 * Math.sin(t * 9) : 0;
       tube.intensity = flick ? 0.5 : empty ? 2.2 : 3.2; tubeM.color.setHex(flick ? 0x6a6e70 : 0xf0f8ff);
-      warm.intensity = empty ? 0 : 2.2; hemi.intensity = empty ? 0.75 : 1.0;
+      warm.intensity = empty ? 0 : 2.2; hemi.intensity = empty ? 0.75 : 1.0; key.intensity = empty ? 1.1 : 0.5;   // empty shop: dim room, but the faces stay readable
       sheet.visible = empty; zv.visible = empty; glass.visible = !empty; goods.visible = ctx.flag('full') && !empty;
-      ovenL.intensity = 3.2 * ov; if (ov) ovenWin.color.setScalar(ov); else ovenWin.color.setHex(0x1a1c22);
+      ovenL.intensity = 3.2 * ov; ovenWin.map = empty ? glowEmpty : glow; if (ov) ovenWin.color.setScalar(ov); else ovenWin.color.setHex(0x1a1c22);
     },
   };
 }

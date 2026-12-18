@@ -175,6 +175,20 @@ export function makeProp(kind) {
     box(g, 0.04, 0.03, 0.04, b, 0, 0, 0);
   } else if (kind === 'notebook') {
     box(g, 0.12, 0.16, 0.012, solid('#2c3a6a'), 0, 0, 0); box(g, 0.11, 0.15, 0.004, solid('#f2efe6'), 0, 0, 0.007);
+  } else if (kind === 'brief') {   // letter from the landlord, text side away from the holder: header, KEIN GEWERBE, red stamp
+    const m1 = textMask('KEIN', '800 17px Inter', 60, 18, 100), m2 = textMask('GEWERBE', '800 13px Inter', 62, 16, 100);
+    const page = lam({ map: tex(64, 88, (q) => {
+      noise(q, 0, 0, 64, 88, 0xf6f3ea, .015); px(q, 0, 0, col(0x2a4a7a), 64, 11); px(q, 5, 4, col(0xf6f3ea), 30, 3);
+      for (const [y, w] of [[17, 34], [21, 26], [66, 52], [70, 48], [74, 30]]) px(q, 6, y, col(0x8a8a88), w, 2);
+      stamp(q, m1, 2, 27, col(0xb81c1c)); stamp(q, m2, 1, 46, col(0xb81c1c));
+    }, false) });
+    const back = solid('#e4e0d4');
+    box(g, 0.25, 0.344, 0.004, [back, back, back, back, page, back], 0, 0, 0);
+  } else if (kind === 'key') {   // big old brass shop key, hangs from the hand: ring, shaft, bit, paper tag
+    const b = lam({ color: 0xe0b048, emissive: 0x4a3408 });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.0085, 5, 12), b); ring.position.y = -0.02; g.add(ring);
+    box(g, 0.018, 0.13, 0.016, b, 0, -0.118, 0); box(g, 0.03, 0.012, 0.022, b, 0, -0.062, 0);
+    box(g, 0.042, 0.016, 0.014, b, 0.026, -0.15, 0); box(g, 0.034, 0.016, 0.014, b, 0.022, -0.176, 0);
   } else if (kind === 'mug') {
     cyl(g, 0.045, 0.042, 0.1, 7, solid('#f0ece4'), 0, 0, 0);
   } else if (kind === 'bag') {
@@ -419,6 +433,8 @@ export function poseChar(C, t, S) {
     else if (hold === 'franz' || hold === 'butter') p.position.set(0, 1.11, 0.42);   // rests on the hands, so they do not cover the corners
     else if (hold === 'cash') { p.position.set(0.15, 1.12, 0.29); p.rotation.set(0.35, 0.5, 0.05); }
     else if (hold === 'notebook' || hold === 'handy') { p.position.set(0.06, 1.24, 0.31); p.rotation.set(-0.6, 0, 0); }
+    else if (hold === 'brief') { p.position.set(0, 1.24, 0.4); p.rotation.set(-0.25, 0, 0); }   // pose hold: the hands keep the lower corners, the text stays free
+    else if (hold === 'key') { p.position.copy(armHand(C, 'R')).add(tC.set(0, -0.055, 0.02)); p.rotation.z = 0.1 * Math.sin(t * 3.2); }
     else if (hold === 'bag') { p.position.set(Math.abs(C.SR.x) + 0.06, 0.86, 0.06); }
     else { p.position.copy(armHand(C, 'R')); }   // croissant, mug, cup: in the right hand
   }

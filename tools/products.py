@@ -32,8 +32,8 @@ def load(path):
     except json.JSONDecodeError:
         data = None
     nodes = find_products(data) if data is not None else None
-    if nodes is None and isinstance(data, list):   # host-saved tool result: JSON inside text items
-        for item in data:
+    if nodes is None and (data is None or isinstance(data, list)):   # host-saved tool result: JSON inside text items, or plain text around it
+        for item in data or [{'text': raw}]:
             t = item.get('text', '') if isinstance(item, dict) else ''
             if '{' in t:
                 try:

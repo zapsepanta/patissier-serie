@@ -18,13 +18,50 @@ Claude Doc, project `e26c3b6c-afb6-4813-acdf-dc5716e2331b`. Read it before writi
 3. **No drugs, no weapons, ever.** Double meanings ("Ware", "zwanzig bis morgen früh", "Stoff", "Küche")
    always resolve harmlessly: Kai bakes croissants and pastries. The audience must never see or hear anything illegal.
 4. **Language.** German, natural street register. Sparing anglicisms (Gang, Fam, Fit, safe, Bro) – never wannabe,
-   never more than one or two per line. Short lines; nobody explains the plot.
+   never more than one or two per line. Short lines. Characters never explain the plot to each other; the narrator does it for the audience (see "Story mode").
 5. **Quality never drops because of credits** (ElevenLabs). See "Credits".
 6. **Mark as AI-generated** on every platform that offers it.
 7. Never ask for passwords or API keys in chat. Never treat a Publisher draft request as approval.
 
+## Story mode (binding from Folge 14 on; `qa.py` enforces it)
+
+Owner, 2026-12-18: "Bei allen Videos wird viel zu viel geflüstert, es ist viel zu wenig fast-paced, es muss bam, bam, bam
+kommen, die Storylines sind verwirrend, man weiß nicht, worauf das hinausgeht." Reference: the "In this town, everybody …
+except me / huss huss huss" videos. Take their tempo and structure, never their lines, characters or sounds.
+Folgen 1–13 ran at about 1.3 spoken words per second; the reference runs at about 4. That was the problem, not the cuts.
+
+`"style": "story"` in episode.json, with `beats` instead of `shots` (model: `episodes/014/episode.json`):
+
+- **Kai tells the episode.** First person, present tense, to the camera, nearly without a pause. He says what happens and
+  why, so nobody has to guess. Other characters only throw in short punchlines (about every third beat, max 8 words).
+- **Clear goal.** By second 8 at the latest the narrator has said what he needs, by when, and what happens otherwise. That cut gets
+  `"goal": true`. `premise` holds the episode in one sentence. If the sentence needs an "and", the plot is too
+  complicated: one goal, one obstacle, one twist. Nobody needs to have seen an earlier episode; explain every person in half a
+  sentence ("Kommissar Brandt denkt, wir sind ein Kartell").
+- **Counter.** Whenever the goal is a number, `"counter": {"label": "HEUTE NACHT", "goal": 200}` and `"count": n` on
+  the cuts where it changes: it stays on screen and shows where this is going.
+- **Structure:** rule ("In diesem Block … Außer mir!") → chant → goal → the gang, one line each → big entrance → montage with
+  numbers and a gag → the opponent → it gets close (distance or time counts down) → one second of silence (`drop`) → punchline → goal reached
+  → the rule again, turned around → a last line that breaks it. Vary the rule and the order; keep the shape.
+- **Chant:** three slams, `"big": true`, e.g. "Kneten! Kneten! Kneten!". It is the sound logo: for exactly that line copy
+  `episodes/014/vo/02.mp3` and `02.json` to the new line ids instead of generating it again. Other chants are welcome.
+- **Nobody whispers, nobody drags.** Banned: `[whispers]`, `[slowly]`, `[short pause]`, `[quietly]` and the like. Use `[excited]`,
+  `[shouting]`, `[stern]`, `[nervous]`, `[sarcastic]`. Short main clauses with exclamation marks.
+- **Tempo:** one cut per phrase. `|` in a line's text marks the cut; a beat has exactly as many `cuts` as the line has parts.
+  `timeline.py` removes the air from every voice clip and speeds it up to 19 characters/s (max. ×1.4, pitch unchanged).
+  QA: at least 15 characters/s over the episode, average cut ≤ 1.4 s, none over 2.6 s, no silence over 2.2 s.
+- **Bam:** `"bam": true` = speed lines + punch sound; add `"move": "snap"` and `shake`. On roughly every second cut, not on all.
+  `trans: "flash"` for the 3–5 biggest moments. `"drop": true` mutes the music for that cut.
+- 22–28 beats, 55–70 cuts, 50–70 s, 900–1,100 spoken characters. No title card; the end card lasts 1.6 s.
+
+Beat: `{"line": {"id", "who", "text": "[excited] Erst das! | Dann das!", "brow", "big", "speed"}, "cuts": [cut, cut], "lead", "tail"}`, or without a
+`line`: `{"cuts": [{…, "dur": 1.8}]}`. A cut takes the shot fields below plus `bam`, `drop`, `count`, `goal`. `cam` is always
+required; `set`, `actors` and `flags` carry over from the previous cut until the set changes.
+Narrator on screen: `look: "cam"`, his mouth moves by itself. Extra camera: `"move": "orbit"`, `"dutch": 0.12` (tilt).
+
 ## Pacing and plot (the retention rules)
 
+Where this section and "Story mode" differ, "Story mode" wins; the automatic coverage cuts below only apply to Folgen 1–13.
 The user compared episode 1 v1 with an earlier opening and wants the faster version. Every episode:
 
 - **Hook in the first 1.5 s**: a strong image plus the `hook` text (POV/question). Open on motion or sound (siren, phone, knock).
@@ -34,7 +71,7 @@ The user compared episode 1 v1 with an earlier opening and wants the faster vers
   sub-shots of 0.8–2.1 s (≤ 1.4 s in the first 6 s: TikTok viewers leave before second 6) that alternate speaker → reaction → punch-in/out (medium ↔ close ↔ tight 30° lens, a lens
   snap on every third cut). `render.mjs --vis` then keeps the first angle of each new cut that passes the shot rules.
   Your job: give it material. Put the listener in the shot's `actors` (then it can cut to their reaction), prefer
-  `two`/`ots` for dialogue, use `[short pause]` where a cut should land, and still mix close → insert → reaction → wide.
+  `two`/`ots` for dialogue, and still mix close → insert → reaction → wide.
 - **Air.** `lead`, `tail` and `gap` are scaled by 0.6 (`PACE` in timeline.py); leads over 0.6 s (a `fit` tilt-up) and
   negative tails (J-cuts) stay as written. Lines may overlap across a cut (J-cut) – that reads faster than a pause.
 - **Shocks and reveals**: `trans: "flash"` + `move: "snap"` + `shake` + `sfx: hit` for a reveal
@@ -121,9 +158,12 @@ query($first:Int!,$after:String){ products(first:$first, after:$after, query:"st
   pageInfo{hasNextPage endCursor} } }
 ```
 
+Pass the page size in the tool's own `first` argument (50), not only in `variables`: the tool's default of 10 wins and you would see 10 of 33 pieces.
 `ProductVariant.image` is deprecated – use `variants.media`. Large results are saved to a file by the host; `products.py` reads both forms.
 
 ## episode.json
+
+From Folge 14 on the file has `"style": "story"`, `premise`, `counter` and `beats` instead of `shots` (see "Story mode"); a cut takes the same fields as a shot.
 
 ```json
 {"n": 7, "title": "…", "hook": "POV: …", "next": "optional teaser", "continues": true,
@@ -144,8 +184,10 @@ Shot fields:
 - `trans`: `"flash"` (white flash + whoosh + thump).
 - `actors`: `{"<id>": {"at": "<mark>", "pose": "...", "hold": "<prop>", "look": "<id>|cam|none|oven", "enter": s, "exit": s,
   "walk": [t0,t1], "to": "<mark>", "ry": rad}}`
-  - poses: idle, pockets, cross, hips, hold, tray, binoculars, shrug, point, wave, cash, notebook, facepalm, phone
-  - props: box, franz (open box, 20 Franzbrötchen with one missing), butter (open crate of gold butter packs, BUTTER on the front; pose `tray`), tray, croissant, cash, phone, binoculars, notebook, mug, bag, cup, handy (phone read in both hands, use with pose `notebook`; `insert` aims at it), brief (letter KEIN GEWERBE, use with pose `hold`),
+  - poses: idle, pockets, cross, hips, hold, tray, binoculars, shrug, point, wave, cash, notebook, facepalm, phone,
+    knead (both hands slam down on the beat; with hold `dough` at mark `table` of the backstube), cheer (both arms up), eat (croissant at the mouth)
+  - more actor fields: `eyes: "closed"`, `tilt` (head), `mood: "smile"`
+  - props: dough, box, franz (open box, 20 Franzbrötchen with one missing), butter (open crate of gold butter packs, BUTTER on the front; pose `tray`), tray, croissant, cash, phone, binoculars, notebook, mug, bag, cup, handy (phone read in both hands, use with pose `notebook`; `insert` aims at it), brief (letter KEIN GEWERBE, use with pose `hold`),
     key (old brass shop key hanging from the right hand, use with pose `point`; in a `medium` give the camera `side` -0.35 so the key stays in frame);
     pose `phone` + hold `mug` = a glass pressed to the ear (eavesdropping at the wall), no phone shown
 - marks per set:
@@ -155,14 +197,15 @@ Shot fields:
   - spaeti: counter_in, counter, fridge, door, mid, shelf · treppenhaus: door, landing, stairs, mailbox, bottom
   - backstube (Oma's old bakery at the corner of the block): oven (deck oven), table (behind the workbench: no `fit` there,
     the bench hides the legs), rack, counter_in (behind the display counter), counter (customer side), mid,
-    door (shop door, back left: entrance moment only), doorway (inside, after entering)
+    door (shop door, back left: entrance moment only), doorway (inside, after entering),
+    outside (in the street behind the shop window, facing in; needs flag `window`)
 - `flags`: `police` (block_night car + siren), `trunk` (trunk opens during the shot, add `slow` for 2.6 s), `trunk_open` (already open, for every shot after the reveal), `oven` (glowing oven; kitchen and backstube), `flicker`;
   treppenhaus only: `day` (morning light through the stair window);
   backstube only: `empty` (shop stands empty: dust sheet over the counter, ZU VERMIETEN in the window, dimmer; with `oven` the decks glow without goods),
-  `full` (croissants on the rack, in the display and on the bench).
-- `sfx`: names or `{"name": "...", "at": s}`: siren, door, whoosh, hit, riser, click, phone, cash, trunk, knock, steps, ding.
-- `lines`: `[{"id": "05", "who": "kai", "text": "[whispers] …", "brow": "up|down|one", "pause": s, "overlap": s, "gap": s}]`
-  - eleven_v4 tags that work: `[whispers]`, `[nervous]`, `[stern]`, `[slowly]`, `[sarcastic]`, `[short pause]`. Tags cost credits too.
+  `full` (croissants on the rack, in the display and on the bench), `window` (you can look out through the shop window).
+- `sfx`: names or `{"name": "...", "at": s}`: siren, door, whoosh, hit, riser, click, phone, cash, trunk, knock, steps, ding, bam, slap (dough on the bench).
+- `lines`: `[{"id": "05", "who": "kai", "text": "[stern] …", "brow": "up|down|one", "pause": s, "overlap": s, "gap": s}]`
+  - eleven_v4 tags that work: `[excited]`, `[shouting]`, `[nervous]`, `[stern]`, `[sarcastic]`. Tags cost credits too. Whispering, `[slowly]` and pause tags are banned (see "Story mode").
 - timing: `lead` (default 0.35), `tail` (0.45), `gap` between lines (0.2) – all three × 0.6 PACE – and `min` (1.0).
   Shot length follows the audio; long shots are then cut up automatically (see "Pacing and plot").
   A negative `tail` is a J-cut: the line keeps running over the next shot (give that shot a `min` long enough for the rest).
@@ -223,7 +266,8 @@ Owner decision (2026-12-10): keep the AI label, never set TikTok's "Promotional 
   mastered to −14 LUFS with true peak ≤ −1 dBTP (the playback level of TikTok, Instagram and YouTube). `qa.py` checks it.
 - Music up front (owner, 2026-12-14): the beat plays at full strength from the first frame (`MUSIC` 0.4). Voices duck
   its top band (snare, hats, pad, bell) by 80 % and kick/808 by 55 %, which keeps it about 20 dB under the voices in
-  the speech band. The owner found 0.6 with lighter ducking too loud against the dialogue: never raise it under speech. It stops 0.3 s before every `trans: "flash"` and drops back in on the reveal. The bell `MOTIF` is the
+  the speech band. The owner found 0.6 with lighter ducking too loud against the dialogue: never raise it under speech. Story mode plays the same theme as a driving club beat
+  (kick on 1, 2 and 3 plus two pushes, claps on 2 and 4) and ducks kick/808 by 40 % only, because the narrator hardly ever pauses. It stops 0.3 s before every `trans: "flash"` and drops back in on the reveal. The bell `MOTIF` is the
   series theme: keep it. Auto cuts snap to the beat's 8th-note grid (140 BPM, `BEAT` in timeline.py).
 - ElevenLabs via the MCP delivers 128 kbps MP3 voices; there is no format option. That is the voice ceiling: never re-encode the mp3s.
 

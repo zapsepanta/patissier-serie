@@ -18,11 +18,11 @@ def plan(ep_dir):
     ep = json.load(open(os.path.join(ep_dir, 'episode.json')))
     cast = json.load(open(os.path.join(ROOT, 'cast.json')))
     total = 0
-    for s in ep['shots']:
-        for L in s.get('lines', []):
-            v = cast[L['who']]['voice']
-            total += len(L['text'])
-            print(json.dumps({'id': L['id'], 'who': L['who'], 'voice_id': v, 'text': L['text']}, ensure_ascii=False))
+    lines = [b['line'] for b in ep['beats'] if b.get('line')] if 'beats' in ep else [L for s in ep['shots'] for L in s.get('lines', [])]
+    for L in lines:
+        v, text = cast[L['who']]['voice'], ' '.join(L['text'].replace('|', ' ').split())   # | = picture cut, not spoken
+        total += len(text)
+        print(json.dumps({'id': L['id'], 'who': L['who'], 'voice_id': v, 'text': text}, ensure_ascii=False))
     print(f'# {total} characters (~credits)')
 
 

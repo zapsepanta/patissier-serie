@@ -4,7 +4,7 @@
 
 Checks: length 45-90 s (+ end card), every popup piece is active in the shop with that colorway,
 every Pâtissier wearer is allowed to wear it, outfits carry over when the episode continues the previous one,
-subtitles short enough, pacing (average shot <= 2 s), video/audio present and matching, audio at -14 LUFS.
+subtitles short enough, pacing (average shot <= 2 s), story mode from Folge 14 on (tempo, no whispering, clear goal), video/audio present and matching, audio at -14 LUFS.
 Writes qa/sheet.png (12 frames) - LOOK at it before publishing.
 """
 import json
@@ -79,6 +79,36 @@ def pace_errors(tl):
     return errors
 
 
+STORY_FROM = 14   # first episode in story mode; 1-13 may still be rebuilt for Instagram/YouTube as they were
+SLOW_TAGS = ('[whispers]', '[whispering]', '[slowly]', '[short pause]', '[long pause]', '[quietly]', '[sighs]')
+
+
+def story_errors(ep, tl):
+    """Owner, 2026-12-18: no whispering, much faster, and nobody may wonder what the episode is about."""
+    if ep['n'] < STORY_FROM:
+        return []
+    if ep.get('style') != 'story':
+        return [f'from Folge {STORY_FROM} on every episode is "style": "story" with beats (AGENTS.md "Story mode")']
+    body, shots, errors = tl['end']['t0'], tl['shots'], []
+    lines = [b['line'] for b in ep['beats'] if b.get('line')]
+    for L in lines:
+        errors += [f"line {L['id']}: {t} is banned (nobody whispers or drags)" for t in SLOW_TAGS if t in L['text']]
+    cps = sum(len(L['text']) + 1 for L in tl['lines']) / body
+    if cps < 15:
+        errors.append(f'tempo: {cps:.1f} spoken characters/s over the whole episode (min 15): more narration or fewer silent cuts')
+    if body / len(shots) > 1.4:
+        errors.append(f'pacing: average shot {body / len(shots):.2f}s (max 1.4 s in story mode)')
+    errors += [f"pacing: shot {i} runs {s['t1'] - s['t0']:.1f}s (max 2.6 s): put another | in the line" for i, s in enumerate(shots, 1) if s['t1'] - s['t0'] > 2.6]
+    ends = sorted((L['t0'], L['t1']) for L in tl['lines'])
+    errors += [f'silence of {b - a:.1f}s at {a:.1f}s (max 2.2 s)' for (_, a), (b, _) in zip(ends, ends[1:]) if b - a > 2.2]
+    goal = next((s['t0'] for s in shots if s.get('goal')), None)
+    if goal is None or goal > 8:
+        errors.append('clarity: the cut where the narrator says what is at stake needs "goal": true and must start before 8 s')
+    if not ep.get('premise'):
+        errors.append('clarity: episode.json needs "premise": one sentence, who wants what and what stands in the way')
+    return errors
+
+
 def main(ep_dir, products_path):
     tl = json.load(open(os.path.join(ep_dir, 'timeline.json')))
     ep = json.load(open(os.path.join(ep_dir, 'episode.json')))
@@ -102,7 +132,7 @@ def main(ep_dir, products_path):
         errors.append('no Pâtissier piece in this episode')
     errors += continuity_errors(ep)
     errors += vis_errors(ep_dir)
-    errors += pace_errors(tl)
+    errors += pace_errors(tl) + story_errors(ep, tl)
     if ep.get('hook') and tl.get('hook_t1', 2.95) < 1.6:   # engine shows the hook from 0.12 s
         errors.append(f'hook text only up until {tl.get("hook_t1"):.2f}s: it must be readable in the first 1.5 s')
     for s in tl['subs']:
@@ -147,7 +177,8 @@ def main(ep_dir, products_path):
 
 if __name__ == '__main__':
     if '--vis-only' in sys.argv:
-        errs = vis_errors(sys.argv[1]) + pace_errors(json.load(open(os.path.join(sys.argv[1], 'timeline.json'))))
+        tl, ep = (json.load(open(os.path.join(sys.argv[1], f))) for f in ('timeline.json', 'episode.json'))
+        errs = vis_errors(sys.argv[1]) + pace_errors(tl) + story_errors(ep, tl)
         print('\n'.join('FAIL ' + e for e in errs) or 'vis ok')
         sys.exit(1 if errs else 0)
     sys.exit(main(sys.argv[1], sys.argv[2]))

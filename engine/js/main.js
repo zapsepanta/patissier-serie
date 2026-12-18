@@ -27,6 +27,8 @@ function talkOf(id, t) {
   for (const L of TL.lines) if (L.who === id && t >= L.t0 && t < L.t1) { const i = Math.floor((t - L.t0) * FPS); return L.env[clamp(i, 0, L.env.length - 1)] || 0; }
   return 0;
 }
+const STORY = TL.style === 'story';   // narrated episode: one-word captions, goal counter, speed lines on every bam
+document.body.classList.toggle('story', STORY);
 const speakerAt = (t, shot) => { let best = null; for (const L of TL.lines) if (L.t0 - 0.25 <= t && L.t0 >= shot.t0 - (shot.off || 0) - 0.01 && L.t0 < shot.t1) best = L; return best && t < best.t1 + 1.2 ? best.who : null; };
 const markOf = (set, name) => { const m = set.marks[name]; if (!m) throw new Error(`mark ${name} missing`); return m; };
 const facing = (ry) => V(Math.sin(ry), 0, Math.cos(ry));
@@ -68,7 +70,7 @@ function camFor(shot, set, t) {
     const ctr = V(); ids.forEach((id) => ctr.add(chars[id].g.position)); if (ids.length) ctr.divideScalar(ids.length);
     const id0 = ids[0], C0 = id0 && chars[id0], h0 = C0 ? (C0.L.h || 1) : 1;
     const fwd = C0 ? facing(C0.g.rotation.y) : V(0, 0, 1);
-    const side = c.side ?? 0.35;   // swing around the subject toward the camera side; 0 = straight on
+    const side = (c.side ?? 0.35) + (move === 'orbit' ? 0.5 * (k - 0.5) : 0);   // swing around the subject toward the camera side; 0 = straight on
     const fromFront = (dist, y) => { tmp.copy(fwd); const s2 = fwd.z >= 0 ? 1 : -1; tmp.applyAxisAngle(V(0, 1, 0), side * s2 * 0.75); cpos.copy(C0.g.position).addScaledVector(tmp, dist); cpos.y = y; };
     switch (c.preset) {
       case 'close': fromFront(1.3 - 0.14 * k * push, 1.6 * h0 + 0.02); ctgt.copy(C0.g.position); ctgt.y = 1.6 * h0; fov = 40; break;
@@ -119,7 +121,7 @@ function camFor(shot, set, t) {
 
 // ---------------------------------------------------------------- overlays
 const $ = (id) => document.getElementById(id);
-const hookEl = $('hook'), titleEl = $('title'), ttEl = $('tt'), tsEl = $('ts'), subEl = $('sub'), popEl = $('pop'), endEl = $('end'), flashEl = $('flash');
+const hookEl = $('hook'), titleEl = $('title'), ttEl = $('tt'), tsEl = $('ts'), subEl = $('sub'), popEl = $('pop'), endEl = $('end'), flashEl = $('flash'), linesEl = $('lines'), cntEl = $('count');
 hookEl.textContent = TL.hook || '';
 const TITLE = 'ALWAYS COOKING', TSUB = `FOLGE ${TL.n} · ${(TL.title || '').toUpperCase()}`;
 
@@ -129,9 +131,14 @@ function overlays(t) {
   titleEl.style.visibility = t >= tc.t0 && t < tc.t1 ? 'visible' : 'hidden';
   ttEl.textContent = TITLE.slice(0, Math.round(clamp((t - tc.t0) / 0.7, 0, 1) * TITLE.length));
   tsEl.textContent = TSUB.slice(0, Math.round(clamp((t - tc.t0 - 0.6) / 0.7, 0, 1) * TSUB.length)) || ' ';
-  let sub = '';
-  for (const ch of TL.subs) if (t >= ch.t0 && t < ch.t1) sub = ch.w.filter((w) => t >= w[1]).map((w) => w[0]).join(' ');
-  subEl.textContent = sub; subEl.style.visibility = sub ? 'visible' : 'hidden';
+  let sub = '', cap = null;
+  for (const ch of TL.subs) if (t >= ch.t0 && t < ch.t1) { cap = ch; sub = ch.w.filter((w) => t >= w[1]).map((w) => w[0]).join(' '); }
+  subEl.textContent = STORY ? sub.replace(/[.,]$/, '') : sub;
+  if (STORY && cap) {   // one word at a time, popping in; long words shrink to fit
+    const size = Math.min(cap.big ? 210 : 128, 1480 / Math.max(1, sub.length));
+    subEl.className = cap.big ? 'cap big' : 'cap'; subEl.style.fontSize = `${size}px`;
+    subEl.style.transform = `scale(${1 + 0.22 * (1 - smooth(0, 0.09, t - cap.t0))}) rotate(${cap.big ? (Math.round(cap.t0 * 10) % 2 ? -5 : 5) : 0}deg)`;
+  } subEl.style.visibility = sub ? 'visible' : 'hidden';
   let shown = false;
   for (const p of TL.popups) {
     const v = smooth(p.t0, p.t0 + 0.25, t) * (1 - smooth(p.t1 - 0.25, p.t1, t));
@@ -149,6 +156,17 @@ function overlays(t) {
   endEl.style.visibility = ev > 0 ? 'visible' : 'hidden'; endEl.style.opacity = ev;
   let fl = 0; for (const s of TL.shots) if (s.trans === 'flash') fl = Math.max(fl, 0.92 * (1 - Math.abs(t - s.t0) / 0.22));
   flashEl.style.opacity = clamp(fl, 0, 1);
+  const now = shotAt(t), since = t - now.t0;
+  linesEl.style.opacity = now.bam && since < 0.2 ? 0.85 * (1 - since / 0.2) : 0;
+  linesEl.style.transform = `rotate(${Math.floor(t * 15) * 37}deg)`;
+  if (TL.counter) {   // what this episode is about, always on screen: label + current / goal
+    let hit = null; for (const s of TL.shots) if (s.count != null && s.t0 <= t) hit = s;
+    cntEl.style.visibility = hit && t < TL.end.t0 ? 'visible' : 'hidden';
+    if (hit) {
+      cntEl.querySelector('.l').textContent = TL.counter.label; cntEl.querySelector('.v').textContent = hit.count; cntEl.querySelector('.g').textContent = `/${TL.counter.goal}`;
+      cntEl.style.transform = `scale(${1 + 0.35 * (1 - smooth(0, 0.16, t - hit.t0))})`;
+    }
+  }
 }
 
 // ---------------------------------------------------------------- frame
@@ -170,7 +188,7 @@ function renderAt(t) {
     else if (spk && spk !== id && chars[spk]?.g.visible) look = headOf(spk);
     else if (others.length) look = headOf(others[0]);
     const lineMood = TL.lines.find((L) => L.who === id && t >= L.t0 - 0.2 && t < L.t1 + 0.6);
-    poseChar(C, t, { pose: A.pose, hold: A.hold, talk: talkOf(id, t), look, walk: walks[id], brow: lineMood?.brow || A.brow, mood: lineMood?.mood || A.mood, eyes: A.eyes, tilt: A.tilt });
+    poseChar(C, t, { pose: A.pose, hold: A.hold, bob: STORY, talk: talkOf(id, t), look, walk: walks[id], brow: lineMood?.brow || A.brow, mood: lineMood?.mood || A.mood, eyes: A.eyes, tilt: A.tilt });
   }
   camFor(shot, set, t);
   const occ = (mark) => Object.entries(shot.actors || {}).some(([id, A]) => (A.at === mark || A.to === mark) && chars[id].g.visible);

@@ -441,7 +441,8 @@ export function backstube() {
   box(s, 0.08, 2.15, 0.06, frame, -2.18, 1.075, -1.9); box(s, 0.08, 2.15, 0.06, frame, -2.18, 1.075, -1.0); box(s, 0.08, 0.06, 0.9, frame, -2.18, 2.15, -1.45);
   box(s, 0.05, 0.04, 0.6, steel, -2.14, 1.05, -1.45); cyl(s, 0.04, 0.05, 0.06, 6, M(0xc8a040), -2.12, 2.05, -1.05);   // push bar, door bell
   plane(s, 2.9, 0.9, tiles, -2.2, 0.45, 0.75, 0, P / 2, 7, 2.25); plane(s, 2.9, 0.5, plaster, -2.2, 2.45, 0.75, 0, P / 2, 3, 0.5);
-  plane(s, 2.9, 1.3, basic({ map: T.night }), -2.205, 1.55, 0.75, 0, P / 2);
+  const night = plane(s, 2.9, 1.3, basic({ map: T.night }), -2.205, 1.55, 0.75, 0, P / 2);
+  const outL = new THREE.PointLight(0xbfd4ff, 0, 0, 2); outL.position.set(-2.0, 2.1, 1.2); s.add(outL);   // flag window: light on whoever presses his nose to the glass
   box(s, 0.25, 0.06, 2.9, frame, -2.12, 0.9, 0.75); box(s, 0.1, 0.06, 2.9, frame, -2.17, 2.2, 0.75);
   for (const z of [-0.67, 0.75, 2.17]) box(s, 0.08, 1.3, 0.06, frame, -2.17, 1.55, z);
   const zv = plane(s, 0.56, 0.34, lam({ map: tex(112, 68, (g) => { noise(g, 0, 0, 112, 68, 0xf4f0e4, .03); sign(g, 'ZU', 40, 5, 40, 26, col(0xc02020), '800 24px Inter', 110); sign(g, 'VERMIETEN', 4, 34, 106, 26, col(0xc02020), '800 17px Inter', 110); }, false) }), -2.19, 1.5, 0.0, 0, P / 2);
@@ -500,13 +501,14 @@ export function backstube() {
   for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) put(-0.87 + i * 0.17, 0.955, 0.3 + j * 0.18, 0.3 * Math.sin(i * 5 + j));
   return {
     scene: s, amb: 'shop',
-    marks: { oven: { x: -0.2, z: -1.35, ry: 0 }, table: { x: -0.9, z: -0.3, ry: 0.15 }, rack: { x: 1.2, z: -1.55, ry: -0.5 }, counter_in: { x: 1.9, z: -0.3, ry: -P / 2 }, counter: { x: 0.45, z: -0.3, ry: P / 2 }, mid: { x: 0.25, z: 0.6, ry: -0.2 }, door: { x: -1.8, z: -1.45, ry: P / 2 }, doorway: { x: -1.2, z: -0.95, ry: 1.0 } },
+    marks: { oven: { x: -0.2, z: -1.35, ry: 0 }, table: { x: -0.9, z: -0.3, ry: 0.15 }, rack: { x: 1.2, z: -1.55, ry: -0.5 }, counter_in: { x: 1.9, z: -0.3, ry: -P / 2 }, counter: { x: 0.45, z: -0.3, ry: P / 2 }, mid: { x: 0.25, z: 0.6, ry: -0.2 }, outside: { x: -2.48, z: 1.42, ry: P / 2 }, door: { x: -1.8, z: -1.45, ry: P / 2 }, doorway: { x: -1.2, z: -0.95, ry: 1.0 } },
     bounds: { x: [-2.1, 2.1], y: [0.3, 2.6], z: [-1.75, 2.1] },
     update(t, ctx) {
       const empty = ctx.flag('empty'), flick = ctx.flag('flicker') && (Math.sin(t * 23) > 0.7 || Math.sin(t * 5.3) > 0.94);
       const ov = ctx.flag('oven') ? 0.85 + 0.15 * Math.sin(t * 9) : 0;
       tube.intensity = flick ? 0.5 : empty ? 2.2 : 3.2; tubeM.color.setHex(flick ? 0x6a6e70 : 0xf0f8ff);
       warm.intensity = empty ? 0 : 2.2; hemi.intensity = empty ? 0.75 : 1.0; key.intensity = empty ? 1.1 : 0.5;   // empty shop: dim room, but the faces stay readable
+      night.visible = !ctx.flag('window'); outL.intensity = ctx.flag('window') ? 1.1 : 0;   // window: you see through the pane to mark `outside`
       sheet.visible = empty; zv.visible = empty; glass.visible = !empty; goods.visible = ctx.flag('full') && !empty;
       ovenL.intensity = 3.2 * ov; ovenWin.map = empty ? glowEmpty : glow; if (ov) ovenWin.color.setScalar(ov); else ovenWin.color.setHex(0x1a1c22);
     },

@@ -77,7 +77,7 @@ def ambience(kind, n, rng, t):
 
 def sfx(name, n, rng):
     """returns a short mono clip"""
-    L = {'siren': 4.0, 'door': 0.9, 'whoosh': 0.6, 'hit': 2.2, 'riser': 1.2, 'click': 0.1, 'phone': 1.3, 'cash': 0.6, 'trunk': 1.0, 'knock': 0.9, 'steps': 2.0, 'ding': 1.6}[name]
+    L = {'siren': 4.0, 'door': 0.9, 'whoosh': 0.6, 'hit': 2.2, 'riser': 1.2, 'click': 0.1, 'phone': 1.3, 'cash': 0.6, 'trunk': 1.0, 'knock': 0.9, 'steps': 2.0, 'ding': 1.6, 'bam': 0.5, 'slap': 0.3}[name]
     m = int(L * SR); tt = np.arange(m) / SR; w = rng.standard_normal(m)
     if name == 'siren':
         f = np.where((tt // 0.64) % 2 == 0, 587.0, 440.0)
@@ -111,6 +111,11 @@ def sfx(name, n, rng):
         for k in range(3):
             i = int(k * 0.2 * SR); s[i:i + 2400] += np.sin(2 * np.pi * 120 * np.arange(2400) / SR) * np.exp(-np.arange(2400) / 300)
         return s * 0.5
+    if name == 'bam':   # punch on a cut: short low thump with a clap on top
+        f = 120 * np.exp(-tt * 14) + 46
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9) * 0.6 + bp(w, 900, 5000) * np.exp(-tt * 38) * 0.22
+    if name == 'slap':   # dough on the bench
+        return np.sin(2 * np.pi * 95 * tt) * np.exp(-tt * 26) * 0.55 + bp(w, 350, 3200) * np.exp(-tt * 45) * 0.4
     if name == 'ding':
         return (np.sin(2 * np.pi * 2093 * tt) * .6 + np.sin(2 * np.pi * 4186 * tt) * .25) * np.exp(-tt * 3.2) * 0.22
     if name == 'steps':
@@ -125,8 +130,9 @@ BPM = 140   # timeline.py snaps auto cuts to this grid (8th notes from t = 0)
 MOTIF = [(0, 12), (3, 15), (6, 19), (10, 17)]   # "Always cooking" bell theme: (16th step, semitones over the root)
 
 
-def beat(n, seed, dur):
-    """dark half-time trap, ~70 bpm feel (140 bpm grid). Returns (low, top): kick + 808, and snare/hats/pad/bell,
+def beat(n, seed, dur, club=False):
+    """dark half-time trap, ~70 bpm feel (140 bpm grid); club = the same theme with a driving full-time club kick, claps
+    on 2 and 4 and open off-beat hats (story mode). Returns (low, top): kick + 808, and snare/hats/pad/bell,
     so the voices can duck the top hard and leave the low end punching."""
     rng = np.random.default_rng(seed)
     out = np.zeros(n)
@@ -144,7 +150,7 @@ def beat(n, seed, dur):
             return
         j = min(n, i + len(clip)); to[i:j] += clip[:j - i] * g
 
-    kick_pat = [0, 10] if seed % 2 else [0, 7, 10]
+    kick_pat = [0, 4, 8, 11, 14] if club else [0, 10] if seed % 2 else [0, 7, 10]
     hat_rolls = rng.integers(0, 4)
     for b in range(int(dur / bar) + 1):
         b0 = b * bar
@@ -153,9 +159,12 @@ def beat(n, seed, dur):
             m = int(0.5 * SR); x = tt(m); f = 110 * np.exp(-x * 30) + root
             add(b0 + s * s16, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 6), 0.55, low)
             m = int(1.1 * SR); x = tt(m)
-            add(b0 + s * s16, np.tanh(2 * np.sin(2 * np.pi * root * x)) * np.exp(-x * 2.2) * 0.5, 0.45, low)
-        m = int(0.25 * SR); x = tt(m)
-        add(b0 + 8 * s16, bp(rng.standard_normal(m), 900, 6000) * np.exp(-x * 22) + np.sin(2 * np.pi * 190 * x) * np.exp(-x * 30) * .4, 0.35)
+            add(b0 + s * s16, np.tanh(2 * np.sin(2 * np.pi * root * x)) * np.exp(-x * (5 if club else 2.2)) * 0.5, 0.45, low)
+        for h in (2, 6, 10, 14) if club else ():   # open hat between the beats
+            m = int(0.16 * SR); x = tt(m); add(b0 + h * s16, hp(rng.standard_normal(m), 6500) * np.exp(-x * 24), 0.13)
+        for c in (4, 12) if club else (8,):
+            m = int(0.25 * SR); x = tt(m)
+            add(b0 + c * s16, bp(rng.standard_normal(m), 900, 6000) * np.exp(-x * 22) + np.sin(2 * np.pi * 190 * x) * np.exp(-x * 30) * .4, 0.35)
         for h in range(16):
             if h % 2 == 0 or (b % 4 == hat_rolls and h > 11):
                 m = int(0.05 * SR); x = tt(m)
@@ -198,7 +207,7 @@ def mix(ep_dir):
     # voices
     voice = np.zeros(n)
     for L in tl['lines']:
-        x = load_voice(os.path.join(ep_dir, 'vo', f"{L['id']}.mp3"))
+        x = load_voice(os.path.join(ep_dir, 'vo', f"{L['id']}{'.fast.wav' if L.get('fast') else '.mp3'}"))
         secs, wet = ROOM.get(tl['shots'][L['shot']]['set'], (0.5, 0.1))
         x = reverb(np.concatenate([x, np.zeros(int(secs * SR))]), secs, wet, rng)
         i = int(L['t0'] * SR); j = min(n, i + len(x)); voice[i:j] += x[:j - i]
@@ -214,6 +223,8 @@ def mix(ep_dir):
             if name == 'riser':
                 at = s['t1'] - s['t0'] - len(clip) / SR
             put(s['t0'] + at, clip)
+        if s.get('bam'):
+            put(s['t0'], sfx('bam', n, rng), 0.8)
         if s.get('trans') == 'flash':
             put(s['t0'] - 0.6, sfx('whoosh', n, rng)); put(s['t0'], np.sin(2 * np.pi * 70 * np.arange(SR // 3) / SR) * np.exp(-np.arange(SR // 3) / SR * 14) * 0.3)
         if s.get('off'):   # auto sub-shot: steps and siren already started with the original shot
@@ -227,15 +238,18 @@ def mix(ep_dir):
     put(tl['end']['t0'], sfx('hit', n, rng), 0.8)
     # music up front (owner, 2026-12-14: "more emphasis on music"): full beat from the first frame, the voices duck
     # the top band (where speech lives) and barely touch kick/808; it stops dead before every flash reveal and drops back in on it
-    low, top = beat(n, tl['n'], dur)
+    fast = tl.get('style') == 'story'
+    low, top = beat(n, tl['n'], dur, club=fast)
     venv = lp(np.abs(voice), 8)
     venv = np.clip(venv / (np.percentile(venv[venv > 1e-4], 70) + 1e-9) if np.any(venv > 1e-4) else venv, 0, 1)
     gate = np.ones(n)
     for s in tl['shots']:
         if s.get('trans') == 'flash' and s['t0'] > 0.5:
             gate *= 1 - smooth(s['t0'] - 0.34, s['t0'] - 0.3, t) * (1 - smooth(s['t0'] - 0.01, s['t0'], t))
+        if s.get('drop'):   # silence for the whole cut: the moment before the twist
+            gate *= 1 - smooth(s['t0'] - 0.04, s['t0'], t) * (1 - smooth(s['t1'] - 0.01, s['t1'], t))
     env = gate * np.clip((tl['end']['t1'] - t) / 0.5, 0, 1)
-    low *= (1 - 0.55 * venv) * env * MUSIC
+    low *= (1 - (0.4 if fast else 0.55) * venv) * env * MUSIC   # story mode talks without a gap: the kick has to survive under it
     top *= (1 - 0.8 * venv) * env * MUSIC
     m = hp(bed + voice + fx + low + top, 25)
     side = 0.08 * hp(bed, 2000) + 0.35 * hp(top, 3500)   # width: room tone and the hats/bell spread out, voices stay centre

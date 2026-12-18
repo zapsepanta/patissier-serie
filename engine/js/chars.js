@@ -189,6 +189,8 @@ export function makeProp(kind) {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.0085, 5, 12), b); ring.position.y = -0.02; g.add(ring);
     box(g, 0.018, 0.13, 0.016, b, 0, -0.118, 0); box(g, 0.03, 0.012, 0.022, b, 0, -0.062, 0);
     box(g, 0.042, 0.016, 0.014, b, 0.026, -0.15, 0); box(g, 0.034, 0.016, 0.014, b, 0.022, -0.176, 0);
+  } else if (kind === 'dough') {   // lump of dough on the bench, squashed by pose knead
+    const d = lam({ color: 0xf0dcae }); const m = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 5), d); m.scale.set(1.25, 0.6, 0.9); g.add(m);
   } else if (kind === 'mug') {
     cyl(g, 0.045, 0.042, 0.1, 7, solid('#f0ece4'), 0, 0, 0);
   } else if (kind === 'bag') {
@@ -334,6 +336,7 @@ export async function makeChar(id, L, outfit, base = '') {
 const tA = V(), tB = V(), tC = V(), tD = V(), tE = V(), hipR = V(), hipL = V();
 const mir = (v) => V(-v.x, v.y, v.z);
 
+const kneadAt = (t) => Math.abs(Math.sin(t * Math.PI * 140 / 60)) ** 0.7;   // 1 = hands up, 0 = on the dough; one slam per beat (140 bpm)
 // arm targets in body space: [elbowR, handR, elbowL, handL] for a named pose
 function armPose(C, pose, t, talk, side) {
   const s = side === 'R' ? -1 : 1, sx = Math.abs(C.SR.x);
@@ -344,6 +347,9 @@ function armPose(C, pose, t, talk, side) {
     case 'hips': return [V(s * (sx + 0.16), 1.2, -0.04), V(s * (sx - 0.03), 0.98, 0.04)];
     case 'hold': case 'tray': return [V(s * (sx - 0.01), 1.12, 0.12), V(s * 0.17, 1.06, 0.34)];
     case 'binoculars': return [V(s * (sx + 0.07), 1.36, 0.1), V(s * 0.085, 1.63, 0.19)];
+    case 'knead': { const k = kneadAt(t); return [V(s * (sx + 0.05), 1.2 + 0.16 * k, 0.14), V(s * 0.09, 1.02 + 0.3 * k, 0.42)]; }   // both hands slam down on the bench
+    case 'cheer': { const k = Math.abs(Math.sin(t * 9)); return [V(s * (sx + 0.14), 1.6, 0.06), V(s * (sx + 0.1), 1.84 + 0.05 * k, 0.1)]; }
+    case 'eat': return s < 0 ? [V(-(sx + 0.03), 1.32, 0.2), V(-0.04, 1.53 + 0.015 * Math.sin(t * 14), 0.22)] : [V(sx + 0.03, 1.15, -0.01), V(sx + 0.035, 0.88, 0.03)];
     case 'shrug': { const k = 0.5 + 0.5 * Math.sin(t * 2.2); return [V(s * (sx + 0.05), 1.12, 0.06), V(s * (sx + 0.1 + 0.03 * k), 1.12 + 0.02 * k, 0.3)]; }
     case 'point': return s < 0 ? [V(-(sx + 0.02), 1.38, 0.22), V(-0.2, 1.44, 0.52)] : [V(sx + 0.03, 1.15, -0.01), V(sx + 0.035, 0.88, 0.03)];
     case 'wave': return s < 0 ? [V(-(sx + 0.12), 1.46, 0.06), V(-(sx + 0.14) + 0.05 * Math.sin(t * 9), 1.76, 0.1)] : [V(sx + 0.03, 1.15, -0.01), V(sx + 0.035, 0.88, 0.03)];
@@ -365,7 +371,8 @@ export function poseChar(C, t, S) {
   // body sway / breathing
   const walkAmt = S.walk?.amt || 0, ph = S.walk?.phase || 0;
   C.b.position.y = walkAmt * 0.025 * Math.abs(Math.sin(ph));
-  C.b.rotation.set(-0.02 + 0.006 * Math.sin(t * 2.1) + (pose === 'shrug' ? -0.03 : 0), 0, 0.012 * Math.sin(t * 0.7) + walkAmt * 0.03 * Math.sin(ph));
+  if (S.bob) C.b.position.y += 0.014 * Math.abs(Math.sin(t * Math.PI * 140 / 60));   // story mode: nobody stands still
+  C.b.rotation.set((pose === 'knead' ? 0.1 - 0.07 * kneadAt(t) : 0) - 0.02 + 0.006 * Math.sin(t * 2.1) + (pose === 'shrug' ? -0.03 : 0), 0, 0.012 * Math.sin(t * 0.7) + walkAmt * 0.03 * Math.sin(ph));
   C.torso.scale.y = 1 + 0.012 * Math.sin(t * 2 * Math.PI * 0.35);
   // head: look at target (world) -> local yaw/pitch, nod while talking
   let yaw = 0, pitch = 0.04;
@@ -431,6 +438,7 @@ export function poseChar(C, t, S) {
     else if (hold === 'binoculars') { p.position.copy(tC.set(0, C.EY, C.FZ + 0.07).applyMatrix4(C.head.matrix)); p.quaternion.copy(C.head.quaternion); }
     else if (hold === 'box' || hold === 'tray') p.position.set(0, 1.06, 0.38);
     else if (hold === 'franz' || hold === 'butter') p.position.set(0, 1.11, 0.42);   // rests on the hands, so they do not cover the corners
+    else if (hold === 'dough') { const k = kneadAt(t); p.position.set(0, 0.985, 0.44); p.scale.set(1.15 - 0.2 * k, 0.62 + 0.45 * k, 1.15 - 0.2 * k); }
     else if (hold === 'cash') { p.position.set(0.15, 1.12, 0.29); p.rotation.set(0.35, 0.5, 0.05); }
     else if (hold === 'notebook' || hold === 'handy') { p.position.set(0.06, 1.24, 0.31); p.rotation.set(-0.6, 0, 0); }
     else if (hold === 'brief') { p.position.set(0, 1.24, 0.4); p.rotation.set(-0.25, 0, 0); }   // pose hold: the hands keep the lower corners, the text stays free

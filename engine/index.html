@@ -30,6 +30,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #count .l{color:#ffe14a;font:700 26px/1.2 'Pixel';letter-spacing:.06em}
 #count .v{font:800 76px/1 'InterTight'}
 #count .g{color:#9fd8b4;font:800 40px/1 'InterTight'}
+#card,#name{position:absolute;left:60px;color:#fff;visibility:hidden;text-shadow:0 0 18px rgba(0,0,0,.9),0 3px 0 rgba(0,0,0,.8)}
+#card{top:1070px;font:700 56px/1.25 'Inter';letter-spacing:.14em} #card .b{font-size:40px;color:#d8c08a}
+#name{top:1050px;border-left:10px solid #ffe14a;padding-left:26px} #name .a{font:800 104px/1 'InterTight';letter-spacing:-.01em} #name .b{margin-top:14px;font:700 40px/1.2 'Inter';color:#ffe14a}
+.bar{position:absolute;left:0;width:1080px;height:0;background:#000} .film .bar{height:130px}
+.film #vig{background:radial-gradient(ellipse 78% 62% at 50% 47%,rgba(0,0,0,0) 48%,rgba(0,0,0,.62) 100%)}
+.film #sub{top:1310px;color:#fff;font:700 54px/1.2 'Inter';letter-spacing:0;text-shadow:0 0 14px #000,0 3px 0 #000,0 0 4px #000}
+.film #hook{top:250px;left:60px;width:820px;text-align:left;font-size:58px;text-shadow:0 0 18px rgba(0,0,0,.95),0 3px 0 #000}
+.film #flash{background:#fff}
+.film #pop{border-width:2px;box-shadow:none;background:rgba(6,7,9,.72)} .film #pop .h{font:800 28px/1.2 'InterTight'}
 #end{background:#070807;visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #end .b{color:#ffe14a;font:700 150px/1 'Pixel';letter-spacing:.05em;text-shadow:8px 8px 0 #3a2c00}
 #end .u{margin-top:44px;color:#fff;font:800 66px/1 'InterTight';letter-spacing:.01em}
@@ -40,11 +49,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div id="root">
 <canvas id="c" width="1080" height="1920"></canvas>
 <div class="ol" id="vig"></div>
+<div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
 <div class="ol" id="lines"></div>
 <div class="ol" id="flash"></div>
 <div class="cap" id="hook"></div>
 <div class="cap" id="title"><span id="tt"></span><small id="ts"></small></div>
 <div class="cap" id="sub"></div>
+<div id="card"><div class="a"></div><div class="b"></div></div>
+<div id="name"><div class="a"></div><div class="b"></div></div>
 <div id="count"><div class="l"></div><span class="v"></span><span class="g"></span></div>
 <div id="pop"><div class="h"></div><div class="items"></div><div class="f">patissierclo.com</div></div>
 <div class="ol" id="end"><div class="b">PÂTISSIER</div><div class="u">patissierclo.com</div><div class="n">Always cooking.</div></div>

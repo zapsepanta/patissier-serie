@@ -1,0 +1,1230 @@
+{
+ "n": 15,
+ "title": "Der Eigentümer",
+ "style": "film",
+ "hook": "Der Laden, in dem wir backen, gehört dem falschen Mann.",
+ "premise": "Krause will die Gang nachts aus seinem Laden werfen, und Kai braucht noch zwei Nächte.",
+ "continues": true,
+ "outfits": {
+  "oma": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Light Purple",
+    "handle": "new-era-v1-zipper-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/c93438e2c1664b11a6a6df7b48c17700.png?v=1792155952"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Light Purple",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/186290009e0348c7b2ea8db834ec96ec.png?v=1791907403"
+   }
+  },
+  "kai": {
+   "top": {
+    "product": "Basic Quarter Zip",
+    "color": "Dark Gray",
+    "handle": "basic-quarter-zip-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/c51d8dee07924514acd24dbc887e8dd3.png?v=1791907236"
+   },
+   "bottom": {
+    "product": "Script Open Leg Jogger",
+    "color": "Black",
+    "handle": "script-timeless-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/eb4c27ea59c34dad88d76d607eaae82c.png?v=1795382025"
+   }
+  },
+  "lina": {
+   "top": {
+    "product": "Basic Waffle Long Sleeve Tee",
+    "color": "Haze Blue",
+    "handle": "basic-long-sleeve-tee",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/49b48ade81084141be166b7d1e9f24ab.png?v=1791906836"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Navy Blue",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/3005a83e1d1e47428962ab6e40a5fe2f.png?v=1791907402"
+   }
+  },
+  "milo": {
+   "top": {
+    "product": "New Era v1 Tee",
+    "color": "Light Gray",
+    "handle": "new-era-v1-tee-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/e3fa9113970b4d38a46ddcd5bd3c6845.png?v=1791907234"
+   },
+   "bottom": {
+    "product": "Script Open Leg Jogger",
+    "color": "Dark Gray",
+    "handle": "script-timeless-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/bbb61701c46346cd95d6833288509138.png?v=1795382025"
+   }
+  }
+ },
+ "beats": [
+  {
+   "line": {
+    "id": "01",
+    "who": "kai",
+    "text": "[calm] Drei Uhr nachts. | Eine Bäckerei, | die uns nicht gehört. | Tausend Croissants, | bestellt von der Polizei.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.25,
+       1.4,
+       0.6
+      ],
+      "look": [
+       -0.3,
+       1.15,
+       -1.75
+      ],
+      "fov": 46,
+      "move": "push"
+     },
+     "card": [
+      "03:00 UHR",
+      "DIE ALTE BÄCKEREI"
+     ],
+     "sfx": [
+      "hit"
+     ]
+    },
+    {
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "hold": "dough",
+       "look": "none",
+       "ry": 0.1
+      },
+      "milo": {
+       "at": "mid",
+       "dx": -0.05,
+       "dz": -1.5,
+       "pose": "tray",
+       "hold": "tray",
+       "look": "none",
+       "ry": 0.0
+      },
+      "lina": {
+       "at": "mid",
+       "dx": 0.43,
+       "dz": -0.85,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.3
+      }
+     },
+     "cam": {
+      "preset": "wide",
+      "on": [
+       "kai",
+       "milo",
+       "lina"
+      ],
+      "side": 0.0,
+      "move": "push"
+     }
+    },
+    {
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "lina",
+      "side": 0.25,
+      "move": "push"
+     }
+    },
+    {
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "tray",
+       "hold": "tray",
+       "look": "none",
+       "ry": 0.0
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "milo",
+      "side": 0.25,
+      "move": "push"
+     }
+    },
+    {
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "tray",
+       "hold": "tray",
+       "look": "none",
+       "ry": 0.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "milo",
+      "side": -0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "02",
+    "who": "kai",
+    "text": "[calm] Vierhundert fehlen noch. | Wir haben zwei Nächte. | Und dann | geht die Tür auf.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "hold": "dough",
+       "look": "none",
+       "ry": 0.15
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "kai",
+      "side": 0.3,
+      "move": "push"
+     },
+     "goal": true
+    },
+    {
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "hold": "dough",
+       "look": "none",
+       "ry": 0.15
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.25,
+      "move": "push"
+     }
+    },
+    {
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "milo",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "flags": [
+      "oven"
+     ],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "dx": 0.15,
+       "pose": "idle",
+       "look": "none"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": 0.15,
+      "move": "push",
+      "shake": 0.5
+     },
+     "sfx": [
+      "door",
+      {
+       "name": "ding",
+       "at": 0.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "03",
+    "who": "kai",
+    "text": "[calm] Herr Krause. Unser Nachbar. | Elf Anzeigen in einem Jahr. | Alle gegen mich.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "idle",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push"
+     },
+     "freeze": [
+      "KRAUSE",
+      "Nachbar. Elf Anzeigen."
+     ]
+    },
+    {
+     "set": "fenster",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "window",
+       "pose": "binoculars",
+       "look": "none"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "landing",
+       "pose": "hold",
+       "hold": "brief",
+       "look": "none",
+       "ry": 0.0
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "krause",
+      "side": 0.0,
+      "move": "push",
+      "up": 0.15,
+      "fov": 56
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "04",
+    "who": "krause",
+    "text": "[cold] Wer hat euch | hier reingelassen?",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "idle",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "idle",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "fov": 34,
+      "key": -1
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "05",
+    "who": "kai",
+    "text": "[calm] Bei uns gilt eine Regel. | Milo schweigt. | Lina schweigt. | Ich sowieso.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "idle",
+       "look": "none",
+       "ry": 1.0
+      },
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "krause",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "two",
+      "on": [
+       "krause",
+       "kai"
+      ],
+      "side": 0.0,
+      "move": "push"
+     }
+    },
+    {
+     "actors": {
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "milo",
+      "side": 0.25,
+      "move": "push"
+     }
+    },
+    {
+     "actors": {
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.3
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "lina",
+      "side": -0.25,
+      "move": "push"
+     }
+    },
+    {
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "cross",
+       "look": "none",
+       "ry": 0.15
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "06",
+    "who": "krause",
+    "text": "[cold] Der Laden gehört mir. | Seit zwölf Jahren.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": -0.2,
+      "move": "push",
+      "fov": 32,
+      "key": -1
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "07",
+    "who": "kai",
+    "text": "[calm] Das ist neu.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "idle",
+       "look": "none",
+       "ry": 0.15
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.2,
+      "move": "push",
+      "fov": 32
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "08",
+    "who": "krause",
+    "text": "[cold] Ein Anruf. | Dann ist hier Schluss.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "notebook",
+       "look": "none",
+       "ry": 1.0,
+       "hold": "dial"
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "krause",
+      "side": 0.0,
+      "move": "push",
+      "up": 0.3,
+      "fov": 50
+     },
+     "sfx": [
+      "click"
+     ]
+    },
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "notebook",
+       "look": "none",
+       "ry": 1.0,
+       "hold": "dial"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "09",
+    "who": "kai",
+    "text": "[calm] Wenn er anruft, | ist alles weg. | Der Auftrag. | Das Geld. | Mein Name.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "notebook",
+       "look": "none",
+       "ry": 1.0,
+       "hold": "dial"
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "brandt": {
+       "at": "board",
+       "dx": 0.15,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": 0.3
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "brandt",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.7,
+       1.5,
+       -0.75
+      ],
+      "look": [
+       1.42,
+       1.12,
+       -1.79
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    },
+    {
+     "set": "kitchen",
+     "flags": [],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": -0.5,
+       "dz": -1.0,
+       "pose": "cash",
+       "look": "none",
+       "ry": 0.0
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "kai",
+      "move": "push",
+      "up": 0.25
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "idle",
+       "look": "none",
+       "ry": 0.15
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "10",
+    "who": "lina",
+    "text": "[calm] Zwei Nächte. | Dann sind wir weg.",
+    "brow": "one"
+   },
+   "cuts": [
+    {
+     "actors": {
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.3
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "lina",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "actors": {
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.3
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "lina",
+      "side": -0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "11",
+    "who": "krause",
+    "text": "[cold] Nein.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "notebook",
+       "look": "none",
+       "ry": 1.0,
+       "hold": "dial"
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "fov": 30
+     },
+     "sfx": [
+      "hit"
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "12",
+    "who": "kai",
+    "text": "[calm] Lina hört das Wort | heute zum ersten Mal.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "actors": {
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.3
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "lina",
+      "side": 0.2,
+      "move": "push",
+      "fov": 32
+     }
+    },
+    {
+     "actors": {
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -1.1,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.3,
+       "dx": 0.35
+      }
+     },
+     "cam": {
+      "preset": "two",
+      "on": [
+       "milo",
+       "lina"
+      ],
+      "side": 0.0,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "13",
+    "who": "kai",
+    "text": "[calm] Er wählt. | Eins. | Eins.",
+    "vo": true
+   },
+   "tail": 0.1,
+   "cuts": [
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "notebook",
+       "look": "none",
+       "ry": 1.0,
+       "hold": "dial"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "notebook",
+       "look": "none",
+       "ry": 1.0,
+       "hold": "dial1"
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "krause",
+      "side": 0.0,
+      "move": "push",
+      "up": 0.3,
+      "fov": 44
+     },
+     "sfx": [
+      "click"
+     ]
+    },
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "notebook",
+       "look": "none",
+       "ry": 1.0,
+       "hold": "dial11"
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "krause",
+      "side": 0.0,
+      "move": "push",
+      "up": 0.3,
+      "fov": 34
+     },
+     "sfx": [
+      "click"
+     ],
+     "drop": true
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "14",
+    "who": "oma",
+    "text": "[calm] Leg das weg.",
+    "brow": "down"
+   },
+   "lead": 0.5,
+   "cuts": [
+    {
+     "flags": [
+      "oven"
+     ],
+     "actors": {
+      "oma": {
+       "at": "oven",
+       "dx": 0.1,
+       "dz": 0.3,
+       "pose": "pockets",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "oma",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     },
+     "sfx": [
+      {
+       "name": "hit",
+       "at": 0.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "15",
+    "who": "kai",
+    "text": "[calm] Oma. Achtzig Jahre alt. | Und auf einmal | redet keiner mehr.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "actors": {
+      "oma": {
+       "at": "oven",
+       "dx": 0.1,
+       "dz": 0.3,
+       "pose": "pockets",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "oma",
+      "side": -0.2,
+      "move": "push"
+     },
+     "freeze": [
+      "OMA",
+      "Hat mir alles beigebracht."
+     ]
+    },
+    {
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "milo",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "notebook",
+       "look": "none",
+       "ry": 1.0,
+       "hold": "dial11"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "16",
+    "who": "krause",
+    "text": "[nervous] Elli?",
+    "brow": "up"
+   },
+   "lead": 0.7,
+   "cuts": [
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "idle",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": -0.15,
+      "move": "push",
+      "fov": 34,
+      "key": -1
+     },
+     "drop": true
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "17",
+    "who": "oma",
+    "text": "[calm] Hallo, Herbert."
+   },
+   "tail": 0.35,
+   "cuts": [
+    {
+     "flags": [
+      "oven"
+     ],
+     "actors": {
+      "oma": {
+       "at": "oven",
+       "dx": 0.1,
+       "dz": 0.3,
+       "pose": "pockets",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "oma",
+      "side": 0.2,
+      "move": "push"
+     },
+     "sfx": [
+      "hit"
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "18",
+    "who": "kai",
+    "text": "[calm] Mein ganzes Leben | wohnt der Mann neben uns. | Ich wusste nicht mal, | dass er einen Vornamen hat.",
+    "vo": true
+   },
+   "tail": 0.5,
+   "cuts": [
+    {
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "idle",
+       "look": "none",
+       "ry": 0.15
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "kai",
+      "side": 0.3,
+      "move": "push"
+     }
+    },
+    {
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "idle",
+       "look": "oma",
+       "ry": 1.0
+      },
+      "oma": {
+       "at": "mid",
+       "dx": -0.2,
+       "dz": -1.25,
+       "pose": "pockets",
+       "look": "krause",
+       "ry": -0.9
+      }
+     },
+     "cam": {
+      "preset": "two",
+      "on": [
+       "krause",
+       "oma"
+      ],
+      "side": 0.0,
+      "move": "push"
+     }
+    },
+    {
+     "actors": {
+      "krause": {
+       "at": "doorway",
+       "pose": "idle",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "idle",
+       "look": "none",
+       "ry": 0.15
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.2,
+      "move": "push"
+     }
+    }
+   ]
+  }
+ ]
+}

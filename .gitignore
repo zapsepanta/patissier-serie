@@ -8,3 +8,4 @@ episodes/*/tex/
 episodes/*/mix.wav
 episodes/*/*.mp4
 episodes/*/vo/*.fast.wav
+episodes/*/vo/takes.json

@@ -4,7 +4,7 @@
 
 Checks: length 45-90 s (+ end card), every popup piece is active in the shop with that colorway,
 every Pâtissier wearer is allowed to wear it, outfits carry over when the episode continues the previous one,
-subtitles short enough, pacing (average shot <= 2 s), story mode from Folge 14 on (tempo, no whispering, clear goal), video/audio present and matching, audio at -14 LUFS.
+subtitles short enough, pacing (average shot <= 2 s), story mode (Folge 14) and film mode (from 15 on): tempo, no whispering, no meme tricks, clear goal, video/audio present and matching, audio at -14 LUFS.
 Writes qa/sheet.png (12 frames) - LOOK at it before publishing.
 """
 import json
@@ -33,7 +33,8 @@ def continuity_errors(ep):
         return [f'"continues": true but {prev_path} is missing']
     prev = (json.load(open(prev_path)).get('outfits') or {})
     cur = ep.get('outfits') or {}
-    on_screen = {w for s in ep['shots'] for w in s.get('actors', {})}
+    shots = ep.get('shots') or [c for b in ep['beats'] for c in b['cuts']]
+    on_screen = {w for s in shots for w in s.get('actors', {})}
     errors = []
     for who, fit in prev.items():
         if who not in on_screen:
@@ -79,31 +80,43 @@ def pace_errors(tl):
     return errors
 
 
-STORY_FROM = 14   # first episode in story mode; 1-13 may still be rebuilt for Instagram/YouTube as they were
+STORY, FILM_FROM = 14, 15   # Folge 14 is the one story-mode episode, film mode from 15 on; older ones may still be rebuilt for Instagram/YouTube as they were
+MEME_TAGS = ('[shouting]', '[excited]', '[screaming]', '[laughs]')   # film mode: nobody yells at the camera
 SLOW_TAGS = ('[whispers]', '[whispering]', '[slowly]', '[short pause]', '[long pause]', '[quietly]', '[sighs]')
 
 
 def story_errors(ep, tl):
     """Owner, 2026-12-18: no whispering, much faster, and nobody may wonder what the episode is about."""
-    if ep['n'] < STORY_FROM:
+    if ep['n'] < STORY:
         return []
-    if ep.get('style') != 'story':
-        return [f'from Folge {STORY_FROM} on every episode is "style": "story" with beats (AGENTS.md "Story mode")']
+    film = ep['n'] >= FILM_FROM
+    if ep.get('style') != ('film' if film else 'story'):
+        return [f'from Folge {FILM_FROM} on every episode is "style": "film" with beats (AGENTS.md "Film mode")']
+    # (min characters/s, max average cut, max single cut, goal before second)
+    cps_min, avg_max, cut_max, goal_max = (11.5, 1.6, 2.7, 10) if film else (15, 1.4, 2.6, 8)
     body, shots, errors = tl['end']['t0'], tl['shots'], []
     lines = [b['line'] for b in ep['beats'] if b.get('line')]
     for L in lines:
         errors += [f"line {L['id']}: {t} is banned (nobody whispers or drags)" for t in SLOW_TAGS if t in L['text']]
+    if film:   # owner, 2026-12-18 after Folge 14: "zu Brainrot", less aimed at kids, more gangster film, calmer
+        errors += [f"line {L['id']}: {t} does not fit film mode" for L in lines for t in MEME_TAGS if t in L['text']]
+        errors += [f"line {L['id']}: no big chant captions in film mode" for L in lines if L.get('big')]
+        errors += [f'cut {i}: no speed lines (bam) and no counter in film mode' for i, s in enumerate(shots, 1) if 'bam' in s or 'count' in s]
+        if ep.get('counter') or 'POV' in ep.get('hook', ''):
+            errors.append('no counter and no "POV:" hook in film mode: the hook is a line from a film poster')
+        if sum('!' in L['text'] for L in lines) > 2:
+            errors.append('more than two lines with an exclamation mark: film mode stays calm')
     cps = sum(len(L['text']) + 1 for L in tl['lines']) / body
-    if cps < 15:
-        errors.append(f'tempo: {cps:.1f} spoken characters/s over the whole episode (min 15): more narration or fewer silent cuts')
-    if body / len(shots) > 1.4:
-        errors.append(f'pacing: average shot {body / len(shots):.2f}s (max 1.4 s in story mode)')
-    errors += [f"pacing: shot {i} runs {s['t1'] - s['t0']:.1f}s (max 2.6 s): put another | in the line" for i, s in enumerate(shots, 1) if s['t1'] - s['t0'] > 2.6]
+    if cps < cps_min:
+        errors.append(f'tempo: {cps:.1f} spoken characters/s over the whole episode (min {cps_min}): more narration or fewer silent cuts')
+    if body / len(shots) > avg_max:
+        errors.append(f'pacing: average shot {body / len(shots):.2f}s (max {avg_max} s)')
+    errors += [f"pacing: shot {i} runs {s['t1'] - s['t0']:.1f}s (max {cut_max} s): put another | in the line" for i, s in enumerate(shots, 1) if s['t1'] - s['t0'] > cut_max]
     ends = sorted((L['t0'], L['t1']) for L in tl['lines'])
     errors += [f'silence of {b - a:.1f}s at {a:.1f}s (max 2.2 s)' for (_, a), (b, _) in zip(ends, ends[1:]) if b - a > 2.2]
     goal = next((s['t0'] for s in shots if s.get('goal')), None)
-    if goal is None or goal > 8:
-        errors.append('clarity: the cut where the narrator says what is at stake needs "goal": true and must start before 8 s')
+    if goal is None or goal > goal_max:
+        errors.append('clarity: the cut where the narrator says what is at stake needs "goal": true and must start before second ' + str(goal_max))
     if not ep.get('premise'):
         errors.append('clarity: episode.json needs "premise": one sentence, who wants what and what stands in the way')
     return errors

@@ -24,12 +24,13 @@ const cam = new THREE.PerspectiveCamera(50, RW / RH, 0.05, 250);
 // ---------------------------------------------------------------- helpers
 const shotAt = (t) => { for (const s of TL.shots) if (t >= s.t0 && t < s.t1) return s; return TL.shots[TL.shots.length - 1]; };
 function talkOf(id, t) {
-  for (const L of TL.lines) if (L.who === id && t >= L.t0 && t < L.t1) { const i = Math.floor((t - L.t0) * FPS); return L.env[clamp(i, 0, L.env.length - 1)] || 0; }
+  for (const L of TL.lines) if (!L.vo && L.who === id && t >= L.t0 && t < L.t1) { const i = Math.floor((t - L.t0) * FPS); return L.env[clamp(i, 0, L.env.length - 1)] || 0; }
   return 0;
 }
+const FILM = TL.style === 'film';   // gangster film: hard side light, dark rooms, freeze frames with a name, place cards, quiet subtitles
 const STORY = TL.style === 'story';   // narrated episode: one-word captions, goal counter, speed lines on every bam
-document.body.classList.toggle('story', STORY);
-const speakerAt = (t, shot) => { let best = null; for (const L of TL.lines) if (L.t0 - 0.25 <= t && L.t0 >= shot.t0 - (shot.off || 0) - 0.01 && L.t0 < shot.t1) best = L; return best && t < best.t1 + 1.2 ? best.who : null; };
+document.body.classList.toggle('story', STORY); document.body.classList.toggle('film', FILM);
+const speakerAt = (t, shot) => { let best = null; for (const L of TL.lines) if (!L.vo && L.t0 - 0.25 <= t && L.t0 >= shot.t0 - (shot.off || 0) - 0.01 && L.t0 < shot.t1) best = L; return best && t < best.t1 + 1.2 ? best.who : null; };
 const markOf = (set, name) => { const m = set.marks[name]; if (!m) throw new Error(`mark ${name} missing`); return m; };
 const facing = (ry) => V(Math.sin(ry), 0, Math.cos(ry));
 
@@ -121,7 +122,7 @@ function camFor(shot, set, t) {
 
 // ---------------------------------------------------------------- overlays
 const $ = (id) => document.getElementById(id);
-const hookEl = $('hook'), titleEl = $('title'), ttEl = $('tt'), tsEl = $('ts'), subEl = $('sub'), popEl = $('pop'), endEl = $('end'), flashEl = $('flash'), linesEl = $('lines'), cntEl = $('count');
+const hookEl = $('hook'), titleEl = $('title'), ttEl = $('tt'), tsEl = $('ts'), subEl = $('sub'), popEl = $('pop'), endEl = $('end'), flashEl = $('flash'), linesEl = $('lines'), cntEl = $('count'), cardEl = $('card'), nameEl = $('name'), canvasEl = $('c');
 hookEl.textContent = TL.hook || '';
 const TITLE = 'ALWAYS COOKING', TSUB = `FOLGE ${TL.n} · ${(TL.title || '').toUpperCase()}`;
 
@@ -139,6 +140,15 @@ function overlays(t) {
     subEl.className = cap.big ? 'cap big' : 'cap'; subEl.style.fontSize = `${size}px`;
     subEl.style.transform = `scale(${1 + 0.22 * (1 - smooth(0, 0.09, t - cap.t0))}) rotate(${cap.big ? (Math.round(cap.t0 * 10) % 2 ? -5 : 5) : 0}deg)`;
   } subEl.style.visibility = sub ? 'visible' : 'hidden';
+  let card = null; for (const s of TL.shots) if (s.card && s.t0 <= t) card = s;   // time and place, typed in, gone after 2.6 s
+  const cs = card ? t - card.t0 : 9;
+  cardEl.style.visibility = card && cs < 2.6 && t < TL.end.t0 ? 'visible' : 'hidden';
+  if (card) { const [a, b] = card.card, n = Math.round(cs * 32); cardEl.querySelector('.a').textContent = a.slice(0, n) || ' '; cardEl.querySelector('.b').textContent = b.slice(0, Math.max(0, n - a.length)) || ' '; }
+  const fz = shotAt(t), nm = fz.freeze && t < TL.end.t0 ? fz.freeze : null;
+  nameEl.style.visibility = nm ? 'visible' : 'hidden';
+  if (nm) { nameEl.querySelector('.a').textContent = nm[0]; nameEl.querySelector('.b').textContent = nm[1]; nameEl.style.transform = `translateX(${-60 * (1 - smooth(0, 0.12, t - fz.t0))}px)`; }
+  // a freeze turns black and white, except for someone in Pâtissier: the clothes stay in colour
+  if (FILM) canvasEl.style.filter = nm && !TL.cast[[fz.cam.on].flat()[0]] ? 'grayscale(1) contrast(1.3) brightness(1.1)' : 'contrast(1.18) brightness(0.96) saturate(0.95)';
   let shown = false;
   for (const p of TL.popups) {
     const v = smooth(p.t0, p.t0 + 0.25, t) * (1 - smooth(p.t1 - 0.25, p.t1, t));
@@ -170,13 +180,39 @@ function overlays(t) {
 }
 
 // ---------------------------------------------------------------- frame
-function renderAt(t) {
-  const shot = shotAt(t), set = sets[shot.set];
+// film light: the set's own lamps go down to a glow; a warm lamp close to the subject's side, a cold one behind the shoulder and
+// a breath of fill do the rest. Near lamps fall off fast, so the face is half in shadow and the room sinks into the dark
+const rig = {};
+// how much chest light a piece needs: black ones a lot, white and pastel ones almost none (they would burn out)
+const clothLight = (id) => {
+  const C = chars[id]; if (C.need != null) return C.need;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1; const g = cv.getContext('2d'); g.drawImage(C.M.fab.map.image, 0, 0, 1, 1);
+  const [r, gr, b] = g.getImageData(0, 0, 1, 1).data; return (C.need = lerp(3.6, 0.15, smooth(0.15, 0.7, (0.3 * r + 0.59 * gr + 0.11 * b) / 255)));
+};
+function filmLight(shot, set) {
+  const R = rig[shot.set] ||= (() => {
+    const own = []; set.scene.traverse((o) => { if (o.isLight) own.push(o); });
+    const mk = (c) => { const l = new THREE.PointLight(c, 0, 0, 2); set.scene.add(l); return l; };
+    return { own, key: mk(0xffdcb0), rim: mk(0x7f9dff), fill: mk(0xb8c4e8), cloth: mk(0xfff6ea) };
+  })();
+  const keep = R.own.map((l) => l.intensity);
+  R.own.forEach((l) => { l.intensity *= l.isHemisphereLight ? 0.14 : l.isDirectionalLight ? 0.1 : 0.14; });
+  const c = shot.cam || {}, on = [c.on].flat().filter((id) => id && chars[id]?.g.visible), s = c.key ?? 1;   // key: -1 = light from the left
+  const at = on.length ? on.reduce((v, id) => v.add(headOf(id)), V()).divideScalar(on.length) : c.look ? V().fromArray(c.look) : cam.position.clone().addScaledVector(cam.getWorldDirection(V()), 1.4);
+  const back = cam.position.clone().sub(at).setY(0).normalize(), right = V(back.z, 0, -back.x), far = on.length > 1 ? 1.7 : 1;   // a group needs the lamps further out
+  const put = (l, r, up, b, k) => { l.position.copy(at).addScaledVector(right, r * s * far).addScaledVector(back, b * far); l.position.y += up / far; l.intensity = k * far * far; };
+  put(R.key, 1.0, 0.3, 0.5, 3.3); put(R.rim, -0.75, 0.35, -0.55, 2.8); put(R.fill, -0.5, -0.2, 1.3, 0.35);
+  put(R.cloth, 0.35, -0.5, 1.0, on.length > 1 ? 0.5 : TL.cast[on[0]] ? clothLight(on[0]) : 0.5);   // whoever wears Pâtissier gets light on the chest: the piece must stay readable in the dark
+  return () => { R.own.forEach((l, i) => { l.intensity = keep[i]; }); };   // the sets change some lamps every frame and expect the rest untouched
+}
+
+function renderAt(now) {
+  const shot = shotAt(now), set = sets[shot.set], t = shot.freeze ? Math.min(now, shot.t0 + 0.1) : now;   // freeze: people stop, the camera keeps creeping
   const spk = speakerAt(t, shot);
   for (const id in chars) chars[id].g.visible = false;
   const walks = {};
   for (const [id, A] of Object.entries(shot.actors || {})) { set.scene.add(chars[id].g); walks[id] = place(id, A, shot, set, t); }
-  camFor(shot, set, t);   // look: 'cam' needs this frame's camera, not the one before the cut
+  camFor(shot, set, now);   // look: 'cam' needs this frame's camera, not the one before the cut
   for (const [id, A] of Object.entries(shot.actors || {})) {
     const C = chars[id]; if (!C.g.visible) continue;
     let look = null;
@@ -190,11 +226,13 @@ function renderAt(t) {
     const lineMood = TL.lines.find((L) => L.who === id && t >= L.t0 - 0.2 && t < L.t1 + 0.6);
     poseChar(C, t, { pose: A.pose, hold: A.hold, bob: STORY, talk: talkOf(id, t), look, walk: walks[id], brow: lineMood?.brow || A.brow, mood: lineMood?.mood || A.mood, eyes: A.eyes, tilt: A.tilt });
   }
-  camFor(shot, set, t);
+  camFor(shot, set, now);
   const occ = (mark) => Object.entries(shot.actors || {}).some(([id, A]) => (A.at === mark || A.to === mark) && chars[id].g.visible);
   set.update?.(t, { cam, shotT: t - shot.t0 + (shot.off || 0), flag: (f) => (shot.flags || []).includes(f), occupied: occ });
-  overlays(t);
+  overlays(now);
+  const relight = FILM && filmLight(shot, set);
   renderer.render(set.scene, cam);
+  if (relight) relight();
 }
 window.renderAt = renderAt;
 window.__setCam = (i, c) => { TL.shots[i].cam = c; };   // render.mjs --vis tries the alternative angles of auto cuts

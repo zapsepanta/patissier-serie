@@ -209,7 +209,7 @@ def mix(ep_dir):
     for L in tl['lines']:
         x = load_voice(os.path.join(ep_dir, 'vo', f"{L['id']}{'.fast.wav' if L.get('fast') else '.mp3'}"))
         secs, wet = ROOM.get(tl['shots'][L['shot']]['set'], (0.5, 0.1))
-        x = reverb(np.concatenate([x, np.zeros(int(secs * SR))]), secs, wet, rng)
+        x = reverb(np.concatenate([x, np.zeros(int(secs * SR))]), secs, 0 if L.get('vo') else wet, rng)   # voice-over: dry, right at the ear
         i = int(L['t0'] * SR); j = min(n, i + len(x)); voice[i:j] += x[:j - i]
     # sfx
     fx = np.zeros(n)
@@ -225,6 +225,8 @@ def mix(ep_dir):
             put(s['t0'] + at, clip)
         if s.get('bam'):
             put(s['t0'], sfx('bam', n, rng), 0.8)
+        if s.get('freeze'):   # film mode: the picture stops on a new face
+            put(s['t0'], sfx('hit', n, rng), 0.7); put(s['t0'], sfx('click', n, rng), 0.8)
         if s.get('trans') == 'flash':
             put(s['t0'] - 0.6, sfx('whoosh', n, rng)); put(s['t0'], np.sin(2 * np.pi * 70 * np.arange(SR // 3) / SR) * np.exp(-np.arange(SR // 3) / SR * 14) * 0.3)
         if s.get('off'):   # auto sub-shot: steps and siren already started with the original shot

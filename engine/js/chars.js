@@ -169,6 +169,10 @@ export function makeProp(kind) {
   } else if (kind === 'handy') {   // phone held in both hands, screen up: a shop page (header bar, one apricot hoodie tile)
     const scr = basic({ map: tex(12, 24, (q) => { noise(q, 0, 0, 12, 24, 0xf4f2ee, .02); px(q, 0, 0, col(0x1a1a1a), 12, 3); px(q, 2, 5, col(0xe8a070), 8, 9); px(q, 4, 5, col(0xf4f2ee), 4, 2); px(q, 2, 16, col(0x2a2a2a), 8, 1); px(q, 2, 18, col(0x8a8a8a), 5, 1); px(q, 2, 21, col(0x2a7a4a), 8, 2); }, false) });
     box(g, 0.08, 0.16, 0.012, solid('#1c1d22'), 0, 0, 0); box(g, 0.068, 0.14, 0.002, scr, 0, 0, 0.007);
+  } else if (kind.startsWith('dial')) {   // phone with a number typed in: dial1, dial11, dial110
+    const m = textMask(kind.slice(4), '800 18px Inter', 40, 20, 100);
+    const scr = basic({ map: tex(40, 80, (q) => { px(q, 0, 0, col(0x0c1016), 40, 80); stamp(q, m, 0, 8, col(0xffffff)); for (let k = 0; k < 12; k++) px(q, 5 + (k % 3) * 11, 34 + (k / 3 | 0) * 9, col(0x39414e), 8, 6); px(q, 14, 71, col(0x2fbf5a), 12, 7); }, false) });
+    box(g, 0.1, 0.2, 0.012, solid('#1c1d22'), 0, 0, 0); box(g, 0.088, 0.176, 0.002, scr, 0, 0, 0.007);
   } else if (kind === 'binoculars') {
     const b = solid('#1c1d22');
     for (const s of [-1, 1]) { const c = cyl(g, 0.028, 0.032, 0.12, 6, b, s * 0.038, 0, 0); c.rotation.x = Math.PI / 2; }
@@ -440,6 +444,7 @@ export function poseChar(C, t, S) {
     else if (hold === 'franz' || hold === 'butter') p.position.set(0, 1.11, 0.42);   // rests on the hands, so they do not cover the corners
     else if (hold === 'dough') { const k = kneadAt(t); p.position.set(0, 0.985, 0.44); p.scale.set(1.15 - 0.2 * k, 0.62 + 0.45 * k, 1.15 - 0.2 * k); }
     else if (hold === 'cash') { p.position.set(0.15, 1.12, 0.29); p.rotation.set(0.35, 0.5, 0.05); }
+    else if (hold.startsWith('dial')) { p.position.set(0.1, 1.31, 0.31); p.rotation.set(-0.45, 0, 0); }   // clear of the typing hand
     else if (hold === 'notebook' || hold === 'handy') { p.position.set(0.06, 1.24, 0.31); p.rotation.set(-0.6, 0, 0); }
     else if (hold === 'brief') { p.position.set(0, 1.24, 0.4); p.rotation.set(-0.25, 0, 0); }   // pose hold: the hands keep the lower corners, the text stays free
     else if (hold === 'key') { p.position.copy(armHand(C, 'R')).add(tC.set(0, -0.055, 0.02)); p.rotation.z = 0.1 * Math.sin(t * 3.2); }

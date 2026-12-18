@@ -27,6 +27,9 @@ OPEN, OPEN_MAX = 6.0, 1.4      # TikTok viewers leave before second 6 (bible, 13
 # Story mode (owner, 2026-12-18: "too much whispering, way more fast paced, bam bam bam, the storylines are confusing";
 # reference: the "in this town" / huss huss huss videos). A narrator tells the episode without a pause, one cut per phrase.
 RATE, RATE_MAX = 19.0, 1.4      # spoken characters per second to reach, and the most a clip is sped up for it
+# Film mode (owner, 2026-12-18, after Folge 14: "too much brainrot, more gangster film, calmer, still fast cuts"): the same
+# beats, but a calm voice-over keeps its own breath; only dead air goes.
+FILM_RATE, FILM_RATE_MAX = 14.5, 1.12
 POP = 2.8                       # seconds an outfit popup stays up (story mode: 2.0)
 SPLIT = {'close', 'medium', 'two', 'wide', 'low', 'ots', 'fit'}   # establish, custom and insert play whole
 LADDER = ['medium', 'tight', 'close']                            # tight = close with a 30 degree lens
@@ -87,14 +90,14 @@ def spoken_words(text, words, dur):
     return [(w, float(edges[i]), float(edges[i + 1])) for i, w in enumerate(clean)]
 
 
-def tighten(ep_dir, L, words):
+def tighten(ep_dir, L, words, film=False):
     """Story mode: cut the air out of a voice clip and speed it up to RATE -> vo/<id>.fast.wav (the mp3 stays as it is).
     Returns the word list on the new clock."""
     sr, src = 48000, os.path.join(ep_dir, 'vo', f"{L['id']}.mp3")
     x, _ = pcm(src, sr)
     keep, a = [], max(0.0, words[0][1] - 0.03)
     for (w, _, e), (_, s2, _) in zip(words, words[1:]):
-        air = 0.1 if w[-1:] in '.?!' else 0.05   # what stays of a gap between two words
+        air = (0.3 if film else 0.1) if w[-1:] in '.?!' else (0.12 if film else 0.05)   # what stays of a gap between two words
         if s2 - e > air:
             keep.append((a, e + air / 2)); a = s2 - air / 2
     keep.append((a, min(len(x) / sr, words[-1][2] + 0.08)))
@@ -103,7 +106,7 @@ def tighten(ep_dir, L, words):
         y = x[int(a * sr):int(b * sr)].copy(); y[:f] *= ramp; y[-f:] *= ramp[::-1]; parts.append(y)
     y = np.concatenate(parts)
     rate = sum(len(w) + 1 for w, _, _ in words) / (len(y) / sr)
-    k = L.get('speed') or float(np.clip(RATE / rate, 1.0, RATE_MAX))
+    k = L.get('speed') or float(np.clip((FILM_RATE if film else RATE) / rate, 1.0, FILM_RATE_MAX if film else RATE_MAX))
     dst = os.path.join(ep_dir, 'vo', f"{L['id']}.fast.wav")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af',
                     f"rubberband=tempo={k:.4f}:pitch={L.get('pitch', 1.0)}:formant=preserved", '-c:a', 'pcm_s16le', dst],
@@ -122,7 +125,7 @@ def tighten(ep_dir, L, words):
 def story(ep_dir, ep):
     """`beats` -> shots, lines, subs. A beat is one spoken line (text with | where the picture cuts) plus one cut per part,
     or cuts with their own `dur` when nobody speaks."""
-    shots, lines, subs, cur, base = [], [], [], 0.0, {}
+    shots, lines, subs, cur, base, film = [], [], [], 0.0, {}, ep['style'] == 'film'
     for bi, B in enumerate(ep['beats']):
         L, cuts = B.get('line'), B['cuts']
         t0 = cur
@@ -135,18 +138,20 @@ def story(ep_dir, ep):
                 raise SystemExit(f'missing voice file {vo}')
             wj = os.path.join(ep_dir, 'vo', f"{L['id']}.json")
             raw = json.load(open(wj)).get('words') if os.path.exists(wj) else None
-            src, ws = tighten(ep_dir, L, spoken_words(L['text'].replace('|', ' '), raw, probe(vo)))
-            k = t0 + B.get('lead', 0.0)
+            src, ws = tighten(ep_dir, L, spoken_words(L['text'].replace('|', ' '), raw, probe(vo)), film)
+            k = t0 + B.get('lead', 0.06 if film else 0.0)
             ws = [(w, k + a, k + b) for w, a, b in ws]
             n = [len(x) for x in parts]
             if sum(n) != len(ws):
                 raise SystemExit(f"beat {bi + 1}: {sum(n)} words in the text, {len(ws)} in the voice timings")
             idx = np.cumsum(n)[:-1]
-            edges = [t0] + [ws[i][1] - 0.03 for i in idx] + [k + probe(src) + B.get('tail', 0.04)]
+            edges = [t0] + [ws[i][1] - 0.03 for i in idx] + [k + probe(src) + B.get('tail', 0.22 if film else 0.04)]
             lines.append({'who': L['who'], 'id': L['id'], 't0': round(k, 3), 't1': round(k + probe(src), 3), 'shot': len(shots),
                           'env': envelope(src), 'text': TAG.sub('', L['text']).replace('|', '').strip(), 'fast': True,
-                          **{q: L[q] for q in ('brow', 'mood') if q in L}})
-            for i, (w, a, _) in enumerate(ws):   # one word at a time
+                          **{q: L[q] for q in ('brow', 'mood', 'vo') if q in L}})
+            if film:   # short phrases that build up, like film subtitles
+                subs += chunks(ws, edges[-1] - 0.3)
+            for i, (w, a, _) in enumerate([] if film else ws):   # one word at a time
                 subs.append({'t0': round(a, 3), 't1': round(ws[i + 1][1] if i + 1 < len(ws) else edges[-1], 3), 'w': [[w, round(a, 3)]],
                              **({'big': True} if L.get('big') else {})})
         else:
@@ -158,7 +163,7 @@ def story(ep_dir, ep):
             cam = dict(base['cam']); on, pre = cam.get('on'), cam.get('preset')
             sh = {'t0': round(a, 3), 't1': round(b, 3), 'set': base['set'], 'cam': cam, 'actors': base.get('actors', {}), 'flags': base.get('flags', []),
                   'trans': c.get('trans'), 'sfx': c.get('sfx', [])}
-            for q in ('bam', 'drop', 'count', 'goal'):
+            for q in ('bam', 'drop', 'count', 'goal', 'card', 'freeze'):
                 if q in c:
                     sh[q] = c[q]
             if pre in LADDER and isinstance(on, str):   # if the angle hides the subject, --vis takes the next one that does not
@@ -337,8 +342,8 @@ def build(ep_dir):
     cast = json.load(open(os.path.join(ROOT, 'cast.json')))
     shots, lines, subs, cands = [], [], [], []
     cur = 0.0
-    fast = ep.get('style') == 'story'
-    pop = 2.0 if fast else POP
+    fast, film = ep.get('style') in ('story', 'film'), ep.get('style') == 'film'   # fast: the episode is written in beats
+    pop = 2.4 if film else 2.0 if fast else POP
     tight = lambda v: v * PACE if 0 < v <= 0.6 else v
     for si, s in enumerate([] if fast else ep['shots']):
         t0 = cur
@@ -423,13 +428,13 @@ def build(ep_dir):
                 sh['alts'] = [w, cam_of(sh['cam'], 'medium', p['who'])] + sh.get('alts', [sh['cam']])
                 sh['cam'] = w
     last = shots[-1]['t1']
-    card = 1.6 if fast else 2.4   # end card
+    card = 2.0 if film else 1.6 if fast else 2.4   # end card
     tl = {
         'n': ep['n'], 'title': ep['title'], 'hook': ep.get('hook', ''), 'next': ep.get('next', ''), 'fps': FPS,
         'cast': textures(ep_dir, ep, cast), 'shots': shots, 'lines': lines, 'subs': subs, 'popups': popups,
         'title_card': {'t0': 0.5, 't1': 0.0 if fast else intro},   # story mode opens on the story, not on a title
         'hook_t1': hook_t1,
-        **({'style': 'story', 'counter': ep.get('counter')} if fast else {}),
+        **({'style': ep['style'], 'counter': ep.get('counter')} if fast else {}),
         'end': {'t0': round(last, 3), 't1': round(last + card, 3)},
         'dur': round(last + card, 3),
     }

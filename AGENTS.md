@@ -133,6 +133,7 @@ Push with `git -c push.negotiate=true push origin main`.
    set `"continues": true` and copy their `outfits` entries. Nobody changes clothes mid-conversation.
    New outfits only after a clear time jump (next day, "Am nächsten Morgen", a new place after sleeping): `"continues": false`.
    Only then rotate: do not repeat the same piece+colorway on the same character two days in a row if another New In piece fits.
+   An episode has one outfit per character, so a flashback shows a Pâtissier wearer only if it is from the same day; older flashbacks use people without Pâtissier.
    If a carried-over piece is no longer active in the shop, write a time jump instead. `qa.py` enforces all of this.
 3. **Write** `episodes/NNN/episode.json` (format below) from the bible's plan for this day.
    Kai wears at least one current piece; give Milo/Lina pieces when they appear.

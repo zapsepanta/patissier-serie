@@ -415,7 +415,7 @@ export function treppenhaus() {
 
 // ================================================================== BACKSTUBE (Omas alte Bäckerei an der Blockecke)
 // flags: empty = abandoned (dust sheet over the counter, ZU VERMIETEN in the window, dimmer) · full = croissants on the
-// rack, in the display and on the bench · oven = deck oven glowing · flicker = old tube flickers
+// rack, in the display and on the bench · oven = deck oven glowing · fire = flames out of the oven (flashback 1986) · flicker = old tube flickers
 export function backstube() {
   shared(); setSeed(707);
   const s = new THREE.Scene(); s.background = new THREE.Color(0x07090f);
@@ -468,8 +468,24 @@ export function backstube() {
   const ovenWin = basic({ map: glow, color: 0x1a1c22 });
   for (const y of [1.52, 1.01, 0.5]) plane(s, 0.99, 0.25, ovenWin, -0.34, y, -1.845);
   plane(s, 1.5, 0.26, lam({ map: tex(96, 16, (g) => { px(g, 0, 0, col(0x1f4a32), 96, 16); px(g, 0, 0, col(0xc8a040), 96, 1); px(g, 0, 15, col(0xc8a040), 96, 1); sign(g, 'BÄCKEREI', 3, 1, 90, 14, col(0xf0e6c8), '700 13px Inter', 110); }, false) }), -0.2, 2.25, -2.59);
-  // old photo on the right wall: young Oma in front of the shop
-  plane(s, 0.5, 0.38, lam({ map: tex(24, 18, (g) => { px(g, 0, 0, col(0x4a3020), 24, 18); px(g, 1, 1, col(0xc8b48a), 22, 16); px(g, 2, 3, col(0x6a5a40), 20, 3); px(g, 3, 7, col(0x8a7a5a), 18, 10); px(g, 5, 9, col(0x3a3020), 6, 6); px(g, 15, 8, col(0xe8dcc0), 3, 2); px(g, 14, 10, col(0xf4ecd8), 5, 6); px(g, 15, 16, col(0x3a3020), 3, 1); }, false) }), 2.19, 1.75, -1.75, 0, -P / 2);
+  // old photo on the right wall, 1986: Oma in front of the shop, her apprentice next to her (Folge 16: it is Krause)
+  plane(s, 0.5, 0.38, lam({ map: tex(100, 76, (g) => {
+    const b = (x, y, c, w, h) => px(g, x, y, col(c), w, h);
+    b(0, 0, 0x4a3020, 100, 76); b(3, 3, 0xefe2c0, 94, 70); b(7, 7, 0xa88c60, 86, 62);   // frame, paper, house wall
+    b(7, 8, 0x4a3822, 86, 16); sign(g, 'BÄCKEREI', 9, 9, 82, 16, col(0xf0e2bc), '700 12px Inter', 110);
+    b(11, 26, 0x5e4a30, 34, 30); b(13, 28, 0xd8c492, 30, 26); b(27, 28, 0x5e4a30, 2, 26); b(76, 26, 0x3e2e1c, 14, 37); b(78, 28, 0x8a7448, 10, 14);   // window, door
+    b(7, 63, 0x7a6644, 86, 6);
+    b(34, 33, 0xe4d2a8, 8, 9); b(33, 30, 0x2e2014, 10, 5); b(36, 27, 0x2e2014, 5, 4); b(36, 37, 0x2e2014, 1, 1); b(39, 37, 0x2e2014, 1, 1);   // Oma: bun, face
+    b(31, 42, 0x5a4428, 14, 23); b(33, 45, 0xf6ecd2, 10, 18); b(44, 43, 0x5a4428, 10, 4);   // dress, apron, her arm on his shoulder
+    b(54, 35, 0xe4d2a8, 8, 9); b(53, 28, 0xfaf2dc, 10, 6); b(54, 33, 0xd8cca8, 8, 2); b(56, 38, 0x2e2014, 1, 1); b(59, 38, 0x2e2014, 1, 1);   // the boy: baker's cap
+    b(52, 44, 0xf6ecd2, 12, 12); b(53, 56, 0x3e3020, 4, 9); b(59, 56, 0x3e3020, 4, 9); b(51, 50, 0x8a6a3a, 14, 2); b(53, 48, 0xc89a50, 4, 2); b(59, 48, 0xc89a50, 4, 2);   // white jacket, a tray
+  }, false) }), 2.19, 1.75, -1.75, 0, -P / 2);
+  // flag fire: flames out of the deck oven (winter 1986)
+  const fire = new THREE.Group(); s.add(fire);
+  for (let k = 0; k < 14; k++) {
+    const c = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.5, 5), basic({ color: [0xff6a1a, 0xffa02a, 0xffd860][k % 3] }));
+    c.geometry.translate(0, 0.25, 0); c.position.set(-0.8 + (k % 7) * 0.155, k < 7 ? 1.42 : 0.92, -1.83 + 0.02 * (k % 3)); fire.add(c);
+  }
   // rack trolley (back right)
   const chrome = M(0xc8ccd0), rx = 1.45, rz = -2.1;
   for (const dx of [-0.3, 0.3]) for (const dz of [-0.24, 0.24]) box(s, 0.03, 1.75, 0.03, chrome, rx + dx, 0.95, rz + dz);
@@ -510,7 +526,7 @@ export function backstube() {
       warm.intensity = empty ? 0 : 2.2; hemi.intensity = empty ? 0.75 : 1.0; key.intensity = empty ? 1.1 : 0.5;   // empty shop: dim room, but the faces stay readable
       night.visible = !ctx.flag('window'); outL.intensity = ctx.flag('window') ? 1.1 : 0;   // window: you see through the pane to mark `outside`
       sheet.visible = empty; zv.visible = empty; glass.visible = !empty; goods.visible = ctx.flag('full') && !empty;
-      ovenL.intensity = 3.2 * ov; ovenWin.map = empty ? glowEmpty : glow; if (ov) ovenWin.color.setScalar(ov); else ovenWin.color.setHex(0x1a1c22);
+      ovenL.intensity = 3.2 * ov; fire.visible = ctx.flag('fire'); fire.children.forEach((c, k) => { c.scale.y = 0.75 + 0.45 * Math.sin(t * (11 + k % 4 * 3) + k * 1.9); c.rotation.z = 0.12 * Math.sin(t * 7 + k); }); ovenWin.map = empty ? glowEmpty : glow; if (ov) ovenWin.color.setScalar(ov); else ovenWin.color.setHex(0x1a1c22);
     },
   };
 }

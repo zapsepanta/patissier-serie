@@ -209,6 +209,7 @@ Shot fields:
 - `flags`: `police` (block_night car + siren), `trunk` (trunk opens during the shot, add `slow` for 2.6 s), `trunk_open` (already open, for every shot after the reveal), `oven` (glowing oven; kitchen and backstube), `flicker`;
   treppenhaus only: `day` (morning light through the stair window);
   backstube only: `empty` (shop stands empty: dust sheet over the counter, ZU VERMIETEN in the window, dimmer; with `oven` the decks glow without goods),
+  `fire` (flames out of the deck oven, for the winter 1986 flashback; use with `empty`, `oven`, `flicker`),
   `full` (croissants on the rack, in the display and on the bench), `window` (you can look out through the shop window).
 - `sfx`: names or `{"name": "...", "at": s}`: siren, door, whoosh, hit, riser, click, phone, cash, trunk, knock, steps, ding, bam, slap (dough on the bench).
 - `lines`: `[{"id": "05", "who": "kai", "text": "[stern] …", "brow": "up|down|one", "pause": s, "overlap": s, "gap": s}]`
@@ -219,6 +220,9 @@ Shot fields:
 - `insert` takes `side` (swing around the prop) and `up` (camera height above it, default 0.2; 0.5 looks into a box), plus `fov`.
 - Faces: `look: "<id>"` turns the head fully toward that person, often into a profile. For a readable face in a close-up use
   `look: "none"` or a mark near the camera (kitchen: `table`) and turn the body with `ry`.
+
+- The old photo on the right wall of the backstube (Oma and her apprentice, 1986) reads in a `custom` shot: `pos` [1.3, 1.74, -1.62], `look` [2.19, 1.75, -1.75], `fov` 40;
+  the boy alone: `pos` [1.5, 1.715, -1.70], `look` [2.19, 1.715, -1.71], `fov` 24.
 
 New sets, props or poses go into `engine/js/sets.js` / `chars.js` and get tested with `episodes/test` first.
 

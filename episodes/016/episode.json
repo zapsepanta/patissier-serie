@@ -1,0 +1,1274 @@
+{
+ "n": 16,
+ "title": "Herbert",
+ "style": "film",
+ "hook": "Der Mann, der uns rauswerfen will, schuldet meiner Oma alles.",
+ "premise": "Kai braucht den Ofen seines Nachbarn für den letzten Auftrag, aber Krause will um acht das Schloss tauschen. Oma geht allein zu ihm, denn er schuldet ihr was.",
+ "continues": false,
+ "outfits": {
+  "kai": {
+   "top": {
+    "product": "Basic Waffle Long Sleeve Tee",
+    "color": "Gray Camo",
+    "handle": "basic-long-sleeve-tee",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/257c0257e9ee421ead8108fc75966794.png?v=1791906836"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Black",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/009a1dfb1ae54055b143ccefe0f68012.png?v=1791907402"
+   }
+  }
+ },
+ "beats": [
+  {
+   "line": {
+    "id": "01",
+    "who": "kai",
+    "text": "[calm] Wenn du einen Mann | verstehen willst, | frag, wem er was schuldet.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     },
+     "card": [
+      "07:00 UHR",
+      "TREPPENHAUS"
+     ],
+     "sfx": [
+      "hit"
+     ]
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "oma": {
+       "at": "landing",
+       "dx": -0.45,
+       "dz": -1.15,
+       "pose": "pockets",
+       "look": "none",
+       "ry": 2.35
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "oma",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "cross",
+       "look": "none",
+       "ry": -1.1
+      },
+      "oma": {
+       "at": "landing",
+       "dx": -0.45,
+       "dz": -1.55,
+       "pose": "pockets",
+       "look": "none",
+       "ry": 1.3
+      }
+     },
+     "cam": {
+      "preset": "two",
+      "on": [
+       "krause",
+       "oma"
+      ],
+      "side": 0.0,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "02",
+    "who": "kai",
+    "text": "[calm] Ich schulde der Polizei | vierhundert Croissants. | Der Ofen dafür | gehört meinem Nachbarn. | Um acht tauscht er das Schloss.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "look": "none",
+       "ry": 0.15,
+       "hold": "dough"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "kai",
+      "side": 0.3,
+      "move": "push"
+     },
+     "goal": true
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "look": "none",
+       "ry": 0.15,
+       "hold": "dough"
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.25,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.25,
+       1.4,
+       0.6
+      ],
+      "look": [
+       -0.3,
+       1.15,
+       -1.75
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "idle",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     },
+     "freeze": [
+      "KRAUSE",
+      "Nachbar. Elf Anzeigen."
+     ]
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "point",
+       "look": "none",
+       "ry": -0.45,
+       "hold": "key"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": -0.35,
+      "move": "push",
+      "key": -1
+     },
+     "sfx": [
+      "click"
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "03",
+    "who": "kai",
+    "text": "[serious] Ich rede mit ihm.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "kai": {
+       "at": "mailbox",
+       "dx": -0.15,
+       "dz": 0.35,
+       "pose": "pockets",
+       "look": "none",
+       "ry": -0.3
+      }
+     },
+     "cam": {
+      "preset": "wide",
+      "on": "kai",
+      "side": -0.15,
+      "move": "static"
+     },
+     "sfx": [
+      "steps"
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "04",
+    "who": "oma",
+    "text": "[stern] Nein. | Du hörst zu.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "oma": {
+       "at": "landing",
+       "pose": "pockets",
+       "look": "none",
+       "ry": 0.6
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "oma",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "oma": {
+       "at": "landing",
+       "pose": "pockets",
+       "look": "none",
+       "ry": 0.6
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "oma",
+      "side": 0.2,
+      "move": "push",
+      "fov": 34
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "05",
+    "who": "kai",
+    "text": "[calm] Oma geht allein. | Kein Geld. | Nur ein Croissant.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "oma": {
+       "at": "landing",
+       "pose": "pockets",
+       "look": "none",
+       "ry": 0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "oma",
+      "side": -0.2,
+      "move": "push"
+     },
+     "freeze": [
+      "OMA",
+      "Achtzig. Verliert nie."
+     ]
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "kai": {
+       "at": "mailbox",
+       "dx": -0.15,
+       "dz": 0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -1.15
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "oma": {
+       "at": "landing",
+       "dx": -0.45,
+       "dz": -1.15,
+       "pose": "point",
+       "look": "none",
+       "ry": 2.35,
+       "hold": "croissant"
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "oma",
+      "side": 0.3,
+      "move": "push",
+      "up": 0.15,
+      "fov": 46
+     },
+     "sfx": [
+      "knock"
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "06",
+    "who": "krause",
+    "text": "[cold] Zwei Minuten.",
+    "brow": "down"
+   },
+   "lead": 0.35,
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "key": -1,
+      "shake": 0.4
+     },
+     "sfx": [
+      "door"
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "07",
+    "who": "kai",
+    "text": "[calm] Sagt er nein, | ist alles weg. | Ofen. Auftrag. Geld.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "fenster",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "window",
+       "pose": "phone",
+       "look": "none"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "brandt": {
+       "at": "desk",
+       "pose": "phone",
+       "look": "none"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "brandt",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.7,
+       1.5,
+       -0.75
+      ],
+      "look": [
+       1.42,
+       1.12,
+       -1.79
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "08",
+    "who": "oma",
+    "text": "[calm] Zwölf Jahre | steht der Laden leer."
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "oma": {
+       "at": "landing",
+       "dx": -0.45,
+       "dz": -1.15,
+       "pose": "pockets",
+       "look": "none",
+       "ry": 2.35
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "oma",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "empty"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       -0.75,
+       1.5,
+       0.25
+      ],
+      "look": [
+       -2.18,
+       1.5,
+       0.0
+      ],
+      "fov": 50,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "09",
+    "who": "krause",
+    "text": "[cold] Es war keiner | gut genug.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "key": -1,
+      "fov": 32
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "10",
+    "who": "oma",
+    "text": "[calm] Winter sechsundachtzig. | Wer stand am Ofen, Herbert?",
+    "brow": "one"
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "oma": {
+       "at": "landing",
+       "dx": -0.45,
+       "dz": -1.15,
+       "pose": "pockets",
+       "look": "none",
+       "ry": 2.35
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "oma",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     },
+     "sfx": [
+      "hit"
+     ]
+    }
+   ]
+  },
+  {
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "idle",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": -0.15,
+      "move": "push",
+      "key": -1,
+      "fov": 30
+     },
+     "dur": 0.9,
+     "drop": true
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "12",
+    "who": "kai",
+    "text": "[calm] Damals brennt die Backstube. | Oma nimmt es auf sich. | Für einen Lehrling. | Siebzehn.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "empty",
+      "oven",
+      "fire",
+      "flicker"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.25,
+       1.4,
+       0.6
+      ],
+      "look": [
+       -0.3,
+       1.15,
+       -1.75
+      ],
+      "fov": 46,
+      "move": "push"
+     },
+     "card": [
+      "WINTER 1986",
+      "DIE BACKSTUBE"
+     ],
+     "sfx": [
+      "hit"
+     ]
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "oma": {
+       "at": "landing",
+       "dx": -0.45,
+       "dz": -1.15,
+       "pose": "pockets",
+       "look": "none",
+       "ry": 2.35
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "oma",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       1.3,
+       1.74,
+       -1.62
+      ],
+      "look": [
+       2.19,
+       1.75,
+       -1.75
+      ],
+      "fov": 40,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       1.5,
+       1.715,
+       -1.7
+      ],
+      "look": [
+       2.19,
+       1.715,
+       -1.71
+      ],
+      "fov": 24,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "13",
+    "who": "kai",
+    "text": "[calm] Herbert Krause.",
+    "vo": true
+   },
+   "tail": 0.35,
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "idle",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "fov": 36
+     },
+     "freeze": [
+      "HERBERT",
+      "Omas Lehrling. 1986."
+     ],
+     "drop": true
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "14",
+    "who": "krause",
+    "text": "[nervous] Du hast | nie was gesagt.",
+    "brow": "up"
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "idle",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "idle",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "15",
+    "who": "oma",
+    "text": "[calm] Und dabei bleibt's."
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "oma": {
+       "at": "landing",
+       "dx": -0.45,
+       "dz": -1.15,
+       "pose": "pockets",
+       "look": "none",
+       "ry": 2.35
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "oma",
+      "side": -0.2,
+      "move": "push",
+      "fov": 36
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "16",
+    "who": "kai",
+    "text": "[calm] Bei uns redet keiner. | Jetzt weiß ich, | von wem ich das hab.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "kai": {
+       "at": "mailbox",
+       "dx": -0.15,
+       "dz": 0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -1.15
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "cross",
+       "look": "none",
+       "ry": -1.1
+      },
+      "oma": {
+       "at": "landing",
+       "dx": -0.45,
+       "dz": -1.55,
+       "pose": "pockets",
+       "look": "none",
+       "ry": 1.3
+      }
+     },
+     "cam": {
+      "preset": "two",
+      "on": [
+       "krause",
+       "oma"
+      ],
+      "side": 0.35,
+      "move": "push",
+      "dutch": 0.06,
+      "fov": 44
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "oma": {
+       "at": "landing",
+       "dx": -0.45,
+       "dz": -1.15,
+       "pose": "pockets",
+       "look": "none",
+       "ry": 2.35
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "oma",
+      "side": -0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "17",
+    "who": "krause",
+    "text": "[stern] Und der Junge? | Was kocht der?",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": -0.2,
+      "move": "push",
+      "key": -1,
+      "fov": 34
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "18",
+    "who": "kai",
+    "text": "[calm] Croissants."
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "kai": {
+       "at": "mailbox",
+       "dx": -0.15,
+       "dz": 0.35,
+       "pose": "pockets",
+       "look": "none",
+       "ry": -1.15
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.15,
+      "move": "push",
+      "fov": 38
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "19",
+    "who": "kai",
+    "text": "[calm] Keiner war gut genug. | Jetzt beißt er | in meins.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "point",
+       "look": "none",
+       "ry": -0.45,
+       "hold": "croissant"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "krause",
+      "side": -0.35,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "point",
+       "look": "none",
+       "ry": -0.45,
+       "hold": "croissant"
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "krause",
+      "side": 0.3,
+      "move": "push",
+      "up": 0.15,
+      "fov": 44
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "kai": {
+       "at": "mailbox",
+       "dx": -0.15,
+       "dz": 0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -1.15
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "eat",
+       "look": "none",
+       "ry": -0.45,
+       "hold": "croissant"
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     },
+     "dur": 1.3,
+     "drop": true
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "20",
+    "who": "krause",
+    "text": "[cold] Zu wenig Butter.",
+    "brow": "down"
+   },
+   "lead": 0.3,
+   "tail": 0.5,
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "idle",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": -0.15,
+      "move": "push",
+      "key": -1,
+      "fov": 34
+     },
+     "drop": true
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "21",
+    "who": "kai",
+    "text": "[calm] Das Schloss bleibt drin. | Bis Heiligabend. | Und das war das Netteste, | was er je zu mir gesagt hat.",
+    "vo": true
+   },
+   "tail": 0.5,
+   "cuts": [
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "oma": {
+       "at": "landing",
+       "dx": -0.45,
+       "dz": -1.15,
+       "pose": "point",
+       "look": "none",
+       "ry": 2.35,
+       "hold": "key"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "oma",
+      "side": 0.35,
+      "move": "push"
+     },
+     "sfx": [
+      "click"
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.25,
+       1.4,
+       0.6
+      ],
+      "look": [
+       -0.3,
+       1.15,
+       -1.75
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "krause": {
+       "at": "door",
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "treppenhaus",
+     "flags": [],
+     "actors": {
+      "kai": {
+       "at": "mailbox",
+       "dx": -0.15,
+       "dz": 0.35,
+       "pose": "pockets",
+       "look": "none",
+       "ry": -1.15
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.2,
+      "move": "push"
+     }
+    }
+   ]
+  }
+ ]
+}

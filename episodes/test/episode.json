@@ -451,6 +451,133 @@
    "flags": [
     "empty"
    ]
+  },
+  {
+   "set": "kitchen",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "kai",
+     "mama",
+     "oma"
+    ],
+    "side": -0.7
+   },
+   "actors": {
+    "kai": {
+     "at": "seat_l",
+     "look": "mama"
+    },
+    "mama": {
+     "at": "seat_b",
+     "pose": "cross",
+     "look": "none"
+    },
+    "oma": {
+     "at": "seat_r",
+     "look": "mama"
+    }
+   },
+   "min": 1.2
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "two",
+    "on": [
+     "kai",
+     "brandt"
+    ],
+    "side": 0.0
+   },
+   "actors": {
+    "kai": {
+     "at": "seat_l",
+     "look": "brandt"
+    },
+    "brandt": {
+     "at": "seat_r",
+     "pose": "notebook",
+     "look": "kai"
+    },
+    "becker": {
+     "at": "board",
+     "pose": "cross"
+    }
+   },
+   "min": 1.2
+  },
+  {
+   "set": "revier",
+   "cam": {
+    "preset": "ots",
+    "on": "kai",
+    "from": "brandt"
+   },
+   "actors": {
+    "kai": {
+     "at": "seat_l",
+     "look": "brandt"
+    },
+    "brandt": {
+     "at": "seat_r",
+     "look": "kai"
+    }
+   },
+   "min": 1.2
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "wide",
+    "on": [
+     "dome",
+     "krause",
+     "kai"
+    ],
+    "side": 0.0
+   },
+   "flags": [
+    "oven"
+   ],
+   "actors": {
+    "dome": {
+     "at": "seat_l",
+     "pose": "cash",
+     "look": "krause"
+    },
+    "krause": {
+     "at": "seat_b",
+     "pose": "cross",
+     "look": "none"
+    },
+    "kai": {
+     "at": "seat_r",
+     "pose": "hold",
+     "hold": "croissant",
+     "look": "krause"
+    }
+   },
+   "min": 1.2
+  },
+  {
+   "set": "backstube",
+   "cam": {
+    "preset": "medium",
+    "on": "krause",
+    "side": 0.2
+   },
+   "flags": [
+    "oven"
+   ],
+   "actors": {
+    "krause": {
+     "at": "seat_b",
+     "pose": "notebook",
+     "look": "none"
+    }
+   },
+   "min": 1.2
   }
  ]
 }

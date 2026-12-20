@@ -50,9 +50,10 @@ function place(id, A, shot, set, t) {
   if (A.dx) { x += A.dx; } if (A.dz) { z += A.dz; }
   C.g.position.set(x, y, z); C.g.rotation.set(0, ry, 0);
   C.g.visible = !(A.enter != null && st < A.enter) && !(A.exit != null && st >= A.exit);
+  C.sit = !!m.seat && !A.to; C.drop = C.sit ? 0.95 * (C.L.h || 1) - 0.5 : 0;   // seated: hips on the chair, 0.5 m up; head, camera and light follow
   return walk;
 }
-const headOf = (id) => { const C = chars[id]; return V(0, 1.68 * (C.L.h || 1), 0).add(C.g.position); };
+const headOf = (id) => { const C = chars[id]; return V(0, 1.68 * (C.L.h || 1) - C.drop, 0).add(C.g.position); };
 const heldProp = (id) => { const C = chars[id]; if (!C) return null; for (const k in C.props) if (k !== 'phone' && C.props[k].visible) return C.props[k]; return null; };
 
 // ---------------------------------------------------------------- camera presets
@@ -70,21 +71,21 @@ function camFor(shot, set, t) {
     const ids = A.length ? A : on.filter((id) => chars[id]);
     const ctr = V(); ids.forEach((id) => ctr.add(chars[id].g.position)); if (ids.length) ctr.divideScalar(ids.length);
     const id0 = ids[0], C0 = id0 && chars[id0], h0 = C0 ? (C0.L.h || 1) : 1;
-    const fwd = C0 ? facing(C0.g.rotation.y) : V(0, 0, 1);
+    const fwd = C0 ? facing(C0.g.rotation.y) : V(0, 0, 1), dr = C0?.drop || 0;
     const side = (c.side ?? 0.35) + (move === 'orbit' ? 0.5 * (k - 0.5) : 0);   // swing around the subject toward the camera side; 0 = straight on
     const fromFront = (dist, y) => { tmp.copy(fwd); const s2 = fwd.z >= 0 ? 1 : -1; tmp.applyAxisAngle(V(0, 1, 0), side * s2 * 0.75); cpos.copy(C0.g.position).addScaledVector(tmp, dist); cpos.y = y; };
     switch (c.preset) {
-      case 'close': fromFront(1.3 - 0.14 * k * push, 1.6 * h0 + 0.02); ctgt.copy(C0.g.position); ctgt.y = 1.6 * h0; fov = 40; break;
-      case 'medium': fromFront(1.55 - 0.18 * k * push, 1.55 * h0); ctgt.copy(C0.g.position); ctgt.y = 1.45 * h0; fov = 46; break;
+      case 'close': fromFront(1.3 - 0.14 * k * push, 1.6 * h0 + 0.02 - dr); ctgt.copy(C0.g.position); ctgt.y = 1.6 * h0 - dr; fov = 40; break;
+      case 'medium': fromFront(1.55 - 0.18 * k * push, 1.55 * h0 - dr); ctgt.copy(C0.g.position); ctgt.y = 1.45 * h0 - dr; fov = 46; break;
       case 'fit': { const up = smooth(0.05, 1.35, st); fromFront(1.75 - 0.3 * k * push, lerp(0.55, 1.4, up) * h0); ctgt.copy(C0.g.position); ctgt.y = lerp(0.35, 1.52, up) * h0; fov = 54; break; }   // ends with the face below the outfit popup
-      case 'low': fromFront(1.4 - 0.15 * k * push, 0.5); ctgt.copy(C0.g.position); ctgt.y = 1.45 * h0; fov = 52; break;
+      case 'low': fromFront(1.4 - 0.15 * k * push, dr ? 0.9 : 0.5); ctgt.copy(C0.g.position); ctgt.y = 1.45 * h0 - dr; fov = 52; break;
       case 'insert': {   // aim at the held prop, from the side it is held on, so no arm or body fills the frame
         const p = heldProp(id0);
         if (p) {
           const tp = p.getWorldPosition(V()), loc = p.position.x, left = V(fwd.z, 0, -fwd.x);
           const dir = fwd.clone().addScaledVector(left, c.side ?? Math.sign(loc || 1) * 0.75).normalize();
           ctgt.copy(tp); cpos.copy(tp).addScaledVector(dir, 0.62 - 0.08 * k * push); cpos.y = tp.y + (c.up ?? 0.2); fov = 42;
-        } else { fromFront(0.75, 1.15 * h0); ctgt.copy(C0.g.position).addScaledVector(fwd, 0.3); ctgt.y = 1.05 * h0; fov = 44; }
+        } else { fromFront(0.75, 1.15 * h0 - dr); ctgt.copy(C0.g.position).addScaledVector(fwd, 0.3); ctgt.y = 1.05 * h0 - dr; fov = 44; }
         break;
       }
       case 'ots': {
@@ -108,7 +109,8 @@ function camFor(shot, set, t) {
         const real = cl.distanceTo(V(ctr.x, 1.5, ctr.z));
         fov = want;
         if (real < dist - 0.05) { const h = 2 * Math.atan((W / 2) / Math.max(0.5, real)); fov = Math.min(80, 2 * Math.atan(Math.tan(h / 2) * RH / RW) * 180 / Math.PI); }
-        cpos.copy(cl); ctgt.copy(ctr); ctgt.y = 1.22;
+        const low = ids.length ? ids.reduce((v, id) => v + chars[id].drop, 0) / ids.length : 0;
+        cpos.copy(cl); ctgt.copy(ctr); ctgt.y = 1.22 - 0.5 * low;
       }
     }
   }
@@ -224,7 +226,7 @@ function renderAt(now) {
     else if (spk && spk !== id && chars[spk]?.g.visible) look = headOf(spk);
     else if (others.length) look = headOf(others[0]);
     const lineMood = TL.lines.find((L) => L.who === id && t >= L.t0 - 0.2 && t < L.t1 + 0.6);
-    poseChar(C, t, { pose: A.pose, hold: A.hold, bob: STORY, talk: talkOf(id, t), look, walk: walks[id], brow: lineMood?.brow || A.brow, mood: lineMood?.mood || A.mood, eyes: A.eyes, tilt: A.tilt });
+    poseChar(C, t, { sit: C.sit, pose: A.pose, hold: A.hold, bob: STORY, talk: talkOf(id, t), look, walk: walks[id], brow: lineMood?.brow || A.brow, mood: lineMood?.mood || A.mood, eyes: A.eyes, tilt: A.tilt });
   }
   camFor(shot, set, now);
   const occ = (mark) => Object.entries(shot.actors || {}).some(([id, A]) => (A.at === mark || A.to === mark) && chars[id].g.visible);
@@ -277,7 +279,7 @@ window.__vis = (t) => {
     const hh = C.L.h || 1, h = headOf(id); h.y -= 0.07 * hh;
     // fit = tilt-up from the shoes: the whole body counts; everything else: the face counts most
     const pts = c.preset === 'fit' ? [0.15, 0.5, 0.9, 1.25, 1.6].map((y) => V(0, y * hh, 0).add(C.g.position)) : grid(h, 0.08, 0.09, 5);
-    if (!['close', 'ots', 'insert', 'fit'].includes(c.preset)) pts.push(...grid(V(0, 1.2 * hh, 0).add(C.g.position), 0.12, 0.15, 3));
+    if (!['close', 'ots', 'insert', 'fit'].includes(c.preset)) pts.push(...grid(V(0, 1.2 * hh - C.drop, 0).add(C.g.position), 0.12, 0.15, 3));
     const A = shot.actors?.[id] || {}, w1 = (A.walk || [0.2, 2.0])[1];
     out.push({ who: id, vis: pointVis(pts, C.g, set.scene), walking: !!A.to && t - shot.t0 + (shot.off || 0) < w1 });
   }

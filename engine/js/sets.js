@@ -51,6 +51,20 @@ function facadeTex(bays, floors, litP, base, opts = {}) {
   };
   return [tex(bays * 16, floors * 14, draw(false)), tex(bays * 16, floors * 14, draw(true))];
 }
+// chairs for every mark with `seat` (and a table, if the set has none of its own): out of sight until someone sits there or flag `seats`
+function seating(s, marks, table) {
+  const g = new THREE.Group(), wood = M(0x6a4630), leg = M(0x2a2a2e), seats = Object.keys(marks).filter((k) => marks[k].seat); s.add(g);
+  for (const k of seats) {
+    const c = new THREE.Group(); c.position.set(marks[k].x, 0, marks[k].z); c.rotation.y = marks[k].ry; g.add(c);
+    box(c, 0.42, 0.04, 0.42, wood, 0, 0.37, 0); box(c, 0.42, 0.24, 0.03, wood, 0, 0.8, -0.2);
+    for (const x of [-0.19, 0.19]) { box(c, 0.035, 0.9, 0.035, leg, x, 0.45, -0.2); box(c, 0.035, 0.36, 0.035, leg, x, 0.18, 0.18); }
+  }
+  if (table) {
+    box(g, 0.8, 0.04, 0.6, M(0x8a6a48), table.x, 0.74, table.z);
+    for (const x of [-0.36, 0.36]) for (const z of [-0.26, 0.26]) box(g, 0.04, 0.72, 0.04, leg, table.x + x, 0.36, table.z + z);
+  }
+  return (ctx) => { g.visible = ctx.flag('seats') || seats.some(ctx.occupied); };
+}
 // rain streaks that follow the camera
 function makeRain(scene, n = 320) {
   const rm = basic({ color: 0xaab6d4, transparent: true, opacity: 0.45, depthWrite: false, fog: false });
@@ -162,11 +176,13 @@ export function kitchen() {
   cyl(s, 0.045, 0.042, 0.1, 7, M(0xf0ece4), 1.2, 0.81, -0.1);
   // fridge on the right wall
   box(s, 0.62, 1.7, 0.62, M(0xe8e6e0), 2.05, 0.85, 1.1); box(s, 0.03, 0.5, 0.03, K.steel, 1.73, 1.25, 0.9);
+  const marks = { oven: { x: 0.05, z: -1.42, ry: 0 }, stove: { x: 0.06, z: -0.98, ry: -0.18 }, sink: { x: -0.6, z: -1.05, ry: 0.1 }, door: { x: 1.18, z: -2.55, ry: 0 }, doorway: { x: 1.15, z: -1.6, ry: -0.35 }, table: { x: 0.95, z: 0.62, ry: -2.6 }, mid: { x: 0.35, z: -0.25, ry: -0.4 }, fridge: { x: 1.45, z: 1.05, ry: 1.2 },
+    seat_l: { x: 0.74, z: 0, ry: 1.1, seat: true }, seat_b: { x: 1.38, z: -0.66, ry: 0, seat: true }, seat_r: { x: 2.0, z: 0, ry: -1.1, seat: true }, seat_f: { x: 1.38, z: 0.68, ry: P, seat: true } };
+  const chairs = seating(s, marks);
   return {
-    scene: s, amb: 'room',
-    marks: { oven: { x: 0.05, z: -1.42, ry: 0 }, stove: { x: 0.06, z: -0.98, ry: -0.18 }, sink: { x: -0.6, z: -1.05, ry: 0.1 }, door: { x: 1.18, z: -2.55, ry: 0 }, doorway: { x: 1.15, z: -1.6, ry: -0.35 }, table: { x: 0.95, z: 0.62, ry: -2.6 }, mid: { x: 0.35, z: -0.25, ry: -0.4 }, fridge: { x: 1.45, z: 1.05, ry: 1.2 } },
+    scene: s, amb: 'room', marks,
     bounds: { x: [-2.3, 2.3], y: [0.25, 2.4], z: [-1.9, 3.4] },
-    update(t, ctx) { const on = ctx.occupied('door') || ctx.occupied('doorway'); hall.intensity = on ? 3.4 : 0; bulbM.color.setHex(on ? 0xfff0c8 : 0x6a6458); const ov = ctx.flag('oven') ? 0.85 + 0.15 * Math.sin(t * 9) : 0; ovenL.intensity = 3 * ov; if (ov) ovenWin.color.setScalar(ov); else ovenWin.color.setHex(0x1a1c22); },
+    update(t, ctx) { chairs(ctx); const on = ctx.occupied('door') || ctx.occupied('doorway'); hall.intensity = on ? 3.4 : 0; bulbM.color.setHex(on ? 0xfff0c8 : 0x6a6458); const ov = ctx.flag('oven') ? 0.85 + 0.15 * Math.sin(t * 9) : 0; ovenL.intensity = 3 * ov; if (ov) ovenWin.color.setScalar(ov); else ovenWin.color.setHex(0x1a1c22); },
   };
 }
 
@@ -330,11 +346,13 @@ export function revier() {
   box(s, 0.9, 2.0, 0.06, M(0x8a6a4a), 2.47, 1.0, 1.4, 0, P / 2);
   const kripo = tex(32, 16, (g) => { noise(g, 0, 0, 32, 16, 0xc8d0d4, .03); sign(g, 'KRIPO', 2, 4, 28, 9, col(0x1a2a4a)); }, false);
   plane(s, 0.5, 0.28, lam({ map: kripo }), 2.44, 1.5, 1.4, 0, -P / 2);
+  const marks = { desk: { x: 0.9, z: -2.0, ry: 0 }, front: { x: 0.85, z: -0.6, ry: P }, board: { x: -1.75, z: -1.75, ry: 0.55 }, mid: { x: -0.2, z: -0.2, ry: -0.3 }, door: { x: 2.0, z: 1.4, ry: -1.8 },
+    seat_l: { x: -1.75, z: -0.7, ry: 1.1, seat: true }, seat_b: { x: -1.05, z: -1.35, ry: 0, seat: true }, seat_r: { x: -0.35, z: -0.7, ry: -1.1, seat: true } };
+  const chairs = seating(s, marks, { x: -1.05, z: -0.7 });   // interrogation table in front of the pinboard
   return {
-    scene: s, amb: 'office',
-    marks: { desk: { x: 0.9, z: -2.0, ry: 0 }, front: { x: 0.85, z: -0.6, ry: P }, board: { x: -1.75, z: -1.75, ry: 0.55 }, mid: { x: -0.2, z: -0.2, ry: -0.3 }, door: { x: 2.0, z: 1.4, ry: -1.8 } },
+    scene: s, amb: 'office', marks,
     bounds: { x: [-2.4, 2.4], y: [0.3, 2.6], z: [-2.4, 2.4] },
-    update(t, ctx) { const fl = (Math.sin(t * 37) > 0.97) ? 0.4 : 1; tube.intensity = 3.2 * fl; scr.color.setRGB(0.15, 0.4 + 0.05 * Math.sin(t * 20), 0.28); blue.intensity = ctx.flag('police') ? (Math.floor(t * 6) % 2 ? 6 : 0) : 0; },
+    update(t, ctx) { chairs(ctx); const fl = (Math.sin(t * 37) > 0.97) ? 0.4 : 1; tube.intensity = 3.2 * fl; scr.color.setRGB(0.15, 0.4 + 0.05 * Math.sin(t * 20), 0.28); blue.intensity = ctx.flag('police') ? (Math.floor(t * 6) % 2 ? 6 : 0) : 0; },
   };
 }
 
@@ -515,11 +533,14 @@ export function backstube() {
   for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) put(1.25 - 0.13 + j * 0.26, 0.94, -1.15 + i * 0.22, 1.2 + 0.3 * Math.sin(i * 3 + j));
   box(goods, 0.6, 0.02, 0.4, M(0x9aa0a6), -0.7, 0.945, 0.4);
   for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) put(-0.87 + i * 0.17, 0.955, 0.3 + j * 0.18, 0.3 * Math.sin(i * 5 + j));
+  const marks = { oven: { x: -0.2, z: -1.35, ry: 0 }, table: { x: -0.9, z: -0.3, ry: 0.15 }, rack: { x: 1.2, z: -1.55, ry: -0.5 }, counter_in: { x: 1.9, z: -0.3, ry: -P / 2 }, counter: { x: 0.45, z: -0.3, ry: P / 2 }, mid: { x: 0.25, z: 0.6, ry: -0.2 }, outside: { x: -2.48, z: 1.42, ry: P / 2 }, door: { x: -1.8, z: -1.45, ry: P / 2 }, doorway: { x: -1.2, z: -0.95, ry: 1.0 },
+    seat_l: { x: -1.05, z: -0.75, ry: 1.1, seat: true }, seat_b: { x: -0.35, z: -1.4, ry: 0, seat: true }, seat_r: { x: 0.35, z: -0.75, ry: -1.1, seat: true } };
+  const chairs = seating(s, marks, { x: -0.35, z: -0.75 });   // the table in front of the deck oven
   return {
-    scene: s, amb: 'shop',
-    marks: { oven: { x: -0.2, z: -1.35, ry: 0 }, table: { x: -0.9, z: -0.3, ry: 0.15 }, rack: { x: 1.2, z: -1.55, ry: -0.5 }, counter_in: { x: 1.9, z: -0.3, ry: -P / 2 }, counter: { x: 0.45, z: -0.3, ry: P / 2 }, mid: { x: 0.25, z: 0.6, ry: -0.2 }, outside: { x: -2.48, z: 1.42, ry: P / 2 }, door: { x: -1.8, z: -1.45, ry: P / 2 }, doorway: { x: -1.2, z: -0.95, ry: 1.0 } },
+    scene: s, amb: 'shop', marks,
     bounds: { x: [-2.1, 2.1], y: [0.3, 2.6], z: [-1.75, 2.1] },
     update(t, ctx) {
+      chairs(ctx);
       const empty = ctx.flag('empty'), flick = ctx.flag('flicker') && (Math.sin(t * 23) > 0.7 || Math.sin(t * 5.3) > 0.94);
       const ov = ctx.flag('oven') ? 0.85 + 0.15 * Math.sin(t * 9) : 0;
       tube.intensity = flick ? 0.5 : empty ? 2.2 : 3.2; tubeM.color.setHex(flick ? 0x6a6e70 : 0xf0f8ff);

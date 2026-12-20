@@ -273,12 +273,12 @@ export async function makeChar(id, L, outfit, base = '') {
   };
   const shoeC = solid(M.shoes);
   C.foot = { R: box(C.b, F ? 0.1 : 0.12, 0.1, F ? 0.25 : 0.3, shoeC, 0, 0, 0), L: box(C.b, F ? 0.1 : 0.12, 0.1, F ? 0.25 : 0.3, shoeC, 0, 0, 0) };
-  if (M.skirt) box(C.b, F ? 0.42 : 0.46, 0.42, 0.27, M.skirt, 0, 0.74, 0);
+  if (M.skirt) C.skirt = box(C.b, F ? 0.42 : 0.46, 0.42, 0.27, M.skirt, 0, 0.74, 0);
   // torso: boxy, a touch narrower at the hem
   const tw = F ? 0.44 : 0.52, td = F ? 0.25 : 0.28;
   const tg = new THREE.BoxGeometry(tw, 0.6, td); { const p = tg.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) < 0) p.setX(i, p.getX(i) * (F ? 0.9 : 0.92)); }
   C.torso = new THREE.Mesh(tg, M.torso); C.torso.position.set(0, 1.2, 0); C.b.add(C.torso);
-  if (M.coat) box(C.b, tw + 0.04, 0.52, td + 0.04, M.coat, 0, 0.66, 0);      // trench coat skirt
+  if (M.coat) C.coat = box(C.b, tw + 0.04, 0.52, td + 0.04, M.coat, 0, 0.66, 0);      // trench coat skirt
   if (M.hood) box(C.b, tw * 0.7, 0.15, 0.17, M.fab, 0, 1.5, -0.11, -0.3);
   if ((M.top.type === 'trench' || M.top.type === 'blazer' || M.top.type === 'jacket') && !M.top.shop) box(C.b, tw * 0.62, 0.08, td * 0.7, M.fab, 0, 1.52, -0.02);
   box(C.b, 0.11, 0.1, 0.11, skin, 0, 1.53, 0);   // neck
@@ -369,12 +369,14 @@ function armPose(C, pose, t, talk, side) {
   }
 }
 
+const DESK = { idle: 1, hold: 1, tray: 1, notebook: 1, cash: 1 };   // poses whose hands rest on the table when the character sits
 export function poseChar(C, t, S) {
-  // S: {pose, hold, talk, look: {x,y,z} in world or null, walk: {phase, amt}, brow, mood}
-  const pose = S.pose || 'idle', talk = S.talk || 0;
+  // S: {pose, hold, talk, look: {x,y,z} in world or null, walk: {phase, amt}, brow, mood, sit}
+  const pose = S.sit && (S.pose || 'pockets') === 'pockets' ? 'idle' : S.pose || 'idle', talk = S.talk || 0;
+  const h = C.L.h || 1, down = S.sit ? 0.95 - 0.5 / h : 0, lift = S.sit ? Math.max(0, down + 0.79 / h - 1.06) : 0;   // down: hips to the chair; lift: hands and props to the table top (0.76 m)
   // body sway / breathing
   const walkAmt = S.walk?.amt || 0, ph = S.walk?.phase || 0;
-  C.b.position.y = walkAmt * 0.025 * Math.abs(Math.sin(ph));
+  C.b.position.y = walkAmt * 0.025 * Math.abs(Math.sin(ph)) - down;
   if (S.bob) C.b.position.y += 0.014 * Math.abs(Math.sin(t * Math.PI * 140 / 60));   // story mode: nobody stands still
   C.b.rotation.set((pose === 'knead' ? 0.1 - 0.07 * kneadAt(t) : 0) - 0.02 + 0.006 * Math.sin(t * 2.1) + (pose === 'shrug' ? -0.03 : 0), 0, 0.012 * Math.sin(t * 0.7) + walkAmt * 0.03 * Math.sin(ph));
   C.torso.scale.y = 1 + 0.012 * Math.sin(t * 2 * Math.PI * 0.35);
@@ -410,8 +412,12 @@ export function poseChar(C, t, S) {
     const hip = (side === 'R' ? hipR : hipL).set(s * hx, 0.95, 0);
     const knee = tA.set(s * (hx + 0.005), 0.95 - 0.45 * Math.cos(swing), 0.45 * Math.sin(swing) + (1 - walkAmt) * 0.01);
     const ank = tB.set(s * (hx + 0.01), knee.y - 0.44 * Math.cos(swing - bend), knee.z + 0.44 * Math.sin(swing - bend));
+    if (S.sit) { knee.set(s * (hx + 0.03), 0.95, 0.43); ank.set(s * (hx + 0.03), down + 0.08 / h, 0.45); }
     bone(C.leg[side][0], knee, hip); bone(C.leg[side][1], ank, knee);
     C.foot[side].position.set(ank.x, Math.max(0.05, ank.y - 0.03), ank.z + 0.06); C.foot[side].rotation.set(walkAmt * 0.3 * Math.sin(p - 0.5), s * 0.06, 0);
+  }
+  for (const [m, y, len] of [[C.skirt, 0.74, 0.42], [C.coat, 0.66, 0.52]]) if (m) {   // skirt and coat tails lie on the lap when seated
+    m.position.set(0, S.sit ? 0.96 : y, S.sit ? len * 0.42 : 0); m.rotation.x = S.sit ? Math.PI / 2 : 0; m.scale.set(1, S.sit ? 0.9 : 1, S.sit ? 0.82 : 1);
   }
   // arms
   C.head.updateMatrix();
@@ -424,6 +430,7 @@ export function poseChar(C, t, S) {
     } else {
       const sub = pose === 'phone' ? (S.hold === 'cash' ? 'cash' : 'idle') : pose;
       [el, hd] = armPose(C, sub, t, pose === 'phone' ? 0 : talk, side);
+      if (S.sit && DESK[sub]) { if (sub === 'idle') { el.set((side === 'R' ? -1 : 1) * (Math.abs(sh.x) + 0.05), 1.13, 0.13); hd.set((side === 'R' ? -0.13 : 0.15), 1.06 + 0.03 * talk * (1 + Math.sin(t * 3.1 + sh.x * 8)), 0.35); } hd.y += lift; el.y += lift * 0.4; }
       if (walkAmt > 0 && (sub === 'idle')) { const sw = walkAmt * 0.22 * Math.sin(ph + (side === 'R' ? Math.PI : 0)); el.z += sw * 0.5; hd.z += sw; hd.y += Math.abs(sw) * 0.1; }
     }
     bone(C.arm[side][0], el, sh); bone(C.arm[side][1], hd, el);
@@ -450,6 +457,7 @@ export function poseChar(C, t, S) {
     else if (hold === 'key') { p.position.copy(armHand(C, 'R')).add(tC.set(0, -0.055, 0.02)); p.rotation.z = 0.1 * Math.sin(t * 3.2); }
     else if (hold === 'bag') { p.position.set(Math.abs(C.SR.x) + 0.06, 0.86, 0.06); }
     else { p.position.copy(armHand(C, 'R')); }   // croissant, mug, cup: in the right hand
+    if (lift && DESK[pose] && p.position.z > 0.28 && !['key', 'croissant', 'mug', 'cup'].includes(hold)) p.position.y += lift;
   }
 }
 const armHand = (C, side) => { const m = C.arm[side][2]; m.updateMatrix(); return V(0, 0.5, 0).applyMatrix4(m.matrix); };   // bone() does not refresh .matrix: without this the prop used the last frame's hand (inside the body on a fresh page)

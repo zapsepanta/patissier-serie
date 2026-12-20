@@ -40,6 +40,8 @@ So: a gangster film about pastry. Calm voice, cold pictures, fast cuts. `"style"
   The humour comes from how seriously everybody takes croissants.
 - **Scenes.** Between the voice-over the characters play real dialogue: threats, deals, silence, loyalty, respect, old debts. Max 8 words per line.
   Every episode has one scene with two people who want opposite things.
+- **First five seconds:** Kai and his opponent are both in the picture, face to face, and the opponent says no. The episodes that open like that (2, 5, 8, 10, 13)
+  were watched 4.5 s on average, the other ones of Folgen 1–13 3.0 s (Buffer, 2026-12-20). No opening on an empty place, a window or a scene without Kai.
 - **Clear stakes.** By second 10 the viewer knows what Kai wants and what stands in the way (`"goal": true` on that cut); in the middle
   he says what he loses ("Der Auftrag. Das Geld. Mein Name."). `premise` holds the episode in one sentence: one goal, one opponent, one twist. Introduce every person in
   half a sentence; nobody needs to have seen an earlier episode.
@@ -206,7 +208,12 @@ Shot fields:
     the bench hides the legs), rack, counter_in (behind the display counter), counter (customer side), mid,
     door (shop door, back left: entrance moment only), doorway (inside, after entering),
     outside (in the street behind the shop window, facing in; needs flag `window`)
-- `flags`: `police` (block_night car + siren), `trunk` (trunk opens during the shot, add `slow` for 2.6 s), `trunk_open` (already open, for every shot after the reveal), `oven` (glowing oven; kitchen and backstube), `flicker`;
+  - seats (kitchen, revier, backstube): `seat_l`, `seat_b`, `seat_r` around the table, in the kitchen also `seat_f` (back to the camera:
+    leave it empty in front of the camera for the "one chair too many" picture). Whoever stands `at` a seat sits down, with any pose: the hands rest on the table for
+    `idle`, `hold`, `tray`, `notebook`, `cash`; `cross`, `eat`, `phone` work too; not for `knead`, `fit` or walks (`to`). Table and chairs are there as soon as someone sits
+    (or with flag `seats`), all camera presets follow the lower head. `wide` with three people in the kitchen needs `side` -0.5 to -0.7 (the fridge stands in front of `seat_r`);
+    revier: the interrogation table in front of the pinboard, backstube: a table in front of the deck oven, `side` 0 works for both.
+- `flags`: `seats` (table and chairs stay in the picture although nobody sits), `police` (block_night car + siren), `trunk` (trunk opens during the shot, add `slow` for 2.6 s), `trunk_open` (already open, for every shot after the reveal), `oven` (glowing oven; kitchen and backstube), `flicker`;
   treppenhaus only: `day` (morning light through the stair window);
   backstube only: `empty` (shop stands empty: dust sheet over the counter, ZU VERMIETEN in the window, dimmer; with `oven` the decks glow without goods),
   `fire` (flames out of the deck oven, for the winter 1986 flashback; use with `empty`, `oven`, `flicker`),
@@ -288,7 +295,6 @@ The weekly Writers Room run fixes one item per week, tests it with `episodes/tes
 - Face textures are 40×48 px: fine for the PS1 look, but the faces are the softest part of a close-up now.
 - Sleeve textures from tex.py can look slightly bent when the shop photo shows folded arms.
 - Seven sets: U-Bahn, Hinterhof and Barbershop from the bible do not exist yet.
-- No sitting pose yet.
 
 ## Files
 

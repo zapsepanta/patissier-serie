@@ -1,0 +1,1507 @@
+{
+ "n": 18,
+ "title": "Zugriff",
+ "style": "film",
+ "hook": "Tausend Stück. Fünf Uhr. Eine Tür.",
+ "premise": "Um fünf will Kommissar Brandt alle tausend Croissants als Beweis beschlagnahmen, und Kai muss sie um fünf ausliefern. Die Lieferadresse ist Brandts eigenes Revier.",
+ "continues": true,
+ "outfits": {
+  "kai": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Dark Gray",
+    "handle": "new-era-v1-zipper-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/826dfafa367c4cf9803d8c089fde93cb.png?v=1792155952"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Dark Gray",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/5454d94e09304810be1b72d181ce098c.png?v=1791907402"
+   }
+  },
+  "lina": {
+   "top": {
+    "product": "Script Club Jacket",
+    "color": "Black with Mild Apricot",
+    "handle": "script-timeless-club-jacket-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/fbb47b55139547bc97b32a4ff5b3d0f3.png?v=1791906510"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Apricot",
+    "handle": "new-era-v1-open-leg-jogger-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/18615df5185c4a188f92e8f770d9556a.png?v=1791907460"
+   }
+  },
+  "milo": {
+   "top": {
+    "product": "Basic Quarter Zip",
+    "color": "Brown",
+    "handle": "basic-quarter-zip-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/8a00bed442034bc8a0a1fd07444451a2.png?v=1791907237"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Coffee",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/c81c8b0d125a492e9c3cfc0ea4014df6.png?v=1791907460"
+   }
+  }
+ },
+ "beats": [
+  {
+   "line": {
+    "id": "01",
+    "who": "kai",
+    "text": "[calm] Wir liefern. | Um fünf.",
+    "brow": "one"
+   },
+   "lead": 0.25,
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "brandt",
+       "ry": -0.45
+      },
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "two",
+      "on": [
+       "brandt",
+       "kai"
+      ],
+      "side": -0.4,
+      "move": "push"
+     },
+     "card": [
+      "05:00 UHR",
+      "DIE ALTE BÄCKEREI"
+     ],
+     "sfx": [
+      "door"
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.2
+      },
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "02",
+    "who": "brandt",
+    "text": "[cold] Nein. | Um fünf | nehm ich alles mit.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "brandt",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     },
+     "sfx": [
+      "hit"
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": 0.2,
+      "move": "push",
+      "key": -1,
+      "fov": 34
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.7,
+       1.5,
+       -0.75
+      ],
+      "look": [
+       1.42,
+       1.12,
+       -1.79
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "03",
+    "who": "kai",
+    "text": "[calm] Fünf Uhr. Draußen Blaulicht. | Drinnen tausend Croissants.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "block_night",
+     "flags": [
+      "police"
+     ],
+     "actors": {
+      "becker": {
+       "at": "police",
+       "pose": "cross",
+       "look": "none"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "becker",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.25,
+       1.4,
+       0.6
+      ],
+      "look": [
+       -0.3,
+       1.15,
+       -1.75
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "04",
+    "who": "kai",
+    "text": "[calm] Die tausend | sind bestellt. | Sie müssen jetzt raus.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "kai",
+      "side": 0.3,
+      "move": "push"
+     },
+     "goal": true
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.25,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "brandt",
+       "ry": -0.45
+      },
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "two",
+      "on": [
+       "brandt",
+       "kai"
+      ],
+      "side": -0.4,
+      "move": "pull"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "05",
+    "who": "kai",
+    "text": "[calm] Kommissar Brandt. | Er will sie als Beweis.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     },
+     "freeze": [
+      "BRANDT",
+      "Kommissar. Liegt immer daneben."
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "brandt",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "06",
+    "who": "kai",
+    "text": "[calm] Vier Stunden vorher. | Der Ofen geht aus. | Achtzig fehlen noch.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "full",
+      "flicker"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.25,
+       1.4,
+       0.6
+      ],
+      "look": [
+       -0.3,
+       1.15,
+       -1.75
+      ],
+      "fov": 46,
+      "move": "push"
+     },
+     "card": [
+      "01:00 UHR",
+      "VIER STUNDEN VORHER"
+     ],
+     "sfx": [
+      "click"
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "full",
+      "flicker"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "full",
+      "flicker"
+     ],
+     "actors": {
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "milo",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "07",
+    "who": "milo",
+    "text": "[nervous] Bro. | Der ist tot."
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "full",
+      "flicker"
+     ],
+     "actors": {
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "milo",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "full",
+      "flicker"
+     ],
+     "actors": {
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "milo",
+      "side": -0.15,
+      "move": "push",
+      "key": -1,
+      "fov": 34
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "08",
+    "who": "kai",
+    "text": "[calm] Oma. Achtzig. | Ein Tritt. | Um fünf | sind alle tausend fertig.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "full",
+      "flicker"
+     ],
+     "actors": {
+      "oma": {
+       "at": "oven",
+       "dx": 0.1,
+       "dz": 0.3,
+       "pose": "pockets",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "oma",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "full",
+      "flicker"
+     ],
+     "actors": {
+      "oma": {
+       "at": "oven",
+       "dx": 0.1,
+       "dz": 0.3,
+       "pose": "pockets",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "oma",
+      "side": -0.2,
+      "move": "push",
+      "shake": 0.5
+     },
+     "sfx": [
+      "hit"
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.25,
+       1.4,
+       0.6
+      ],
+      "look": [
+       -0.3,
+       1.15,
+       -1.75
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "cross",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "mid",
+       "dx": -0.05,
+       "dz": -1.5,
+       "pose": "cross",
+       "look": "none",
+       "ry": 0.0
+      },
+      "lina": {
+       "at": "mid",
+       "dx": 0.43,
+       "dz": -0.85,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.3
+      }
+     },
+     "cam": {
+      "preset": "wide",
+      "on": [
+       "kai",
+       "milo",
+       "lina"
+      ],
+      "side": 0.0,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "09",
+    "who": "lina",
+    "text": "[calm] Die sind bezahlt, | Herr Kommissar."
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.3
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "lina",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.3
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "lina",
+      "side": -0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "10",
+    "who": "brandt",
+    "text": "[cold] Keiner fasst | etwas an.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "brandt",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "11",
+    "who": "kai",
+    "text": "[calm] Dann wird es kalt.",
+    "brow": "one"
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push",
+      "fov": 34
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "12",
+    "who": "brandt",
+    "text": "[cold] Beweise | dürfen kalt sein.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": 0.15,
+      "move": "push",
+      "key": -1,
+      "fov": 32
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "brandt",
+       "ry": -0.45
+      },
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "two",
+      "on": [
+       "brandt",
+       "kai"
+      ],
+      "side": -0.4,
+      "move": "pull"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "13",
+    "who": "kai",
+    "text": "[calm] Nimmt er sie mit, | ist alles weg. | Der Auftrag. | Das Geld. | Der Laden.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "milo",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.7,
+       1.5,
+       -0.75
+      ],
+      "look": [
+       1.42,
+       1.12,
+       -1.79
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "cash",
+       "hold": "cash",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "lina",
+      "move": "push",
+      "up": 0.25
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.25,
+       1.4,
+       0.6
+      ],
+      "look": [
+       -0.3,
+       1.15,
+       -1.75
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "14",
+    "who": "kai",
+    "text": "[calm] Keiner geht. | Krause, der Nachbar, | ruft keinen an. | Meine Mutter hat heimlich | mitgebacken.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "cross",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "mid",
+       "dx": -0.05,
+       "dz": -1.5,
+       "pose": "cross",
+       "look": "none",
+       "ry": 0.0
+      },
+      "lina": {
+       "at": "mid",
+       "dx": 0.43,
+       "dz": -0.85,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.3
+      }
+     },
+     "cam": {
+      "preset": "wide",
+      "on": [
+       "kai",
+       "milo",
+       "lina"
+      ],
+      "side": 0.0,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "krause": {
+       "at": "counter",
+       "pose": "notebook",
+       "hold": "handy",
+       "look": "none",
+       "ry": 0.5
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "krause",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     },
+     "freeze": [
+      "KRAUSE",
+      "Nachbar. Elf Anzeigen. Heute keine."
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "krause": {
+       "at": "counter",
+       "pose": "notebook",
+       "hold": "handy",
+       "look": "none",
+       "ry": 0.5
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "krause",
+      "move": "push",
+      "up": 0.35,
+      "fov": 46
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "mama": {
+       "at": "mid",
+       "dx": 0.5,
+       "dz": -0.85,
+       "pose": "tray",
+       "hold": "tray",
+       "look": "none",
+       "ry": -0.4
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "mama",
+      "side": 0.2,
+      "move": "push"
+     },
+     "freeze": [
+      "MAMA",
+      "Weiß alles. Sagt nichts."
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "mama": {
+       "at": "mid",
+       "dx": 0.5,
+       "dz": -0.85,
+       "pose": "tray",
+       "hold": "tray",
+       "look": "none",
+       "ry": -0.4
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "mama",
+      "move": "push",
+      "up": 0.45
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "15",
+    "who": "kai",
+    "text": "[calm] Sein Kollege Becker. | Er hat mich heute Nacht gewarnt.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "block_night",
+     "flags": [
+      "police"
+     ],
+     "actors": {
+      "becker": {
+       "at": "police",
+       "pose": "cross",
+       "look": "none"
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "becker",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "16",
+    "who": "becker",
+    "text": "[serious] Chef. | Lesen Sie die Lieferadresse."
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "becker": {
+       "at": "mid",
+       "dx": -0.55,
+       "dz": -0.1,
+       "pose": "notebook",
+       "look": "none",
+       "ry": 0.5
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "becker",
+      "side": 0.2,
+      "move": "push"
+     },
+     "sfx": [
+      "door"
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "becker": {
+       "at": "mid",
+       "dx": -0.55,
+       "dz": -0.1,
+       "pose": "notebook",
+       "look": "none",
+       "ry": 0.5
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "becker",
+      "move": "push",
+      "up": 0.35,
+      "fov": 44
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "17",
+    "who": "brandt",
+    "text": "[cold] Polizeirevier Mitte. | Kantine."
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "notebook",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "brandt",
+      "move": "push",
+      "up": 0.35,
+      "fov": 44
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "notebook",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": 0.2,
+      "move": "push",
+      "key": -1,
+      "fov": 34
+     },
+     "drop": true
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "18",
+    "who": "becker",
+    "text": "[calm] Das ist unsere | Weihnachtsfeier, Chef."
+   },
+   "lead": 0.3,
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "becker": {
+       "at": "mid",
+       "dx": -0.55,
+       "dz": -0.1,
+       "pose": "idle",
+       "look": "none",
+       "ry": 0.5
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "becker",
+      "side": -0.2,
+      "move": "push"
+     },
+     "drop": true,
+     "sfx": [
+      "hit"
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "idle",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": -0.15,
+      "move": "push",
+      "key": -1,
+      "fov": 30
+     },
+     "drop": true
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "19",
+    "who": "oma",
+    "text": "[calm] Frohe Weihnachten, | Herr Kommissar."
+   },
+   "lead": 0.45,
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "oma": {
+       "at": "oven",
+       "dx": 0.1,
+       "dz": 0.3,
+       "pose": "pockets",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "oma",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "idle",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "20",
+    "who": "kai",
+    "text": "[calm] Er hat alles beschlagnahmt. | Und dann hat er es aufgegessen.",
+    "vo": true
+   },
+   "tail": 0.5,
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "eat",
+       "look": "none",
+       "ry": 1.0,
+       "hold": "croissant"
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": 0.2,
+      "move": "push",
+      "key": -1,
+      "fov": 34
+     }
+    }
+   ]
+  }
+ ]
+}

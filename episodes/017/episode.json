@@ -1,0 +1,1594 @@
+{
+ "n": 17,
+ "title": "Der Tipp",
+ "style": "film",
+ "hook": "Einer aus diesem Block hat der Polizei unsere Adresse gegeben.",
+ "premise": "Kai muss bis fünf Uhr die letzten achtzig Croissants backen, aber jemand hat der Polizei die Bäckerei verraten, und Brandt will um fünf zugreifen. Der Anrufer, der Kai warnt, ist Becker.",
+ "continues": false,
+ "outfits": {
+  "kai": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Dark Gray",
+    "handle": "new-era-v1-zipper-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/826dfafa367c4cf9803d8c089fde93cb.png?v=1792155952"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Dark Gray",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/5454d94e09304810be1b72d181ce098c.png?v=1791907402"
+   }
+  },
+  "lina": {
+   "top": {
+    "product": "Script Club Jacket",
+    "color": "Black with Mild Apricot",
+    "handle": "script-timeless-club-jacket-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/fbb47b55139547bc97b32a4ff5b3d0f3.png?v=1791906510"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Apricot",
+    "handle": "new-era-v1-open-leg-jogger-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/18615df5185c4a188f92e8f770d9556a.png?v=1791907460"
+   }
+  },
+  "milo": {
+   "top": {
+    "product": "Basic Quarter Zip",
+    "color": "Brown",
+    "handle": "basic-quarter-zip-1",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/8a00bed442034bc8a0a1fd07444451a2.png?v=1791907237"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Coffee",
+    "handle": "new-era-v1-open-leg-jogger",
+    "img": "https://cdn.shopify.com/s/files/1/0932/9760/7042/files/c81c8b0d125a492e9c3cfc0ea4014df6.png?v=1791907460"
+   }
+  }
+ },
+ "beats": [
+  {
+   "line": {
+    "id": "01",
+    "who": "kai",
+    "text": "[calm] Suchen Sie was, | Herr Kommissar?",
+    "brow": "one"
+   },
+   "lead": 0.25,
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "brandt",
+       "ry": -0.45
+      },
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "two",
+      "on": [
+       "brandt",
+       "kai"
+      ],
+      "side": -0.4,
+      "move": "push"
+     },
+     "card": [
+      "01:00 UHR",
+      "DIE ALTE BÄCKEREI"
+     ],
+     "sfx": [
+      "door"
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.2
+      },
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "02",
+    "who": "brandt",
+    "text": "[cold] Nein. | Ich hab's gefunden.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "brandt",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": 0.2,
+      "move": "push",
+      "key": -1,
+      "fov": 34
+     },
+     "sfx": [
+      "hit"
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "03",
+    "who": "kai",
+    "text": "[calm] In diesem Block | redet keiner. | Bis gestern.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.2
+      },
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     },
+     "freeze": [
+      "BRANDT",
+      "Jagt ein Kartell, das es nicht gibt."
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "dx": 0.5,
+       "dz": -0.35,
+       "pose": "cross",
+       "look": "brandt",
+       "ry": -0.45
+      },
+      "brandt": {
+       "at": "doorway",
+       "pose": "cross",
+       "look": "none",
+       "ry": 1.0
+      }
+     },
+     "cam": {
+      "preset": "two",
+      "on": [
+       "brandt",
+       "kai"
+      ],
+      "side": -0.4,
+      "move": "pull"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "04",
+    "who": "kai",
+    "text": "[calm] Um fünf liefere ich | tausend Croissants. | Achtzig fehlen noch.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "look": "none",
+       "ry": 0.15,
+       "hold": "dough"
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "tray",
+       "look": "none",
+       "ry": -0.25,
+       "hold": "tray"
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "kai",
+      "side": 0.3,
+      "move": "push"
+     },
+     "goal": true,
+     "sfx": [
+      "slap"
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.7,
+       1.5,
+       -0.75
+      ],
+      "look": [
+       1.42,
+       1.12,
+       -1.79
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "look": "none",
+       "ry": 0.15,
+       "hold": "dough"
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "tray",
+       "look": "none",
+       "ry": -0.25,
+       "hold": "tray"
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.25,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "05",
+    "who": "kai",
+    "text": "[calm] Lina zählt. | Milo hält den Ofen heiß. | Geschlafen wird nach fünf.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "look": "none",
+       "ry": 0.15,
+       "hold": "dough"
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "tray",
+       "look": "none",
+       "ry": -0.25,
+       "hold": "tray"
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "lina",
+      "side": -0.3,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "look": "none",
+       "ry": 0.15,
+       "hold": "dough"
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "tray",
+       "look": "none",
+       "ry": -0.25,
+       "hold": "tray"
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "milo",
+      "side": -0.1,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "look": "none",
+       "ry": 0.15,
+       "hold": "dough"
+      },
+      "milo": {
+       "at": "mid",
+       "dx": -0.05,
+       "dz": -1.5,
+       "pose": "tray",
+       "hold": "tray",
+       "look": "none",
+       "ry": 0.0
+      },
+      "lina": {
+       "at": "mid",
+       "dx": 0.43,
+       "dz": -0.85,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.3
+      }
+     },
+     "cam": {
+      "preset": "wide",
+      "on": [
+       "kai",
+       "milo",
+       "lina"
+      ],
+      "side": 0.0,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "06",
+    "who": "lina",
+    "text": "[calm] Vier Bleche. | Zwei Stunden."
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "look": "none",
+       "ry": 0.15,
+       "hold": "dough"
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "lina",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "knead",
+       "look": "none",
+       "ry": 0.15,
+       "hold": "dough"
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "lina",
+      "side": 0.2,
+      "move": "push",
+      "fov": 34
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "07",
+    "who": "becker",
+    "text": "[nervous] Fünf Uhr. | Die kommen.",
+    "tel": true
+   },
+   "lead": 0.75,
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "phone",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push"
+     },
+     "sfx": [
+      "phone"
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "phone",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "lina",
+      "side": -0.25,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "08",
+    "who": "kai",
+    "text": "[calm] Die Stimme kenne ich. | Ich weiß nur nicht, | woher.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "phone",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "kai",
+      "side": -0.3,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "phone",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "phone",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.15,
+      "move": "push",
+      "fov": 30
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "09",
+    "who": "kai",
+    "text": "[calm] Gestern, im Revier. | Ein Anruf. | Kein Name.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "brandt": {
+       "at": "mid",
+       "dx": 0.35,
+       "dz": -0.6,
+       "pose": "phone",
+       "look": "none",
+       "ry": -0.45
+      },
+      "becker": {
+       "at": "mid",
+       "dx": -0.45,
+       "dz": -0.8,
+       "pose": "notebook",
+       "look": "none",
+       "ry": 0.45
+      }
+     },
+     "cam": {
+      "preset": "two",
+      "on": [
+       "brandt",
+       "becker"
+      ],
+      "side": 0.0,
+      "move": "push"
+     },
+     "card": [
+      "GESTERN",
+      "REVIER"
+     ],
+     "sfx": [
+      "phone"
+     ]
+    },
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "brandt": {
+       "at": "mid",
+       "dx": 0.35,
+       "dz": -0.6,
+       "pose": "phone",
+       "look": "none",
+       "ry": -0.45
+      },
+      "becker": {
+       "at": "mid",
+       "dx": -0.45,
+       "dz": -0.8,
+       "pose": "notebook",
+       "look": "none",
+       "ry": 0.45
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "brandt",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "brandt": {
+       "at": "mid",
+       "dx": 0.35,
+       "dz": -0.6,
+       "pose": "phone",
+       "look": "none",
+       "ry": -0.45
+      },
+      "becker": {
+       "at": "mid",
+       "dx": -0.45,
+       "dz": -0.8,
+       "pose": "notebook",
+       "look": "none",
+       "ry": 0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": 0.25,
+      "move": "push",
+      "key": -1
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "10",
+    "who": "brandt",
+    "text": "[stern] Buchstabieren Sie.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "brandt": {
+       "at": "mid",
+       "dx": 0.35,
+       "dz": -0.6,
+       "pose": "phone",
+       "look": "none",
+       "ry": -0.45
+      },
+      "becker": {
+       "at": "mid",
+       "dx": -0.45,
+       "dz": -0.8,
+       "pose": "notebook",
+       "look": "none",
+       "ry": 0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": -0.15,
+      "move": "push",
+      "key": -1,
+      "fov": 34
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "11",
+    "who": "kai",
+    "text": "[calm] Sein Kollege Becker | schreibt jeden Buchstaben mit.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "brandt": {
+       "at": "mid",
+       "dx": 0.35,
+       "dz": -0.6,
+       "pose": "phone",
+       "look": "none",
+       "ry": -0.45
+      },
+      "becker": {
+       "at": "mid",
+       "dx": -0.45,
+       "dz": -0.8,
+       "pose": "notebook",
+       "look": "none",
+       "ry": 0.45
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "becker",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "brandt": {
+       "at": "mid",
+       "dx": 0.35,
+       "dz": -0.6,
+       "pose": "phone",
+       "look": "none",
+       "ry": -0.45
+      },
+      "becker": {
+       "at": "mid",
+       "dx": -0.45,
+       "dz": -0.8,
+       "pose": "notebook",
+       "look": "none",
+       "ry": 0.45
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "becker",
+      "move": "push",
+      "up": 0.35,
+      "fov": 44
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "12",
+    "who": "brandt",
+    "text": "[cold] Wir gehen um fünf rein.",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "brandt": {
+       "at": "mid",
+       "dx": 0.35,
+       "dz": -0.6,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.45
+      },
+      "becker": {
+       "at": "mid",
+       "dx": -0.45,
+       "dz": -0.8,
+       "pose": "notebook",
+       "look": "none",
+       "ry": 0.45
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "brandt",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "13",
+    "who": "becker",
+    "text": "[nervous] Sechs wäre besser, Chef.",
+    "brow": "up"
+   },
+   "cuts": [
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "brandt": {
+       "at": "mid",
+       "dx": 0.35,
+       "dz": -0.6,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.45
+      },
+      "becker": {
+       "at": "mid",
+       "dx": -0.45,
+       "dz": -0.8,
+       "pose": "idle",
+       "look": "none",
+       "ry": 0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "becker",
+      "side": -0.25,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "14",
+    "who": "brandt",
+    "text": "[stern] Fünf.",
+    "brow": "down"
+   },
+   "lead": 0.2,
+   "cuts": [
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "brandt": {
+       "at": "mid",
+       "dx": 0.35,
+       "dz": -0.6,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.45
+      },
+      "becker": {
+       "at": "mid",
+       "dx": -0.45,
+       "dz": -0.8,
+       "pose": "idle",
+       "look": "none",
+       "ry": 0.45
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "brandt",
+      "side": 0.15,
+      "move": "push",
+      "key": -1,
+      "fov": 30
+     },
+     "sfx": [
+      "hit"
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "15",
+    "who": "kai",
+    "text": "[calm] Kommt er vor der Lieferung, | ist alles weg. | Der Auftrag. | Das Geld. | Der Ofen.",
+    "vo": true
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "phone",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "phone",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "milo",
+      "side": -0.2,
+      "move": "push",
+      "key": -1
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.7,
+       1.5,
+       -0.75
+      ],
+      "look": [
+       1.42,
+       1.12,
+       -1.79
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "cash",
+       "look": "none",
+       "ry": -0.2,
+       "hold": "cash"
+      }
+     },
+     "cam": {
+      "preset": "insert",
+      "on": "lina",
+      "move": "push",
+      "up": 0.25
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.25,
+       1.4,
+       0.6
+      ],
+      "look": [
+       -0.3,
+       1.15,
+       -1.75
+      ],
+      "fov": 46,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "16",
+    "who": "kai",
+    "text": "[cold] Warum warnen Sie mich?",
+    "brow": "down"
+   },
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "phone",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push",
+      "fov": 34
+     },
+     "drop": true
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "17",
+    "who": "becker",
+    "text": "[nervous] Weil ich die tausend | bestellt hab."
+   },
+   "lead": 0.3,
+   "cuts": [
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "becker": {
+       "at": "desk",
+       "pose": "phone",
+       "look": "none"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "becker",
+      "side": -0.4,
+      "move": "push"
+     },
+     "sfx": [
+      "hit"
+     ],
+     "drop": true
+    },
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "becker": {
+       "at": "desk",
+       "pose": "phone",
+       "look": "none"
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "becker",
+      "side": -0.15,
+      "move": "push"
+     },
+     "drop": true
+    }
+   ]
+  },
+  {
+   "cuts": [
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "becker": {
+       "at": "desk",
+       "pose": "phone",
+       "look": "none"
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "becker",
+      "side": 0.2,
+      "move": "push",
+      "fov": 32
+     },
+     "dur": 1.3,
+     "freeze": [
+      "BECKER",
+      "Polizist. Unser bester Kunde."
+     ],
+     "drop": true
+    }
+   ]
+  },
+  {
+   "line": {
+    "id": "18",
+    "who": "kai",
+    "text": "[calm] Einer verrät uns. | Der Einzige, der uns warnt, | ist Polizist. | Und jetzt | ist der Ofen aus.",
+    "vo": true
+   },
+   "tail": 0.5,
+   "cuts": [
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "idle",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "revier",
+     "flags": [],
+     "actors": {
+      "becker": {
+       "at": "desk",
+       "pose": "phone",
+       "look": "none"
+      }
+     },
+     "cam": {
+      "preset": "medium",
+      "on": "becker",
+      "side": -0.2,
+      "move": "push"
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "oven",
+      "full"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "cross",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "kai",
+      "side": 0.2,
+      "move": "push",
+      "fov": 32
+     }
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "full",
+      "flicker"
+     ],
+     "actors": {},
+     "cam": {
+      "preset": "custom",
+      "pos": [
+       0.25,
+       1.4,
+       0.6
+      ],
+      "look": [
+       -0.3,
+       1.15,
+       -1.75
+      ],
+      "fov": 46,
+      "move": "push"
+     },
+     "sfx": [
+      "click"
+     ]
+    },
+    {
+     "set": "backstube",
+     "flags": [
+      "full",
+      "flicker"
+     ],
+     "actors": {
+      "kai": {
+       "at": "table",
+       "pose": "cross",
+       "look": "none",
+       "ry": 0.15
+      },
+      "milo": {
+       "at": "oven",
+       "dx": 0.25,
+       "dz": 0.25,
+       "pose": "cross",
+       "look": "none",
+       "ry": -0.25
+      },
+      "lina": {
+       "at": "mid",
+       "dz": -0.7,
+       "pose": "notebook",
+       "look": "none",
+       "ry": -0.2
+      }
+     },
+     "cam": {
+      "preset": "close",
+      "on": "milo",
+      "side": 0.2,
+      "move": "push",
+      "key": -1
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -208,8 +208,10 @@ def mix(ep_dir):
     voice = np.zeros(n)
     for L in tl['lines']:
         x = load_voice(os.path.join(ep_dir, 'vo', f"{L['id']}{'.fast.wav' if L.get('fast') else '.mp3'}"))
+        if L.get('tel'):   # the other end of a phone call: telephone band, same loudness
+            x = bp(x, 300, 3400); x *= 0.12 / (np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2) + 1e-9) if np.any(np.abs(x) > 0.01) else 1)
         secs, wet = ROOM.get(tl['shots'][L['shot']]['set'], (0.5, 0.1))
-        x = reverb(np.concatenate([x, np.zeros(int(secs * SR))]), secs, 0 if L.get('vo') else wet, rng)   # voice-over: dry, right at the ear
+        x = reverb(np.concatenate([x, np.zeros(int(secs * SR))]), secs, 0 if L.get('vo') or L.get('tel') else wet, rng)   # voice-over and phone: dry, right at the ear
         i = int(L['t0'] * SR); j = min(n, i + len(x)); voice[i:j] += x[:j - i]
     # sfx
     fx = np.zeros(n)

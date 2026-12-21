@@ -65,6 +65,7 @@ So: a gangster film about pastry. Calm voice, cold pictures, fast cuts. `"style"
 Beat: `{"line": {"id", "who", "text": "[calm] Er wählt. | Eins. | Eins.", "vo", "brow", "speed"}, "cuts": [cut, cut, cut], "lead", "tail"}`, or without a
 `line`: `{"cuts": [{…, "dur": 1.2}]}`. A cut takes the shot fields below plus `drop`, `goal`, `card`, `freeze`. `cam` is always
 required; `set`, `actors` and `flags` carry over from the previous cut until the set changes. Extra camera: `"move": "orbit"`, `"dutch": 0.12` (tilt).
+`"tel": true` on a line = the other end of a phone call (telephone band, dry): use it while the caller is not on screen (Folge 17).
 
 `"style": "story"` (Folge 14: speed lines, one-word captions, counter, chant, club beat) stays in the engine only so that Folge 14 can be rebuilt.
 

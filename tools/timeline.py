@@ -148,7 +148,7 @@ def story(ep_dir, ep):
             edges = [t0] + [ws[i][1] - 0.03 for i in idx] + [k + probe(src) + B.get('tail', 0.22 if film else 0.04)]
             lines.append({'who': L['who'], 'id': L['id'], 't0': round(k, 3), 't1': round(k + probe(src), 3), 'shot': len(shots),
                           'env': envelope(src), 'text': TAG.sub('', L['text']).replace('|', '').strip(), 'fast': True,
-                          **{q: L[q] for q in ('brow', 'mood', 'vo') if q in L}})
+                          **{q: L[q] for q in ('brow', 'mood', 'vo', 'tel') if q in L}})
             if film:   # short phrases that build up, like film subtitles
                 subs += chunks(ws, edges[-1] - 0.3)
             for i, (w, a, _) in enumerate([] if film else ws):   # one word at a time

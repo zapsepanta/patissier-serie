@@ -1,7 +1,7 @@
 # Der Pâtissier: runbook
 
 A German short-video series for the streetwear brand Pâtissier (patissierclo.com). It replaced "Always cooking" on 2026-12-22
-(old code and episodes: git tag `always-cooking-final`; never bring its characters, look, voices or format back).
+(old code and episodes: commit `57a2f44` in the history of main; never bring its characters, look, voices or format back).
 
 One man owns the city. Nobody has ever seen his face. He speaks only in icing, on cakes. Everybody lives by his rules.
 Every episode is ONE of his rules, told by Nino, 20, the new one. It feels like a gangster story and always ends in pastry.

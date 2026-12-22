@@ -78,6 +78,8 @@ the "in this town" format (one rule, one hero, a payoff). We take the format, ne
    exact shop colour, even fabric, no dirt, no trace of the invented print, the real P and the real word mark at the size and place they have on the product, clean edges. The build uses it by itself.
    New Era v1: P on the left chest and the left thigh, word mark on the right sleeve and the right leg. Script Zipper: only the word mark on the left chest. A piece with another print: cut its print from the shop photo into `assets/art` first.
    New colour in the shop: `python3 tools/wear.py colors`.
+   Flour or dirt all over a garment is no reason to draw the frame again: outline the garment with `and`, set `dust` (model: `ferro_close` in `episodes/002/wear.json`).
+   Library frames have their own `assets/library/wear.json`.
 7. **Build.** `tools/build.sh episodes/NNN` (3 min) until it prints `OK`. Never loosen `qa.py` to get an episode through.
    Then LOOK: `qa/sheet.jpg`, and `python3 tools/render.py episodes/NNN --snap <t>,<t>,…` for the first and last moment of every cut.
    Every cut shows its subject at once; no face is covered by a label, a caption or the popup; mouths of speakers move and look like mouths; the cake text is spelt correctly.
@@ -147,7 +149,7 @@ Model: `episodes/001/episode.json`. `takes` = exact text per person. `beats` run
   `sfx`: files in `assets/sfx`, or `{"name","at","gain"}` · `drop: true` music off ·
   `write`: `{"text", "lines": [[x0,y0,x1,y1] per line], "words": [words per line]}` icing that appears with the voice (the same block on an earlier cut shows the cake still empty) ·
   `popup: ["nino"]` with `unlock: true` for "AUSRÜSTUNG ERHALTEN", `shows` keeps it over the following cuts: leave free sky at the top right.
-- `hook` label for the first 3 s, `next` label for the last 1.4 s, `premise`, `outfits`.
+- `hook` label for the first 3 s (`y` moves it down when it covers a chin, `t1` ends it earlier), `next` label for the last 1.4 s, `premise`, `outfits`.
 
 New sound: `creative_generate_in_flow`, `node_type: sfx`, `model_id: eleven_text_to_sound_v3` (8 credits), file into `assets/sfx`.
 

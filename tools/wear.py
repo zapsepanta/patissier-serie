@@ -9,7 +9,7 @@ The image model paints blotchy fabric, wrong blues and invented logos. episodes/
                  "prints": [{"art": "p", "at": [0.55, 0.42], "w": 0.05, "rot": 0}, {"art": "script", "at": [0.41, 0.72], "w": 0.17, "rot": -78}]}]}
 
 seeds: points on the fabric. box: nothing outside it is touched. at: centre of the print, w: its length as a part of the picture width, rot: degrees
-counter-clockwise is negative; "not" / "and": outlines (lists of points) that are never / always fabric (a beard; a dirty patch, a sleeve edge under a print); "close": how far the mask jumps over a zip or a gap (15, small figures 5); "metal": 0 if dirt next to the zip survives as metal; "clean": outlines of dirt or leftovers on the fabric; "erase": [x0, y0, x1, y1] where the invented print sits, if it is somewhere else or bigger; "skew": lean of a print in perspective.
+counter-clockwise is negative; "not" / "and": outlines (lists of points) that are never / always fabric (a beard; a dirty patch, a sleeve edge under a print); "close": how far the mask jumps over a zip or a gap (15, small figures 5); "metal": 0 if dirt next to the zip survives as metal; "clean": outlines of dirt or leftovers on the fabric; "dust": flour all over the garment, size of the specks in px (15), then draw the whole garment with "and"; "erase": [x0, y0, x1, y1] where the invented print sits, if it is somewhere else or bigger; "skew": lean of a print in perspective.
 Prints: "p" (the P of New Era v1, left chest and left thigh), "script" (the word mark: right sleeve and right leg of New Era v1, left chest of Script).
 """
 import json
@@ -44,7 +44,7 @@ def garment(im, lab, g, w, h, ref):
     d = np.hypot((s[..., 1] - ref[1]), (s[..., 2] - ref[2])) + np.clip(np.abs(s[..., 0] - ref[0]) - g.get('light', 70 if chroma > 10 else 30), 0, None)
     m = (d < g.get('tol', max(9, chroma * .55))).astype(np.uint8)
     x0, y0, x1, y1 = g.get('box', [0, 0, 1, 1]); b = np.zeros_like(m); b[int(y0 * h / q):int(y1 * h / q), int(x0 * w / q):int(x1 * w / q)] = 1
-    never, always = [cv2.fillPoly(np.zeros_like(m), [(np.float32(v) * [w / q, h / q]).astype(np.int32) for v in g.get(k, [])], 1) for k in ('not', 'and')]
+    never, always = [np.maximum.reduce([np.zeros_like(m)] + [cv2.fillPoly(np.zeros_like(m), [(np.float32(v) * [w / q, h / q]).astype(np.int32)], 1) for v in g.get(k, [])]) for k in ('not', 'and')]   # one by one: where outlines overlap fillPoly would leave a hole
     b[never > 0] = 0
     E = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
     m = cv2.morphologyEx(m * b, cv2.MORPH_OPEN, E(5)); _, l = cv2.connectedComponents(m)
@@ -66,6 +66,10 @@ def dress(im, spec):
         lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB); ref = fabric(lab, g, w, h); chroma = np.hypot(ref[1] - 128, ref[2] - 128)
         ink = None; M = garment(im, lab, g, w, h, ref); E = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
         inside = cv2.dilate((M > .5).astype(np.uint8), E(9))
+        if g.get('dust'):                                                       # flour all over it: bright specks and clouds go, the dark folds stay
+            l = lab.astype(np.float32); o = cv2.morphologyEx(lab[..., 0], cv2.MORPH_OPEN, E(g['dust'])).astype(np.float32); top = ref[0] + 6
+            l[..., 0] = np.where(o > top, top + (o - top) * .2, o); l[..., 1:] = ref[1:]
+            im = (im * (1 - M[..., None]) + cv2.cvtColor(np.clip(l, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR) * M[..., None]).astype(np.uint8); lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB)
         for p in g.get('prints', []):                                           # take the invented print off
             r = p['w'] * w * .62; c, si = abs(np.cos(np.deg2rad(p.get('rot', 0)))), abs(np.sin(np.deg2rad(p.get('rot', 0)))); A = art(p['art']); k = A.shape[0] / A.shape[1]
             ex, ey = r * (c + max(k, .9 if p['art'] == 'p' else .45) * si) / w, r * (si + max(k, .9 if p['art'] == 'p' else .45) * c) / h

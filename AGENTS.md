@@ -61,11 +61,14 @@ the "in this town" format (one rule, one hero, a payoff). We take the format, ne
    (organisation `6adcfff7812d91152e90e527`). If two or more future slots already hold a post, build nothing and go to step 9.
    Otherwise take the earliest free slot at least 1 h away. Never post off the grid, never catch up a missed slot.
 3. **Shop.** Run the Shopify query below (page size 50 in the tool's own `first` argument), save it, `python3 -I tools/products.py <file> work/products.json`.
-4. **Script.** Next rule from the bible's plan. Folder `episodes/NNN` with NNN = rule number, `n` = rule + 19 (the Publisher already used 1–19).
+4. **Script.** Unfinished first: if a folder `episodes/NNN` has no TikTok slot in the Folgen-Log, finish that rule and start no new one. Ids of generations that were already started
+   are in its last commit message or in the bible; fetch those, never start them again. Otherwise: next rule from the bible's plan. Folder `episodes/NNN` with NNN = rule number, `n` = rule + 19 (the Publisher already used 1–19).
    Write premise, takes, beats, caption. Then rewrite it once from the top with "The script" beside you.
 5. **Voices.** `account_get_usage` first. `python3 tools/voices.py plan episodes/NNN`, then per person ONE `creative_generate_speech`
    (`model_id: eleven_v4`, `generations_count: 1`, `flow_id: OwHNf5YlXIgSSUVy0Zwh`, voice id from the plan, the text exactly as printed).
    Poll `creative_get_flow_run_status` with `_save_result_to_file`, then `python3 tools/voices.py fetch episodes/NNN <file> …`. Never start a generation twice: each is charged.
+   Still `pending` after 15 minutes: read https://status.elevenlabs.io/united-states. During an incident do not poll for hours: commit the script with all session ids and flow ids,
+   log the rule as "wartet auf ElevenLabs" with the slot it was meant for, and end the run. The next run picks it up. `failed` is not charged and may be started once more.
    Tags: `[dry, deadpan]` at the start, `[pause]` around the twist, `[nervous]` where he is. Nothing else for Nino.
 6. **Pictures.** Two sheets of eight frames while the 50 % image discount lasts (`mcp_promotion.image_left` in `account_get_usage`), afterwards one sheet plus `assets/library`. See "Storyboard sheet".
    Download, look at it, then `python3 tools/prep.py --split sheet.png episodes/NNN/frames <name1> … <name8>` and `python3 tools/prep.py episodes/NNN` (24 s per frame, cached; prints the faces with their index).

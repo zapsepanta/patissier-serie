@@ -83,7 +83,8 @@ def faces(im):
     return sorted(out, key=lambda a: -a['w'] * a['h'])
 
 
-def prep(path):
+def prep(path, wear=True):
+    """picture (2x), depth, faces. `wear`: with the clothes put right, as episodes/NNN/wear.json says (tools/wear.py)."""
     raw = open(path, 'rb').read()
     key = os.path.join(CACHE, hashlib.sha1(raw + b'v5').hexdigest()[:16])
     if not os.path.exists(key + '.npz'):
@@ -91,7 +92,16 @@ def prep(path):
         im = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
         np.savez(key + '.npz', im=upscale(im), d=depth(im), f=json.dumps(faces(im)))
     z = np.load(key + '.npz')
-    return z['im'], z['d'], json.loads(str(z['f']))
+    im, name = z['im'], os.path.splitext(os.path.basename(path))[0]
+    f = next((f for f in (os.path.join(os.path.dirname(path), d, 'wear.json') for d in ('..', '.')) if os.path.exists(f)), None)
+    spec = json.load(open(f)).get(name) if wear and f else None
+    if spec:
+        import wear as W
+        k2 = key + hashlib.sha1((json.dumps(spec) + open(W.__file__).read() + open(os.path.join(W.ART, 'colors.json')).read()).encode()).hexdigest()[:12] + '.png'
+        if not os.path.exists(k2):
+            cv2.imwrite(k2, W.dress(im, spec), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+        im = cv2.imread(k2)
+    return im, z['d'], json.loads(str(z['f']))
 
 
 def split(sheet, out, names):

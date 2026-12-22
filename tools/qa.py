@@ -45,6 +45,9 @@ def main(ep_dir):
             need(cast[who]['brand'], f'{who} must not wear the brand')
             for p in fit.values():
                 need(p['color'] in shop.get(p['product'], ()), f'{who}: "{p["product"]}" in "{p["color"]}" is not active in the shop')
+    wf = os.path.join(ep_dir, 'wear.json'); wear = json.load(open(wf)) if os.path.exists(wf) else {}
+    fits = {p['color'] for fit in ep['outfits'].values() for p in fit.values()}; put = {g['color'] for s in shots for g in wear.get(s['f'], [])}
+    need(fits <= put, f'clothes not put right (wear.json, tools/wear.py): {sorted(fits - put)}')
     need(len(tl['popups']) <= 1, 'more than one outfit popup: one per episode, where the clothes matter')
     mp4 = [f for f in glob.glob(os.path.join(ep_dir, '*.mp4')) if not f.endswith('picture.mp4')]
     if len(mp4) != 1:

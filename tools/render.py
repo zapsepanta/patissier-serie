@@ -23,7 +23,7 @@ UU, VV = np.meshgrid((np.arange(w4, dtype=np.float32) + .5) * Q, (np.arange(h4, 
 GOLD, WHITE, BLACK = (230, 190, 98), (255, 255, 255), (12, 11, 13)
 SPEAKER = {'nino': WHITE, 'vesna': (222, 190, 245), 'ferro': (205, 205, 210), 'halber': (214, 176, 134)}
 smooth = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a + 1e-9), 0, 1))
-full = lambda m: cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)
+full = lambda m: cv2.resize(m.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
 font = lambda n, s: ImageFont.truetype(os.path.join(ROOT, 'assets', 'fonts', n + '.otf'), s)
 _n = {}
 
@@ -39,15 +39,48 @@ def noise(seed):
     return _n[seed]
 
 
+_layers = {}
+
+
+def layers(path, im, d, faces):
+    """Cut the picture into two: the people (and what stands close) and the place behind them, painted in where they stood.
+    Returns soft mask, background picture and the depth of each layer continued under the other one, or None for a flat picture."""
+    if path not in _layers:
+        dh, dw = d.shape; h, w = im.shape[:2]
+        # the cut runs behind the people, never through them: a face in the back layer could not talk or blink
+        big = [F for F in faces if F['w'] > .6 * max(G['w'] for G in faces) and F['w'] > .045]
+        deep = [np.median(d[int((F['y'] + .3 * F['h']) * dh):int((F['y'] + .8 * F['h']) * dh) + 1, int((F['x'] + .3 * F['w']) * dw):int((F['x'] + .7 * F['w']) * dw) + 1]) for F in big]
+        thr = min([.5] + [v - .07 for v in deep]); m = (d > thr - .06).astype(np.uint8); area = m.mean()
+        if not .06 < area < .85:
+            _layers[path] = None
+        else:
+            K = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+
+            def carry(keep):               # every other pixel takes the depth of the nearest one that is kept
+                _, lab = cv2.distanceTransformWithLabels(1 - keep, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+                val = np.zeros(lab.max() + 1, np.float32); val[lab[keep > 0]] = d[keep > 0]
+                return cv2.GaussianBlur(val[lab], (0, 0), 3)
+            q = (w // 4, h // 4); hole = cv2.resize(cv2.dilate(m, K(13)), q, interpolation=cv2.INTER_NEAREST)
+            fill = cv2.inpaint(cv2.resize(im, q, interpolation=cv2.INTER_AREA), hole, 4, cv2.INPAINT_TELEA)
+            fill = cv2.resize(cv2.GaussianBlur(fill, (0, 0), 1.2), (w, h), interpolation=cv2.INTER_CUBIC)
+            soft = cv2.resize(cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 1.5), (w, h))[..., None]
+            guide = cv2.resize(im, (w // 2, h // 2), interpolation=cv2.INTER_AREA)
+            a = cv2.ximgproc.guidedFilter(guide, cv2.resize(d, (w // 2, h // 2), interpolation=cv2.INTER_CUBIC), 9, 60)
+            _layers[path] = (cv2.resize(smooth(thr - .10, thr - .02, a).astype(np.float32), (w, h)), (im * (1 - soft) + fill * soft).astype(np.uint8),
+                             carry(cv2.erode(m, K(7))), carry(1 - cv2.dilate(m, K(9))))
+    return _layers[path]
+
+
 class Shot:
     def __init__(self, s, ep_dir, tl, i):
         self.s, self.tl, self.i = s, tl, i
-        self.im, self.d, self.faces = prep.prep(prep.find(s['f'], ep_dir))
+        path = prep.find(s['f'], ep_dir); self.im, self.d, self.faces = prep.prep(path)
+        self.lay = None if s.get('write') or s.get('flat') else layers(path, self.im, self.d, self.faces)
         self.fh, self.fw = self.im.shape[:2]
         self.s0 = max(W / self.fw, H / self.fh) * 1.03     # 3 % spare picture for parallax and sway
         c = s.get('cam', {})
         self.a = np.array(c.get('from', [.5, .5, 1.0]), float); self.b = np.array(c.get('to', [*self.a[:2], self.a[2] + .08]), float)
-        self.ease, self.par = c.get('ease', 'linear'), np.array(c.get('par', [10 if i % 2 else -10, 0]), float)
+        self.ease, self.par = c.get('ease', 'linear'), np.array(c.get('par', [26 if i % 2 else -26, 0]), float)
         self.rng = np.random.default_rng(tl['n'] * 100 + i)
         self.who = s.get('talk')
         ids = s.get('faces', list(range(len(self.faces))))
@@ -117,12 +150,18 @@ class Shot:
         oy = (2 * np.sin(t * 1.7 + 1)) + sh * 20 * np.cos(t * 83)
         fx = (cx * fw + (UU - W / 2 + ox) / sc).astype(np.float32); fy = (cy * fh + (VV - H / 2 + oy) / sc).astype(np.float32)
         dh, dw = self.d.shape
-        D = cv2.remap(self.d, fx * dw / fw, fy * dh / fh, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        near = D - .45
-        px, py = self.par * (2 * e - 1)
-        dol = .10 * (z - self.a[2]) + (.035 * e if s.get('walk') else 0)      # moving in: near things grow faster than the background
-        fx -= px * near / sc + dol * near * (fx - cx * fw); fy -= py * near / sc + dol * near * (fy - cy * fh)
-        fg = smooth(.38, .62, D)
+        look = lambda d: cv2.remap(d, fx * dw / fw, fy * dh / fh, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        px, py = self.par * (2 * e - 1) * (1 if self.lay else .4)
+        dol = (.22 if self.lay else .10) * (z - self.a[2]) + (.035 * e if s.get('walk') else 0)      # moving in: near things grow faster than the background
+
+        def move(d):
+            near = d - .45
+            return fx - px * near / sc - dol * near * (fx - cx * fw), fy - py * near / sc - dol * near * (fy - cy * fh)
+        D = look(self.lay[2] if self.lay else self.d)
+        if self.lay:
+            Db = look(self.lay[3]); bx, by = move(Db)
+        fx, fy = move(D)
+        fg = 1.0 if self.lay else smooth(.38, .62, D)
         fy += fg * 2.6 / sc * np.sin(t * 2 * np.pi / 3.1 + self.i)                   # breathing
         if s.get('walk'):                                                              # people walking towards us: step bob and sway
             f = s['walk'] if isinstance(s['walk'], (int, float)) else 1.9
@@ -140,7 +179,7 @@ class Shot:
             fx += dx; fy += dy + (h * .012 * op * wt if mine else 0)
             if mine:                                                                  # jaw
                 mx, my = np.mean(F['mouth'], 0) * [fw, fh]; mw = abs(F['mouth'][1][0] - F['mouth'][0][0]) * fw
-                (ax, ay), (bx, by) = sorted(F['mouth']); tilt = np.clip((by - ay) * fh / max(1, (bx - ax) * fw), -.4, .4)
+                (ux, uy), (vx, vy) = sorted(F['mouth']); tilt = np.clip((vy - uy) * fh / max(1, (vx - ux) * fw), -.4, .4)
                 seam = my + h * s.get('lip', .012) + (fx - mx) * tilt                 # the line between the lips, also on a tilted head
                 q = (fy - seam) / max(1, y + h - my); amp = op * h * (.05 if s.get('teeth') else .085) * s.get('jaw', 1.0)
                 jw = smooth(0, .2 if s.get('teeth') else .07, q) * (1 - smooth(1.02, 1.6, q)) * np.exp(-((fx - mx) / (.46 * w)) ** 4)
@@ -164,6 +203,10 @@ class Shot:
         for m, col in skin:
             m = full(m.astype(np.float32))[..., None]
             out = (out * (1 - m) + col.astype(np.float32) * m).astype(np.uint8)
+        if self.lay:
+            a = cv2.remap(self.lay[0], full(fx), full(fy), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            back = cv2.remap(self.lay[1], full(bx), full(by), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            out = cv2.blendLinear(out, back, a, 1 - a); a4 = cv2.resize(a, (w4, h4), interpolation=cv2.INTER_AREA); D = D * a4 + Db * (1 - a4)
         return self.effects(out, t, st, k, fx / fw, fy / fh, D)
 
     def effects(self, im, t, st, k, nx, ny, D):

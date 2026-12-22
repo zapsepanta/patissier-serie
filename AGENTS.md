@@ -55,7 +55,7 @@ the "in this town" format (one rule, one hero, a payoff). We take the format, ne
 
 ## Production run
 
-1. **Setup.** `pip install --break-system-packages onnxruntime opencv-python-headless pillow scipy numpy`; `ffmpeg` needs `rubberband`
+1. **Setup.** `pip install --break-system-packages onnxruntime opencv-contrib-python-headless pillow scipy numpy`; `ffmpeg` needs `rubberband`
    (`ffmpeg -filters | grep rubberband`). `git checkout main && git pull`.
 2. **Slot.** TikTok posts go out on a fixed grid: 2026-12-12T17:00:00Z + k × 16 h. List the Buffer posts of channel `6add0057778b240e2fb2d11e`
    (organisation `6adcfff7812d91152e90e527`). If two or more future slots already hold a post, build nothing and go to step 9.
@@ -72,7 +72,12 @@ the "in this town" format (one rule, one hero, a payoff). We take the format, ne
    Tags: `[dry, deadpan]` at the start, `[pause]` around the twist, `[nervous]` where he is. Nothing else for Nino.
 6. **Pictures.** Two sheets of eight frames while the 50 % image discount lasts (`mcp_promotion.image_left` in `account_get_usage`), afterwards one sheet plus `assets/library`. See "Storyboard sheet".
    Download, look at it, then `python3 tools/prep.py --split sheet.png episodes/NNN/frames <name1> … <name8>` and `python3 tools/prep.py episodes/NNN` (24 s per frame, cached; prints the faces with their index).
-   A frame with a wrong face, six fingers in close-up, a misspelt word or a wrong logo is not used.
+   A frame with a wrong face, six fingers in close-up or a misspelt word is not used.
+   **Clothes** (owner, 2026-12-22: "viel cleaner, grafisch richtiger"): the picture model always gets blue, fabric and logos wrong. For EVERY frame with a brand garment write an entry in
+   `episodes/NNN/wear.json` (format: top of `tools/wear.py`, model: `episodes/001/wear.json`), then `python3 tools/wear.py check episodes/NNN` and look at `qa/wear.jpg` beside the shop photo until nothing is wrong:
+   exact shop colour, even fabric, no dirt, no trace of the invented print, the real P and the real word mark at the size and place they have on the product, clean edges. The build uses it by itself.
+   New Era v1: P on the left chest and the left thigh, word mark on the right sleeve and the right leg. Script Zipper: only the word mark on the left chest. A piece with another print: cut its print from the shop photo into `assets/art` first.
+   New colour in the shop: `python3 tools/wear.py colors`.
 7. **Build.** `tools/build.sh episodes/NNN` (3 min) until it prints `OK`. Never loosen `qa.py` to get an episode through.
    Then LOOK: `qa/sheet.jpg`, and `python3 tools/render.py episodes/NNN --snap <t>,<t>,…` for the first and last moment of every cut.
    Every cut shows its subject at once; no face is covered by a label, a caption or the popup; mouths of speakers move and look like mouths; the cake text is spelt correctly.
@@ -119,6 +124,8 @@ Prompt = this opening, then the look, then the eight panels:
 - Mix sizes: three close faces, two people in action, one wide city picture, one object, one cake from above. Vary the light: at least two bright frames.
 - The cake panel: "seen straight from above, white icing, dark brown handwritten icing text in two lines that reads exactly: …". Its frame needs plain icing around the words.
 - Nobody's mouth is open unless he speaks there. People who speak: mouth closed or slightly open, face to the camera.
+- Clothes in every panel: "plain even fleece in one clean solid colour, no dirt, no stains, no texture noise, sharp seams, tonal zip". Name the colour as it looks (Haze Blue = muted petrol blue, Light Purple = pale pastel lilac).
+  Prints: "small clean white logo on the left chest"; `tools/wear.py` puts the real ones on, so sleeves and legs with a word mark must be turned to the camera.
 - Never write "GTA", a brand or a real person's name into a prompt.
 
 Frames that can be used again (tower, glove, box, Ferro at the car, Vesna smiling) go to `assets/library`. Reused frames get another crop than last time.
@@ -129,7 +136,7 @@ Model: `episodes/001/episode.json`. `takes` = exact text per person. `beats` run
 
 - beat: `who` + `text` (words exactly as in the take, `|` = cut), `cuts` (as many as text parts), `lead` (silence before, s), `tail` (after, 0.14), `gain`, `tempo`.
   A beat without `who` is a silent moment; its cuts need `dur`.
-- cut: `f` frame name · `cam`: `from`/`to` `[x, y, zoom]` (centre in the frame 0–1, zoom 1 = whole frame), `ease` `linear|out|snap`, `par` `[x, y]` parallax in px (default 10) ·
+- cut: `f` frame name · `cam`: `from`/`to` `[x, y, zoom]` (centre in the frame 0–1, zoom 1 = whole frame), `ease` `linear|out|snap`, `par` `[x, y]` parallax in px (default 26; people move in front of the background, `"flat": true` switches that off) ·
   `trans` `whip` (`dir` ±1) `|flash|doors`, `out: whip` · `shake` 0–1 · `walk` steps per second for people coming towards us ·
   `talk` who moves the mouth, `mouth` face index, `lip` mouth line lower (0.012 of the face), `jaw` strength, `teeth: true` if the mouth is open in the picture ·
   `faces` indices that may sway and blink (`[]` = none; switch off dogs and silhouettes), `noblink` (glasses) ·

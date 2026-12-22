@@ -9,7 +9,7 @@ The image model paints blotchy fabric, wrong blues and invented logos. episodes/
                  "prints": [{"art": "p", "at": [0.55, 0.42], "w": 0.05, "rot": 0}, {"art": "script", "at": [0.41, 0.72], "w": 0.17, "rot": -78}]}]}
 
 seeds: points on the fabric. box: nothing outside it is touched. at: centre of the print, w: its length as a part of the picture width, rot: degrees
-counter-clockwise is negative; "not" / "and": outlines (lists of points) that are never / always fabric (a beard; a dirty patch, a sleeve edge under a print); "metal": 0 if dirt next to the zip survives as metal; "clean": outlines of dirt or leftovers on the fabric; "erase": [x0, y0, x1, y1] where the invented print sits, if it is somewhere else or bigger; "skew": lean of a print in perspective.
+counter-clockwise is negative; "not" / "and": outlines (lists of points) that are never / always fabric (a beard; a dirty patch, a sleeve edge under a print); "close": how far the mask jumps over a zip or a gap (15, small figures 5); "metal": 0 if dirt next to the zip survives as metal; "clean": outlines of dirt or leftovers on the fabric; "erase": [x0, y0, x1, y1] where the invented print sits, if it is somewhere else or bigger; "skew": lean of a print in perspective.
 Prints: "p" (the P of New Era v1, left chest and left thigh), "script" (the word mark: right sleeve and right leg of New Era v1, left chest of Script).
 """
 import json
@@ -49,9 +49,11 @@ def garment(im, lab, g, w, h, ref):
     E = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
     m = cv2.morphologyEx(m * b, cv2.MORPH_OPEN, E(5)); _, l = cv2.connectedComponents(m)
     keep = {l[y, x] for x, y in pts} - {0}; m = np.isin(l, list(keep)).astype(np.uint8)
-    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, E(15)) * b                        # the zip belongs to it
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, E(g.get('close', 15))) * b                        # the zip belongs to it
     m = np.maximum(m, always); n, l, st, _ = cv2.connectedComponentsWithStats(1 - m)
-    m = np.where((m > 0) | np.isin(l, [i for i in range(1, n) if st[i, 4] < .006 * m.size]), 1, 0).astype(np.uint8) * (1 - never)   # a big print leaves a hole
+    at = [l[slice(max(0, int(p['at'][1] * h / q - r)), int(p['at'][1] * h / q + r)), slice(max(0, int(p['at'][0] * w / q - r)), int(p['at'][0] * w / q + r))] for p in g.get('prints', []) for r in [max(2, p['w'] * w / q * .4)]]
+    ink = {i for z in at for i in np.unique(z)} - {0}                            # a big print leaves holes, hands and faces stay out
+    m = np.where((m > 0) | np.isin(l, [i for i in ink if st[i, 4] < .006 * m.size]), 1, 0).astype(np.uint8) * (1 - never)
     guide = cv2.resize(im, (w // 2, h // 2), interpolation=cv2.INTER_AREA)
     a = cv2.ximgproc.guidedFilter(guide, cv2.resize(m.astype(np.float32), (w // 2, h // 2), interpolation=cv2.INTER_LINEAR), 7, 40)
     return cv2.resize(smooth(.45, .85, a).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)

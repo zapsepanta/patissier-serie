@@ -198,7 +198,7 @@ Shot fields:
   - poses: idle, pockets, cross, hips, hold, tray, binoculars, shrug, point, wave, cash, notebook, facepalm, phone,
     knead (both hands slam down on the beat; with hold `dough` at mark `table` of the backstube), cheer (both arms up), eat (croissant at the mouth)
   - more actor fields: `eyes: "closed"`, `tilt` (head), `mood: "smile"`
-  - props: dough, box, franz (open box, 20 Franzbrötchen with one missing), butter (open crate of gold butter packs, BUTTER on the front; pose `tray`), tray, croissant, cash, phone, binoculars, notebook, mug, bag, cup, handy (phone read in both hands, use with pose `notebook`; `insert` aims at it), dial / dial1 / dial11 (phone with that number typed in, pose `notebook`), brief (letter KEIN GEWERBE, use with pose `hold`),
+  - props: dough, box, franz (open box, 20 Franzbrötchen with one missing), butter (open crate of gold butter packs, BUTTER on the front; pose `tray`), tray, croissant, cash, phone, binoculars, notebook, mug, bag, cup, handy (phone read in both hands, use with pose `notebook`; `insert` aims at it), dial / dial1 / dial11 (phone with that number typed in, pose `notebook`), note:WORD (police notebook with WORD written on the page, the last two letters underlined in red, e.g. `note:PATT`; pose `notebook`, `insert` aims at it), brief (letter KEIN GEWERBE, use with pose `hold`),
     key (old brass shop key hanging from the right hand, use with pose `point`; in a `medium` give the camera `side` -0.35 so the key stays in frame);
     pose `phone` + hold `mug` = a glass pressed to the ear (eavesdropping at the wall), no phone shown
 - marks per set:

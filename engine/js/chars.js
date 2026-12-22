@@ -179,6 +179,15 @@ export function makeProp(kind) {
     box(g, 0.04, 0.03, 0.04, b, 0, 0, 0);
   } else if (kind === 'notebook') {
     box(g, 0.12, 0.16, 0.012, solid('#2c3a6a'), 0, 0, 0); box(g, 0.11, 0.15, 0.004, solid('#f2efe6'), 0, 0, 0.007);
+  } else if (kind.startsWith('note:')) {   // police notebook with one word in pen (note:PATT): the last two letters underlined in red
+    const w = kind.slice(5), m = textMask(w, '800 15px Inter', 44, 18, 100);
+    const page = lam({ map: tex(44, 60, (q) => {
+      noise(q, 0, 0, 44, 60, 0xf2efe6, .015); for (let y = 6; y < 60; y += 7) px(q, 2, y, col(0xc4d0e0), 40, 1);
+      stamp(q, m, 0, 10, col(0x1c2a6e)); px(q, 19, 27, col(0xc81e1e), 23, 2);
+      for (const [y, l] of [[38, 30], [45, 22], [52, 34]]) px(q, 4, y, col(0x8a90a0), l, 1);
+    }, false) });
+    const cover = solid('#2c3a6a');
+    box(g, 0.12, 0.16, 0.012, cover, 0, 0, 0); box(g, 0.11, 0.15, 0.004, [cover, cover, cover, cover, page, cover], 0, 0, 0.007);
   } else if (kind === 'brief') {   // letter from the landlord, text side away from the holder: header, KEIN GEWERBE, red stamp
     const m1 = textMask('KEIN', '800 17px Inter', 60, 18, 100), m2 = textMask('GEWERBE', '800 13px Inter', 62, 16, 100);
     const page = lam({ map: tex(64, 88, (q) => {
@@ -452,7 +461,7 @@ export function poseChar(C, t, S) {
     else if (hold === 'dough') { const k = kneadAt(t); p.position.set(0, 0.985, 0.44); p.scale.set(1.15 - 0.2 * k, 0.62 + 0.45 * k, 1.15 - 0.2 * k); }
     else if (hold === 'cash') { p.position.set(0.15, 1.12, 0.29); p.rotation.set(0.35, 0.5, 0.05); }
     else if (hold.startsWith('dial')) { p.position.set(0.1, 1.31, 0.31); p.rotation.set(-0.45, 0, 0); }   // clear of the typing hand
-    else if (hold === 'notebook' || hold === 'handy') { p.position.set(0.06, 1.24, 0.31); p.rotation.set(-0.6, 0, 0); }
+    else if (hold === 'notebook' || hold === 'handy' || hold.startsWith('note:')) { p.position.set(0.06, 1.24, 0.31); p.rotation.set(-0.6, 0, 0); }
     else if (hold === 'brief') { p.position.set(0, 1.24, 0.4); p.rotation.set(-0.25, 0, 0); }   // pose hold: the hands keep the lower corners, the text stays free
     else if (hold === 'key') { p.position.copy(armHand(C, 'R')).add(tC.set(0, -0.055, 0.02)); p.rotation.z = 0.1 * Math.sin(t * 3.2); }
     else if (hold === 'bag') { p.position.set(Math.abs(C.SR.x) + 0.06, 0.86, 0.06); }

@@ -106,7 +106,7 @@ query($first:Int!,$after:String){ products(first:$first, after:$after, query:"st
 ## Storyboard sheet
 
 `creative_generate_image` with `flow_id: XcEx5ZtUo4kCk5NNyy9h`, `model_id: gpt-image-2.5-sunburst`, `generations_count: 1`,
-`connect_from: ["8mktPEhZIFBM86mdYnR2"]` (the cast line-up, the ONLY reference: each further one costs about 243 credits),
+`connect_from: ["kihfIAEkior6pgeeT5S8"]` (the cast line-up with the real clothes, `assets/cast.jpg`; the ONLY reference: each further one costs about 243 credits; never the old line-up `8mktPEhZIFBM86mdYnR2`),
 `model_parameters: {"quality": "medium", "custom_width": 3024, "custom_height": 2688}` and no `aspect_ratio`.
 If a piece of clothing or a person is not on the line-up (`assets/cast.jpg`), describe it exactly and add the shop photo as a second reference for that one sheet.
 
@@ -124,8 +124,11 @@ Prompt = this opening, then the look, then the eight panels:
 - Mix sizes: three close faces, two people in action, one wide city picture, one object, one cake from above. Vary the light: at least two bright frames.
 - The cake panel: "seen straight from above, white icing, dark brown handwritten icing text in two lines that reads exactly: …". Its frame needs plain icing around the words.
 - Nobody's mouth is open unless he speaks there. People who speak: mouth closed or slightly open, face to the camera.
-- Clothes in every panel: "plain even fleece in one clean solid colour, no dirt, no stains, no texture noise, sharp seams, tonal zip". Name the colour as it looks (Haze Blue = muted petrol blue, Light Purple = pale pastel lilac).
-  Prints: "small clean white logo on the left chest"; `tools/wear.py` puts the real ones on, so sleeves and legs with a word mark must be turned to the camera.
+- Clothes get their own paragraph between look and panels, word for word:
+  "CLOTHES, the most important thing in every panel: brand-new, spotless streetwear exactly as on the reference sheet. Plain even heavy fleece in one clean solid colour, smooth soft folds, sharp seams,
+  boxy cut with dropped shoulders. No dirt, no dust, no flour on the clothes, no stains, no fading, no denim look, no texture noise. The young man's blue is a muted petrol blue, not royal blue.
+  The white prints are thin, crisp and exactly as on the reference sheet."
+  Flour, rain and dirt belong to the floor, the air and faces, never to a Pâtissier piece. `tools/wear.py` then puts the exact colour and the real prints on.
 - Never write "GTA", a brand or a real person's name into a prompt.
 
 Frames that can be used again (tower, glove, box, Ferro at the car, Vesna smiling) go to `assets/library`. Reused frames get another crop than last time.

@@ -71,10 +71,10 @@ def dress(im, spec):
             ex, ey = r * (c + max(k, .9 if p['art'] == 'p' else .45) * si) / w, r * (si + max(k, .9 if p['art'] == 'p' else .45) * c) / h
             x0, y0, x1, y1 = p.get('erase', [p['at'][0] - ex, p['at'][1] - ey, p['at'][0] + ex, p['at'][1] + ey])
             x0, y0, x1, y1 = [int(max(0, v)) for v in (x0 * w, y0 * h, x1 * w, y1 * h)]
-            zone = np.zeros((h, w), np.uint8); kk = max(k, .9 if p['art'] == 'p' else .45)
+            zone = np.zeros((h, w), np.uint8); kk = max(k, .9 if p['art'] == 'p' else .45) * p.get('squash', 1)
             cv2.fillPoly(zone, [cv2.boxPoints(((p['at'][0] * w, p['at'][1] * h), (2 * r, 2 * r * kk), p.get('rot', 0))).astype(np.int32)], 1) if 'erase' not in p else zone.fill(1)
             zone = (zone * inside)[y0:y1, x0:x1]
-            reg = im[y0:y1, x0:x1]; l = lab[y0:y1, x0:x1].astype(np.float32); base = np.maximum(cv2.medianBlur(l[..., 0].astype(np.uint8), 61).astype(np.float32), ref[0] - 25)
+            reg = im[y0:y1, x0:x1]; l = lab[y0:y1, x0:x1].astype(np.float32); base = np.clip(cv2.medianBlur(l[..., 0].astype(np.uint8), 61).astype(np.float32), ref[0] - 25, ref[0] + 12)
             white = ((l[..., 0] - base > 14) & (np.hypot(l[..., 1] - ref[1], l[..., 2] - ref[2]) >= chroma * .3)).astype(np.uint8) * zone
             thin = (cv2.morphologyEx(l[..., 0].astype(np.uint8), cv2.MORPH_TOPHAT, E(25)) > 12).astype(np.uint8) * zone
             if white.sum() > 20:

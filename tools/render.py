@@ -104,15 +104,21 @@ class Shot:
         # every stroke belongs to the line its centre is closest to: slanted handwriting reaches into the line above
         K = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)); cnt, lab, _, cen = cv2.connectedComponentsWithStats(m * inside)
         own = np.array([-1] + [int(np.argmin([abs(cen[c][1] + y0 - (a[1] + a[3]) / 2) for a in L])) for c in range(1, cnt)])[lab]
-        self.ink = [cv2.dilate((own == q).astype(np.uint8), K)[..., None].astype(np.float32) for q in range(len(L))]
-        m = cv2.dilate(m * inside, K)
-        self.clean, self.reg, self.lines = cv2.inpaint(reg, m, 9, cv2.INPAINT_TELEA), (x0, y0, x1, y1), L
+        self.ink = [cv2.GaussianBlur(cv2.dilate((own == q).astype(np.uint8), K).astype(np.float32), (0, 0), 1.5)[..., None] for q in range(len(L))]
+        # empty icing: the soft shadow around the strokes goes too, so nobody reads the words before he writes them
+        out = 1 - cv2.dilate(m * inside, np.ones((31, 31), np.uint8)).astype(np.float32)
+        w = cv2.GaussianBlur(out, (0, 0), 28) + 1e-4; fill = cv2.GaussianBlur(reg * out[..., None], (0, 0), 28) / w[..., None]
+        k = cv2.GaussianBlur(out, (0, 0), 5)[..., None]
+        self.clean, self.reg, self.lines = (reg * k + fill * (1 - k)).astype(np.uint8), (x0, y0, x1, y1), L
         words = wr['text'].split(); allw = [w for q in self.tl['subs'] for w in q['w']]
         k = next(k for k in range(len(allw)) if [prep_norm(a[0]) for a in allw[k:k + len(words)]] == [prep_norm(b) for b in words] and allw[k][1] >= self.s['t0'] - .05)
         t = [allw[k + j][1] for j in range(len(words))] + [allw[k + len(words) - 1][1] + .55]
         self.spans, j = [], 0
         for li, cnt in enumerate(wr['words']):
             ln = [len(x) + 1 for x in words[j:j + cnt]]; e = np.concatenate([[0], np.cumsum(ln)]) / sum(ln)
+            on = np.nonzero((own == li).any(0))[0]; g = np.diff(on)         # the widest gaps between strokes are the spaces between the words
+            if cnt > 1 and (g > 6).sum() >= cnt - 1:
+                e[1:-1] = [((on[q] + on[q + 1]) / 2 + x0 - L[li][0]) / (L[li][2] - L[li][0]) for q in sorted(np.argsort(g)[-(cnt - 1):])]
             self.spans += [(li, e[q], e[q + 1], t[j + q], t[j + q + 1]) for q in range(cnt)]; j += cnt
 
     def written(self, t):
@@ -380,7 +386,7 @@ def overlays(im, t, tl, cur):
         paste(im, L, (W - L.width) / 2 - k * W, hk.get('y', 1190), 1)
     else:
         for ch in tl['subs']:
-            if ch['t0'] <= t < ch['t1'] and not cur.get('write'):   # the icing on the cake is its own caption
+            if ch['t0'] <= t < ch['t1'] and not cur.get('write') and t < tl['dur'] - (tl.get('next') or {'s': 0}).get('s', .9):   # the icing on the cake is its own caption, the end label replaces it
                 a = max(i for i, (_, s) in enumerate(ch['w']) if s <= t + 1e-6)
                 L = caption(ch, a); q = 1 + .10 * (1 - smooth(0, .09, t - ch['w'][a][1])) if len(ch['w']) == 1 else 1
                 if q > 1.005:

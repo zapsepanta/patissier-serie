@@ -1,0 +1,719 @@
+{
+ "n": 21,
+ "rule": 2,
+ "title": "Zehn Döner",
+ "hook": {
+  "head": "REGEL NR. 2",
+  "text": "Wer die Jacke trägt, zahlt nie."
+ },
+ "next": {
+  "head": "REGEL NR. 3 KOMMT",
+  "text": "Was hättest du dir geholt?",
+  "s": 1.45
+ },
+ "premise": "Mit der Jacke will keiner Ninos Geld, also holt er sich alles; nachts stehen ein Kuchen und alle Rechnungen vor der Tür: Er muss nicht zahlen, er muss fegen. Ferro fegt schon elf Jahre, auch wegen Döner.",
+ "caption": "Regel Nr. 2: Wer die Jacke trägt, zahlt nie.\nWas hättest du dir geholt?\n\n#streetwear #patissier #ps2style #storytime #döner",
+ "takes": {
+  "nino": "[dry, deadpan] Regel Nummer zwei: Wer die Jacke trägt, zahlt nie. Die Jacke ist vom Pâtissier. Ihm gehört die Stadt. Der Friseur sieht die Jacke und macht die Kasse zu. Am Kiosk fasst keiner mein Geld an. Im Taxi bleibt die Uhr auf null. Also zehn Döner. Neue Schuhe. Noch ein Haarschnitt. [pause] [nervous] Nachts klingelt es. Keiner da. Nur ein Kuchen. Und alle Rechnungen. [pause] Auf dem Kuchen steht: Du zahlst nicht. Du fegst. [pause] [dry, deadpan] Vier Uhr morgens. Ich feg die Bäckerei. Neben mir fegt Ferro, sein Fahrer. Seit elf Jahren. Ich frag, warum. [pause] Aber gezahlt hat er nie.",
+  "ferro": "[very deep voice, threatening, calm] Döner. [long pause] [very deep voice, dead serious] Döner."
+ },
+ "outfits": {
+  "nino": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Haze Blue"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Haze Blue"
+   }
+  },
+  "vesna": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Light Purple"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Light Purple"
+   }
+  },
+  "ferro": {
+   "top": {
+    "product": "Script Zipper",
+    "color": "Black"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Black"
+   }
+  }
+ },
+ "beats": [
+  {
+   "who": "nino",
+   "text": "Regel Nummer zwei: | Wer die Jacke trägt, | zahlt nie.",
+   "tail": 0.16,
+   "cuts": [
+    {
+     "f": "hook_geld",
+     "cam": {
+      "from": [
+       0.5,
+       0.4,
+       1.0
+      ],
+      "to": [
+       0.5,
+       0.36,
+       1.35
+      ],
+      "ease": "snap"
+     },
+     "sfx": [
+      "boom"
+     ]
+    },
+    {
+     "f": "hook_geld",
+     "cam": {
+      "from": [
+       0.5,
+       0.6,
+       1.7
+      ],
+      "to": [
+       0.5,
+       0.58,
+       1.9
+      ]
+     }
+    },
+    {
+     "f": "kiosk",
+     "cam": {
+      "from": [
+       0.6,
+       0.4,
+       1.5
+      ],
+      "to": [
+       0.6,
+       0.4,
+       1.75
+      ]
+     },
+     "trans": "whip"
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Die Jacke ist vom Pâtissier. | Ihm gehört die Stadt.",
+   "cuts": [
+    {
+     "f": "handschuh_kuchen",
+     "cam": {
+      "from": [
+       0.45,
+       0.5,
+       1.25
+      ],
+      "to": [
+       0.42,
+       0.5,
+       1.5
+      ]
+     },
+     "faces": [],
+     "sfx": [
+      "zuckerguss"
+     ]
+    },
+    {
+     "f": "turm_silhouette",
+     "cam": {
+      "from": [
+       0.62,
+       0.3,
+       1.7
+      ],
+      "to": [
+       0.55,
+       0.42,
+       1.15
+      ],
+      "ease": "out"
+     },
+     "faces": [],
+     "fx": [
+      "fog"
+     ],
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Der Friseur sieht die Jacke | und macht die Kasse zu.",
+   "cuts": [
+    {
+     "f": "friseur_umhang",
+     "cam": {
+      "from": [
+       0.5,
+       0.45,
+       1.05
+      ],
+      "to": [
+       0.5,
+       0.42,
+       1.25
+      ]
+     },
+     "trans": "whip",
+     "popup": [
+      "nino"
+     ],
+     "shows": [
+      "nino"
+     ]
+    },
+    {
+     "f": "friseur_kasse",
+     "cam": {
+      "from": [
+       0.5,
+       0.45,
+       1.3
+      ],
+      "to": [
+       0.5,
+       0.45,
+       1.1
+      ],
+      "ease": "out"
+     },
+     "shake": 0.6,
+     "shows": [
+      "nino"
+     ],
+     "sfx": [
+      "kasse"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Am Kiosk | fasst keiner mein Geld an.",
+   "cuts": [
+    {
+     "f": "kiosk",
+     "cam": {
+      "from": [
+       0.5,
+       0.45,
+       1.0
+      ],
+      "to": [
+       0.5,
+       0.45,
+       1.1
+      ]
+     },
+     "trans": "whip",
+     "shows": [
+      "nino"
+     ]
+    },
+    {
+     "f": "kiosk",
+     "cam": {
+      "from": [
+       0.62,
+       0.38,
+       1.6
+      ],
+      "to": [
+       0.62,
+       0.38,
+       1.9
+      ]
+     },
+     "shows": [
+      "nino"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Im Taxi | bleibt die Uhr auf null.",
+   "cuts": [
+    {
+     "f": "taxameter",
+     "cam": {
+      "from": [
+       0.5,
+       0.35,
+       1.5
+      ],
+      "to": [
+       0.5,
+       0.4,
+       1.3
+      ]
+     },
+     "trans": "whip",
+     "dir": -1,
+     "faces": [],
+     "sfx": [
+      {
+       "name": "bremsen",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "f": "taxameter",
+     "cam": {
+      "from": [
+       0.5,
+       0.55,
+       1.6
+      ],
+      "to": [
+       0.5,
+       0.56,
+       2.0
+      ]
+     },
+     "faces": []
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Also zehn Döner. | Neue Schuhe. | Noch ein Haarschnitt.",
+   "cuts": [
+    {
+     "f": "nino_doener",
+     "cam": {
+      "from": [
+       0.5,
+       0.45,
+       1.0
+      ],
+      "to": [
+       0.5,
+       0.42,
+       1.2
+      ]
+     },
+     "trans": "whip"
+    },
+    {
+     "f": "nino_schuh",
+     "cam": {
+      "from": [
+       0.5,
+       0.4,
+       1.05
+      ],
+      "to": [
+       0.5,
+       0.36,
+       1.3
+      ]
+     },
+     "trans": "whip",
+     "dir": -1
+    },
+    {
+     "f": "haarschnitt",
+     "cam": {
+      "from": [
+       0.5,
+       0.4,
+       1.3
+      ],
+      "to": [
+       0.5,
+       0.4,
+       1.1
+      ]
+     },
+     "trans": "whip",
+     "tail": 0.3
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Nachts klingelt es. | Keiner da.",
+   "lead": 0.45,
+   "cuts": [
+    {
+     "f": "tuer_spalt",
+     "cam": {
+      "from": [
+       0.5,
+       0.45,
+       1.02
+      ],
+      "to": [
+       0.5,
+       0.42,
+       1.2
+      ]
+     },
+     "drop": true,
+     "sfx": [
+      "klingel"
+     ]
+    },
+    {
+     "f": "tuer_spalt",
+     "cam": {
+      "from": [
+       0.5,
+       0.38,
+       1.6
+      ],
+      "to": [
+       0.5,
+       0.38,
+       1.85
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Nur ein Kuchen. | Und alle Rechnungen.",
+   "cuts": [
+    {
+     "f": "flur_kuchen",
+     "cam": {
+      "from": [
+       0.5,
+       0.6,
+       1.3
+      ],
+      "to": [
+       0.5,
+       0.5,
+       1.0
+      ],
+      "ease": "out"
+     }
+    },
+    {
+     "f": "nino_rechnung",
+     "cam": {
+      "from": [
+       0.5,
+       0.35,
+       1.5
+      ],
+      "to": [
+       0.5,
+       0.55,
+       1.1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Auf dem Kuchen steht: | Du zahlst nicht. | Du fegst.",
+   "lead": 0.15,
+   "tail": 0.6,
+   "cuts": [
+    {
+     "f": "flur_kuchen",
+     "cam": {
+      "from": [
+       0.4,
+       0.7,
+       1.6
+      ],
+      "to": [
+       0.4,
+       0.7,
+       1.9
+      ]
+     }
+    },
+    {
+     "f": "kuchen_fegst",
+     "cam": {
+      "from": [
+       0.5,
+       0.45,
+       1.2
+      ],
+      "to": [
+       0.5,
+       0.45,
+       1.35
+      ]
+     },
+     "trans": "flash",
+     "drop": true,
+     "write": {
+      "text": "Du zahlst nicht. Du fegst.",
+      "lines": [
+       [
+        0.2,
+        0.36,
+        0.8,
+        0.45
+       ],
+       [
+        0.28,
+        0.45,
+        0.72,
+        0.54
+       ]
+      ],
+      "words": [
+       3,
+       2
+      ]
+     },
+     "sfx": [
+      "zuckerguss"
+     ]
+    },
+    {
+     "f": "kuchen_fegst",
+     "cam": {
+      "from": [
+       0.5,
+       0.48,
+       1.4
+      ],
+      "to": [
+       0.5,
+       0.5,
+       1.6
+      ]
+     },
+     "drop": true,
+     "write": {
+      "text": "Du zahlst nicht. Du fegst.",
+      "lines": [
+       [
+        0.2,
+        0.36,
+        0.8,
+        0.45
+       ],
+       [
+        0.28,
+        0.45,
+        0.72,
+        0.54
+       ]
+      ],
+      "words": [
+       3,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Vier Uhr morgens. | Ich feg die Bäckerei.",
+   "cuts": [
+    {
+     "f": "nino_fegt",
+     "cam": {
+      "from": [
+       0.6,
+       0.25,
+       1.8
+      ],
+      "to": [
+       0.55,
+       0.35,
+       1.4
+      ],
+      "ease": "out"
+     },
+     "fx": [
+      "flour"
+     ],
+     "sfx": [
+      "besen"
+     ]
+    },
+    {
+     "f": "nino_fegt",
+     "cam": {
+      "from": [
+       0.5,
+       0.45,
+       1.15
+      ],
+      "to": [
+       0.5,
+       0.45,
+       1.0
+      ]
+     },
+     "fx": [
+      "flour"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Neben mir fegt Ferro, sein Fahrer. | Seit elf Jahren. | Ich frag, warum.",
+   "cuts": [
+    {
+     "f": "ferro_fegt",
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.0
+      ],
+      "to": [
+       0.5,
+       0.45,
+       1.2
+      ]
+     },
+     "trans": "whip",
+     "noblink": true,
+     "fx": [
+      "flour"
+     ],
+     "sfx": [
+      "besen"
+     ]
+    },
+    {
+     "f": "ferro_fegt",
+     "cam": {
+      "from": [
+       0.5,
+       0.6,
+       1.6
+      ],
+      "to": [
+       0.5,
+       0.62,
+       1.9
+      ]
+     },
+     "noblink": true,
+     "fx": [
+      "flour"
+     ]
+    },
+    {
+     "f": "ferro_fegt",
+     "cam": {
+      "from": [
+       0.3,
+       0.3,
+       1.7
+      ],
+      "to": [
+       0.3,
+       0.3,
+       1.9
+      ]
+     },
+     "noblink": true
+    }
+   ]
+  },
+  {
+   "who": "ferro",
+   "text": "Döner.",
+   "lead": 0.5,
+   "tail": 0.55,
+   "cuts": [
+    {
+     "f": "ferro_close",
+     "cam": {
+      "from": [
+       0.5,
+       0.4,
+       1.1
+      ],
+      "to": [
+       0.5,
+       0.36,
+       1.45
+      ],
+      "ease": "snap"
+     },
+     "drop": true,
+     "talk": "ferro",
+     "jaw": 0.7,
+     "noblink": true,
+     "sway": 0.4,
+     "sfx": [
+      "boom"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Aber gezahlt | hat er nie.",
+   "tail": 1.45,
+   "cuts": [
+    {
+     "f": "morgen_besen",
+     "cam": {
+      "from": [
+       0.5,
+       0.35,
+       1.5
+      ],
+      "to": [
+       0.5,
+       0.38,
+       1.3
+      ]
+     }
+    },
+    {
+     "f": "morgen_besen",
+     "cam": {
+      "from": [
+       0.5,
+       0.42,
+       1.2
+      ],
+      "to": [
+       0.5,
+       0.48,
+       1.0
+      ]
+     },
+     "fx": [
+      "fog"
+     ]
+    }
+   ]
+  }
+ ]
+}

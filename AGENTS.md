@@ -68,7 +68,7 @@ the "in this town" format (one rule, one hero, a payoff). We take the format, ne
    (`model_id: eleven_v4`, `generations_count: 1`, `flow_id: OwHNf5YlXIgSSUVy0Zwh`, voice id from the plan, the text exactly as printed).
    Poll `creative_get_flow_run_status` with `_save_result_to_file`, then `python3 tools/voices.py fetch episodes/NNN <file> …`. Never start a generation twice: each is charged.
    Still `pending` after 15 minutes: read https://status.elevenlabs.io/united-states. During an incident do not poll for hours: commit the script with all session ids and flow ids,
-   log the rule as "wartet auf ElevenLabs" with the slot it was meant for, and end the run. The next run picks it up. `failed` is not charged and may be started once more.
+   log the rule as "wartet auf ElevenLabs" with the slot it was meant for, and end the run. The next run picks it up. After `failed`, compare `account_get_usage` with the value before and start that one generation once more.
    Tags: `[dry, deadpan]` at the start, `[pause]` around the twist, `[nervous]` where he is. Nothing else for Nino.
 6. **Pictures.** Two sheets of eight frames while the 50 % image discount lasts (`mcp_promotion.image_left` in `account_get_usage`), afterwards one sheet plus `assets/library`. See "Storyboard sheet".
    Download, look at it, then `python3 tools/prep.py --split sheet.png episodes/NNN/frames <name1> … <name8>` and `python3 tools/prep.py episodes/NNN` (24 s per frame, cached; prints the faces with their index).

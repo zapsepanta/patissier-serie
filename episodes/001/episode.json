@@ -3,7 +3,6 @@
  "hook": {"head": "REGEL NR. 1", "text": "Du fragst nie, was in der Schachtel ist."},
  "next": {"head": "REGEL NR. 2 KOMMT", "text": "Hättest du geguckt?", "s": 1.45},
  "premise": "Nino soll eine Schachtel abliefern, ohne hineinzusehen; alle haben Angst vor ihr; er schaut trotzdem, und genau das wusste der Pâtissier.",
- "caption": "Regel Nr. 1: Du fragst nie, was in der Schachtel ist.\nHättest du geguckt?\n\n#streetwear #patissier #ps2style #storytime #newcomer",
  "takes": {
   "nino": "[dry, deadpan] Regel Nummer eins: Du fragst nie, was in der Schachtel ist. Mein erster Tag beim Pâtissier. Keiner kennt sein Gesicht. Aber ihm gehört die ganze Stadt. Vesna gibt mir eine Schachtel. Zehn Minuten. Die Jungs an der Ecke sehen die Schachtel und sind weg. Die Polizei sieht die Schachtel und sperrt für mich die Straße. Sogar der Hund setzt sich hin. [nervous] Im Aufzug halt ich's nicht mehr aus. [pause] Ein Kuchen. Und auf dem Kuchen steht: Ich wusste, dass du guckst. [pause] [nervous] Ja. Ich hab geguckt. [pause] [dry, deadpan] Alle vor mir haben gelogen. Seitdem trag ich die Jacke. Und frag nie wieder, was in der Schachtel ist.",
   "vesna": "[cold, slow threat, elderly voice] Hör mir gut zu, Junge. Mach sie nicht auf.",

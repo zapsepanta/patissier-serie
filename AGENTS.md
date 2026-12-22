@@ -21,7 +21,7 @@ in the same weeks: 7.1 s of 14 s (49 %), 4–51 shares. Every point below fixes 
 | 48–73 s, story needs earlier episodes | 24–36 s, one rule, one hero, one twist, works alone |
 | 18–20 mini takes from 3–6 speakers, sounded glued together | Nino speaks his whole part in ONE take and carries at least 70 % |
 | Whole scenes of people standing and talking | A new picture every 1–1.4 s; the picture shows what the sentence says |
-| Same advert as caption under every episode | A caption of its own per episode, ending in a question people want to answer |
+| Nothing to answer, 0–1 comments | The end label on screen asks a question people can answer in one word |
 | 2 s black end card | No end card. The last sentence leads back into the first one, the video loops |
 
 Closest working models: Children of Khan / Luca Maxim (streetwear brand, PS2 cutscene look, dry narrator, recurring legends) and
@@ -63,7 +63,7 @@ the "in this town" format (one rule, one hero, a payoff). We take the format, ne
 3. **Shop.** Run the Shopify query below (page size 50 in the tool's own `first` argument), save it, `python3 -I tools/products.py <file> work/products.json`.
 4. **Script.** Unfinished first: if a folder `episodes/NNN` has no TikTok slot in the Folgen-Log, finish that rule and start no new one. Ids of generations that were already started
    are in its last commit message or in the bible; fetch those, never start them again. Otherwise: next rule from the bible's plan. Folder `episodes/NNN` with NNN = rule number, `n` = rule + 19 (the Publisher already used 1–19).
-   Write premise, takes, beats, caption. Then rewrite it once from the top with "The script" beside you.
+   Write premise, takes, beats. Then rewrite it once from the top with "The script" beside you.
 5. **Voices.** `account_get_usage` first. `python3 tools/voices.py plan episodes/NNN`, then per person ONE `creative_generate_speech`
    (`model_id: eleven_v4`, `generations_count: 1`, `flow_id: OwHNf5YlXIgSSUVy0Zwh`, voice id from the plan, the text exactly as printed).
    Poll `creative_get_flow_run_status` with `_save_result_to_file`, then `python3 tools/voices.py fetch episodes/NNN <file> …`. Never start a generation twice: each is charged.
@@ -77,12 +77,17 @@ the "in this town" format (one rule, one hero, a payoff). We take the format, ne
    Then LOOK: `qa/sheet.jpg`, and `python3 tools/render.py episodes/NNN --snap <t>,<t>,…` for the first and last moment of every cut.
    Every cut shows its subject at once; no face is covered by a label, a caption or the popup; mouths of speakers move and look like mouths; the cake text is spelt correctly.
    Fix and rebuild until nothing is left to fix.
-8. **TikTok** through Buffer: `upload_asset` (file name, exact size), `curl --fail-with-body -X PUT --data-binary "@<mp4>" "<url>"`, `list_assets` until ready,
-   `create_post` with `schedulingType: automatic`, `mode: customScheduled`, `dueAt` = the slot, `text` = `caption` from episode.json,
+8. **TikTok** through Buffer (caption: see below): `upload_asset` (file name, exact size), `curl --fail-with-body -X PUT --data-binary "@<mp4>" "<url>"`, `list_assets` until ready,
+   `create_post` with `schedulingType: automatic`, `mode: customScheduled`, `dueAt` = the slot, `text` = the caption from `publisher_series_caption({day})` for the Berlin day of the slot, exactly as returned,
    `metadata.tiktok: {isAiGenerated: true, isBrandOrganic: false, isBrandedContent: false}`. Under 100 MB.
 9. **Instagram and YouTube**: see "Publisher".
 10. **Commit** `episodes/NNN` and any tool fixes, `git -c push.negotiate=true push origin main`.
 11. **Bible:** add the row to the Folgen-Log (rule, title, cake text, TikTok time and post id, Publisher day and state, outfits, credits used) and set the rule to "erzählt" in the plan. Fewer than six planned rules left: add new ones.
+
+### Caption (owner's decision, 2026-12-22)
+
+Every episode on every platform carries exactly the text of the owner's `caption.txt` (Google Drive, "Trial Reels - Automation"). The Publisher mirrors that file:
+`publisher_series_caption({day})` returns it. Read it fresh for every post, change nothing, add nothing. If it reports the mirror as missing or stale, do not post with an old or own text: log it and tell the owner.
 
 ### Shopify query
 
@@ -132,7 +137,7 @@ Model: `episodes/001/episode.json`. `takes` = exact text per person. `beats` run
   `sfx`: files in `assets/sfx`, or `{"name","at","gain"}` · `drop: true` music off ·
   `write`: `{"text", "lines": [[x0,y0,x1,y1] per line], "words": [words per line]}` icing that appears with the voice (the same block on an earlier cut shows the cake still empty) ·
   `popup: ["nino"]` with `unlock: true` for "AUSRÜSTUNG ERHALTEN", `shows` keeps it over the following cuts: leave free sky at the top right.
-- `hook` label for the first 3 s, `next` label for the last 1.4 s, `caption`, `premise`, `outfits`.
+- `hook` label for the first 3 s, `next` label for the last 1.4 s, `premise`, `outfits`.
 
 New sound: `creative_generate_in_flow`, `node_type: sfx`, `model_id: eleven_text_to_sound_v3` (8 credits), file into `assets/sfx`.
 

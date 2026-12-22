@@ -11,8 +11,8 @@ project `3be29246-a264-40cb-bcb1-10cd53c23cd0`, tab body `93f6cd85-790b`. Read i
 
 ## Why it looks like this (research, 2026-12-22)
 
-"Always cooking" was watched for 2.3–5.5 s of 48–73 s (3–9 %) and got 0–1 shares per episode. The owner's clips with real people
-in the same weeks: 3.6–10.1 s, 4–51 shares. Every point below fixes one cause. Do not undo them.
+"Always cooking" was watched for 3.7 s of 61 s (6 %, medians of 17 episodes) and got 0–1 shares per episode. The owner's clips with real people
+in the same weeks: 7.1 s of 14 s (49 %), 4–51 shares. Every point below fixes one cause. Do not undo them.
 
 | Cause in the old series | Rule now |
 |---|---|

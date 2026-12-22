@@ -1,11 +1,9 @@
-"""Turn the ElevenLabs results of an episode into vo/<id>.mp3 + vo/<id>.json.
+"""One take per person and episode: plan what to record, then file the results.
 
-    python3 -I tools/voices.py plan episodes/001     # lines to generate, with voice ids from cast.json
-    python3 -I tools/voices.py takes episodes/001 <saved creative_get_flow_run_status result> ...   # -> vo/takes.json
-    python3 -I tools/voices.py fetch episodes/001    # reads vo/takes.json, downloads, writes word timings
+    python3 tools/voices.py plan episodes/002                      # who, voice id, exact text, characters
+    python3 tools/voices.py fetch episodes/002 <saved result> ...  # saved creative_get_flow_run_status results -> vo/<who>.mp3 + .json
 
-vo/takes.json (signed media urls, never commit it):
-  {"01": {"url": "<media.url>", "words": [["[whispers]",0.0,0.14],["Ja.",0.16,0.76], ...]}, ...}
+A result is matched by voice and text, so nothing lands on the wrong person. The media links expire after about a day.
 """
 import json
 import os
@@ -13,55 +11,30 @@ import sys
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+cast = json.load(open(os.path.join(ROOT, 'cast.json')))
+flat = lambda s: ' '.join(s.split())
 
 
-def lines_of(ep_dir):
-    ep = json.load(open(os.path.join(ep_dir, 'episode.json')))
-    return [b['line'] for b in ep['beats'] if b.get('line')] if 'beats' in ep else [L for s in ep['shots'] for L in s.get('lines', [])]
-
-
-def spoken(L):
-    return ' '.join(L['text'].replace('|', ' ').split())   # | = picture cut, not spoken
-
-
-def takes(ep_dir, *files):
-    """Match the finished media to the lines by their text; stops when a line has no voice yet."""
-    cast = json.load(open(os.path.join(ROOT, 'cast.json')))
-    media = {(m['voice']['voice_id'], m['prompt']): m for f in files for m in json.load(open(f))['media']}
-    out, missing = {}, []
-    for L in lines_of(ep_dir):
-        m = media.get((cast[L['who']]['voice'], spoken(L)))
+def main(cmd, ep_dir, *files):
+    takes = {k: flat(v) for k, v in json.load(open(os.path.join(ep_dir, 'episode.json')))['takes'].items()}
+    if cmd == 'plan':
+        for who, text in takes.items():
+            print(json.dumps({'who': who, 'voice_id': cast[who]['voice'], 'text': text, 'characters': len(text)}, ensure_ascii=False))
+        print(f'# {sum(map(len, takes.values()))} characters, about {sum(map(len, takes.values())) // 2} credits with eleven_v4')
+        return
+    vo = os.path.join(ep_dir, 'vo'); os.makedirs(vo, exist_ok=True)
+    media = {(m['voice']['voice_id'], flat(m['prompt'])): m for f in files for m in json.load(open(f))['media'] if m.get('voice')}
+    missing = []
+    for who, text in takes.items():
+        m = media.get((cast[who]['voice'], text)); p = os.path.join(vo, who)
         if m:
-            out[L['id']] = {'url': m['url'], 'words': [[w['text'], w['start'], w['end']] for w in m['words'] if w['text'].strip()]}
-        elif not os.path.exists(os.path.join(ep_dir, 'vo', f"{L['id']}.mp3")):
-            missing.append(f"{L['id']} {spoken(L)}")
+            urllib.request.urlretrieve(m['url'], p + '.mp3'); json.dump(m['words'], open(p + '.json', 'w'), ensure_ascii=False)
+            print(who, os.path.getsize(p + '.mp3'), 'bytes,', len(m['words']), 'words')
+        elif not os.path.exists(p + '.mp3'):
+            missing.append(who)
     if missing:
-        raise SystemExit('no voice yet for:\n' + '\n'.join(missing))
-    json.dump(out, open(os.path.join(ep_dir, 'vo', 'takes.json'), 'w'), ensure_ascii=False)
-    print(f'{len(out)} takes')
-
-
-def plan(ep_dir):
-    cast = json.load(open(os.path.join(ROOT, 'cast.json')))
-    total = 0
-    for L in lines_of(ep_dir):
-        v, text = cast[L['who']]['voice'], spoken(L)
-        total += len(text)
-        print(json.dumps({'id': L['id'], 'who': L['who'], 'voice_id': v, 'text': text}, ensure_ascii=False))
-    print(f'# {total} characters (~credits)')
-
-
-def fetch(ep_dir):
-    vo = os.path.join(ep_dir, 'vo')
-    takes = json.load(open(os.path.join(vo, 'takes.json')))
-    for i, tk in takes.items():
-        mp3 = os.path.join(vo, f'{i}.mp3')
-        if not os.path.exists(mp3) or os.path.getsize(mp3) < 1000:
-            urllib.request.urlretrieve(tk['url'], mp3)
-        words = [{'text': w[0], 'start': w[1], 'end': w[2]} if isinstance(w, list) else w for w in tk.get('words', [])]
-        json.dump({'words': words}, open(os.path.join(vo, f'{i}.json'), 'w'), ensure_ascii=False)
-        print(i, os.path.getsize(mp3), 'bytes', len(words), 'words')
+        raise SystemExit('no finished take yet for: ' + ', '.join(missing))
 
 
 if __name__ == '__main__':
-    {'plan': plan, 'takes': takes, 'fetch': fetch}[sys.argv[1]](*sys.argv[2:])
+    main(*sys.argv[1:])

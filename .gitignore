@@ -1,11 +1,7 @@
-__pycache__/
-node_modules/
 work/
-episodes/*/frames/
-episodes/*/snaps/
+*.mp4
+*.wav
+__pycache__/
 episodes/*/qa/
-episodes/*/tex/
-episodes/*/mix.wav
-episodes/*/*.mp4
-episodes/*/vo/*.fast.wav
+episodes/*/snaps/
 episodes/*/vo/takes.json

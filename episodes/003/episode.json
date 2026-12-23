@@ -1,0 +1,850 @@
+{
+ "n": 22,
+ "rule": 3,
+ "title": "Zwei T",
+ "hook": {
+  "head": "REGEL NR. 3",
+  "text": "Du schreibst seinen Namen nie falsch.",
+  "y": 1250,
+  "t1": 2.95
+ },
+ "next": {
+  "head": "REGEL NR. 4 KOMMT",
+  "text": "Würdest du's sagen?",
+  "s": 1.45
+ },
+ "premise": "Zwei Jungs verkaufen Anzüge mit falsch geschriebenem Namen; Nino bringt ihnen eine Schachtel, alle fürchten das Schlimmste, und der Pâtissier gibt ihnen eine Schulnote. Ferro sammelt das T ein, das fehlende S verrät Nino nur uns.",
+ "takes": {
+  "nino": "[dry, deadpan] Regel Nummer drei: Du schreibst seinen Namen nie falsch. Pâtissier. Ihm gehört die Stadt. Zwei Jungs verkaufen Anzüge. Vorne drauf sein Name. Mit zwei T. Also bring ich ihnen eine Schachtel. Von ihm. Überall gehen die Rollläden runter. Die zwei stehen an der Haltestelle. Mit Koffern. Der Busfahrer sieht die Schachtel. Und gibt Gas. [pause] [nervous] Der Kleine macht auf. Auf dem Kuchen steht: Ein T zu viel. Sechs. Setzen. [pause] [dry, deadpan] Sie setzen sich. Ferro, sein Fahrer, macht die Hand auf. [pause] Jetzt haben beide ein Loch in der Brust. Dass auch ein S fehlt, sag ich ihnen nicht.",
+  "ferro": "[very deep voice, threatening, calm] Gib mir den Buchstaben. [long pause] T. [long pause] [very deep voice, dead serious] T."
+ },
+ "outfits": {
+  "nino": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Haze Blue"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Haze Blue"
+   }
+  },
+  "vesna": {
+   "top": {
+    "product": "New Era v1 Boxy Zipper",
+    "color": "Light Purple"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Light Purple"
+   }
+  },
+  "ferro": {
+   "top": {
+    "product": "Script Zipper",
+    "color": "Black"
+   },
+   "bottom": {
+    "product": "New Era v1 Open Leg Jogger",
+    "color": "Black"
+   }
+  }
+ },
+ "beats": [
+  {
+   "who": "nino",
+   "text": "Regel Nummer drei: | Du schreibst seinen Namen | nie falsch.",
+   "tail": 0.16,
+   "cuts": [
+    {
+     "f": "verkauf",
+     "cam": {
+      "from": [
+       0.52,
+       0.5,
+       1.08
+      ],
+      "to": [
+       0.5,
+       0.5,
+       1.16
+      ],
+      "ease": "snap"
+     },
+     "sfx": [
+      "boom"
+     ]
+    },
+    {
+     "f": "hook_anzug",
+     "cam": {
+      "from": [
+       0.52,
+       0.37,
+       1.55
+      ],
+      "to": [
+       0.53,
+       0.355,
+       1.72
+      ]
+     },
+     "trans": "whip"
+    },
+    {
+     "f": "schrift_nah",
+     "cam": {
+      "from": [
+       0.5,
+       0.44,
+       1.14
+      ],
+      "to": [
+       0.495,
+       0.44,
+       1.0
+      ],
+      "ease": "snap"
+     },
+     "faces": [],
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Pâtissier. | Ihm gehört die Stadt.",
+   "cuts": [
+    {
+     "f": "handschuh_kuchen",
+     "cam": {
+      "from": [
+       0.52,
+       0.57,
+       1.32
+      ],
+      "to": [
+       0.5,
+       0.6,
+       1.14
+      ],
+      "ease": "out"
+     },
+     "faces": [],
+     "sfx": [
+      {
+       "name": "zuckerguss",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "f": "turm_silhouette",
+     "cam": {
+      "from": [
+       0.7,
+       0.3,
+       2.3
+      ],
+      "to": [
+       0.66,
+       0.36,
+       1.35
+      ],
+      "ease": "out"
+     },
+     "faces": [],
+     "fx": [
+      "fog",
+      {
+       "name": "glow",
+       "x": 0.7,
+       "y": 0.26,
+       "r": 0.1,
+       "from": 0.2,
+       "to": 0.5
+      }
+     ],
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Zwei Jungs verkaufen Anzüge. | Vorne drauf sein Name. | Mit zwei T.",
+   "cuts": [
+    {
+     "f": "verkauf",
+     "cam": {
+      "from": [
+       0.45,
+       0.3,
+       1.6
+      ],
+      "to": [
+       0.5,
+       0.66,
+       1.35
+      ]
+     },
+     "trans": "whip",
+     "dir": -1,
+     "sfx": [
+      {
+       "name": "kasse",
+       "at": 0.75,
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "f": "hook_anzug",
+     "cam": {
+      "from": [
+       0.51,
+       0.64,
+       1.3
+      ],
+      "to": [
+       0.515,
+       0.65,
+       1.4
+      ]
+     }
+    },
+    {
+     "f": "schrift_nah",
+     "cam": {
+      "from": [
+       0.33,
+       0.41,
+       1.9
+      ],
+      "to": [
+       0.3,
+       0.41,
+       2.3
+      ],
+      "ease": "snap"
+     },
+     "faces": [],
+     "shake": 0.5,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Also bring ich ihnen | eine Schachtel. | Von ihm.",
+   "cuts": [
+    {
+     "f": "nino_geht",
+     "cam": {
+      "from": [
+       0.56,
+       0.46,
+       1.14
+      ],
+      "to": [
+       0.56,
+       0.46,
+       1.2
+      ]
+     },
+     "walk": 1.8,
+     "trans": "whip",
+     "popup": [
+      "nino"
+     ],
+     "shows": [
+      "nino"
+     ],
+     "sfx": [
+      {
+       "name": "schritte",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "f": "schachtel",
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.1
+      ],
+      "to": [
+       0.5,
+       0.53,
+       1.3
+      ]
+     },
+     "shows": [
+      "nino"
+     ],
+     "faces": [],
+     "fx": [
+      "dust"
+     ],
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.35
+      }
+     ]
+    },
+    {
+     "f": "nino_geht",
+     "cam": {
+      "from": [
+       0.58,
+       0.42,
+       1.6
+      ],
+      "to": [
+       0.58,
+       0.41,
+       1.78
+      ]
+     },
+     "walk": 1.8,
+     "shows": [
+      "nino"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Überall gehen | die Rollläden runter.",
+   "cuts": [
+    {
+     "f": "nino_geht",
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.12
+      ],
+      "to": [
+       0.5,
+       0.5,
+       1.0
+      ],
+      "ease": "out"
+     },
+     "walk": 1.8,
+     "sfx": [
+      {
+       "name": "rollladen",
+       "at": -0.1,
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "f": "rollladen",
+     "cam": {
+      "from": [
+       0.5,
+       0.42,
+       1.25
+      ],
+      "to": [
+       0.5,
+       0.52,
+       1.1
+      ]
+     },
+     "trans": "whip",
+     "dir": -1,
+     "shake": 0.7,
+     "sfx": [
+      {
+       "name": "rollladen",
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Die zwei stehen an der Haltestelle. | Mit Koffern.",
+   "cuts": [
+    {
+     "f": "haltestelle",
+     "cam": {
+      "from": [
+       0.42,
+       0.3,
+       1.5
+      ],
+      "to": [
+       0.5,
+       0.42,
+       1.08
+      ],
+      "ease": "out"
+     },
+     "trans": "whip",
+     "fx": [
+      "fog"
+     ]
+    },
+    {
+     "f": "haltestelle",
+     "cam": {
+      "from": [
+       0.5,
+       0.62,
+       1.5
+      ],
+      "to": [
+       0.52,
+       0.6,
+       1.75
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Der Busfahrer | sieht die Schachtel. | Und gibt Gas.",
+   "cuts": [
+    {
+     "f": "busfahrer",
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.1
+      ],
+      "to": [
+       0.5,
+       0.45,
+       1.25
+      ]
+     },
+     "trans": "whip",
+     "sfx": [
+      {
+       "name": "bremsen",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "f": "busfahrer",
+     "cam": {
+      "from": [
+       0.5,
+       0.4,
+       1.9
+      ],
+      "to": [
+       0.5,
+       0.39,
+       2.3
+      ]
+     }
+    },
+    {
+     "f": "bus_weg",
+     "cam": {
+      "from": [
+       0.5,
+       0.55,
+       1.35
+      ],
+      "to": [
+       0.5,
+       0.5,
+       1.05
+      ],
+      "ease": "out"
+     },
+     "trans": "whip",
+     "dir": -1,
+     "faces": [],
+     "shake": 0.8,
+     "sfx": [
+      {
+       "name": "bus",
+       "gain": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cuts": [
+    {
+     "f": "nino_schachtel",
+     "cam": {
+      "from": [
+       0.5,
+       0.48,
+       1.04
+      ],
+      "to": [
+       0.5,
+       0.5,
+       1.2
+      ]
+     },
+     "dur": 0.62,
+     "drop": true,
+     "sfx": [
+      {
+       "name": "box_slide",
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Der Kleine macht auf.",
+   "lead": 0.12,
+   "tail": 0.2,
+   "cuts": [
+    {
+     "f": "kleiner_macht_auf",
+     "cam": {
+      "from": [
+       0.47,
+       0.45,
+       1.06
+      ],
+      "to": [
+       0.45,
+       0.45,
+       1.3
+      ]
+     },
+     "drop": true,
+     "fx": [
+      {
+       "name": "glow",
+       "x": 0.5,
+       "y": 0.66,
+       "r": 0.35,
+       "from": 0,
+       "to": 0.45,
+       "at_s": 1.0
+      }
+     ],
+     "sfx": [
+      "deckel"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Auf dem Kuchen steht: | Ein T zu viel. Sechs. Setzen.",
+   "tail": 0.5,
+   "cuts": [
+    {
+     "f": "kleiner_macht_auf",
+     "cam": {
+      "from": [
+       0.7,
+       0.22,
+       1.75
+      ],
+      "to": [
+       0.7,
+       0.215,
+       2.05
+      ]
+     },
+     "faces": []
+    },
+    {
+     "f": "kuchen_sechs",
+     "cam": {
+      "from": [
+       0.5,
+       0.42,
+       1.25
+      ],
+      "to": [
+       0.5,
+       0.43,
+       1.5
+      ]
+     },
+     "trans": "flash",
+     "drop": true,
+     "faces": [],
+     "write": {
+      "text": "Ein T zu viel. Sechs. Setzen.",
+      "lines": [
+       [
+        0.25,
+        0.36,
+        0.75,
+        0.425
+       ],
+       [
+        0.235,
+        0.435,
+        0.76,
+        0.5
+       ]
+      ],
+      "words": [
+       4,
+       2
+      ]
+     },
+     "sfx": [
+      "zuckerguss"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Sie setzen sich.",
+   "lead": 0.1,
+   "tail": 0.12,
+   "cuts": [
+    {
+     "f": "sitzen",
+     "cam": {
+      "from": [
+       0.5,
+       0.45,
+       1.0
+      ],
+      "to": [
+       0.5,
+       0.42,
+       1.1
+      ],
+      "ease": "snap"
+     },
+     "sfx": [
+      "boom"
+     ]
+    }
+   ]
+  },
+  {
+   "cuts": [
+    {
+     "f": "sitzen",
+     "cam": {
+      "from": [
+       0.76,
+       0.36,
+       2.0
+      ],
+      "to": [
+       0.77,
+       0.36,
+       2.2
+      ]
+     },
+     "dur": 0.7,
+     "drop": true
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Ferro, sein Fahrer, | macht die Hand auf.",
+   "cuts": [
+    {
+     "f": "ferro_auto",
+     "cam": {
+      "from": [
+       0.47,
+       0.36,
+       1.5
+      ],
+      "to": [
+       0.47,
+       0.32,
+       1.85
+      ]
+     },
+     "noblink": true,
+     "trans": "whip"
+    },
+    {
+     "f": "ferro_hand",
+     "cam": {
+      "from": [
+       0.45,
+       0.45,
+       1.25
+      ],
+      "to": [
+       0.45,
+       0.52,
+       1.02
+      ],
+      "ease": "snap"
+     },
+     "noblink": true
+    }
+   ]
+  },
+  {
+   "who": "ferro",
+   "text": "T.",
+   "lead": 0.45,
+   "tail": 0.45,
+   "cuts": [
+    {
+     "f": "ferro_hand",
+     "cam": {
+      "from": [
+       0.55,
+       0.24,
+       1.7
+      ],
+      "to": [
+       0.55,
+       0.23,
+       2.1
+      ],
+      "ease": "snap"
+     },
+     "talk": "ferro",
+     "lip": -0.056,
+     "jaw": 0.55,
+     "noblink": true,
+     "sway": 0.4,
+     "drop": true,
+     "sfx": [
+      "boom"
+     ]
+    }
+   ]
+  },
+  {
+   "cuts": [
+    {
+     "f": "hand_t",
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.15
+      ],
+      "to": [
+       0.5,
+       0.49,
+       1.45
+      ]
+     },
+     "dur": 0.95,
+     "faces": [],
+     "sfx": [
+      "schere"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Jetzt haben beide | ein Loch in der Brust.",
+   "cuts": [
+    {
+     "f": "loch",
+     "cam": {
+      "from": [
+       0.5,
+       0.44,
+       1.12
+      ],
+      "to": [
+       0.5,
+       0.42,
+       1.2
+      ]
+     },
+     "trans": "flash"
+    },
+    {
+     "f": "loch",
+     "cam": {
+      "from": [
+       0.3,
+       0.68,
+       1.6
+      ],
+      "to": [
+       0.7,
+       0.7,
+       1.6
+      ]
+     },
+     "faces": []
+    }
+   ]
+  },
+  {
+   "who": "nino",
+   "text": "Dass auch ein S fehlt, | sag ich ihnen nicht.",
+   "tail": 1.45,
+   "cuts": [
+    {
+     "f": "loch",
+     "cam": {
+      "from": [
+       0.3,
+       0.63,
+       2.2
+      ],
+      "to": [
+       0.36,
+       0.63,
+       2.6
+      ]
+     },
+     "faces": []
+    },
+    {
+     "f": "nino_fenster",
+     "cam": {
+      "from": [
+       0.4,
+       0.38,
+       1.7
+      ],
+      "to": [
+       0.585,
+       0.565,
+       1.24
+      ],
+      "ease": "out"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -73,6 +73,7 @@ the "in this town" format (one rule, one hero, a payoff). We take the format, ne
 6. **Pictures.** Two sheets of eight frames while the 50 % image discount lasts (`mcp_promotion.image_left` in `account_get_usage`), afterwards one sheet plus `assets/library`. See "Storyboard sheet".
    Download, look at it, then `python3 tools/prep.py --split sheet.png episodes/NNN/frames <name1> … <name8>` and `python3 tools/prep.py episodes/NNN` (24 s per frame, cached; prints the faces with their index).
    A frame with a wrong face, six fingers in close-up or a misspelt word is not used.
+   Real district, street or brand names and garbled signs in a frame are painted over before `prep.py` (`cv2.inpaint`, then the new word). The bus stop is "Nordstadt", the Copycats' corner "Sonnenring".
    **Clothes** (owner, 2026-12-22: "viel cleaner, grafisch richtiger"): the picture model always gets blue, fabric and logos wrong. For EVERY frame with a brand garment write an entry in
    `episodes/NNN/wear.json` (format: top of `tools/wear.py`, model: `episodes/001/wear.json`), then `python3 tools/wear.py check episodes/NNN` and look at `qa/wear.jpg` beside the shop photo until nothing is wrong:
    exact shop colour, even fabric, no dirt, no trace of the invented print, the real P and the real word mark at the size and place they have on the product, clean edges. The build uses it by itself.

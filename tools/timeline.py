@@ -124,7 +124,7 @@ def build(ep_dir):
             n = np.cumsum([len(p) for p in parts])[:-1]
             edges = [t0] + [ws[q][1] - 0.04 for q in n] + [end + B.get('tail', 0.14)]
             hop = SR // FPS
-            rms = np.array([np.sqrt(np.mean(y[q * hop:(q + 1) * hop] ** 2) + 1e-12) for q in range(len(y) // hop + 1)])
+            rms = np.array([np.sqrt(np.mean(y[q * hop:(q + 1) * hop] ** 2) + 1e-12) for q in range(-(-len(y) // hop))])
             rms = np.clip(rms / (np.percentile(rms, 90) + 1e-6), 0, 1); rms[rms < 0.15] = 0
             lines.append({'who': B['who'], 't0': round(s, 3), 't1': round(end, 3), 'env': [round(float(v), 2) for v in rms],
                           'text': ' '.join(want)})

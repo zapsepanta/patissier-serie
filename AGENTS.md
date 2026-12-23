@@ -58,7 +58,7 @@ the "in this town" format (one rule, one hero, a payoff). We take the format, ne
 1. **Setup.** `pip install --break-system-packages onnxruntime opencv-contrib-python-headless pillow scipy numpy`; `ffmpeg` needs `rubberband`
    (`ffmpeg -filters | grep rubberband`). `git checkout main && git pull`.
 2. **Slot.** TikTok posts go out on a fixed grid: 2026-12-12T17:00:00Z + k × 16 h. List the Buffer posts of channel `6add0057778b240e2fb2d11e`
-   (organisation `6adcfff7812d91152e90e527`). If two or more future slots already hold a post, build nothing and go to step 9.
+   (organisation `6adcfff7812d91152e90e527`), without a `status` filter: it can return an empty list. If two or more future slots already hold a post, build nothing and go to step 9.
    Otherwise take the earliest free slot at least 1 h away. Never post off the grid, never catch up a missed slot.
 3. **Shop.** Run the Shopify query below (page size 50 in the tool's own `first` argument), save it, `python3 -I tools/products.py <file> work/products.json`.
 4. **Script.** Unfinished first: if a folder `episodes/NNN` has no TikTok slot in the Folgen-Log, finish that rule and start no new one. Ids of generations that were already started
@@ -133,6 +133,7 @@ Prompt = this opening, then the look, then the eight panels:
   The white prints are thin, crisp and exactly as on the reference sheet."
   Flour, rain and dirt belong to the floor, the air and faces, never to a Pâtissier piece. `tools/wear.py` then puts the exact colour and the real prints on.
 - Never write "GTA", a brand or a real person's name into a prompt.
+- With the line-up as reference, "customers", "passers-by" or any other crowd turn into the cast (two Ninos, Ferro in the back row). Draw crowd panels in a second call without a reference: two panels, `custom_width` 1520, `custom_height` 1344, 55 credits.
 
 Frames that can be used again (tower, glove, box, Ferro at the car, Vesna smiling) go to `assets/library`. Reused frames get another crop than last time.
 
@@ -162,7 +163,7 @@ It holds one episode per Berlin day (18:00) and accepts only today or tomorrow. 
 2. `publisher_series_caption({day})`, then `publisher_series_reserve` with `series: "immer-am-kochen"` (internal name only), `episode` = `n`, `title` `Der Pâtissier – Regel <rule>: <Titel> #Shorts`,
    the exact caption it returned, and size, sha256, width, height, duration of the finished mp4. The caption source is the owner's `caption.txt`; nobody else can change it. Max 90 MiB.
 3. PUT the file to `upload.url` with the header `X-Series-Upload: <grant>`. The grant is a secret: never in Git, docs, chat or logs.
-4. If the server refuses the title, do not fall back to "Always cooking": log it and tell the owner that Jay has to allow the new title.
+4. The title is accepted since 2026-12-23. If the server refuses it again, do not fall back to "Always cooking": log it and tell the owner that Jay has to allow it.
 5. The 18:07 task delivers. Episodes with number 19 or lower belong to the old series and are never delivered or staged again.
 
 ## Credits (ElevenLabs, 40,000 per month, renewal around the 9th)

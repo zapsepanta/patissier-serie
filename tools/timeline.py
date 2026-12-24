@@ -133,7 +133,9 @@ def build(ep_dir):
             for q, w in enumerate(ws):
                 ch.append(w)
                 nx = ws[q + 1] if q + 1 < len(ws) else None
-                if nx is None or w[0][-1] in '.?!:' or len(ch) >= MAXW or len(' '.join(c[0] for c in ch) + ' ' + nx[0]) > MAXC:
+                left = next((k for k, v in enumerate(ws[q:]) if v[0][-1] in '.?!:'), len(ws) - 1 - q)   # words until the end of the sentence
+                if nx is None or w[0][-1] in '.?!:' or len(ch) >= MAXW or len(' '.join(c[0] for c in ch) + ' ' + nx[0]) > MAXC \
+                        or (len(ch) > 2 and w[0][-1] == ',') or (len(ch) > 1 and left == 3 and len(ch) + left > MAXW):   # no lonely last word
                     subs.append({'who': B['who'], 't0': round(ch[0][1], 3), 't1': round(nx[1] if nx else edges[-1], 3),
                                  'w': [[c[0], round(c[1], 3)] for c in ch]})
                     ch = []

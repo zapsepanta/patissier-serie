@@ -91,6 +91,9 @@ class Shot:
         self.pt = self.rng.random((n, 5))
         if s.get('write'):
             self.init_write(s['write'])
+        if s.get('spin'):                                  # light and colour stay where they are, only the surface moves
+            self.low = cv2.resize(cv2.GaussianBlur(cv2.resize(self.im, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), (0, 0), 7), (self.fw, self.fh))
+            self.hi = np.clip(self.im.astype(np.int16) - self.low + 128, 0, 255).astype(np.uint8)
 
     # ---- handwriting on the cake: the text is taken off the picture and comes back word by word with the voice
     def init_write(self, wr):
@@ -203,6 +206,12 @@ class Shot:
                         skin.append((m * smooth(0, .6, bl), p.mean(0) * .80))
         src = self.written(t) if s.get('write') else self.im
         out = cv2.remap(src, full(fx), full(fy), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        if s.get('spin'):
+            x, y, rx, ry, v = s['spin']; u = (fx / fw - x) / rx
+            q = (np.arcsin(np.clip(u, -.999, .999)) + v * t) / np.pi + .5; q = 1 - np.abs(q % 2 - 1)     # the side we never see is the mirrored front
+            turned = cv2.remap(self.hi, full((x + rx * np.sin((q - .5) * np.pi)) * fw), full(fy), cv2.INTER_LINEAR).astype(np.int16) - 128 + cv2.remap(self.low, full(fx), full(fy), cv2.INTER_LINEAR)
+            m = full((1 - smooth(.86, .98, np.abs(u))) * (1 - smooth(.9, 1, np.abs((fy / fh - y) / ry))))[..., None]
+            out = np.clip(out * (1 - m) + turned * m, 0, 255).astype(np.uint8)
         if dark is not None:
             m = full((dark * .92).astype(np.float32))[..., None]
             out = (out * (1 - m) + np.array([14, 11, 22], np.float32) * m).astype(np.uint8)

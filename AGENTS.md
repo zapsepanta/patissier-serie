@@ -134,6 +134,7 @@ Prompt = this opening, then the look, then the eight panels:
   Flour, rain and dirt belong to the floor, the air and faces, never to a Pâtissier piece. `tools/wear.py` then puts the exact colour and the real prints on.
 - Never write "GTA", a brand or a real person's name into a prompt.
 - With the line-up as reference, "customers", "passers-by" or any other crowd turn into the cast (two Ninos, Ferro in the back row). Draw crowd panels in a second call without a reference: two panels, `custom_width` 1520, `custom_height` 1344, 55 credits.
+  Everything without the cast (streets, cars, food, crowds, the dog, the cake) is cheaper and just as good without a reference: eight panels 125 credits, four panels in one row (`custom_width` 3024, `custom_height` 1344) 46 credits, with the discount. Only panels with a cast face need the line-up (247).
 
 Frames that can be used again (tower, glove, box, Ferro at the car, Vesna smiling) go to `assets/library`. Reused frames get another crop than last time.
 
@@ -147,10 +148,12 @@ Model: `episodes/001/episode.json`. `takes` = exact text per person. `beats` run
   `trans` `whip` (`dir` ±1) `|flash|doors`, `out: whip` · `shake` 0–1 · `walk` steps per second for people coming towards us ·
   `talk` who moves the mouth, `mouth` face index, `lip` mouth line lower (0.012 of the face), `jaw` strength, `teeth: true` if the mouth is open in the picture ·
   `faces` indices that may sway and blink (`[]` = none; switch off dogs and silhouettes), `noblink` (glasses) ·
+  `spin`: `[x, y, rx, ry, speed]` something round turns on its axis (a doner, a cone of dough) ·
   `fx`: `dust`, `flour`, `fog`, `rain`, `flicker`, `{"name":"police","x","y"}`, `{"name":"glow","x","y","r","from","to","at_s"}` ·
   `sfx`: files in `assets/sfx`, or `{"name","at","gain"}` · `drop: true` music off ·
   `write`: `{"text", "lines": [[x0,y0,x1,y1] per line], "words": [words per line]}` icing that appears with the voice (the same block on an earlier cut shows the cake still empty) ·
   `popup: ["nino"]` with `unlock: true` for "AUSRÜSTUNG ERHALTEN", `shows` keeps it over the following cuts: leave free sky at the top right.
+- If the last sentence stays open for the loop ("sagen wir nur:"), record the first words of the rule after it in the same take and leave them out of the beats: the voice then stays up.
 - `hook` label for the first 3 s (`y` moves it down when it covers a chin, `t1` ends it earlier), `next` label for the last 1.4 s, `premise`, `outfits`.
 
 New sound: `creative_generate_in_flow`, `node_type: sfx`, `model_id: eleven_text_to_sound_v3` (8 credits), file into `assets/sfx`.
@@ -168,7 +171,7 @@ It holds one episode per Berlin day (18:00) and accepts only today or tomorrow. 
 
 ## Credits (ElevenLabs, 40,000 per month, renewal around the 9th)
 
-An episode costs about 230 (voices) + 250–500 (sheets) + 0–30 (sounds). Budget: remaining credits ÷ episodes until the renewal, at most 850 on average.
+An episode costs about 420 (voices) + 250–500 (sheets) + 0–30 (sounds). Budget: remaining credits ÷ episodes until the renewal, at most 850 on average.
 Not enough: do not take a worse voice, model or fewer cuts. Commit the script, log it as "wartet auf Credits", tell the owner the missing amount and the subscription page. The next run finishes it first.
 
 ## Weekly review (Writers Room)

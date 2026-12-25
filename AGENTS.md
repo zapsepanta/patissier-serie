@@ -19,7 +19,7 @@ Read it before writing. This file is the procedure.
 | The pure "huss" grind joke | biggest copy account 82.6 M plays in one week, 4.7 M in the next | The joke is worn out. At most a quote with a twist of our own, never the format |
 | 43 Shorts of one rule-story channel | up to 60 s: median 179,000 views; 61–75 s: 48,000; longer: 33,000; numbered sequels: 28,000 | Stay well under 60 s, never number episodes for the viewer |
 | Same channel, its hits | forget everything at 12 (2.5 M), candy illegal (0.38 M), the sea disappeared (0.36 M), rent a dad (0.31 M) | Rules about growing up, love, family, money, forbidden everyday things |
-| Voice and cut of the big ones | 3.8–4.7 words per second, 170–213 Hz, a cut about every 1.3 s, one bold white word at a time, beat 8–12 dB under the voice | Same values; `tools/qa.py` checks them |
+| Voice and cut of the big ones | 3.8–4.7 words per second, 170–213 Hz, a cut about every 1.3 s, one bold white word at a time, beat 8–12 dB under the voice | Same tempo and cut, checked by `tools/qa.py`. The narrator's take is about 155 Hz, so `PITCH` in `tools/timeline.py` lifts him by 3 semitones to about 185 Hz (owner, 2026-12-25: he wants the pitched-up voice). Never record or mix him unpitched |
 
 Sources: growthcurve.co (huss huss huss), makeviral.ai (in this town), vidiq.com (@inthistown-q5v), our own Buffer metrics. The format is free for everybody; the wording, characters, sounds and music of others are not.
 We never use the original audio, the word "Roblox" or its look one to one: own figures, own voices, own beat (`assets/theme.mp3`, 140 BPM).

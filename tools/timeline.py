@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS, SR = 30, 48000
 TAG = re.compile(r'\[[^\]]*\]')
 TEMPO = 1.12                 # the narrator, a touch faster than the take
+PITCH = {'ich': 1.19}         # the pitched-up storyteller of the format: +3 semitones, formants move with it (that is the sound). Others stay natural
 GAP_END, GAP_COMMA = 0.13, 0.06   # what stays of a pause after . ? ! and after a comma
 
 
@@ -57,15 +58,15 @@ def norm(w):
     return re.sub(r'[^\wäöüß]', '', w.lower())
 
 
-def stretch(y, k):
-    if abs(k - 1) < 0.005:
+def stretch(y, k, pitch=1.0):
+    if abs(k - 1) < 0.005 and pitch == 1.0:
         return y
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={k:.4f}:formant=preserved',
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={k:.4f}:pitch={pitch}:formant=' + ('preserved' if pitch == 1.0 else 'shifted'),
                           '-f', 'f32le', '-'], input=y.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 
 
-def speak(x, ws, tempo):
+def speak(x, ws, tempo, pitch=1.0):
     """Cut the dead air out of one beat of a take. Returns samples and the words on the new clock."""
     # the next word may begin right away: stop at the word's own end plus a short tail, never inside the next word
     keep, a = [], max(0.0, ws[0][1] - 0.04)
@@ -77,7 +78,7 @@ def speak(x, ws, tempo):
     f = int(0.004 * SR); r = np.linspace(0, 1, f); parts = []
     for a, b in keep:
         y = x[int(a * SR):int(b * SR)].copy(); y[:f] *= r; y[-f:] *= r[::-1]; parts.append(y)
-    y = stretch(np.concatenate(parts), tempo)
+    y = stretch(np.concatenate(parts), tempo, pitch)
 
     def clock(t):
         c = 0.0
@@ -117,7 +118,7 @@ def build(ep_dir):
             if [norm(w) for w, _, _ in ws] != [norm(w) for w in want]:
                 raise SystemExit(f'beat {bi}: the take "{k}" does not continue with "{" ".join(want)}" (found "{" ".join(w for w, _, _ in ws)}")')
             pos[k] = i + len(want)
-            y, ws = speak(x, ws, B.get('tempo', TEMPO if B['who'] == 'ich' else 1.0))
+            y, ws = speak(x, ws, B.get('tempo', TEMPO if B['who'] == 'ich' else 1.0), PITCH.get(B['who'], 1.0))
             ws = [(w, a, b) for w, (_, a, b) in zip(want, ws)]   # spelling and punctuation of the script, not of the take
             y = loud(y)   # every sentence equally loud, also the ones the voice mumbles
             s = t0 + B.get('lead', 0.0)

@@ -1,0 +1,2644 @@
+{
+ "n": 27,
+ "tempo": 1.2,
+ "title": "Ein Outfit für immer",
+ "premise": "Everybody has one outfit for life and ten seconds to choose it. He wants the suit, the light goes out, he grabs the set, and is the only one who can run, sit and sleep. His father was a chicken.",
+ "hook": {
+  "text": "EIN OUTFIT.\nFÜR IMMER."
+ },
+ "next": {
+  "text": "WAS HAST DU\nGRADE AN?"
+ },
+ "gold": [
+  "outfit",
+  "immer",
+  "anzug",
+  "sekunden"
+ ],
+ "takes": {
+  "ich": "[fast, deadpan, telling a crazy story to a friend] In dieser Stadt hat jeder nur ein Outfit. Für immer. Mit siebzehn suchst du es aus. Du hast zehn Sekunden. Mein Friseur fand die Ritterrüstung cool. Jetzt quietscht er. Frau Kunze kam grade aus der Dusche. Sie friert seit vierzig Jahren. [secretive] Und Papa? Frag nicht. [fast, deadpan] Heute ist Deniz dran. Er kriegt Panik. Er nimmt den Schwimmreifen. [nervous, excited] Dann ich. Ich will den Anzug. [alarmed] Da stolpert Deniz übers Kabel. Licht aus. [panicking] Ich greif blind zu. [flat, disappointed] Licht an. Das ist nicht der Anzug. [fast, deadpan] Dann kommt der Stadtlauf. Der Ritter rostet. Der Bürgermeister schmilzt. Deniz passt nicht durchs Ziel. [relaxed, smug] Und ich? Ich schlaf sogar drin. [fast, deadpan] Jetzt wollen alle tauschen. Sogar Papa. [conspiratorial] Und jetzt guck an dir runter. Das bleibt für immer.",
+  "papa": "[deep, dry, dead serious, deeply ashamed] Sag nichts."
+ },
+ "outfits": {
+  "ich": {
+   "set": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Flower Gray"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Flower Gray"
+    ]
+   },
+   "kind": {
+    "top": {
+     "kind": "plain",
+     "c": "#d8c7a6",
+     "short": true
+    },
+    "bottom": {
+     "c": "#b9a98a"
+    }
+   }
+  },
+  "ich_alt": {
+   "set": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Flower Gray"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Flower Gray"
+    ]
+   }
+  },
+  "deniz": {
+   "kind": {
+    "top": {
+     "kind": "plain",
+     "c": "#d8c7a6",
+     "short": true
+    },
+    "bottom": {
+     "c": "#b9a98a"
+    }
+   },
+   "ring": {
+    "top": {
+     "kind": "stripes",
+     "c": "#ffffff",
+     "c2": "#3fa7d6",
+     "short": true
+    },
+    "bottom": {
+     "c": "#e2574c"
+    }
+   }
+  },
+  "kevin": {
+   "a": {
+    "top": {
+     "kind": "armor",
+     "c": "#b7bfca"
+    },
+    "bottom": {
+     "c": "#99a2ae"
+    }
+   },
+   "rost": {
+    "top": {
+     "kind": "armor",
+     "c": "#a5673a",
+     "rust": true
+    },
+    "bottom": {
+     "c": "#8c5530"
+    }
+   }
+  },
+  "lehrerin": {
+   "a": {
+    "top": {
+     "kind": "robe",
+     "c": "#f3b6cf",
+     "c2": "#ffffff"
+    },
+    "bottom": {
+     "kind": "skirt",
+     "c": "#f3b6cf"
+    }
+   }
+  },
+  "papa": {
+   "a": {
+    "top": {
+     "kind": "feathers",
+     "c": "#fbfaf4"
+    },
+    "bottom": {
+     "c": "#f0a030"
+    }
+   }
+  },
+  "buergermeister": {
+   "a": {
+    "top": {
+     "kind": "suit",
+     "c": "#2a2d3a",
+     "c2": "#ffffff",
+     "tie": "#d4a72c"
+    },
+    "bottom": {
+     "c": "#2a2d3a"
+    }
+   }
+  }
+ },
+ "scenes": {
+  "strasse": {
+   "set": "street",
+   "opts": {},
+   "who": {
+    "ich": {
+     "fit": "set"
+    }
+   }
+  },
+  "halle": {
+   "set": "wardrobe",
+   "who": {
+    "ich": {
+     "fit": "kind"
+    }
+   }
+  },
+  "dunkel": {
+   "set": "wardrobe",
+   "opts": {
+    "time": "dark"
+   },
+   "who": {
+    "ich": {
+     "fit": "kind"
+    }
+   }
+  },
+  "salon": {
+   "set": "salon",
+   "props": [
+    {
+     "prop": "chair",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "who": {
+    "ich": {
+     "fit": "set",
+     "do": "sit",
+     "y": 0.02,
+     "at": [
+      0,
+      0.05
+     ]
+    },
+    "kevin": {
+     "at": [
+      -1.2,
+      -0.3
+     ],
+     "rot": 52,
+     "do": "hero",
+     "hat": "helmet",
+     "face": "smug"
+    }
+   }
+  },
+  "schule": {
+   "set": "class",
+   "opts": {
+    "board": "MATHE"
+   },
+   "who": {
+    "lehrerin": {
+     "at": [
+      0,
+      -2.7
+     ],
+     "hat": "towel",
+     "face": "cold",
+     "do": "shiver"
+    }
+   }
+  },
+  "kueche": {
+   "set": "kitchen",
+   "who": {
+    "papa": {
+     "hat": "chicken"
+    }
+   }
+  },
+  "bett": {
+   "set": "bedroom",
+   "opts": {
+    "time": "night"
+   },
+   "who": {
+    "ich": {
+     "fit": "set"
+    }
+   }
+  }
+ },
+ "beats": [
+  {
+   "who": "ich",
+   "text": "In dieser Stadt hat jeder | nur ein Outfit. | Für immer.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "to": [
+        0,
+        0.4
+       ],
+       "do": "walk",
+       "face": "dead"
+      },
+      "kevin": {
+       "at": [
+        -1.0,
+        -2.3
+       ],
+       "to": [
+        -1.0,
+        -1.9
+       ],
+       "hat": "helmet",
+       "face": "happy",
+       "do": "walk"
+      },
+      "lehrerin": {
+       "at": [
+        1.0,
+        -2.3
+       ],
+       "to": [
+        1.0,
+        -1.9
+       ],
+       "hat": "towel",
+       "face": "cold",
+       "do": "walk"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       -5,
+       4
+      ],
+      "el": 4,
+      "dist": [
+       1.3,
+       1.18
+      ]
+     }
+    },
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "who": {
+      "ich": null,
+      "buergermeister": {
+       "at": [
+        -1.5,
+        0
+       ],
+       "to": [
+        -1.4,
+        0.6
+       ],
+       "do": "walk",
+       "face": "smug"
+      },
+      "deniz": {
+       "fit": "ring",
+       "at": [
+        0.9,
+        -0.4
+       ],
+       "to": [
+        0.9,
+        0.2
+       ],
+       "ring": "duck",
+       "hat": "goggles",
+       "do": "walk",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": [
+       "buergermeister",
+       "deniz"
+      ],
+      "size": "half",
+      "abs": true,
+      "az": [
+       10,
+       0
+      ],
+      "el": 4,
+      "dist": [
+       1.16,
+       1.08
+      ]
+     }
+    },
+    {
+     "s": "strasse",
+     "trans": "flash",
+     "who": {
+      "ich": null,
+      "alt": {
+       "as": "ich_alt",
+       "at": [
+        0,
+        0
+       ],
+       "do": "hero",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "alt",
+      "size": "half",
+      "az": [
+       -14,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.05,
+       0.92
+      ]
+     },
+     "tag": [
+      "JAHR 2091",
+      "#ffffff"
+     ],
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Mit siebzehn | suchst du es aus. | Du hast zehn Sekunden.",
+   "cuts": [
+    {
+     "s": "halle",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        2.2
+       ],
+       "to": [
+        0,
+        0.8
+       ],
+       "rot": 180,
+       "do": "walk"
+      }
+     },
+     "props": [
+      {
+       "prop": "count",
+       "text": "10",
+       "at": [
+        0,
+        4.6,
+        -5.9
+       ],
+       "scale": 1.25
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       3.4,
+       -1.5
+      ],
+      "size": "wide",
+      "az": [
+       -8,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.0,
+       0.85
+      ]
+     }
+    },
+    {
+     "s": "halle",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       -20,
+       -4
+      ],
+      "el": -4,
+      "dist": [
+       1.05,
+       0.95
+      ]
+     }
+    },
+    {
+     "s": "halle",
+     "who": {
+      "ich": null
+     },
+     "props": [
+      {
+       "prop": "count",
+       "text": "10",
+       "at": [
+        0,
+        4.6,
+        -5.9
+       ],
+       "scale": 1.25
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       4.55,
+       -5.9
+      ],
+      "size": "bust",
+      "az": [
+       6,
+       0
+      ],
+      "el": -6,
+      "dist": [
+       2.1,
+       1.65
+      ]
+     },
+     "sfx": [
+      {
+       "name": "kasse",
+       "gain": 0.5
+      }
+     ],
+     "shake": 0.3
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Mein Friseur fand die | Ritterrüstung cool. | Jetzt quietscht er.",
+   "cuts": [
+    {
+     "s": "salon",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "face": "nervous",
+       "look": [
+        -1,
+        0
+       ]
+      },
+      "kevin": {
+       "at": [
+        -1.45,
+        0.3
+       ],
+       "rot": 8
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "kevin"
+      ],
+      "size": "half",
+      "az": [
+       -14,
+       -4
+      ],
+      "el": 0,
+      "dist": [
+       1.0,
+       0.94
+      ]
+     }
+    },
+    {
+     "s": "salon",
+     "who": {
+      "ich": null,
+      "kevin": {
+       "at": [
+        0,
+        0.9
+       ],
+       "rot": 0,
+       "do": "hero",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "kevin",
+      "size": "face",
+      "az": [
+       10,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.25,
+       1.1
+      ]
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "salon",
+     "who": {
+      "ich": {
+       "face": "dead"
+      },
+      "kevin": {
+       "do": "snip",
+       "hold": "scissors",
+       "face": "sad"
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "kevin"
+      ],
+      "size": "face",
+      "az": [
+       4,
+       10
+      ],
+      "el": 4,
+      "dist": [
+       1.1,
+       1.0
+      ]
+     },
+     "sfx": [
+      {
+       "name": "quietschen",
+       "gain": 0.9,
+       "at": -0.1
+      }
+     ],
+     "shake": 0.25
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Frau Kunze kam grade | aus der Dusche. | Sie friert seit | vierzig Jahren.",
+   "cuts": [
+    {
+     "s": "schule",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "ich": {
+       "fit": "set",
+       "at": [
+        -1.05,
+        -2.1
+       ],
+       "rot": 48,
+       "do": "stand",
+       "face": "shock",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "lehrerin": {
+       "at": [
+        0.85,
+        -3.0
+       ],
+       "do": "board",
+       "hold": "stick",
+       "face": "angry"
+      }
+     },
+     "cam": {
+      "on": [
+       0.0,
+       2.3,
+       -2.8
+      ],
+      "size": "body",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": 3,
+      "dist": [
+       0.92,
+       0.86
+      ]
+     }
+    },
+    {
+     "s": "schule",
+     "who": {
+      "lehrerin": {
+       "at": [
+        0,
+        -2.6
+       ],
+       "do": "point",
+       "face": "angry"
+      }
+     },
+     "cam": {
+      "on": "lehrerin",
+      "size": "bust",
+      "az": [
+       -6,
+       2
+      ],
+      "el": 0,
+      "dist": [
+       1.05,
+       0.95
+      ]
+     }
+    },
+    {
+     "s": "schule",
+     "who": {
+      "ich": {
+       "fit": "set",
+       "at": [
+        -0.95,
+        -1.7
+       ],
+       "rot": 38,
+       "do": "stand",
+       "face": "sus",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "lehrerin": {
+       "at": [
+        0.85,
+        -2.2
+       ],
+       "rot": -8
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "lehrerin"
+      ],
+      "size": "half",
+      "abs": true,
+      "az": [
+       8,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       0.95,
+       0.9
+      ]
+     },
+     "sfx": [
+      {
+       "name": "wind",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "schule",
+     "who": {
+      "lehrerin": {
+       "at": [
+        0,
+        -2.6
+       ]
+      }
+     },
+     "cam": {
+      "on": "lehrerin",
+      "size": "face",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.2,
+       1.0
+      ]
+     },
+     "tag": [
+      "SEIT 1986",
+      "#bfe6fb"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und Papa? | Frag nicht.",
+   "cuts": [
+    {
+     "s": "kueche",
+     "trans": "flash",
+     "drop": true,
+     "who": {
+      "papa": null
+     },
+     "props": [
+      {
+       "prop": "door",
+       "at": [
+        0,
+        0,
+        -1.6
+       ]
+      },
+      {
+       "prop": "feather",
+       "at": [
+        -0.35,
+        3.4,
+        0.2
+       ],
+       "to": [
+        0.15,
+        2.0,
+        0.5
+       ],
+       "spin": 2.5,
+       "scale": 0.85
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.35,
+       -1.0
+      ],
+      "size": "half",
+      "az": [
+       -10,
+       -2
+      ],
+      "el": 2,
+      "dist": [
+       1.05,
+       0.9
+      ]
+     },
+     "sfx": [
+      {
+       "name": "huhn",
+       "gain": 0.8,
+       "at": 0.1
+      }
+     ]
+    },
+    {
+     "s": "kueche",
+     "drop": true,
+     "talk": "ich",
+     "who": {
+      "papa": null,
+      "ich": {
+       "fit": "set",
+       "at": [
+        0,
+        0
+       ],
+       "do": "nope",
+       "face": "dead"
+      }
+     },
+     "props": [
+      {
+       "prop": "door",
+       "at": [
+        1.7,
+        0,
+        -1.9
+       ]
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       -8,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.05,
+       0.95
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Heute ist Deniz dran. | Er kriegt Panik. | Er nimmt den | Schwimmreifen.",
+   "cuts": [
+    {
+     "s": "halle",
+     "trans": "whip",
+     "who": {
+      "ich": null,
+      "deniz": {
+       "fit": "kind",
+       "at": [
+        0,
+        -0.6
+       ],
+       "to": [
+        0,
+        0.4
+       ],
+       "do": "walk",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "count",
+       "text": "10",
+       "at": [
+        0,
+        4.6,
+        -5.9
+       ],
+       "scale": 1.25
+      }
+     ],
+     "cam": {
+      "on": "deniz",
+      "size": "half",
+      "az": [
+       -16,
+       -6
+      ],
+      "el": 0,
+      "dist": [
+       1.05,
+       0.98
+      ]
+     }
+    },
+    {
+     "s": "halle",
+     "who": {
+      "ich": null,
+      "deniz": {
+       "fit": "kind",
+       "at": [
+        0,
+        0
+       ],
+       "do": "shock",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": "deniz",
+      "size": "face",
+      "az": 0,
+      "el": 2,
+      "dist": [
+       1.05,
+       1.2
+      ]
+     },
+     "shake": 0.8,
+     "lines": true,
+     "tag": [
+      "NOCH 3 SEKUNDEN",
+      "#ff5252"
+     ],
+     "sfx": [
+      {
+       "name": "piep",
+       "gain": 0.7
+      },
+      {
+       "name": "piep",
+       "gain": 0.7,
+       "at": 0.3
+      }
+     ]
+    },
+    {
+     "s": "halle",
+     "who": {
+      "ich": null,
+      "deniz": {
+       "fit": "kind",
+       "at": [
+        -1.0,
+        -3.6
+       ],
+       "rot": 170,
+       "do": "dig"
+      }
+     },
+     "props": [
+      {
+       "prop": "count",
+       "text": "1",
+       "at": [
+        0,
+        4.6,
+        -5.9
+       ],
+       "scale": 1.25
+      },
+      {
+       "prop": "rack",
+       "at": [
+        -0.9,
+        0,
+        -4.5
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       3.0,
+       -3.6
+      ],
+      "size": "body",
+      "az": [
+       14,
+       4
+      ],
+      "el": 2,
+      "dist": [
+       1.0,
+       0.92
+      ]
+     },
+     "lines": true,
+     "shake": 0.4,
+     "sfx": [
+      {
+       "name": "piep",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "halle",
+     "trans": "flash",
+     "who": {
+      "ich": null,
+      "deniz": {
+       "fit": "ring",
+       "at": [
+        0,
+        0
+       ],
+       "ring": "duck",
+       "hat": "goggles",
+       "do": "stand",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "deniz",
+      "size": "body",
+      "az": [
+       -16,
+       0
+      ],
+      "el": 4,
+      "dist": [
+       0.86,
+       0.76
+      ]
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.7
+      }
+     ]
+    }
+   ],
+   "lead": 0.05
+  },
+  {
+   "who": "ich",
+   "text": "Dann ich. | Ich will den | Anzug.",
+   "cuts": [
+    {
+     "s": "halle",
+     "trans": "whip",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        -1.2
+       ],
+       "to": [
+        0,
+        0
+       ],
+       "do": "walk",
+       "face": "nervous"
+      }
+     },
+     "props": [
+      {
+       "prop": "count",
+       "text": "10",
+       "at": [
+        0,
+        4.6,
+        -5.9
+       ],
+       "scale": 1.25
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       16,
+       6
+      ],
+      "el": 0,
+      "dist": [
+       1.02,
+       0.95
+      ]
+     }
+    },
+    {
+     "s": "halle",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "pray",
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       -10,
+       -2
+      ],
+      "el": 2,
+      "dist": [
+       1.2,
+       1.08
+      ]
+     }
+    },
+    {
+     "s": "halle",
+     "who": {
+      "ich": null
+     },
+     "props": [
+      {
+       "prop": "dummy",
+       "top": {
+        "kind": "suit",
+        "c": "#17171c",
+        "c2": "#ffffff",
+        "tie": "#d4a72c"
+       },
+       "bottom": {
+        "c": "#17171c"
+       },
+       "at": [
+        0,
+        0.35,
+        -2.4
+       ],
+       "rot": 10
+      },
+      {
+       "prop": "box",
+       "size": [
+        1.9,
+        0.35,
+        1.5
+       ],
+       "color": "#f0b429",
+       "at": [
+        0,
+        0,
+        -2.4
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.05,
+       -2.4
+      ],
+      "size": "half",
+      "az": [
+       -14,
+       6
+      ],
+      "el": -4,
+      "dist": [
+       1.08,
+       0.95
+      ]
+     },
+     "lines": true,
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.8
+      }
+     ],
+     "tag": [
+      "NOCH 5 SEKUNDEN",
+      "#ffd23f"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Da stolpert Deniz | übers Kabel. | Licht | aus.",
+   "cuts": [
+    {
+     "s": "halle",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "ich": null,
+      "deniz": {
+       "fit": "ring",
+       "ring": "duck",
+       "hat": "goggles",
+       "at": [
+        -0.8,
+        -0.6
+       ],
+       "to": [
+        0.7,
+        0.3
+       ],
+       "rot": 50,
+       "y": 0.0,
+       "toY": 0.7,
+       "do": "fall",
+       "face": "shock",
+       "lean": 0.5
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.4,
+       0
+      ],
+      "size": "body",
+      "az": [
+       -10,
+       0
+      ],
+      "el": 4,
+      "dist": [
+       1.02,
+       0.95
+      ]
+     },
+     "lines": true,
+     "sfx": [
+      {
+       "name": "panik",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "s": "halle",
+     "who": {
+      "ich": null
+     },
+     "props": [
+      {
+       "prop": "socket",
+       "at": [
+        -0.75,
+        2.45,
+        -5.0
+       ]
+      },
+      {
+       "prop": "plug",
+       "at": [
+        -0.45,
+        2.45,
+        -4.85
+       ],
+       "to": [
+        0.35,
+        2.3,
+        -4.6
+       ]
+      },
+      {
+       "prop": "box",
+       "size": [
+        3.6,
+        5,
+        0.1
+       ],
+       "color": "#f3e3bf",
+       "at": [
+        0,
+        0,
+        -5.1
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.42,
+       -4.9
+      ],
+      "size": "eyes",
+      "az": [
+       14,
+       6
+      ],
+      "el": 3,
+      "dist": [
+       1.45,
+       1.3
+      ]
+     },
+     "sfx": [
+      {
+       "name": "stock",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "s": "halle",
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": 0,
+      "el": 2,
+      "dist": 1.0
+     },
+     "sfx": [
+      {
+       "name": "licht_aus",
+       "gain": 1,
+       "at": 0.2
+      }
+     ]
+    },
+    {
+     "s": "dunkel",
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": 0,
+      "el": 2,
+      "dist": [
+       1.0,
+       0.9
+      ]
+     }
+    }
+   ],
+   "tail": 0.12
+  },
+  {
+   "who": "ich",
+   "text": "Ich greif blind | zu.",
+   "cuts": [
+    {
+     "s": "dunkel",
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        -2.6
+       ],
+       "to": [
+        0,
+        -1.6
+       ],
+       "do": "dig",
+       "face": "angry"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -14,
+       -4
+      ],
+      "el": 2,
+      "dist": [
+       1.0,
+       0.92
+      ]
+     },
+     "shake": 0.5,
+     "tag": [
+      "NOCH 1 SEKUNDE",
+      "#ff5252"
+     ],
+     "sfx": [
+      {
+       "name": "piep",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "s": "dunkel",
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "reach",
+       "face": "angry"
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Flower Gray"
+       ],
+       "at": [
+        -0.75,
+        0.5,
+        1.5
+       ],
+       "to": [
+        -0.3,
+        0.85,
+        1.2
+       ],
+       "rot": 20,
+       "scale": 0.9
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       18,
+       10
+      ],
+      "el": 4,
+      "dist": [
+       0.95,
+       0.88
+      ]
+     },
+     "sfx": [
+      {
+       "name": "stock",
+       "gain": 0.7,
+       "at": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Licht an. | Das ist nicht | der Anzug.",
+   "cuts": [
+    {
+     "s": "halle",
+     "drop": true,
+     "trans": "flash",
+     "who": {
+      "ich": {
+       "fit": "set",
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "body",
+      "az": [
+       -8,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       0.84,
+       0.76
+      ],
+      "side": 0.62
+     },
+     "popup": {
+      "who": "ich",
+      "fit": "set",
+      "pieces": [
+       "top",
+       "bottom"
+      ],
+      "at": 0.05,
+      "dur": 1.75
+     },
+     "sfx": [
+      {
+       "name": "licht_aus",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "halle",
+     "drop": true,
+     "who": {
+      "ich": {
+       "fit": "set",
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "sus",
+       "look": [
+        0,
+        1
+       ],
+       "nod": 0.3
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       14,
+       8
+      ],
+      "el": 6,
+      "side": 0.52,
+      "dist": [
+       1.08,
+       1.02
+      ]
+     }
+    },
+    {
+     "s": "halle",
+     "drop": true,
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "set",
+       "at": [
+        0,
+        0
+       ],
+       "do": "pockets",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": 2,
+      "side": 0.55,
+      "dist": [
+       0.98,
+       0.9
+      ]
+     }
+    }
+   ],
+   "tail": 0.5
+  },
+  {
+   "who": "ich",
+   "text": "Dann kommt der | Stadtlauf.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "at": [
+        0.05,
+        -0.1
+       ],
+       "to": [
+        0.05,
+        1.9
+       ],
+       "do": "run",
+       "face": "dead"
+      },
+      "kevin": {
+       "at": [
+        -2.3,
+        -0.4
+       ],
+       "to": [
+        -2.3,
+        1.2
+       ],
+       "hat": "helmet",
+       "do": "run",
+       "face": "angry"
+      },
+      "lehrerin": {
+       "at": [
+        -1.0,
+        -0.9
+       ],
+       "to": [
+        -1.0,
+        0.6
+       ],
+       "hat": "towel",
+       "do": "run",
+       "face": "cold"
+      },
+      "buergermeister": {
+       "at": [
+        2.3,
+        -0.4
+       ],
+       "to": [
+        2.3,
+        1.0
+       ],
+       "do": "run",
+       "face": "happy"
+      },
+      "deniz": {
+       "fit": "ring",
+       "at": [
+        1.1,
+        -1.0
+       ],
+       "to": [
+        1.1,
+        0.5
+       ],
+       "ring": "duck",
+       "hat": "goggles",
+       "do": "run",
+       "face": "shock"
+      }
+     },
+     "props": [
+      {
+       "prop": "arch",
+       "text": "START",
+       "at": [
+        0,
+        0,
+        -1.5
+       ],
+       "w": 6.6,
+       "h": 4.4
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.7,
+       0.6
+      ],
+      "size": "wide",
+      "az": [
+       -8,
+       2
+      ],
+      "el": 5,
+      "dist": [
+       0.95,
+       0.88
+      ]
+     },
+     "sfx": [
+      {
+       "name": "panik",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "to": [
+        0,
+        2.6
+       ],
+       "do": "run",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       26,
+       16
+      ],
+      "el": 2,
+      "dist": [
+       1.0,
+       0.95
+      ]
+     },
+     "lines": true
+    }
+   ],
+   "lead": 0.35
+  },
+  {
+   "who": "ich",
+   "text": "Der Ritter | rostet. | Der Bürgermeister | schmilzt.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "ich": null,
+      "kevin": {
+       "at": [
+        0,
+        -1
+       ],
+       "to": [
+        0,
+        0.8
+       ],
+       "hat": "helmet",
+       "do": "run",
+       "face": "angry"
+      }
+     },
+     "cam": {
+      "on": "kevin",
+      "size": "half",
+      "az": [
+       -24,
+       -14
+      ],
+      "el": 2,
+      "dist": [
+       1.05,
+       1.0
+      ]
+     },
+     "lines": true,
+     "sfx": [
+      {
+       "name": "blech",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "ich": {
+       "at": [
+        1.9,
+        -3.2
+       ],
+       "to": [
+        1.5,
+        1.4
+       ],
+       "do": "run",
+       "face": "smug"
+      },
+      "kevin": {
+       "fit": "rost",
+       "at": [
+        -0.4,
+        0
+       ],
+       "rot": 10,
+       "hat": "helmet_rust",
+       "do": "snip",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": [
+       0.15,
+       2.35,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.12,
+       1.05
+      ]
+     },
+     "sfx": [
+      {
+       "name": "quietschen",
+       "gain": 0.9
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "ich": {
+       "at": [
+        -1.5,
+        -3.6
+       ],
+       "to": [
+        -1.25,
+        -0.6
+       ],
+       "do": "run",
+       "face": "smug"
+      },
+      "buergermeister": {
+       "at": [
+        0.25,
+        -1
+       ],
+       "to": [
+        0.25,
+        0.5
+       ],
+       "do": "run",
+       "face": "cry"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.1,
+       2.35,
+       -0.1
+      ],
+      "size": "half",
+      "az": [
+       8,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.05,
+       1.0
+      ]
+     },
+     "lines": true
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "ich": {
+       "at": [
+        -1.9,
+        -3.4
+       ],
+       "to": [
+        -1.5,
+        1.2
+       ],
+       "do": "run",
+       "face": "happy"
+      },
+      "buergermeister": {
+       "at": [
+        0.3,
+        0
+       ],
+       "do": "stand",
+       "face": "cry",
+       "y": 0,
+       "toY": -1.9
+      }
+     },
+     "props": [
+      {
+       "prop": "puddle",
+       "at": [
+        0.3,
+        0.03,
+        0.1
+       ],
+       "r": 1.25,
+       "color": "#3a3f52"
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       1.9,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       4
+      ],
+      "el": 8,
+      "dist": [
+       1.2,
+       1.1
+      ]
+     },
+     "sfx": [
+      {
+       "name": "besen",
+       "gain": 0.4
+      }
+     ]
+    }
+   ],
+   "lead": 0.12,
+   "tail": 0.2
+  },
+  {
+   "who": "ich",
+   "text": "Deniz passt nicht | durchs Ziel.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "at": [
+        -1.95,
+        0.6
+       ],
+       "rot": 60,
+       "do": "stand",
+       "face": "neutral"
+      },
+      "deniz": {
+       "fit": "ring",
+       "ring": "duck",
+       "hat": "goggles",
+       "at": [
+        0,
+        -2.6
+       ],
+       "to": [
+        0,
+        -0.45
+       ],
+       "ease": "out",
+       "do": "run",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "arch",
+       "text": "ZIEL",
+       "at": [
+        0,
+        0,
+        0.2
+       ],
+       "w": 1.55,
+       "h": 3.95
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.35,
+       2.6,
+       0
+      ],
+      "size": "body",
+      "az": [
+       -12,
+       -4
+      ],
+      "el": 3,
+      "dist": [
+       1.05,
+       0.98
+      ]
+     }
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "ich": {
+       "at": [
+        -1.95,
+        0.6
+       ],
+       "rot": 60,
+       "do": "stand",
+       "face": "sus"
+      },
+      "deniz": {
+       "fit": "ring",
+       "ring": "duck",
+       "hat": "goggles",
+       "at": [
+        0,
+        -0.45
+       ],
+       "do": "fall",
+       "face": "shock"
+      }
+     },
+     "props": [
+      {
+       "prop": "arch",
+       "text": "ZIEL",
+       "at": [
+        0,
+        0,
+        0.2
+       ],
+       "w": 1.55,
+       "h": 3.95
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.45,
+       2.55,
+       0
+      ],
+      "size": "half",
+      "az": [
+       8,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.22,
+       1.14
+      ]
+     },
+     "shake": 0.6,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und ich? | Ich schlaf sogar | drin.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "flash",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "pockets",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -16,
+       -6
+      ],
+      "el": 2,
+      "dist": [
+       1.0,
+       0.92
+      ]
+     }
+    },
+    {
+     "s": "bett",
+     "who": {
+      "ich": {
+       "at": [
+        -2.9,
+        0.15
+       ],
+       "y": 1.3,
+       "pitch": -1.5708,
+       "do": "lie",
+       "face": "sleep",
+       "over": ""
+      }
+     },
+     "cam": {
+      "on": [
+       -2.9,
+       1.3,
+       -1.6
+      ],
+      "size": "body",
+      "abs": true,
+      "az": [
+       24,
+       14
+      ],
+      "el": [
+       50,
+       56
+      ],
+      "dist": [
+       0.98,
+       0.9
+      ]
+     },
+     "sfx": [
+      {
+       "name": "schnarchen",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "bett",
+     "who": {
+      "ich": {
+       "at": [
+        -2.9,
+        0.15
+       ],
+       "y": 1.3,
+       "pitch": -1.5708,
+       "do": "lie",
+       "face": "sleep"
+      }
+     },
+     "cam": {
+      "on": [
+       -2.9,
+       1.6,
+       -2.2
+      ],
+      "size": "bust",
+      "abs": true,
+      "az": [
+       -10,
+       -4
+      ],
+      "el": [
+       62,
+       66
+      ],
+      "dist": [
+       1.0,
+       0.9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Jetzt wollen alle | tauschen. | Sogar Papa.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "nervous"
+      },
+      "kevin": {
+       "fit": "rost",
+       "at": [
+        -1.6,
+        -0.5
+       ],
+       "rot": 62,
+       "hat": "helmet_rust",
+       "do": "give",
+       "face": "love"
+      },
+      "buergermeister": {
+       "at": [
+        1.6,
+        -0.5
+       ],
+       "rot": -62,
+       "do": "give",
+       "face": "love"
+      },
+      "lehrerin": {
+       "at": [
+        -0.95,
+        -1.7
+       ],
+       "rot": 25,
+       "hat": "towel",
+       "do": "give",
+       "face": "love"
+      },
+      "deniz": {
+       "fit": "ring",
+       "at": [
+        0.95,
+        -1.8
+       ],
+       "rot": -25,
+       "ring": "duck",
+       "hat": "goggles",
+       "do": "give",
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "body",
+      "az": [
+       -8,
+       0
+      ],
+      "el": 6,
+      "dist": [
+       1.12,
+       0.98
+      ]
+     }
+    },
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "hug",
+       "face": "sus"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       10,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.05,
+       0.95
+      ]
+     }
+    },
+    {
+     "s": "kueche",
+     "trans": "flash",
+     "drop": true,
+     "who": {
+      "papa": null,
+      "ich": {
+       "fit": "set",
+       "at": [
+        -0.75,
+        0.1
+       ],
+       "rot": 75,
+       "do": "shock",
+       "face": "shock"
+      }
+     },
+     "props": [
+      {
+       "prop": "door",
+       "at": [
+        1.0,
+        0,
+        -1.3
+       ]
+      },
+      {
+       "prop": "feather",
+       "at": [
+        1.35,
+        3.6,
+        0.1
+       ],
+       "to": [
+        1.0,
+        2.6,
+        0.3
+       ],
+       "spin": 3,
+       "scale": 0.75
+      },
+      {
+       "prop": "feather",
+       "at": [
+        0.65,
+        2.6,
+        0.3
+       ],
+       "to": [
+        1.0,
+        1.2,
+        0.5
+       ],
+       "spin": -3,
+       "scale": 0.65
+      }
+     ],
+     "cam": {
+      "on": [
+       0.15,
+       2.5,
+       -0.4
+      ],
+      "size": "half",
+      "az": [
+       -6,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.15,
+       1.05
+      ]
+     },
+     "sfx": [
+      {
+       "name": "huhn",
+       "gain": 0.9,
+       "at": 0.15
+      }
+     ]
+    }
+   ],
+   "tail": 0.2
+  },
+  {
+   "who": "papa",
+   "text": "„Sag | nichts.“",
+   "cuts": [
+    {
+     "s": "kueche",
+     "drop": true,
+     "trans": "flash",
+     "who": {
+      "papa": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "dead"
+      }
+     },
+     "props": [
+      {
+       "prop": "feather",
+       "at": [
+        -1.2,
+        3.6,
+        0.3
+       ],
+       "to": [
+        -1.0,
+        2.6,
+        0.3
+       ],
+       "spin": 2,
+       "scale": 0.75
+      }
+     ],
+     "cam": {
+      "on": "papa",
+      "size": "body",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       0.92,
+       0.84
+      ]
+     },
+     "sfx": [
+      {
+       "name": "huhn",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "kueche",
+     "drop": true,
+     "who": {
+      "papa": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "papa",
+      "size": "face",
+      "az": 0,
+      "el": 2,
+      "dist": [
+       1.3,
+       1.08
+      ]
+     }
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.5
+  },
+  {
+   "who": "ich",
+   "text": "Und jetzt guck | an dir runter. | Das bleibt für | immer.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "flash",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "sus"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": 2,
+      "dist": [
+       1.35,
+       1.1
+      ]
+     }
+    },
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "point",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       10,
+       2
+      ],
+      "el": 0,
+      "dist": [
+       1.0,
+       0.88
+      ]
+     }
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0.1
+       ],
+       "nod": 0.45,
+       "lean": 0.3,
+       "do": "stand",
+       "face": "sus"
+      },
+      "kevin": {
+       "fit": "rost",
+       "at": [
+        -1.3,
+        0.1
+       ],
+       "rot": 14,
+       "nod": 0.45,
+       "lean": 0.3,
+       "hat": "helmet_rust",
+       "do": "stand",
+       "face": "shock"
+      },
+      "papa": {
+       "at": [
+        1.3,
+        0.1
+       ],
+       "rot": -14,
+       "nod": 0.45,
+       "lean": 0.3,
+       "hat": "chicken",
+       "do": "stand",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.95,
+       0.6
+      ],
+      "size": "bust",
+      "abs": true,
+      "az": 0,
+      "el": [
+       -34,
+       -38
+      ],
+      "dist": [
+       1.2,
+       1.12
+      ],
+      "fov": 52
+     }
+    },
+    {
+     "s": "strasse",
+     "trans": "flash",
+     "who": {
+      "ich": null,
+      "alt": {
+       "as": "ich_alt",
+       "at": [
+        0,
+        0
+       ],
+       "do": "hero",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "alt",
+      "size": "half",
+      "az": [
+       10,
+       -2
+      ],
+      "el": 3,
+      "dist": [
+       1.05,
+       0.88
+      ]
+     },
+     "tag": [
+      "JAHR 2091",
+      "#ffffff"
+     ],
+     "sfx": [
+      {
+       "name": "kasse",
+       "gain": 0.5
+      }
+     ]
+    }
+   ],
+   "tail": 0.5
+  }
+ ]
+}

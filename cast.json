@@ -155,7 +155,7 @@
  "mama": {
   "name": "Mama",
   "role": "His mother.",
-  "voice": null,
+  "voice": "X3pPkRqi74RbpbXMpacI",
   "brand": false,
   "color": "#ffc2a1",
   "look": {
@@ -169,6 +169,48 @@
    "lips": "#b83e55",
    "earrings": true,
    "shoes": "#8a5a34"
+  },
+  "voice_name": "Sabine - Warm and Relaxed"
+ },
+ "papa": {
+  "name": "Papa",
+  "role": "His father. Deep voice, few words, has given up.",
+  "voice": "VatflTWtrbEh3nBzvwpy",
+  "voice_name": "Marek - Rough, Dry & Direct",
+  "brand": false,
+  "color": "#ffcf70",
+  "look": {
+   "skin": "#c08258",
+   "hair": {
+    "style": "short",
+    "c": "#2a1d18"
+   },
+   "eyes": "#3a2114",
+   "beard": "#2a1d18",
+   "moustache": true,
+   "shoes": "#e88a1a",
+   "size": 1.04
+  }
+ },
+ "kassiererin": {
+  "name": "Die Kassiererin",
+  "role": "Returns desk. Bored, sees everything, chews gum.",
+  "voice": "YSsw6Xh8H4vnTOiBI2n5",
+  "voice_name": "Fiona - raspy, charismatic, cheeky young",
+  "brand": false,
+  "color": "#9ff0c0",
+  "look": {
+   "skin": "#edc09c",
+   "hair": {
+    "style": "pony",
+    "c": "#c4473a"
+   },
+   "eyes": "#3f7a55",
+   "lashes": true,
+   "lips": "#c2526a",
+   "earrings": true,
+   "shoes": "#f4f4f4",
+   "size": 0.96
   }
  },
  "typ1": {
@@ -218,6 +260,42 @@
    "eyes": "#3f7a55",
    "shoes": "#7a5133",
    "size": 0.93
+  }
+ },
+ "deine_mama": {
+  "name": "Deine Mama",
+  "role": "The viewer's mother. Only ever seen looking for something.",
+  "voice": null,
+  "brand": false,
+  "look": {
+   "skin": "#f0c8a8",
+   "hair": {
+    "style": "long",
+    "c": "#d9a94e"
+   },
+   "eyes": "#2f5f86",
+   "glasses": "#c2526a",
+   "lashes": true,
+   "lips": "#c2526a",
+   "shoes": "#f4f4f4"
+  }
+ },
+ "ich_alt": {
+  "name": "Der Erzähler, sehr viel später",
+  "role": "The narrator in sixty-five years. Only in pictures.",
+  "voice": null,
+  "brand": true,
+  "look": {
+   "skin": "#c98d62",
+   "hair": {
+    "style": "curls",
+    "c": "#eceaea"
+   },
+   "brow": "#dcdcdc",
+   "eyes": "#3a2114",
+   "beard": "#eceaea",
+   "old": true,
+   "shoes": "#f4f4f4"
   }
  }
 }

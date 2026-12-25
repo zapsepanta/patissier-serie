@@ -1,13 +1,14 @@
 // The places of the town. Each set returns {g, sky:[top, bottom], sun:[x,y,z], fog} and is built once. Rooms have walls that are only visible from inside,
 // so a camera may stand behind a wall. People play around the origin.
 import { THREE, rbox, mat, pic, mesh, box, cyl, ball, group, put, board, shade, rng, hash } from './core.js';
-import { coin, bottle, garment } from './people.js';
+import { coin, bottle, garment, hangtag, dummy } from './people.js';
 
 const TIMES = {
   day: { sky: ['#4aa8f0', '#cdeefb'], sun: [6, 11, 8], power: 2.5, amb: 1.75, tint: '#fff6e4' },
   sunset: { sky: ['#5a4b9c', '#ffb066'], sun: [9, 5, 7], power: 2.6, amb: 1.6, tint: '#ffd0a0' },
   snow: { sky: ['#8fb7dc', '#eaf3fa'], sun: [5, 11, 9], power: 2.0, amb: 2.0, tint: '#fffaf0' },
   night: { sky: ['#0d1437', '#39417f'], sun: [5, 10, 8], power: 1.7, amb: 1.7, tint: '#b9c8ff' },
+  dark: { sky: ['#0d1437', '#0d1437'], sun: [5, 10, 8], power: 0.25, amb: 0.5, tint: '#8fa6ff' },
   room: { sky: ['#e9dcc6', '#e9dcc6'], sun: [4, 10, 9], power: 2.0, amb: 1.9, tint: '#fff4e0' },
 };
 const PASTEL = ['#f2c14e', '#ef8f6b', '#8ecae6', '#a7d3a6', '#f4a6b7', '#cdb4f0', '#f6e2b3', '#7fc8b8'];
@@ -96,14 +97,45 @@ const SETS = {
     const n = o.time === 'night', g = room(9, 8, 4.8, n ? '#39406e' : '#9cc4e4', '#b98a5b', { base: n ? '#2c3260' : '#6fa0c9', dado: 1.0 });
     g.add(box(2.4, 0.6, 4, '#8a5a34', -2.9, 0, -1.6, 0.05), box(2.3, 0.4, 3.9, '#ffffff', -2.9, 0.55, -1.6, 0.14), box(2.36, 0.22, 2.6, '#e2574c', -2.9, 0.86, -0.9, 0.1), box(1.5, 0.3, 0.7, '#fdfdfd', -2.9, 0.92, -3.0, 0.13), put(win(2, 1.8), 1.2, 1.9, -3.94), box(2.4, 0.1, 1.0, '#d9a567', 2.9, 1.35, -3.2, 0.03), box(0.1, 1.35, 0.9, '#d9a567', 1.8, 0, -3.2, 0.02), box(0.1, 1.35, 0.9, '#d9a567', 4.0, 0, -3.2, 0.02), box(1.1, 0.7, 0.07, '#15181c', 2.9, 1.65, -3.4, 0.03), put(board('NICHT\nSTÖREN', 1.3, 1.0, '#ffd36b', '#22262e'), -3.0, 3.1, -3.95)); return g;
   },
+  returns() {   // the returns desk: customers in front (z > -1), the clerk behind it (z = -3)
+    const g = room(13, 11, 5.6, '#ffe6c9', '#dfe3e8', { base: '#f08a4b', dado: 1.0 });
+    g.add(box(7.4, 1.25, 1.0, '#e2574c', 0, 0, -1.9, 0.05), box(7.7, 0.12, 1.25, '#fff7ec', 0, 1.25, -1.9, 0.04), box(6.6, 1.35, 0.1, '#ffffff', 0, 4.0, -5.42, 0.04), put(board('RÜCKGABE', 6.3, 1.1, '#c8321f', '#ffffff'), 0, 4.67, -5.35));
+    for (const s of [-1, 1]) g.add(box(2.1, 2.1, 0.08, '#c8321f', s * 4.6, 1.75, -5.42, 0.03), put(board(s < 0 ? '14\nTAGE' : 'NUR MIT\nETIKETT', 1.9, 1.9, '#ffffff', '#c8321f'), s * 4.6, 2.8, -5.36));
+    const r = rng(14); for (let i = 0; i < 15; i++) { const s = i % 2 ? -1 : 1, y = Math.floor(i / 6); if (s < 0 && y) continue; const b = box(0.95 + r() * 0.25, 0.8, 0.9, ['#d9a567', '#cf9a5b', '#e0b27a'][i % 3], s * (3.3 + (Math.floor(i / 2) % 3) * 1.15), y * 0.8, -4.6 + r() * 0.2, 0.03); b.rotation.y = r() * 0.3 - 0.15; g.add(b); }
+    g.add(box(0.9, 0.55, 0.6, '#2a2e36', 1.9, 1.37, -1.9, 0.05), box(0.8, 0.5, 0.08, mat('#9ff0c0', { glow: 1 }), 1.9, 1.5, -2.22, 0.03)); return g;
+  },
+  // the shelf for returned things: 5 columns (2.34 apart, middle one at x = 0) and 3 rows (floors at y = 0.9, 3.95, 7.0). opts.labels: 15 texts from below left; a place without a text is full of boxes, '-' is empty.
+  // A person sits in it with do "dangle", at [x, -0.5] and y = floor - 0.45
+  shelf(o) {
+    const g = room(17, 12, 11, '#dfe7ef', '#c5cad2', { base: '#f08a4b', dado: 0.5 }), L = o.labels || [], r = rng(31), back = box(11.9, 9.4, 0.1, '#46658a', 0, 0.75, -1.85, 0.02);
+    g.add(back, box(11.9, 0.75, 1.8, '#39506e', 0, 0, -0.95, 0.04));
+    for (let c = 0; c < 6; c++) g.add(box(0.12, 10, 1.85, '#f08a4b', (c - 2.5) * 2.34, 0, -0.95, 0.02));
+    for (let y = 0; y < 4; y++) g.add(box(11.9, 0.14, 1.9, '#f7b27c', 0, 0.77 + y * 3.05, -0.93, 0.03));
+    for (let i = 0; i < 15; i++) { const x = (i % 5 - 2) * 2.34, y = 0.91 + Math.floor(i / 5) * 3.05; if (L[i] === '-') continue; if (L[i]) g.add(box(2.06, 0.4, 0.05, '#17171c', x, y + 2.56, 0.02, 0.02), put(board(L[i], 2.0, 0.34, '#ffd23f', '#17171c'), x, y + 2.76, 0.06)); else for (let k = 0; k < 3; k++) { const w = 0.8 + r() * 0.4, b = box(w, 0.65 + r() * 0.3, 0.9, ['#d9a567', '#cf9a5b', '#e0b27a'][k], x + [-0.5, 0.52, 0][k], y + (k > 1 ? 0.9 : 0), -0.9, 0.03); b.rotation.y = r() * 0.3 - 0.15; g.add(b); } }
+    return g;
+  },
+  // the hall where you choose: rails full of clothes on both sides, a red carpet in the middle, the clock on the back wall is the prop "count"
+  wardrobe() {
+    const g = room(15, 13, 9, '#fdf1d8', '#e7d9bd', { base: '#7a4fa3', dado: 0.8 }), r = rng(17), carpet = box(3.0, 0.05, 13, '#c8323a', 0, 0, 0, 0.02); carpet.castShadow = false; g.add(carpet);
+    const C = PASTEL.concat(['#e2574c', '#3f7fd6', '#2f8f6b', '#33373e', '#ffffff', '#d9568a']), hang = (x, y, z, ry) => { const c = C[Math.floor(r() * C.length)], q = group(box(0.16, 1.15 + r() * 0.35, 0.86, c, 0, -1.4, 0, 0.06), box(0.15, 0.5, 0.26, c, 0, -0.75, 0.42, 0.06), box(0.15, 0.5, 0.26, c, 0, -0.75, -0.42, 0.06), box(0.03, 0.16, 0.03, '#8a9098', 0, -0.08, 0, 0.01)); return put(q, x, y, z, ry); };
+    for (const s of [-1, 1]) for (let y = 0; y < 3; y++) { const rail = box(0.08, 0.08, 11, '#c9a24a', s * 4.4, 2.55 + y * 2.3, -0.8, 0.02); g.add(rail); for (let i = 0; i < 26; i++) g.add(hang(s * 4.4, 2.6 + y * 2.3, -6 + i * 0.42, Math.PI / 2)); }
+    for (const s of [-1, 1]) for (let y = 0; y < 2; y++) { g.add(box(2.9, 0.08, 0.08, '#c9a24a', s * 2.95, 2.55 + y * 2.3, -5.6, 0.02)); for (let i = 0; i < 7; i++) g.add(hang(s * 2.95 - 1.2 + i * 0.4, 2.6 + y * 2.3, -5.6, 0)); }
+    g.add(put(board('DEIN OUTFIT. FÜR IMMER.', 6.4, 0.7, '#7a4fa3', '#ffffff'), 0, 8.0, -6.4)); return g;
+  },
+  kitchen(o) {
+    const g = room(9, 8, 4.8, '#fbe7b0', '#e9e2d3', { base: '#8fc1b5', dado: 1.0 });
+    g.add(box(5.4, 1.45, 0.95, '#ffffff', -1.3, 0, -3.45, 0.04), box(5.6, 0.12, 1.1, '#b98a5b', -1.3, 1.45, -3.42, 0.03), put(win(2.2, 1.5), -1.6, 2.15, -3.95), box(1.5, 3.4, 1.0, '#e2574c', 2.7, 0, -3.4, 0.1), box(0.07, 0.8, 0.08, '#f4f4f4', 2.15, 2.0, -2.86, 0.02), box(0.07, 0.8, 0.08, '#f4f4f4', 2.15, 0.7, -2.86, 0.02), cyl(0.3, 0.3, 0.34, '#e0a02a', -3.2, 1.57, -3.4), cyl(0.2, 0.2, 0.5, '#8ecae6', 0.6, 1.57, -3.4));
+    for (let i = 0; i < 4; i++) g.add(box(1.24, 1.2, 0.06, '#f2f4f3', -3.3 + i * 1.34, 0.12, -2.96, 0.03), box(0.3, 0.05, 0.06, '#8a9098', -3.3 + i * 1.34, 1.12, -2.91, 0.02));
+    for (const [x, t, c] of [[2.4, 'MILCH', '#8ecae6'], [3.0, 'EIER', '#ffd36b']]) g.add(put(board(t, 0.5, 0.34, c, '#22262e'), x, 2.4 + (x > 2.5 ? 0.3 : 0), -2.88)); return g;
+  },
   shop() {   // clothes shop: rails with nothing readable on them
     const g = room(11, 9, 5, '#f3f1ec', '#c9b08a', { base: '#22262e', dado: 0.5 }); for (const x of [-3.6, 3.6]) { g.add(box(2.8, 0.07, 0.07, '#33373e', x, 2.5, -3.2, 0.02), box(0.07, 2.5, 0.07, '#33373e', x - 1.35, 0, -3.2, 0.02), box(0.07, 2.5, 0.07, '#33373e', x + 1.35, 0, -3.2, 0.02)); for (let i = 0; i < 9; i++) g.add(box(0.16, 1.3, 0.75, ['#8a8f99', '#b7bcc6', '#6b7079'][i % 3], x - 1.15 + i * 0.29, 1.1, -3.2, 0.06)); }
     g.add(box(3.4, 1.2, 1.0, '#8a5a34', 0, 0, -2.6, 0.05), box(3.6, 0.1, 1.2, '#f4efe4', 0, 1.2, -2.6, 0.03), box(0.8, 0.5, 0.5, '#2a2e36', 0.9, 1.3, -2.6, 0.05)); return g;
   },
 };
-const TIMEOF = { class: 'room', salon: 'room', market: 'room', bedroom: 'room', shop: 'room' };
+const TIMEOF = { class: 'room', salon: 'room', market: 'room', bedroom: 'room', shop: 'room', returns: 'room', shelf: 'room', kitchen: 'room', wardrobe: 'room' };
 export function place(name, o = {}) {
-  if (!SETS[name] || ['hall', 'chair'].includes(name)) throw new Error(`unknown set "${name}" (have: street plaza class salon park market bedroom shop)`);
+  if (!SETS[name] || ['hall', 'chair'].includes(name)) throw new Error(`unknown set "${name}" (have: ${Object.keys(SETS).filter((k) => !['hall', 'chair'].includes(k)).join(' ')})`);
   const t = TIMES[o.time || (o.snow ? 'snow' : TIMEOF[name] || 'day')]; if (!t) throw new Error(`unknown time "${o.time}"`);
   return { g: SETS[name](o), ...t, room: !!TIMEOF[name] };
 }
@@ -112,9 +144,27 @@ export const PROPS = {
   coins: () => goldpile(20, 0.9, 6), gold: () => goldpile(110, 2, 8), coin: () => coin(), bench, tree: () => tree(false), pine: () => tree(true), chair: () => SETS.chair(), car: (p) => car(p.color || '#e2574c'), lamp: () => lamp(true),
   bottles: () => { const g = group(), r = rng(9); for (let i = 0; i < 26; i++) { const b = bottle(['#3aa655', '#8b5a2b', '#bfe8f5', '#e2574c'][i % 4]); b.position.set((r() - 0.5) * 2, 0, (r() - 0.5) * 1.2); b.rotation.y = r() * 6; if (r() < 0.4) { b.rotation.z = 1.57; b.position.y = 0.1; } g.add(b); } return g; },
   bag: () => { const b = mesh(new THREE.IcosahedronGeometry(1.15, 2), mat('#2f6fe0'), 0, 1.0, 0); b.scale.set(1, 1.05, 0.9); const g = group(b), r = rng(2); for (let i = 0; i < 26; i++) { const q = bottle(['#3aa655', '#8b5a2b', '#bfe8f5', '#e2574c'][i % 4]), a = r() * 6.28, d = r() * 0.8; q.position.set(Math.cos(a) * d, 1.75 + r() * 0.35, Math.sin(a) * d); q.rotation.set(r() - 0.5, 0, r() - 0.5); g.add(q); } return g; },
-  piece: (p) => garment(...p.piece),
+  piece: (p) => { const g = garment(...p.piece); if (p.hang) g.add(put(hangtag(p.hang), -0.3, 0.98, 0.24)); return g; },
+  dummy: (p) => dummy(p),
+  count: (p) => group(box(3.4, 2.5, 0.2, '#17171c', 0, -1.25, 0, 0.08), put(board(p.text, 3.0, 2.1, '#26070a', '#ff3b3b', { fill: 0.95 }), 0, 0, 0.12)),
+  arch: (p) => { const w = p.w || 2.4, h = p.h || 3.9, g = group(); for (const s of [-1, 1]) for (let i = 0; i < 6; i++) g.add(box(0.34, h / 6, 0.5, i % 2 ? '#ffffff' : '#17171c', s * (w / 2 + 0.17), i * h / 6, 0, 0.01)); g.add(box(w + 1.0, 1.0, 0.55, '#e2574c', 0, h, 0, 0.05), put(board(p.text || 'ZIEL', w + 0.8, 0.86, '#e2574c', '#ffffff'), 0, h + 0.5, 0.29)); return g; },
+  feather: () => { const h = new THREE.Shape(); h.moveTo(0, -0.1); h.quadraticCurveTo(0.3, 0.12, 0.2, 0.5); h.lineTo(0.12, 0.48); h.lineTo(0.17, 0.62); h.quadraticCurveTo(0.12, 0.85, 0, 0.98); h.quadraticCurveTo(-0.24, 0.75, -0.2, 0.4); h.lineTo(-0.12, 0.38); h.lineTo(-0.18, 0.26); h.quadraticCurveTo(-0.16, 0.05, 0, -0.1); const f = mesh(new THREE.ExtrudeGeometry(h, { depth: 0.03, bevelSize: 0.012, bevelThickness: 0.012 }), mat('#ffffff')), g = group(f, box(0.025, 1.15, 0.055, '#d9cba4', 0, -0.32, 0.015, 0.01)); g.rotation.z = 0.7; return group(g); },
+  plug: () => { const c = mesh(new THREE.TorusGeometry(1.5, 0.05, 8, 40, 2.4), mat('#17171c'), 1.62, -0.55, 0); c.rotation.z = 1.75; const b = box(0.46, 0.42, 0.42, '#22262e', 0.3, -0.21, 0, 0.09), g = group(b, c); for (const z of [-0.09, 0.09]) { const q = cyl(0.03, 0.03, 0.26, '#d9dde3', 0, 0, 0, 8); q.rotation.z = Math.PI / 2; q.position.set(-0.05, 0, z); g.add(q); } return g; },
+  socket: () => group(box(0.9, 0.9, 0.08, '#ffffff', 0, -0.45, 0, 0.06), put(cyl(0.3, 0.3, 0.05, '#dfe3e8', 0, 0, 0, 24), 0, 0, 0.05), ball(0.035, '#17171c', -0.1, 0, 0.09), ball(0.035, '#17171c', 0.1, 0, 0.09)),
+  puddle: (p) => { const q = cyl(p.r || 1.1, p.r || 1.1, 0.04, p.color || '#2a2d3a', 0, 0, 0, 32); q.castShadow = false; return group(q); },
+  rack: () => { const g = group(box(3.4, 0.08, 0.08, '#c9a24a', 0, 2.5, 0, 0.02), box(0.08, 2.5, 0.08, '#c9a24a', -1.66, 0, 0, 0.02), box(0.08, 2.5, 0.08, '#c9a24a', 1.66, 0, 0, 0.02)); PASTEL.concat(['#e2574c', '#3f7fd6']).forEach((c, i) => g.add(box(0.2, 1.4, 0.86, c, -1.42 + i * 0.315, 1.05, 0, 0.06))); return g; },
+  toaster: () => group(box(1.25, 0.85, 0.75, mat('#d5dae0', { shine: 1 }), 0, 0.06, 0, 0.16), box(1.3, 0.12, 0.8, '#2a2e36', 0, 0, 0, 0.04), box(0.9, 0.03, 0.14, '#22262e', 0, 0.9, 0.17, 0.01), box(0.9, 0.03, 0.14, '#22262e', 0, 0.9, -0.17, 0.01), box(0.14, 0.2, 0.1, '#e2574c', 0.68, 0.45, 0, 0.03), ball(0.055, '#17171c', -0.2, 0.5, 0.38), ball(0.055, '#17171c', 0.2, 0.5, 0.38), box(0.22, 0.03, 0.02, '#17171c', 0, 0.3, 0.38, 0.01)),
+  toast: () => group(...[0.17, -0.17].map((z) => group(box(0.78, 0.62, 0.1, '#e8bd7a', 0, 0, z, 0.1), box(0.62, 0.48, 0.12, '#f6dcaa', 0, 0.06, z, 0.05)))),
+  // the way out of a paper bag, seen from its bottom: the opening is at z = 0, the bag runs towards the camera
+  bagview: (p) => { const w = p.w || 0.44, h = p.h || 0.66, d = 1.3, g = group(); for (const [a, b, x, y, sx, sy, c] of [[w * 2 + 2, 1, 0, h + 0.5, 1, 1, '#c79a63'], [w * 2 + 2, 1, 0, -h - 0.5, 1, 1, '#b3854f'], [1, h * 2, -w - 0.5, 0, 1, 1, '#d2a872'], [1, h * 2, w + 0.5, 0, 1, 1, '#a87b47']]) g.add(mesh(rbox(a, b, d, 0.02), mat(c, { glow: 1 }), x, y, d / 2, false)); return g; },
+  shopbag: () => { const f = pic(256, 300, (g, W, H) => { g.fillStyle = '#d2a872'; g.fillRect(0, 0, W, H); g.fillStyle = '#b98d57'; g.fillRect(0, 0, W, 22); }), g = group(mesh(rbox(0.95, 1.05, 0.5, 0.03), [f, f, mat('#4a3019'), f, f, f], 0, 0.52, 0)); for (const z of [-0.18, 0.18]) { const t = mesh(new THREE.TorusGeometry(0.22, 0.025, 6, 18, Math.PI), mat('#8a5a34'), 0, 1.04, z); g.add(t); } return g; },
+  pallet: () => { const g = group(); for (let i = 0; i < 6; i++) g.add(box(4.5, 0.12, 0.42, '#c99a5e', 0, 0.3, -1.25 + i * 0.5, 0.02)); for (const x of [-2.05, 0, 2.05]) g.add(box(0.4, 0.3, 3, '#a87b47', x, 0, 0, 0.02)); for (const z of [-1.55, 1.42]) g.add(box(4.6, 0.22, 0.05, '#e2574c', 0, 1.3, z, 0.02)); for (const x of [-2.3, 2.3]) g.add(box(0.05, 0.22, 3, '#e2574c', x, 1.3, -0.06, 0.02)); return g; },
+  laundry: (p) => { const g = group(), r = rng(p.seed || 12), R = p.r || 1.8, n = p.n || 70; for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * R, b = box(0.45 + r() * 0.7, 0.16 + r() * 0.16, 0.35 + r() * 0.5, PASTEL.concat(['#e2574c', '#3f7fd6', '#ffffff', '#33373e'])[Math.floor(r() * 12)], Math.cos(a) * d, (1 - d / R) * R * 0.75 * r() ** 0.4, Math.sin(a) * d, 0.08); b.rotation.set(r() - 0.5, r() * 6, r() - 0.5); g.add(b); } return g; },
+  receipts: (p) => { const g = group(), r = rng(p.seed || 3), R = p.r || 1.7, n = p.n || 420, f = pic(60, 120, (q, W, H) => { q.fillStyle = '#ffffff'; q.fillRect(0, 0, W, H); q.fillStyle = '#9aa0a8'; for (let y = 14; y < H - 10; y += 12) q.fillRect(8, y, 24 + (y * 7) % 20, 4); }), I = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.012, 0.6), f, n), M = new THREE.Matrix4(), q = new THREE.Quaternion(), E = new THREE.Euler(); for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * R; E.set(r() - 0.5, r() * 6, r() - 0.5); M.compose(new THREE.Vector3(Math.cos(a) * d, (1 - d / R) * R * (p.h || 0.6) * r() ** 0.35 + 0.02, Math.sin(a) * d), q.setFromEuler(E), new THREE.Vector3(1, 1, 1)); I.setMatrixAt(i, M); } I.castShadow = I.receiveShadow = true; g.add(I); return g; },
+  // one long receipt, readable: {"prop": "receipt", "text": "KASSENBON\n1x DU"}
+  receipt: (p) => { const f = pic(300, 560, (g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); const L = p.text.split('\n'); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#17171c'; L.forEach((l, i) => { let s = i ? 92 : 44; g.font = `900 ${s}px Town`; s *= Math.min(1, (W - 30) / g.measureText(l).width); g.font = `900 ${s}px Town`; g.fillText(l, W / 2, i ? 120 + i * 92 : 52); }); g.fillStyle = '#9aa0a8'; for (let y = 96; y < 130; y += 14) g.fillRect(30, y, W - 60, 5); const r = rng(4); g.fillStyle = '#17171c'; for (let x = 40; x < W - 40;) { const w = 3 + r() * 7; g.fillRect(x, H - 96, w, 66); x += w + 3 + r() * 7; } }), w = mat('#ffffff'); return mesh(rbox(0.9, 1.68, 0.02, 0.01), [w, w, w, w, f, w], 0, 0, 0); },
   table: () => group(box(2.4, 0.12, 1.3, '#d9a567', 0, 1.25, 0, 0.04), box(0.14, 1.25, 0.14, '#8a5a34', -1, 0, -0.45, 0.02), box(0.14, 1.25, 0.14, '#8a5a34', 1, 0, -0.45, 0.02), box(0.14, 1.25, 0.14, '#8a5a34', -1, 0, 0.45, 0.02), box(0.14, 1.25, 0.14, '#8a5a34', 1, 0, 0.45, 0.02)),
-  desk: () => group(box(3.2, 1.2, 1, '#8a5a34', 0, 0, 0, 0.05), box(3.4, 0.1, 1.2, '#f4efe4', 0, 1.2, 0, 0.03)), box: (p) => box(...(p.size || [1, 1, 1]), p.color || '#d9a567'), heart: () => { const s = new THREE.Shape(); s.moveTo(0, -0.5); s.bezierCurveTo(-1, 0.1, -0.5, 0.75, 0, 0.3); s.bezierCurveTo(0.5, 0.75, 1, 0.1, 0, -0.5); return mesh(new THREE.ExtrudeGeometry(s, { depth: 0.2, bevelSize: 0.06, bevelThickness: 0.06 }), mat('#ff3b5c')); },
+  desk: () => group(box(3.2, 1.2, 1, '#8a5a34', 0, 0, 0, 0.05), box(3.4, 0.1, 1.2, '#f4efe4', 0, 1.2, 0, 0.03)), box: (p) => group(box(...(p.size || [1, 1, 1]), p.color || '#d9a567')), heart: () => { const s = new THREE.Shape(); s.moveTo(0, -0.5); s.bezierCurveTo(-1, 0.1, -0.5, 0.75, 0, 0.3); s.bezierCurveTo(0.5, 0.75, 1, 0.1, 0, -0.5); return mesh(new THREE.ExtrudeGeometry(s, { depth: 0.2, bevelSize: 0.06, bevelThickness: 0.06 }), mat('#ff3b5c')); },
   sign: (p) => { const g = group(cyl(0.05, 0.05, 2.2, '#6b7079', 0, 0, 0, 8)), w = p.w || 2.2; g.add(box(w + 0.12, 1.12, 0.08, '#22262e', 0, 1.9, 0, 0.04), put(board(p.text, w, 1, p.bg || '#ffffff', p.fg || '#22262e'), 0, 2.46, 0.06)); return g; },
   door: () => group(box(2.0, 3.9, 0.16, '#ffffff', 0, 0, -0.04, 0.04), box(1.6, 3.6, 0.2, '#c4463a', 0, 0, 0, 0.05), ball(0.08, mat('#f0b429', { shine: 1 }), 0.6, 1.8, 0.16)),
 };

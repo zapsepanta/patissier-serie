@@ -112,13 +112,14 @@ def build(ep_dir):
                 raise SystemExit(f'beat {bi}: {len(parts)} text parts but {len(cuts)} cuts')
             want = [w for p in parts for w in p]
             i = pos[k]
-            while i < len(W) and norm(W[i][0]) != norm(want[0]):   # words of the take nobody uses are skipped
+            goal = [norm(w) for w in want]
+            while i + len(want) < len(W) and [norm(w) for w, _, _ in W[i:i + len(want)]] != goal:   # words of the take nobody uses are skipped
                 i += 1
             ws = W[i:i + len(want)]
-            if [norm(w) for w, _, _ in ws] != [norm(w) for w in want]:
-                raise SystemExit(f'beat {bi}: the take "{k}" does not continue with "{" ".join(want)}" (found "{" ".join(w for w, _, _ in ws)}")')
+            if [norm(w) for w, _, _ in ws] != goal:
+                raise SystemExit(f'beat {bi}: the take "{k}" does not continue with "{" ".join(want)}" (found "{" ".join(w for w, _, _ in W[pos[k]:pos[k] + len(want)])}")')
             pos[k] = i + len(want)
-            y, ws = speak(x, ws, B.get('tempo', TEMPO if B['who'] == 'ich' else 1.0), PITCH.get(B['who'], 1.0))
+            y, ws = speak(x, ws, B.get('tempo', ep.get('tempo', TEMPO) if B['who'] == 'ich' else 1.0), PITCH.get(B['who'], 1.0))
             ws = [(w, a, b) for w, (_, a, b) in zip(want, ws)]   # spelling and punctuation of the script, not of the take
             y = loud(y)   # every sentence equally loud, also the ones the voice mumbles
             s = t0 + B.get('lead', 0.0)
@@ -140,7 +141,7 @@ def build(ep_dir):
             shots.append({**c, 't0': round(a, 3), 't1': round(b, 3)})
             if c.get('popup'):   # {"who", "fit", "pieces": ["top"]}: the shop photo of what he or she wears
                 p = c['popup']; fit = ep['outfits'][p['who']][p['fit']]; ps = [fit[k] for k in p.get('pieces', ['top'])]
-                popups.append({'t0': round(a + p.get('at', 0.1), 3), 'dur': p.get('dur', 2.4), 'name': ' + '.join(q[0] for q in ps), 'color': ' / '.join(dict.fromkeys(q[1] for q in ps)),
+                popups.append({'t0': round(a + p.get('at', 0.1), 3), 'dur': p.get('dur', 2.4), 'name': ps[0][0] + ''.join(' + ' + q[0].replace('New Era v1 ', '') for q in ps[1:]), 'color': ' / '.join(dict.fromkeys(q[1] for q in ps)),
                                'pics': [f'work/shop/{slug(*q)}.png' for q in ps]})
         cur = edges[-1]
     for k, (_, W) in takes.items():

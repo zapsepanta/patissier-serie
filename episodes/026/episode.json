@@ -1,0 +1,2832 @@
+{
+ "n": 26,
+ "tempo": 1.24,
+ "title": "14 Tage Rückgaberecht auf Menschen",
+ "premise": "Every person can be returned within 14 days, with the tag on. His mother returns him, because the tag is still on his new zipper. She comes back, but only for the zipper. Without the tag nobody takes him back.",
+ "hook": {
+  "text": "14 TAGE RÜCKGABERECHT\nAUF MENSCHEN"
+ },
+ "next": {
+  "text": "WEN GIBST DU ZURÜCK?"
+ },
+ "gold": [
+  "etikett",
+  "zipper",
+  "neuwertig",
+  "kassenbon",
+  "zurückgeben"
+ ],
+ "takes": {
+  "ich": "[fast, deadpan, telling a crazy story to a friend] In dieser Stadt kannst du jeden Menschen zurückgeben. Vierzehn Tage lang. Nur mit Etikett. Meine Nachbarin bringt ihren Freund. Grund: schnarcht. Frau Kunze bringt unsere ganze Klasse. Grund: alles. Heute will Mama was zurückgeben. Ich trag ihr sogar die Tüte. [confused] Die Tüte ist leer. [worried] Mama guckt mich an. [flat] Grund: räumt nicht auf. [laughing, cocky] Ich lach nur. Ich bin siebzehn. Die vierzehn Tage sind lange rum. [fast, deadpan] Dann sieht die Kassiererin meinen neuen Zipper. [flat] Zack. Regal. Links ein Toaster. Rechts der Freund von vorhin. [annoyed] Er schnarcht wirklich. [hopeful, touched] Zehn Minuten später kommt Mama zurück. Ich wusste es! Sie vermisst mich! [fast, smug] Aber ohne Zipper kein Etikett. Und ohne Etikett keine Rückgabe. Jetzt muss sie mich behalten. [grinning] Für immer. [conspiratorial] Und deine Mama? Sucht gerade den Kassenbon.",
+  "kassiererin": "[bored, chewing gum, flat] Etikett noch dran. Neuwertig.",
+  "mama": "[sweet, loving] Ach, Schatz. [dry, matter-of-fact] Ich will nur den Zipper."
+ },
+ "outfits": {
+  "ich": {
+   "zip": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Dark Green"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Dark Green"
+    ]
+   },
+   "tee": {
+    "top": [
+     "New Era v1 Tee",
+     "Khaki"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Dark Green"
+    ]
+   }
+  },
+  "mama": {
+   "a": {
+    "top": {
+     "kind": "cardigan",
+     "c": "#d0663f",
+     "c2": "#fff4e4"
+    },
+    "bottom": {
+     "kind": "jeans",
+     "c": "#40566e"
+    }
+   }
+  },
+  "kassiererin": {
+   "a": {
+    "top": {
+     "kind": "apron",
+     "c": "#ffffff",
+     "c2": "#c8321f",
+     "short": true
+    },
+    "bottom": {
+     "c": "#33373e"
+    }
+   }
+  },
+  "deine_mama": {
+   "a": {
+    "top": {
+     "kind": "stripes",
+     "c": "#ffffff",
+     "c2": "#3f7fd6"
+    },
+    "bottom": {
+     "kind": "jeans",
+     "c": "#5f86b8"
+    }
+   }
+  },
+  "typ1": {
+   "a": {
+    "top": {
+     "kind": "stripes",
+     "c": "#e6eef6",
+     "c2": "#7f9fc4"
+    },
+    "bottom": {
+     "c": "#7f9fc4"
+    }
+   },
+   "kind": {
+    "top": {
+     "kind": "plain",
+     "c": "#f0b429"
+    },
+    "bottom": {
+     "kind": "jeans",
+     "c": "#40566e"
+    }
+   }
+  },
+  "typ2": {
+   "a": {
+    "top": {
+     "kind": "puffer",
+     "c": "#d9568a"
+    },
+    "bottom": {
+     "kind": "jeans",
+     "c": "#33496b"
+    }
+   },
+   "kind": {
+    "top": {
+     "kind": "plain",
+     "c": "#7cc0e8",
+     "short": true
+    },
+    "bottom": {
+     "c": "#33373e"
+    }
+   }
+  },
+  "typ3": {
+   "a": {
+    "top": {
+     "kind": "shirt",
+     "c": "#f0f3f7",
+     "tie": "#3f7a55"
+    },
+    "bottom": {
+     "c": "#4b5563"
+    }
+   },
+   "kind": {
+    "top": {
+     "kind": "puffer",
+     "c": "#7a5bb5"
+    },
+    "bottom": {
+     "kind": "jeans",
+     "c": "#40566e"
+    }
+   }
+  },
+  "deniz": {
+   "a": {
+    "top": [
+     "Basic Quarter Zip",
+     "Beige"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Black"
+    ]
+   }
+  },
+  "mila": {
+   "a": {
+    "top": [
+     "New Era v1 Tee",
+     "Sky Blue"
+    ],
+    "bottom": {
+     "kind": "jeans",
+     "c": "#5f86b8"
+    }
+   }
+  },
+  "lehrerin": {
+   "a": {
+    "top": {
+     "kind": "cardigan",
+     "c": "#a8464f",
+     "c2": "#fff4e4"
+    },
+    "bottom": {
+     "kind": "skirt",
+     "c": "#4b5563"
+    }
+   }
+  },
+  "kevin": {
+   "a": {
+    "top": {
+     "kind": "apron",
+     "c": "#ffffff",
+     "c2": "#22262e",
+     "short": true
+    },
+    "bottom": {
+     "c": "#33373e"
+    }
+   }
+  },
+  "buergermeister": {
+   "a": {
+    "top": {
+     "kind": "suit",
+     "c": "#2a2d3a",
+     "c2": "#ffffff",
+     "tie": "#d4a72c"
+    },
+    "bottom": {
+     "c": "#2a2d3a"
+    }
+   }
+  },
+  "polizist": {
+   "a": {
+    "top": {
+     "kind": "shirt",
+     "c": "#3f6fb8",
+     "tie": "#1c3566"
+    },
+    "bottom": {
+     "c": "#1c2a44"
+    }
+   }
+  }
+ },
+ "scenes": {
+  "regal": {
+   "set": "shelf",
+   "opts": {
+    "labels": [
+     "",
+     "TOASTET NICHT",
+     "RÄUMT NICHT AUF",
+     "SCHNARCHT",
+     "",
+     "",
+     "HÖRT NIE ZU",
+     "ZU TEUER",
+     "ZU STRENG",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "who": {
+    "ich": {
+     "at": [
+      0,
+      -0.45
+     ],
+     "y": 0.45,
+     "do": "dangle",
+     "hang": "NEU",
+     "sticker": "RETOURE"
+    },
+    "typ1": {
+     "at": [
+      2.34,
+      -0.45
+     ],
+     "y": 0.43,
+     "do": "dangle",
+     "face": "sleep",
+     "sticker": "RETOURE"
+    }
+   },
+   "props": [
+    {
+     "prop": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.0
+     ],
+     "color": "#d9a567",
+     "at": [
+      -2.34,
+      0.91,
+      -0.75
+     ]
+    },
+    {
+     "prop": "toaster",
+     "at": [
+      -2.34,
+      1.71,
+      -0.6
+     ]
+    }
+   ]
+  },
+  "schalter": {
+   "set": "returns",
+   "who": {
+    "kassiererin": {
+     "at": [
+      0,
+      -3.1
+     ],
+     "do": "stand",
+     "face": "dead"
+    }
+   }
+  },
+  "strasse": {
+   "set": "street",
+   "opts": {
+    "snow": true
+   },
+   "who": {
+    "ich": {
+     "hang": "NEU"
+    }
+   }
+  },
+  "tuete": {
+   "set": "park",
+   "opts": {
+    "snow": true
+   },
+   "who": {
+    "ich": {
+     "hang": "NEU"
+    }
+   }
+  },
+  "zimmer": {
+   "set": "bedroom",
+   "who": {
+    "ich": {}
+   }
+  },
+  "kueche": {
+   "set": "kitchen",
+   "who": {
+    "deine_mama": {}
+   }
+  }
+ },
+ "beats": [
+  {
+   "who": "ich",
+   "text": "In dieser Stadt | kannst du jeden Menschen | zurückgeben.",
+   "cuts": [
+    {
+     "s": "regal",
+     "opts": {
+      "labels": [
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-"
+      ]
+     },
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "face": "shock"
+      }
+     },
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       -8,
+       6
+      ],
+      "el": 2,
+      "dist": [
+       1.42,
+       1.28
+      ]
+     },
+     "sfx": [
+      {
+       "name": "piep",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "regal",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "face": "shock",
+       "do": "dangle"
+      },
+      "kevin": {
+       "at": [
+        -2.34,
+        -0.45
+       ],
+       "y": 3.5,
+       "do": "dangle",
+       "face": "happy",
+       "sticker": "RETOURE"
+      },
+      "buergermeister": {
+       "at": [
+        0,
+        -0.45
+       ],
+       "y": 3.4,
+       "do": "dangle",
+       "face": "angry",
+       "sticker": "RETOURE"
+      },
+      "polizist": {
+       "at": [
+        2.34,
+        -0.45
+       ],
+       "y": 3.5,
+       "do": "dangle",
+       "face": "angry",
+       "sticker": "RETOURE"
+      }
+     },
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       1.17,
+       4.5,
+       0
+      ],
+      "size": "wide",
+      "az": [
+       -10,
+       2
+      ],
+      "el": [
+       -1,
+       2
+      ],
+      "dist": [
+       0.94,
+       1.06
+      ]
+     }
+    },
+    {
+     "s": "schalter",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "typ3": {
+       "at": [
+        0,
+        0
+       ],
+       "face": "shock",
+       "do": "stand",
+       "sticker": "RETOURE"
+      },
+      "kassiererin": {
+       "at": [
+        -1.2,
+        -0.35
+       ],
+       "rot": 70,
+       "do": "snip",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": [
+       "typ3",
+       "kassiererin"
+      ],
+      "size": "face",
+      "abs": true,
+      "az": [
+       -8,
+       0
+      ],
+      "el": 9,
+      "dist": [
+       1.25,
+       1.15
+      ]
+     },
+     "shake": 0.6,
+     "sfx": [
+      {
+       "name": "stock",
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Vierzehn Tage lang. | Nur mit Etikett.",
+   "cuts": [
+    {
+     "s": "schalter",
+     "who": {
+      "kassiererin": {
+       "at": [
+        -2.75,
+        -4.3
+       ],
+       "rot": -42,
+       "do": "point",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": [
+       -3.95,
+       2.75,
+       -4.6
+      ],
+      "size": "half",
+      "az": [
+       8,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.24,
+       1.14
+      ]
+     }
+    },
+    {
+     "s": "schalter",
+     "who": {
+      "kassiererin": null,
+      "typ3": {
+       "at": [
+        0,
+        0
+       ],
+       "hang": "NEU",
+       "do": "stand",
+       "face": "nervous"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.1,
+       1.8,
+       0.2
+      ],
+      "size": "eyes",
+      "az": [
+       -14,
+       8
+      ],
+      "el": 2,
+      "dist": [
+       1.25,
+       1.05
+      ]
+     },
+     "sfx": [
+      {
+       "name": "piep",
+       "gain": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Meine Nachbarin bringt | ihren Freund. | Grund: schnarcht.",
+   "cuts": [
+    {
+     "s": "schalter",
+     "trans": "whip",
+     "who": {
+      "typ2": {
+       "at": [
+        -0.75,
+        -0.2
+       ],
+       "rot": 10,
+       "do": "slam",
+       "face": "angry"
+      },
+      "kassiererin": {
+       "at": [
+        1.3,
+        -3.0
+       ]
+      }
+     },
+     "cam": {
+      "on": "typ2",
+      "size": "half",
+      "az": [
+       16,
+       4
+      ],
+      "el": 4,
+      "dist": [
+       1.0,
+       0.92
+      ]
+     },
+     "sfx": [
+      {
+       "name": "klingel",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "schalter",
+     "who": {
+      "typ2": {
+       "at": [
+        -1.0,
+        -0.1
+       ],
+       "rot": 50,
+       "do": "point",
+       "face": "angry"
+      },
+      "typ1": {
+       "at": [
+        0.95,
+        0
+       ],
+       "rot": -12,
+       "do": "stand",
+       "face": "sleep",
+       "tilt": 0.22
+      },
+      "kassiererin": null
+     },
+     "cam": {
+      "on": [
+       "typ2",
+       "typ1"
+      ],
+      "size": "half",
+      "abs": true,
+      "az": [
+       -8,
+       4
+      ],
+      "el": 5,
+      "dist": 0.95
+     }
+    },
+    {
+     "s": "schalter",
+     "who": {
+      "kassiererin": null,
+      "typ1": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "sleep",
+       "tilt": 0.2,
+       "over": "Zzz",
+       "overColor": "#bfe6fb",
+       "overSize": 0.62
+      }
+     },
+     "cam": {
+      "on": "typ1",
+      "size": "face",
+      "az": [
+       -8,
+       2
+      ],
+      "el": 12,
+      "dist": [
+       1.5,
+       1.32
+      ]
+     },
+     "sfx": [
+      {
+       "name": "schnarchen",
+       "gain": 0.9
+      }
+     ],
+     "tag": [
+      "GRUND: SCHNARCHT",
+      "#ffffff"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Frau Kunze bringt | unsere ganze Klasse. | Grund: alles.",
+   "cuts": [
+    {
+     "s": "schalter",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "kassiererin": null,
+      "lehrerin": {
+       "at": [
+        0,
+        -1.0
+       ],
+       "to": [
+        0,
+        0.5
+       ],
+       "do": "push",
+       "face": "angry"
+      }
+     },
+     "cam": {
+      "on": "lehrerin",
+      "size": "bust",
+      "az": [
+       -18,
+       -8
+      ],
+      "el": 4,
+      "dist": 1.0
+     },
+     "sfx": [
+      {
+       "name": "schritte",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "s": "schalter",
+     "who": {
+      "kassiererin": null,
+      "mila": {
+       "at": [
+        0,
+        0.95
+       ],
+       "y": 0.42,
+       "do": "crossed",
+       "face": "smug"
+      },
+      "deniz": {
+       "at": [
+        -1.42,
+        0.85
+       ],
+       "y": 0.42,
+       "do": "shock",
+       "face": "shock"
+      },
+      "typ3": {
+       "at": [
+        1.42,
+        0.9
+       ],
+       "y": 0.42,
+       "do": "wave",
+       "face": "happy"
+      },
+      "k1": {
+       "as": "typ1",
+       "at": [
+        -0.72,
+        -0.55
+       ],
+       "y": 1.15,
+       "face": "dead",
+       "hat": "cap",
+       "fit": "kind"
+      },
+      "k2": {
+       "as": "typ2",
+       "at": [
+        0.74,
+        -0.6
+       ],
+       "y": 1.15,
+       "face": "love",
+       "fit": "kind",
+       "do": "cheer"
+      }
+     },
+     "props": [
+      {
+       "prop": "pallet",
+       "at": [
+        0,
+        0,
+        0.2
+       ]
+      },
+      {
+       "prop": "box",
+       "size": [
+        2.9,
+        0.72,
+        0.9
+       ],
+       "color": "#c99a5e",
+       "at": [
+        0,
+        0.42,
+        -0.6
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.95,
+       0.4
+      ],
+      "size": "wide",
+      "az": [
+       -10,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       0.86,
+       0.96
+      ]
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "s": "schalter",
+     "who": {
+      "kassiererin": null,
+      "lehrerin": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "crossed",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "lehrerin",
+      "size": "face",
+      "az": [
+       6,
+       0
+      ],
+      "el": [
+       -4,
+       0
+      ],
+      "dist": [
+       1.15,
+       0.98
+      ]
+     },
+     "tag": [
+      "GRUND: ALLES",
+      "#ffffff"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Heute will Mama | was zurückgeben.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "flash",
+     "who": {
+      "ich": {
+       "at": [
+        -0.85,
+        -3
+       ],
+       "to": [
+        -0.85,
+        -0.9
+       ],
+       "do": "walk",
+       "face": "happy"
+      },
+      "mama": {
+       "at": [
+        0.85,
+        -3
+       ],
+       "to": [
+        0.85,
+        -0.9
+       ],
+       "do": "walk",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "mama"
+      ],
+      "size": "half",
+      "az": [
+       -14,
+       -2
+      ],
+      "abs": true,
+      "el": 3,
+      "dist": 0.98
+     }
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "ich": null,
+      "mama": {
+       "at": [
+        0,
+        -1.6
+       ],
+       "to": [
+        0,
+        -0.4
+       ],
+       "do": "walk",
+       "face": "smug",
+       "look": [
+        -1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": "mama",
+      "size": "bust",
+      "az": [
+       22,
+       12
+      ],
+      "el": 2,
+      "dist": [
+       1.0,
+       0.92
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ich trag ihr sogar | die Tüte.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        -1.6
+       ],
+       "to": [
+        0,
+        -0.2
+       ],
+       "do": "walk",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -22,
+       -10
+      ],
+      "el": 3
+     }
+    },
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "give",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "shopbag",
+       "at": [
+        0,
+        1.0,
+        1.02
+       ],
+       "bob": 0.04
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       16,
+       6
+      ],
+      "el": 6,
+      "dist": [
+       0.95,
+       0.88
+      ]
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Die Tüte ist | leer.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "peek",
+       "face": "sus",
+       "look": [
+        0,
+        1
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "shopbag",
+       "at": [
+        0,
+        1.0,
+        0.95
+       ]
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       26,
+       18
+      ],
+      "el": [
+       14,
+       20
+      ],
+      "dist": 0.98
+     }
+    },
+    {
+     "s": "tuete",
+     "drop": true,
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "y": 12,
+       "do": "stand",
+       "face": "shock"
+      }
+     },
+     "props": [
+      {
+       "prop": "bagview",
+       "at": [
+        0,
+        14.72,
+        1.28
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       14.72,
+       0.4
+      ],
+      "size": "face",
+      "abs": true,
+      "az": 0,
+      "el": 0,
+      "dist": [
+       0.66,
+       0.61
+      ],
+      "fov": 70
+     },
+     "sfx": [
+      {
+       "name": "grille",
+       "gain": 0.5
+      }
+     ]
+    }
+   ],
+   "lead": 0.08,
+   "tail": 0.25
+  },
+  {
+   "who": "ich",
+   "text": "Mama guckt mich | an.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "drop": true,
+     "who": {
+      "ich": null,
+      "mama": {
+       "at": [
+        0,
+        0
+       ],
+       "rot": -24,
+       "do": "stand",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "mama",
+      "size": "face",
+      "az": [
+       14,
+       8
+      ],
+      "el": 0,
+      "dist": [
+       1.3,
+       1.05
+      ]
+     }
+    },
+    {
+     "s": "strasse",
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "face": "nervous",
+       "do": "stand"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": 0,
+      "el": 2,
+      "dist": [
+       1.15,
+       0.95
+      ]
+     }
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.38
+  },
+  {
+   "who": "ich",
+   "text": "Grund: räumt | nicht auf.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "trans": "flash",
+     "who": {
+      "ich": {
+       "at": [
+        0.9,
+        -0.5
+       ],
+       "y": 1.15,
+       "do": "dangle",
+       "face": "smug"
+      }
+     },
+     "props": [
+      {
+       "prop": "laundry",
+       "at": [
+        0.9,
+        0,
+        -0.6
+       ],
+       "r": 2.3,
+       "n": 150
+      },
+      {
+       "prop": "laundry",
+       "at": [
+        -1.7,
+        0,
+        1.0
+       ],
+       "r": 0.9,
+       "n": 30,
+       "seed": 5
+      },
+      {
+       "prop": "laundry",
+       "at": [
+        2.6,
+        1.4,
+        -3.2
+       ],
+       "r": 0.7,
+       "n": 18,
+       "seed": 8
+      }
+     ],
+     "cam": {
+      "on": [
+       0.6,
+       2.6,
+       -0.6
+      ],
+      "size": "wide",
+      "az": [
+       -16,
+       -8
+      ],
+      "el": 6,
+      "dist": [
+       0.86,
+       0.76
+      ]
+     }
+    },
+    {
+     "s": "zimmer",
+     "who": {
+      "ich": {
+       "at": [
+        0.9,
+        -0.5
+       ],
+       "y": 1.15,
+       "do": "dangle",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "laundry",
+       "at": [
+        0.9,
+        0,
+        -0.6
+       ],
+       "r": 2.3,
+       "n": 150
+      },
+      {
+       "prop": "laundry",
+       "at": [
+        -1.7,
+        0,
+        1.0
+       ],
+       "r": 0.9,
+       "n": 30,
+       "seed": 5
+      },
+      {
+       "prop": "laundry",
+       "at": [
+        2.6,
+        1.4,
+        -3.2
+       ],
+       "r": 0.7,
+       "n": 18,
+       "seed": 8
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       14,
+       6
+      ],
+      "el": 5,
+      "dist": [
+       1.0,
+       0.92
+      ]
+     },
+     "tag": [
+      "GRUND: RÄUMT NICHT AUF",
+      "#ffffff"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ich bin siebzehn.",
+   "cuts": [
+    {
+     "s": "schalter",
+     "trans": "whip",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        -0.85,
+        0
+       ],
+       "hang": "NEU",
+       "do": "vibe",
+       "face": "happy",
+       "rot": 14
+      },
+      "mama": {
+       "at": [
+        0.95,
+        -0.1
+       ],
+       "rot": -14,
+       "do": "crossed",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "mama"
+      ],
+      "size": "bust",
+      "abs": true,
+      "az": [
+       -8,
+       2
+      ],
+      "el": 4,
+      "dist": [
+       1.1,
+       1.02
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Die vierzehn Tage | sind lange rum.",
+   "cuts": [
+    {
+     "s": "schalter",
+     "who": {
+      "kassiererin": {
+       "at": [
+        0,
+        -2.95
+       ],
+       "do": "crossed",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "kassiererin",
+      "size": "half",
+      "az": [
+       -10,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       0.95,
+       0.85
+      ]
+     }
+    },
+    {
+     "s": "schalter",
+     "talk": "ich",
+     "who": {
+      "kassiererin": null,
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "hang": "NEU",
+       "do": "crossed",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       -10,
+       -2
+      ],
+      "el": 2,
+      "dist": [
+       1.25,
+       1.08
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Dann sieht die Kassiererin | meinen neuen | Zipper.",
+   "cuts": [
+    {
+     "s": "schalter",
+     "trans": "whip",
+     "drop": true,
+     "who": {
+      "kassiererin": {
+       "at": [
+        0,
+        -2.6
+       ],
+       "do": "stand",
+       "face": "sus",
+       "lean": 0.22
+      }
+     },
+     "cam": {
+      "on": "kassiererin",
+      "size": "eyes",
+      "az": [
+       6,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.6,
+       1.2
+      ]
+     }
+    },
+    {
+     "s": "schalter",
+     "drop": true,
+     "who": {
+      "kassiererin": null,
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "hang": "NEU",
+       "do": "stand",
+       "face": "nervous"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.08,
+       1.72,
+       0.3
+      ],
+      "size": "eyes",
+      "az": [
+       12,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.55,
+       1.1
+      ]
+     },
+     "punch": 0.1,
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "s": "schalter",
+     "drop": true,
+     "who": {
+      "kassiererin": null,
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "hang": "NEU",
+       "do": "stand",
+       "face": "nervous",
+       "look": [
+        0.3,
+        1
+       ]
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -12,
+       -2
+      ],
+      "el": 3,
+      "side": 0.5,
+      "dist": [
+       1.05,
+       0.98
+      ]
+     },
+     "popup": {
+      "who": "ich",
+      "fit": "zip",
+      "pieces": [
+       "top"
+      ],
+      "at": -0.3,
+      "dur": 1.4
+     }
+    }
+   ],
+   "tail": 0.75
+  },
+  {
+   "who": "kassiererin",
+   "text": "„Etikett noch dran. | Neuwertig.“",
+   "cuts": [
+    {
+     "s": "schalter",
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        -0.35,
+        0
+       ],
+       "rot": 24,
+       "hang": "NEU",
+       "do": "stand",
+       "face": "shock"
+      },
+      "kassiererin": {
+       "at": [
+        1.05,
+        0.2
+       ],
+       "rot": -62,
+       "do": "reach",
+       "face": "dead",
+       "left": true
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "kassiererin"
+      ],
+      "size": "bust",
+      "abs": true,
+      "az": [
+       6,
+       0
+      ],
+      "el": 4,
+      "dist": [
+       1.12,
+       1.04
+      ]
+     }
+    },
+    {
+     "s": "schalter",
+     "drop": true,
+     "who": {
+      "ich": null,
+      "kassiererin": {
+       "at": [
+        0,
+        0.2
+       ],
+       "rot": 0,
+       "do": "crossed",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "kassiererin",
+      "size": "face",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.2,
+       1.0
+      ]
+     },
+     "sfx": [
+      {
+       "name": "piep",
+       "gain": 0.9,
+       "at": 0.05
+      }
+     ]
+    }
+   ],
+   "lead": 0.12,
+   "tail": 0.16
+  },
+  {
+   "who": "ich",
+   "text": "Zack. | Regal.",
+   "cuts": [
+    {
+     "s": "schalter",
+     "who": {
+      "kassiererin": null,
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "hang": "NEU",
+       "sticker": "RETOURE",
+       "do": "shock",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": 0,
+      "el": 3,
+      "dist": [
+       0.98,
+       1.2
+      ]
+     },
+     "shake": 1,
+     "punch": 0.16,
+     "lines": true,
+     "sfx": [
+      {
+       "name": "stock",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "s": "regal",
+     "who": {
+      "ich": {
+       "at": [
+        0.2,
+        3.4
+       ],
+       "to": [
+        0,
+        -0.45
+       ],
+       "y": 1.9,
+       "toY": 0.45,
+       "ease": "out",
+       "do": "dangle",
+       "face": "shock"
+      }
+     },
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.75,
+       0
+      ],
+      "size": "body",
+      "az": [
+       8,
+       0
+      ],
+      "el": 4,
+      "dist": [
+       0.95,
+       0.88
+      ]
+     },
+     "shake": 0.5,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.8,
+       "at": 0.18
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Links ein Toaster. | Rechts der Freund | von vorhin.",
+   "cuts": [
+    {
+     "s": "regal",
+     "who": {
+      "typ1": null
+     },
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ],
+       "to": [
+        -2.34,
+        2.35,
+        -0.6
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       -2.29,
+       2.75,
+       -0.3
+      ],
+      "size": "half",
+      "az": [
+       -5,
+       3
+      ],
+      "el": 4,
+      "dist": [
+       1.12,
+       1.04
+      ]
+     },
+     "sfx": [
+      {
+       "name": "toaster",
+       "gain": 0.9
+      }
+     ]
+    },
+    {
+     "s": "regal",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "face": "nervous",
+       "look": [
+        1,
+        0
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       "ich",
+       "typ1"
+      ],
+      "size": "bust",
+      "abs": true,
+      "az": [
+       -6,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.3,
+       1.22
+      ]
+     }
+    },
+    {
+     "s": "regal",
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "who": {
+      "ich": {
+       "face": "dead",
+       "look": [
+        1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": "typ1",
+      "size": "face",
+      "az": [
+       -10,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.3,
+       1.15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Er schnarcht | wirklich.",
+   "cuts": [
+    {
+     "s": "regal",
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "who": {
+      "ich": null,
+      "typ1": {
+       "grow": {
+        "head": [
+         1,
+         1.22
+        ]
+       },
+       "tilt": 0.1
+      }
+     },
+     "cam": {
+      "on": "typ1",
+      "size": "eyes",
+      "az": [
+       14,
+       6
+      ],
+      "el": -2,
+      "dist": [
+       2.0,
+       1.8
+      ]
+     },
+     "sfx": [
+      {
+       "name": "schnarchen",
+       "gain": 1
+      }
+     ],
+     "shake": 0.7
+    },
+    {
+     "s": "regal",
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "talk": "none",
+     "who": {
+      "typ1": null,
+      "ich": {
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": [
+       -1.17,
+       3.35,
+       0
+      ],
+      "size": "wide",
+      "az": [
+       4,
+       -2
+      ],
+      "el": 3,
+      "dist": [
+       0.94,
+       0.86
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Zehn Minuten später | kommt Mama zurück.",
+   "cuts": [
+    {
+     "s": "regal",
+     "trans": "flash",
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "who": {
+      "ich": {
+       "do": "sit",
+       "face": "sad",
+       "nod": 0.2
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "body",
+      "az": [
+       -20,
+       -12
+      ],
+      "el": 10,
+      "dist": [
+       0.78,
+       0.72
+      ]
+     }
+    },
+    {
+     "s": "regal",
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "who": {
+      "ich": null,
+      "typ1": null,
+      "mama": {
+       "at": [
+        0.6,
+        6.4
+       ],
+       "to": [
+        0.2,
+        3.6
+       ],
+       "rot": 0,
+       "do": "walk",
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": "mama",
+      "size": "half",
+      "az": [
+       -12,
+       -4
+      ],
+      "el": 3,
+      "dist": [
+       1.0,
+       0.92
+      ]
+     },
+     "sfx": [
+      {
+       "name": "schritte",
+       "gain": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ich wusste es! | Sie vermisst mich!",
+   "cuts": [
+    {
+     "s": "regal",
+     "talk": "ich",
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "who": {
+      "ich": {
+       "face": "happy",
+       "do": "yay"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       10,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.05,
+       0.98
+      ]
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "s": "regal",
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      },
+      {
+       "prop": "heart",
+       "at": [
+        0.75,
+        3.55,
+        0.7
+       ],
+       "scale": 0.36,
+       "bob": 0.1,
+       "pop": true
+      }
+     ],
+     "who": {
+      "typ1": null,
+      "ich": {
+       "face": "love"
+      },
+      "mama": {
+       "at": [
+        1.45,
+        0.95
+       ],
+       "rot": -128,
+       "do": "give",
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "mama"
+      ],
+      "size": "half",
+      "abs": true,
+      "az": [
+       -16,
+       -8
+      ],
+      "el": 4,
+      "dist": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "who": "mama",
+   "text": "„Ach, Schatz. | Ich will nur | den Zipper.“",
+   "cuts": [
+    {
+     "s": "regal",
+     "who": {
+      "ich": null,
+      "typ1": null,
+      "mama": {
+       "at": [
+        0,
+        3.6
+       ],
+       "rot": 0,
+       "do": "pray",
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": "mama",
+      "size": "face",
+      "az": [
+       -10,
+       -2
+      ],
+      "el": 2,
+      "dist": [
+       1.25,
+       1.1
+      ]
+     }
+    },
+    {
+     "s": "regal",
+     "drop": true,
+     "who": {
+      "ich": null,
+      "typ1": null,
+      "mama": {
+       "at": [
+        0,
+        3.6
+       ],
+       "rot": 0,
+       "do": "stand",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "mama",
+      "size": "face",
+      "az": 0,
+      "el": 2,
+      "dist": [
+       1.05,
+       0.98
+      ]
+     },
+     "sfx": [
+      {
+       "name": "kratzer",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "regal",
+     "drop": true,
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "who": {
+      "typ1": null,
+      "ich": {
+       "face": "shock"
+      },
+      "mama": {
+       "at": [
+        1.35,
+        0.75
+       ],
+       "rot": -112,
+       "do": "reach",
+       "face": "dead",
+       "left": true
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "mama"
+      ],
+      "size": "bust",
+      "abs": true,
+      "az": [
+       -12,
+       -4
+      ],
+      "el": 3,
+      "dist": 0.92
+     }
+    }
+   ],
+   "tail": 0.22
+  },
+  {
+   "who": "ich",
+   "text": "Aber ohne Zipper | kein Etikett.",
+   "cuts": [
+    {
+     "s": "regal",
+     "trans": "whip",
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      },
+      {
+       "prop": "piece",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Dark Green"
+       ],
+       "hang": "NEU",
+       "at": [
+        1.5,
+        1.12,
+        1.75
+       ],
+       "bob": 0.03,
+       "rot": -6,
+       "scale": 0.95
+      }
+     ],
+     "who": {
+      "typ1": null,
+      "ich": {
+       "fit": "tee",
+       "hang": "",
+       "face": "cold",
+       "do": "shiver",
+       "y": -0.2
+      },
+      "mama": {
+       "at": [
+        1.5,
+        0.95
+       ],
+       "rot": -6,
+       "do": "hug",
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "mama"
+      ],
+      "size": "half",
+      "abs": true,
+      "az": [
+       -6,
+       2
+      ],
+      "el": 4,
+      "dist": 0.95
+     }
+    },
+    {
+     "s": "regal",
+     "talk": "ich",
+     "props": [
+      {
+       "prop": "toast",
+       "at": [
+        -2.34,
+        2.0,
+        -0.6
+       ]
+      }
+     ],
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "hang": "",
+       "face": "smug",
+       "do": "dangle"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       12,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.08,
+       0.98
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und ohne Etikett | keine Rückgabe.",
+   "cuts": [
+    {
+     "s": "schalter",
+     "trans": "whip",
+     "who": {
+      "kassiererin": {
+       "at": [
+        0,
+        -2.95
+       ],
+       "do": "nope",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "kassiererin",
+      "size": "half",
+      "az": [
+       -10,
+       -2
+      ],
+      "el": 4,
+      "dist": [
+       0.95,
+       0.85
+      ]
+     }
+    },
+    {
+     "s": "schalter",
+     "drop": true,
+     "who": {
+      "kassiererin": null,
+      "ich": null,
+      "mama": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "shock",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": "mama",
+      "size": "face",
+      "az": [
+       8,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.0,
+       1.2
+      ]
+     },
+     "tag": [
+      "KEINE RÜCKGABE",
+      "#ff5252"
+     ],
+     "sfx": [
+      {
+       "name": "kratzer",
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Jetzt muss sie mich | behalten. | Für immer.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "trans": "flash",
+     "props": [
+      {
+       "prop": "laundry",
+       "at": [
+        0.9,
+        0,
+        -0.6
+       ],
+       "r": 2.3,
+       "n": 150
+      },
+      {
+       "prop": "laundry",
+       "at": [
+        2.6,
+        1.4,
+        -3.2
+       ],
+       "r": 0.7,
+       "n": 18,
+       "seed": 8
+      }
+     ],
+     "who": {
+      "ich": {
+       "at": [
+        -0.62,
+        1.6
+       ],
+       "rot": 44,
+       "fit": "tee",
+       "do": "hug",
+       "face": "love",
+       "sticker": "RETOURE"
+      },
+      "mama": {
+       "at": [
+        0.62,
+        1.5
+       ],
+       "rot": 4,
+       "do": "stand",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "mama"
+      ],
+      "size": "half",
+      "abs": true,
+      "az": [
+       -10,
+       0
+      ],
+      "el": 4,
+      "dist": 0.95
+     }
+    },
+    {
+     "s": "zimmer",
+     "props": [
+      {
+       "prop": "laundry",
+       "at": [
+        0.9,
+        0,
+        -0.6
+       ],
+       "r": 2.3,
+       "n": 150
+      },
+      {
+       "prop": "laundry",
+       "at": [
+        2.6,
+        1.4,
+        -3.2
+       ],
+       "r": 0.7,
+       "n": 18,
+       "seed": 8
+      }
+     ],
+     "who": {
+      "ich": null,
+      "mama": {
+       "at": [
+        0.5,
+        1.5
+       ],
+       "rot": 0,
+       "do": "stand",
+       "face": "dead",
+       "tilt": -0.1
+      }
+     },
+     "cam": {
+      "on": "mama",
+      "size": "face",
+      "az": [
+       8,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.3,
+       1.1
+      ]
+     }
+    },
+    {
+     "s": "zimmer",
+     "props": [
+      {
+       "prop": "laundry",
+       "at": [
+        0.9,
+        0,
+        -0.6
+       ],
+       "r": 2.3,
+       "n": 150
+      },
+      {
+       "prop": "laundry",
+       "at": [
+        2.6,
+        1.4,
+        -3.2
+       ],
+       "r": 0.7,
+       "n": 18,
+       "seed": 8
+      }
+     ],
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        1.6
+       ],
+       "fit": "tee",
+       "do": "hero",
+       "face": "smug",
+       "sticker": "RETOURE"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -14,
+       -2
+      ],
+      "el": 3,
+      "dist": [
+       1.0,
+       0.9
+      ]
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und deine Mama? | Sucht gerade den | Kassenbon.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "drop": true,
+     "talk": "ich",
+     "props": [
+      {
+       "prop": "laundry",
+       "at": [
+        0.9,
+        0,
+        -0.6
+       ],
+       "r": 2.3,
+       "n": 150
+      }
+     ],
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        1.6
+       ],
+       "fit": "tee",
+       "do": "stand",
+       "face": "sus",
+       "sticker": "RETOURE"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.12,
+       0.95
+      ]
+     }
+    },
+    {
+     "s": "kueche",
+     "trans": "whip",
+     "who": {
+      "deine_mama": {
+       "at": [
+        0,
+        -0.9
+       ],
+       "do": "dig",
+       "face": "angry"
+      }
+     },
+     "props": [
+      {
+       "prop": "receipts",
+       "at": [
+        0,
+        0,
+        0.2
+       ],
+       "r": 2.0,
+       "h": 0.75,
+       "n": 620
+      },
+      {
+       "prop": "receipts",
+       "at": [
+        -0.9,
+        1.6,
+        0.3
+       ],
+       "to": [
+        -1.7,
+        3.6,
+        0.9
+       ],
+       "r": 0.5,
+       "n": 9,
+       "seed": 5,
+       "spin": 3
+      },
+      {
+       "prop": "receipts",
+       "at": [
+        0.9,
+        1.4,
+        0.3
+       ],
+       "to": [
+        1.6,
+        3.9,
+        0.8
+       ],
+       "r": 0.5,
+       "n": 9,
+       "seed": 7,
+       "spin": -3
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.2,
+       -0.3
+      ],
+      "size": "body",
+      "az": [
+       -10,
+       0
+      ],
+      "el": 6,
+      "dist": [
+       0.95,
+       0.88
+      ]
+     }
+    },
+    {
+     "s": "kueche",
+     "who": {
+      "deine_mama": {
+       "at": [
+        0.5,
+        -0.6
+       ],
+       "do": "wave",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "receipts",
+       "at": [
+        0,
+        0,
+        0.2
+       ],
+       "r": 2.0,
+       "h": 0.6,
+       "n": 620
+      },
+      {
+       "prop": "receipt",
+       "text": "KASSENBON\n1x DU",
+       "at": [
+        -0.72,
+        2.35,
+        -0.1
+       ],
+       "rot": 4,
+       "pop": true
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.1,
+       2.55,
+       -0.4
+      ],
+      "size": "half",
+      "az": [
+       3,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.22,
+       1.08
+      ]
+     },
+     "sfx": [
+      {
+       "name": "kasse",
+       "gain": 0.7
+      }
+     ]
+    }
+   ],
+   "tail": 0.6
+  }
+ ]
+}

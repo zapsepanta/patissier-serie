@@ -1,15 +1,223 @@
 {
-  "nino": {"name": "Nino", "role": "20, the new one, tells every episode. Calm, dry, honest, never whining.", "voice": "SR5PqrZCNyNgSyTEWnLu", "voice_name": "Niklas", "brand": true,
-    "look": "young man, 20, light brown skin, short black curly hair with a fade; plain grey crewneck sweatshirt, blue jeans, white sneakers before he gets the jacket at the end of rule 1, Pâtissier zip hoodie and matching wide jogger afterwards"},
-  "vesna": {"name": "Vesna", "role": "70, runs the bakery and hands out the jobs. Strict, short, loves him, would never say so.", "voice": "KFcKSkKkWqMVhCbLkuvh", "voice_name": "Kassandra Weiss", "brand": true,
-    "look": "woman, 70, grey hair in a high bun, reading glasses low on the nose, gold hoop earrings, Pâtissier zip hoodie and matching wide jogger"},
-  "ferro": {"name": "Ferro", "role": "Driver of the Pâtissier. Says one word at a time.", "voice": "AMJfLTmTy3vPtjSvrGqZ", "voice_name": "Peter Hartlapp", "brand": true,
-    "look": "huge man, about 45, shaved head, thick black beard, black wraparound sunglasses, black Pâtissier zip hoodie and wide black jogger"},
-  "halber": {"name": "Kommissar Halber", "role": "Policeman who always arrives too late and always has powdered sugar on his tie. Never wears the brand.", "voice": null, "brand": false,
-    "look": "man, about 50, grey-brown hair, moustache, brown leather jacket, light blue shirt, dark red tie with powdered sugar on it, grey trousers"},
-  "copycats": {"name": "Die Copycats", "role": "Three boys in fake tracksuits that say PATTISIER. They are scared of everything. Never wear the brand.", "voice": null, "brand": false,
-    "look": "one tall and blond, one stocky with a brown cap and small moustache, both in cream velour tracksuits with the gold misspelled lettering PATTISIER"},
-  "butter": {"name": "Butter", "role": "The dog. Does what the box says.", "voice": null, "brand": false, "look": "big Rottweiler with a thin gold chain"},
-  "patissier": {"name": "Der Pâtissier", "role": "Owns the city. Nobody has ever seen his face and the viewer never does either. Speaks only in icing on cakes.", "voice": null, "brand": false,
-    "look": "NEVER a face: a white glove, a silhouette with a tall chef's hat in the lit top window of the tower, a matte black cake box with a gold ribbon"}
+ "ich": {
+  "name": "Der Erzähler",
+  "role": "17, tells every story as \"ich\". Fast, dry, honest, always a little unlucky. Never named.",
+  "voice": "0i5UT3fATBWphA0jBZug",
+  "voice_name": "Timon - Energetic and Clear",
+  "brand": true,
+  "look": {
+   "skin": "#c98d62",
+   "hair": {
+    "style": "curls",
+    "c": "#1d1412"
+   },
+   "eyes": "#3a2114",
+   "shoes": "#f4f4f4"
+  }
+ },
+ "mila": {
+  "name": "Mila",
+  "role": "17, the girl from his class. Smarter and faster than him. Takes what she likes.",
+  "voice": "NE7AIW5DoJ7lUosXV2KR",
+  "voice_name": "Ela - Urban and Playful v.2",
+  "brand": true,
+  "color": "#ff9ad1",
+  "look": {
+   "skin": "#f0c3a0",
+   "hair": {
+    "style": "long",
+    "c": "#4a2618"
+   },
+   "eyes": "#2f6b4f",
+   "lashes": true,
+   "lips": "#d6476a",
+   "shoes": "#f4f4f4",
+   "size": 0.95
+  }
+ },
+ "deniz": {
+  "name": "Deniz",
+  "role": "17, best friend. Big, loyal, always hungry, wrong about everything.",
+  "voice": null,
+  "brand": true,
+  "color": "#8fd3ff",
+  "look": {
+   "skin": "#b97a50",
+   "hair": {
+    "style": "buzz",
+    "c": "#15100e"
+   },
+   "eyes": "#2a1810",
+   "shoes": "#22262e",
+   "size": 1.06
+  }
+ },
+ "lehrerin": {
+  "name": "Frau Kunze",
+  "role": "Teacher. Strict, glasses, knows everything.",
+  "voice": null,
+  "brand": false,
+  "color": "#c6f29a",
+  "look": {
+   "skin": "#f1c9ab",
+   "hair": {
+    "style": "bun",
+    "c": "#8a8d94"
+   },
+   "eyes": "#40566e",
+   "glasses": "#22262e",
+   "lashes": true,
+   "lips": "#a8464f",
+   "old": true,
+   "earrings": true,
+   "shoes": "#5b3a24"
+  }
+ },
+ "kevin": {
+  "name": "Kevin",
+  "role": "Barber. Never listens.",
+  "voice": null,
+  "brand": false,
+  "color": "#ffd36b",
+  "look": {
+   "skin": "#e9b48e",
+   "hair": {
+    "style": "side",
+    "c": "#e0b45c"
+   },
+   "eyes": "#2f5f86",
+   "beard": "#c0923f",
+   "moustache": true,
+   "shoes": "#f4f4f4"
+  }
+ },
+ "buergermeister": {
+  "name": "Der Bürgermeister",
+  "role": "Mayor. Rich, loud, top hat.",
+  "voice": null,
+  "brand": false,
+  "color": "#ffd23f",
+  "look": {
+   "skin": "#f2bfa3",
+   "hair": {
+    "style": "bald"
+   },
+   "brow": "#e9e9ea",
+   "eyes": "#3b4a5e",
+   "beard": "#ececee",
+   "moustache": true,
+   "hat": "tophat",
+   "shoes": "#17171c",
+   "size": 1.08
+  }
+ },
+ "polizist": {
+  "name": "Der Polizist",
+  "role": "Policeman. Takes the rule of the day far too seriously.",
+  "voice": null,
+  "brand": false,
+  "color": "#8fb7ff",
+  "look": {
+   "skin": "#dca27c",
+   "hair": {
+    "style": "short",
+    "c": "#3a2a20"
+   },
+   "eyes": "#3a2114",
+   "hat": "police",
+   "beard": "#3a2a20",
+   "moustache": true,
+   "shoes": "#17171c"
+  }
+ },
+ "oma": {
+  "name": "Oma Gerda",
+  "role": "Grandmother of the narrator. Beats everybody at everything.",
+  "voice": null,
+  "brand": true,
+  "color": "#e7b6ff",
+  "look": {
+   "skin": "#f3d0b8",
+   "hair": {
+    "style": "bun",
+    "c": "#eceaea"
+   },
+   "eyes": "#4d6b8a",
+   "glasses": "#b9802c",
+   "lashes": true,
+   "lips": "#c2526a",
+   "old": true,
+   "earrings": true,
+   "shoes": "#f4f4f4",
+   "size": 0.88
+  }
+ },
+ "mama": {
+  "name": "Mama",
+  "role": "His mother.",
+  "voice": null,
+  "brand": false,
+  "color": "#ffc2a1",
+  "look": {
+   "skin": "#c98d62",
+   "hair": {
+    "style": "pony",
+    "c": "#1d1412"
+   },
+   "eyes": "#3a2114",
+   "lashes": true,
+   "lips": "#b83e55",
+   "earrings": true,
+   "shoes": "#8a5a34"
+  }
+ },
+ "typ1": {
+  "name": "Passant",
+  "role": "Anybody.",
+  "voice": null,
+  "brand": false,
+  "look": {
+   "skin": "#e6b08a",
+   "hair": {
+    "style": "short",
+    "c": "#6b4326"
+   },
+   "eyes": "#2f5f86",
+   "shoes": "#33373e"
+  }
+ },
+ "typ2": {
+  "name": "Passantin",
+  "role": "Anybody.",
+  "voice": null,
+  "brand": false,
+  "look": {
+   "skin": "#8a5636",
+   "hair": {
+    "style": "pony",
+    "c": "#130e0c"
+   },
+   "eyes": "#1f130d",
+   "lashes": true,
+   "lips": "#a33a4d",
+   "shoes": "#f4f4f4",
+   "size": 0.96
+  }
+ },
+ "typ3": {
+  "name": "Passant",
+  "role": "Anybody.",
+  "voice": null,
+  "brand": false,
+  "look": {
+   "skin": "#f3cbb0",
+   "hair": {
+    "style": "curls",
+    "c": "#b5502c"
+   },
+   "eyes": "#3f7a55",
+   "shoes": "#7a5133",
+   "size": 0.93
+  }
+ }
 }

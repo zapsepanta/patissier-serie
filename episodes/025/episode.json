@@ -1,0 +1,1799 @@
+{
+ "n": 25,
+ "title": "Jedes Wort kostet einen Euro",
+ "premise": "Every spoken word costs a euro. He saves three euros for three words to Mila. She did not hear them. The zipper says it for free.",
+ "hook": {
+  "text": "JEDES WORT KOSTET 1 €"
+ },
+ "next": {
+  "text": "DU HAST 3 €.\nWAS SAGST DU?"
+ },
+ "meter": {
+  "label": "DIESES VIDEO KOSTET",
+  "mode": "words",
+  "unit": " €",
+  "max": 100
+ },
+ "gold": [
+  "euro",
+  "hundert",
+  "zipper",
+  "mila"
+ ],
+ "takes": {
+  "ich": "[fast, deadpan, telling a crazy story to a friend] In dieser Stadt kostet jedes Wort einen Euro. Keiner redet mehr. Nur der Bürgermeister. Der ist reich. Meine Lehrerin zeigt nur noch. Mein Friseur fragt auch nicht mehr nach. Ich will Mila genau drei Wörter sagen. Also sammel ich Pfand. [out of breath] Huss, huss, huss. [annoyed] Mist. Das waren drei Euro. Nochmal. Leise. [nervous] Dann steh ich vor ihr. Ich mag dich. [flat] Ich bin pleite. Und ihr ist kalt. Also geb ich ihr meinen Zipper. Kostet nichts. [fast, deadpan] Am nächsten Tag kommt sie wieder. Sie trägt ihn. Sie zahlt fünf Euro. Beste fünf Euro der Stadt. Und dieses Video? Hat mich genau hundert Euro gekostet.",
+  "mila": "[confused, loud, because of her headphones] Was? [cheeky, slow, grinning] Den kriegst du nie wieder."
+ },
+ "outfits": {
+  "ich": {
+   "zip": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Haze Blue"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Haze Blue"
+    ]
+   },
+   "tee": {
+    "top": [
+     "New Era v1 Tee",
+     "White"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Haze Blue"
+    ]
+   }
+  },
+  "mila": {
+   "dünn": {
+    "top": {
+     "kind": "stripes",
+     "c": "#ffffff",
+     "c2": "#ff8fab",
+     "short": true
+    },
+    "bottom": {
+     "kind": "jeans",
+     "c": "#5f86b8"
+    }
+   },
+   "zip": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Haze Blue"
+    ],
+    "bottom": {
+     "kind": "jeans",
+     "c": "#5f86b8"
+    }
+   }
+  },
+  "buergermeister": {
+   "a": {
+    "top": {
+     "kind": "suit",
+     "c": "#2a2d3a",
+     "c2": "#ffffff",
+     "tie": "#d4a72c"
+    },
+    "bottom": {
+     "c": "#2a2d3a"
+    }
+   }
+  },
+  "lehrerin": {
+   "a": {
+    "top": {
+     "kind": "cardigan",
+     "c": "#a8464f",
+     "c2": "#fff4e4"
+    },
+    "bottom": {
+     "kind": "skirt",
+     "c": "#4b5563"
+    }
+   }
+  },
+  "kevin": {
+   "a": {
+    "top": {
+     "kind": "apron",
+     "c": "#ffffff",
+     "c2": "#22262e",
+     "short": true
+    },
+    "bottom": {
+     "c": "#33373e"
+    }
+   }
+  },
+  "typ1": {
+   "a": {
+    "top": {
+     "kind": "puffer",
+     "c": "#d9662b"
+    },
+    "bottom": {
+     "kind": "jeans",
+     "c": "#40566e"
+    }
+   }
+  },
+  "typ2": {
+   "a": {
+    "top": {
+     "kind": "puffer",
+     "c": "#3d8f7a"
+    },
+    "bottom": {
+     "c": "#22262e"
+    }
+   }
+  },
+  "typ3": {
+   "a": {
+    "top": {
+     "kind": "stripes",
+     "c": "#f4f0e8",
+     "c2": "#3f7fd6"
+    },
+    "bottom": {
+     "kind": "jeans",
+     "c": "#33496b"
+    }
+   }
+  }
+ },
+ "scenes": {
+  "strasse": {
+   "set": "street",
+   "opts": {
+    "snow": true
+   },
+   "who": {
+    "ich": {
+     "fit": "zip"
+    }
+   }
+  },
+  "platz": {
+   "set": "plaza",
+   "opts": {
+    "snow": true,
+    "gold": true
+   },
+   "who": {
+    "buergermeister": {
+     "at": [
+      0,
+      -3.4
+     ],
+     "y": 0.5,
+     "do": "megaphone",
+     "hold": "megaphone",
+     "face": "happy"
+    }
+   }
+  },
+  "schule": {
+   "set": "class",
+   "opts": {
+    "board": "1 WORT\n= 1 €"
+   },
+   "who": {
+    "lehrerin": {
+     "at": [
+      0.9,
+      -3.2
+     ],
+     "do": "board",
+     "hold": "stick",
+     "face": "angry"
+    }
+   }
+  },
+  "salon": {
+   "set": "salon",
+   "props": [
+    {
+     "prop": "chair",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "who": {
+    "ich": {
+     "fit": "zip",
+     "do": "sit",
+     "y": 0.02,
+     "at": [
+      0,
+      0.05
+     ]
+    },
+    "kevin": {
+     "at": [
+      -1.15,
+      -0.35
+     ],
+     "rot": 55,
+     "do": "snip",
+     "hold": "scissors",
+     "face": "smug"
+    }
+   }
+  },
+  "park": {
+   "set": "park",
+   "opts": {
+    "snow": true
+   },
+   "who": {
+    "mila": {
+     "at": [
+      0.95,
+      0
+     ],
+     "rot": -72,
+     "fit": "dünn",
+     "face": "happy"
+    },
+    "ich": {
+     "at": [
+      -0.95,
+      0
+     ],
+     "rot": 72,
+     "fit": "zip",
+     "face": "nervous"
+    }
+   }
+  },
+  "markt": {
+   "set": "market",
+   "who": {
+    "ich": {
+     "fit": "zip",
+     "at": [
+      0.2,
+      -1.6
+     ],
+     "rot": 180
+    }
+   }
+  }
+ },
+ "beats": [
+  {
+   "who": "ich",
+   "text": "In dieser Stadt | kostet jedes Wort | einen Euro.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "coins": "ich",
+     "who": {
+      "ich": {
+       "do": "talk",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       -8,
+       6
+      ],
+      "el": 2,
+      "dist": [
+       1.3,
+       1.18
+      ]
+     },
+     "sfx": [
+      {
+       "name": "muenze",
+       "gain": 0.5
+      }
+     ],
+     "pre": true
+    },
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "coins": "ich",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "do": "walk",
+       "face": "sus",
+       "at": [
+        0,
+        -1.6
+       ],
+       "to": [
+        0,
+        0.4
+       ]
+      },
+      "typ1": {
+       "at": [
+        -2.1,
+        -1.2
+       ],
+       "to": [
+        -2.1,
+        0.6
+       ],
+       "do": "walk",
+       "face": "dead"
+      },
+      "typ2": {
+       "at": [
+        2.0,
+        -2.6
+       ],
+       "to": [
+        2.0,
+        -0.8
+       ],
+       "do": "walk",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       28,
+       14
+      ],
+      "el": 3,
+      "dist": 1.0
+     }
+    },
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "coins": "ich",
+     "who": {
+      "ich": {
+       "do": "shrug",
+       "face": "sad"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       -24,
+       -14
+      ],
+      "el": 8,
+      "dist": [
+       1.0,
+       0.9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Keiner redet mehr.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "ich": null,
+      "typ1": {
+       "at": [
+        -0.95,
+        0
+       ],
+       "rot": 62,
+       "do": "phone",
+       "hold": "phone",
+       "face": "dead"
+      },
+      "typ2": {
+       "at": [
+        0.95,
+        0
+       ],
+       "rot": -62,
+       "do": "crossed",
+       "face": "sus"
+      },
+      "typ3": {
+       "at": [
+        0,
+        -1.3
+       ],
+       "do": "stand",
+       "face": "nervous"
+      }
+     },
+     "cam": {
+      "on": [
+       "typ1",
+       "typ2"
+      ],
+      "size": "bust",
+      "az": [
+       -10,
+       10
+      ],
+      "el": 5
+     },
+     "drop": true,
+     "sfx": [
+      {
+       "name": "grille",
+       "gain": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Nur der Bürgermeister. | Der ist reich.",
+   "cuts": [
+    {
+     "s": "platz",
+     "trans": "flash",
+     "coins": "buergermeister",
+     "coinsAll": true,
+     "talk": "buergermeister",
+     "cam": {
+      "on": "buergermeister",
+      "size": "half",
+      "az": [
+       18,
+       -6
+      ],
+      "el": [
+       -4,
+       2
+      ]
+     },
+     "sfx": [
+      {
+       "name": "geld",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "s": "platz",
+     "who": {
+      "buergermeister": {
+       "do": "cheer",
+       "hold": null
+      }
+     },
+     "coins": "buergermeister",
+     "coinsAll": true,
+     "cam": {
+      "on": "buergermeister",
+      "size": "wide",
+      "az": [
+       -14,
+       -4
+      ],
+      "el": 4,
+      "dist": [
+       0.72,
+       0.85
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Meine Lehrerin zeigt | nur noch.",
+   "cuts": [
+    {
+     "s": "schule",
+     "trans": "whip",
+     "cam": {
+      "on": [
+       0.35,
+       2.0,
+       -4.4
+      ],
+      "size": "body",
+      "az": [
+       -10,
+       -3
+      ],
+      "el": 3,
+      "dist": 1.0
+     },
+     "sfx": [
+      {
+       "name": "stock",
+       "gain": 0.8
+      }
+     ],
+     "who": {
+      "lehrerin": {
+       "at": [
+        1.12,
+        -3.6
+       ]
+      }
+     }
+    },
+    {
+     "s": "schule",
+     "who": {
+      "lehrerin": {
+       "at": [
+        0,
+        -2.6
+       ],
+       "do": "point",
+       "hold": "",
+       "face": "angry"
+      }
+     },
+     "cam": {
+      "on": "lehrerin",
+      "size": "face",
+      "az": 4,
+      "el": [
+       -8,
+       -4
+      ],
+      "dist": [
+       1.1,
+       0.9
+      ]
+     },
+     "shake": 0.5
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Mein Friseur fragt auch | nicht mehr nach.",
+   "cuts": [
+    {
+     "s": "salon",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "ich": {
+       "face": "nervous",
+       "look": [
+        -1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "kevin"
+      ],
+      "size": "bust",
+      "az": [
+       -6,
+       6
+      ],
+      "el": 6,
+      "dist": 1.0
+     },
+     "sfx": [
+      {
+       "name": "schere",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "s": "salon",
+     "who": {
+      "ich": {
+       "hair": "strip",
+       "face": "dead"
+      },
+      "kevin": {
+       "face": "happy",
+       "at": [
+        -1.25,
+        -0.6
+       ],
+       "do": "hero",
+       "hold": ""
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": 0,
+      "el": [
+       26,
+       20
+      ],
+      "dist": [
+       1.2,
+       0.95
+      ]
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ich will Mila | genau drei Wörter sagen.",
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "flash",
+     "who": {
+      "ich": null,
+      "mila": {
+       "at": [
+        0,
+        0
+       ],
+       "rot": 0,
+       "hat": "headphones",
+       "do": "vibe",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "bust",
+      "az": [
+       -22,
+       -4
+      ],
+      "el": 4,
+      "dist": [
+       1.15,
+       0.9
+      ]
+     },
+     "props": [
+      {
+       "prop": "heart",
+       "at": [
+        -1.0,
+        3.1,
+        0.2
+       ],
+       "scale": 0.42,
+       "bob": 0.1,
+       "pop": true
+      },
+      {
+       "prop": "heart",
+       "at": [
+        1.05,
+        2.7,
+        0.1
+       ],
+       "scale": 0.3,
+       "bob": 0.12,
+       "pop": true
+      }
+     ]
+    },
+    {
+     "s": "park",
+     "who": {
+      "mila": null,
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "rot": 0,
+       "face": "love",
+       "do": "pray"
+      }
+     },
+     "talk": "ich",
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       10,
+       -4
+      ],
+      "el": 2,
+      "dist": [
+       1.15,
+       0.95
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Also sammel ich Pfand.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "do": "run",
+       "hold": "bag",
+       "face": "angry",
+       "at": [
+        0,
+        -5
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "body",
+      "az": [
+       32,
+       20
+      ],
+      "el": 3,
+      "dist": 0.8
+     },
+     "lines": true,
+     "sfx": [
+      {
+       "name": "flaschen",
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Huss, | huss, | huss.",
+   "tempo": 1.0,
+   "cuts": [
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "coins": "ich",
+     "who": {
+      "ich": {
+       "do": "run",
+       "face": "angry",
+       "at": [
+        0,
+        0
+       ],
+       "to": [
+        0,
+        2
+       ]
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": -12,
+      "el": 0,
+      "roll": -5
+     },
+     "lines": true,
+     "punch": 0.12,
+     "sfx": [
+      {
+       "name": "muenze",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "coins": "ich",
+     "who": {
+      "ich": {
+       "do": "run",
+       "face": "angry",
+       "at": [
+        0,
+        2
+       ],
+       "to": [
+        0,
+        4
+       ]
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": -76,
+      "el": 2,
+      "roll": 4
+     },
+     "lines": true,
+     "punch": 0.12,
+     "sfx": [
+      {
+       "name": "muenze",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "coins": "ich",
+     "who": {
+      "ich": {
+       "do": "run",
+       "face": "angry",
+       "at": [
+        0,
+        4
+       ],
+       "to": [
+        0,
+        6
+       ]
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "eyes",
+      "az": 0,
+      "el": -2,
+      "dist": 1.25
+     },
+     "lines": true,
+     "punch": 0.12,
+     "sfx": [
+      {
+       "name": "muenze",
+       "gain": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Mist. | Das waren drei Euro.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "trans": "flash",
+     "drop": true,
+     "who": {
+      "ich": {
+       "do": "shock",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": 0,
+      "el": 4,
+      "dist": [
+       0.8,
+       1.05
+      ]
+     },
+     "sfx": [
+      {
+       "name": "kratzer",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "drop": true,
+     "who": {
+      "ich": {
+       "do": "facepalm",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       16,
+       8
+      ],
+      "el": 10
+     },
+     "tag": [
+      "-3 €",
+      "#ff5252"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Nochmal. | Leise.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "do": "sneak",
+       "face": "sus",
+       "at": [
+        -1.2,
+        -0.6
+       ],
+       "to": [
+        0.3,
+        0.9
+       ],
+       "rot": 40,
+       "hood": true
+      }
+     },
+     "props": [
+      {
+       "prop": "bag",
+       "at": [
+        -2.1,
+        0,
+        -0.9
+       ],
+       "scale": 0.9
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "body",
+      "abs": true,
+      "az": [
+       6,
+       -6
+      ],
+      "el": 6,
+      "dist": 0.78
+     }
+    },
+    {
+     "s": "markt",
+     "who": {
+      "ich": {
+       "at": [
+        0.1,
+        -1.9
+       ],
+       "rot": 28,
+       "do": "reach",
+       "hold": "coin",
+       "face": "smug"
+      }
+     },
+     "props": [
+      {
+       "prop": "bag",
+       "at": [
+        -1.75,
+        0,
+        -1.9
+       ],
+       "scale": 0.8
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "abs": true,
+      "az": [
+       16,
+       6
+      ],
+      "el": 5
+     },
+     "sfx": [
+      {
+       "name": "geld",
+       "gain": 0.6
+      }
+     ],
+     "tag": [
+      "GELDBEUTEL: 3 €"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Dann steh ich vor ihr.",
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "flash",
+     "who": {
+      "mila": {
+       "hat": "headphones",
+       "do": "vibe"
+      },
+      "ich": {}
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "mila"
+      ],
+      "size": "half",
+      "abs": true,
+      "az": [
+       -12,
+       2
+      ],
+      "el": 5
+     },
+     "tag": [
+      "GELDBEUTEL: 3 €"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "„Ich | mag | dich.“",
+   "tempo": 1.0,
+   "cuts": [
+    {
+     "s": "park",
+     "talk": "ich",
+     "coins": "ich",
+     "who": {
+      "mila": null,
+      "ich": {}
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": -14,
+      "el": 4,
+      "dist": 0.95
+     },
+     "punch": 0.1,
+     "sfx": [
+      {
+       "name": "muenze",
+       "gain": 0.7
+      }
+     ],
+     "tag": [
+      "GELDBEUTEL: 2 €",
+      "#ffd23f"
+     ]
+    },
+    {
+     "s": "park",
+     "talk": "ich",
+     "coins": "ich",
+     "who": {
+      "mila": null,
+      "ich": {}
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": -8,
+      "el": 3,
+      "dist": 0.82
+     },
+     "punch": 0.1,
+     "sfx": [
+      {
+       "name": "muenze",
+       "gain": 0.7
+      }
+     ],
+     "tag": [
+      "GELDBEUTEL: 1 €",
+      "#ff9d3f"
+     ]
+    },
+    {
+     "s": "park",
+     "talk": "ich",
+     "coins": "ich",
+     "who": {
+      "mila": null,
+      "ich": {
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": 0,
+      "el": 2,
+      "dist": 0.7
+     },
+     "punch": 0.1,
+     "sfx": [
+      {
+       "name": "muenze",
+       "gain": 0.7
+      }
+     ],
+     "tag": [
+      "GELDBEUTEL: 0 €",
+      "#ff5252"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mila",
+   "text": "Was?",
+   "lead": 0.32,
+   "tail": 0.3,
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "whip",
+     "drop": true,
+     "coins": "mila",
+     "who": {
+      "ich": null,
+      "mila": {
+       "rot": -40,
+       "hat": "headphones",
+       "face": "shock",
+       "do": "shrug",
+       "tilt": 0.12
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "face",
+      "az": [
+       10,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.25,
+       1.0
+      ]
+     },
+     "sfx": [
+      {
+       "name": "kratzer",
+       "gain": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ich bin pleite.",
+   "lead": 0.05,
+   "cuts": [
+    {
+     "s": "park",
+     "drop": true,
+     "gray": 0.85,
+     "who": {
+      "mila": null,
+      "ich": {
+       "rot": 0,
+       "do": "pockets",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "body",
+      "az": 0,
+      "el": 4,
+      "dist": [
+       0.95,
+       0.72
+      ]
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.6
+      }
+     ],
+     "tag": [
+      "GELDBEUTEL: 0 €",
+      "#ff5252"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und ihr ist kalt.",
+   "cuts": [
+    {
+     "s": "park",
+     "who": {
+      "ich": null,
+      "mila": {
+       "rot": -20,
+       "hat": "",
+       "do": "shiver",
+       "face": "cold"
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "half",
+      "az": [
+       -16,
+       -4
+      ],
+      "el": 4,
+      "dist": [
+       1.0,
+       0.9
+      ]
+     },
+     "sfx": [
+      {
+       "name": "wind",
+       "gain": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Also geb ich ihr | meinen Zipper.",
+   "cuts": [
+    {
+     "s": "park",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "do": "give",
+       "face": "happy",
+       "at": [
+        -1.15,
+        0
+       ]
+      },
+      "mila": {
+       "do": "stand",
+       "face": "shock",
+       "hat": "",
+       "at": [
+        1.2,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "mila"
+      ],
+      "size": "bust",
+      "abs": true,
+      "az": [
+       10,
+       0
+      ],
+      "el": 5,
+      "dist": 1.05
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Haze Blue"
+       ],
+       "at": [
+        0.02,
+        1.35,
+        0.42
+       ],
+       "bob": 0.04,
+       "scale": 0.82
+      }
+     ]
+    },
+    {
+     "s": "park",
+     "trans": "flash",
+     "who": {
+      "ich": null,
+      "mila": {
+       "at": [
+        0,
+        0
+       ],
+       "rot": 0,
+       "fit": "zip",
+       "do": "hero",
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "half",
+      "az": [
+       -20,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.12,
+       1.0
+      ],
+      "side": 0.45
+     },
+     "popup": {
+      "who": "mila",
+      "fit": "zip",
+      "pieces": [
+       "top"
+      ],
+      "dur": 2.0
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Kostet nichts.",
+   "tail": 0.2,
+   "cuts": [
+    {
+     "s": "park",
+     "who": {
+      "mila": null,
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "rot": 0,
+       "fit": "tee",
+       "do": "shiver",
+       "face": "cold"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       14,
+       4
+      ],
+      "el": 4,
+      "side": 0.5
+     },
+     "talk": "ich"
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Am nächsten Tag | kommt sie wieder.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "fit": "tee",
+       "do": "wave",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -18,
+       -8
+      ],
+      "el": 5,
+      "side": 0.5
+     }
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "ich": null,
+      "mila": {
+       "fit": "zip",
+       "do": "walk",
+       "face": "smug",
+       "at": [
+        0,
+        -3.4
+       ],
+       "to": [
+        0,
+        0.4
+       ]
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "body",
+      "az": [
+       8,
+       0
+      ],
+      "el": -3,
+      "dist": [
+       0.95,
+       0.72
+      ]
+     },
+     "sfx": [
+      {
+       "name": "schritte",
+       "gain": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Sie trägt ihn. | Sie zahlt fünf Euro.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "who": {
+      "ich": null,
+      "mila": {
+       "fit": "zip",
+       "do": "hero",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "half",
+      "az": [
+       34,
+       12
+      ],
+      "el": 2,
+      "dist": 0.85
+     }
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.95,
+        0
+       ],
+       "rot": 70,
+       "face": "shock",
+       "do": "stand"
+      },
+      "mila": {
+       "fit": "zip",
+       "at": [
+        0.95,
+        0
+       ],
+       "rot": -70,
+       "do": "slam",
+       "hold": "coin",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "mila"
+      ],
+      "size": "bust",
+      "abs": true,
+      "az": [
+       -8,
+       4
+      ],
+      "el": 5,
+      "dist": 1.12
+     },
+     "sfx": [
+      {
+       "name": "geld",
+       "gain": 0.6
+      }
+     ],
+     "tag": [
+      "MILA ZAHLT 5 €"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mila",
+   "text": "„Den kriegst du | nie wieder.“",
+   "lead": 0.05,
+   "tail": 0.18,
+   "tempo": 1.08,
+   "cuts": [
+    {
+     "s": "strasse",
+     "coins": "mila",
+     "drop": true,
+     "who": {
+      "ich": null,
+      "mila": {
+       "fit": "zip",
+       "face": "smug",
+       "do": "hero"
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "bust",
+      "az": [
+       -12,
+       -4
+      ],
+      "el": 3,
+      "dist": [
+       1.0,
+       0.85
+      ]
+     }
+    },
+    {
+     "s": "strasse",
+     "coins": "mila",
+     "drop": true,
+     "who": {
+      "ich": null,
+      "mila": {
+       "fit": "zip",
+       "face": "happy",
+       "do": "hug"
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "face",
+      "az": 2,
+      "el": 2,
+      "dist": [
+       1.15,
+       0.95
+      ]
+     },
+     "punch": 0.1
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Beste fünf Euro | der Stadt.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "flash",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "face": "love",
+       "do": "cheer"
+      },
+      "mila": {
+       "fit": "zip",
+       "do": "walk",
+       "at": [
+        1.6,
+        -1.2
+       ],
+       "to": [
+        1.9,
+        -4
+       ],
+       "rot": 174
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -14,
+       -4
+      ],
+      "el": 5,
+      "side": 0.4
+     },
+     "lines": true,
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "face": "cold",
+       "do": "shiver"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "body",
+      "az": 6,
+      "el": 6,
+      "dist": [
+       0.7,
+       0.85
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und dieses Video?",
+   "cuts": [
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "coins": "ich",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "face": "sus",
+       "do": "talk"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.2,
+       1.05
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Hat mich genau | hundert Euro gekostet.",
+   "tail": 0.45,
+   "cuts": [
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "coins": "ich",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "face": "sad",
+       "do": "pockets"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       16,
+       8
+      ],
+      "el": 5
+     }
+    },
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "coins": "ich",
+     "coinsAll": true,
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "face": "shock",
+       "do": "shock"
+      }
+     },
+     "props": [
+      {
+       "prop": "coins",
+       "at": [
+        -1.3,
+        0,
+        0.5
+       ]
+      },
+      {
+       "prop": "coins",
+       "at": [
+        1.3,
+        0,
+        0.4
+       ]
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "body",
+      "az": 0,
+      "el": [
+       10,
+       4
+      ],
+      "dist": [
+       1.0,
+       0.66
+      ],
+      "ease": "out"
+     },
+     "sfx": [
+      {
+       "name": "geld",
+       "gain": 0.7
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 """One take per person and episode: plan what to record, then file the results.
 
-    python3 tools/voices.py plan episodes/002                      # who, voice id, exact text, characters
-    python3 tools/voices.py fetch episodes/002 <saved result> ...  # saved creative_get_flow_run_status results -> vo/<who>.mp3 + .json
+    python3 tools/voices.py plan episodes/025                      # who, voice id, exact text, characters
+    python3 tools/voices.py fetch episodes/025 <saved result> ...  # saved creative_get_flow_run_status results -> vo/<who>.mp3 + .json
 
 A result is matched by voice and text, so nothing lands on the wrong person. The media links expire after about a day.
 """

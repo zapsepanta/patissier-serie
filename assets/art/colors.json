@@ -1,162 +1,111 @@
 {
-"Flower Gray": [
-205.0,
-127.0,
-129.0
-],
-"Apricot": [
-235.0,
-129.0,
-138.0
-],
-"Dark Green": [
-73.0,
-112.0,
-131.0
-],
-"Haze Blue": [
-87.0,
-122.0,
-113.0
-],
-"Light Purple": [
-216.0,
-141.0,
-118.0
-],
-"Black": [
-34.0,
-127.0,
-128.0
-],
-"Dark Gray": [
-80.0,
-126.0,
-130.0
-],
-"Navy Blue": [
-66.0,
-124.0,
-119.0
-],
-"Coffee": [
-58.0,
-135.0,
-135.0
-],
-"Brown": [
-50.0,
-128.0,
-134.0
-],
-"Beige": [
-241.0,
-128.0,
-132.0
-],
-"Khaki": [
-214.0,
-127.0,
-137.0
-],
-"White": [
-239.0,
-128.0,
-128.0
-],
-"Light Gray": [
-211.0,
-128.0,
-128.0
-],
-"Sky Blue": [
-201.0,
-127.0,
-120.0
-],
-"Royal Blue": [
-32.0,
-128.0,
-117.0
-],
-"Khaki Camo": [
-85.0,
-131.0,
-141.0
-],
-"Gray Camo": [
-40.0,
-124.0,
-129.0
-],
-"Oat Gray": [
-230.0,
-128.0,
-130.0
-],
-"Dull Red": [
-64.0,
-156.0,
-138.0
-],
-"Blackish Green": [
-61.0,
-117.0,
-132.0
-],
-"Pink": [
-225.0,
-140.0,
-131.0
-],
-"Blue": [
-233.0,
-125.0,
-122.0
-],
-"Plum Purple": [
-50.0,
-151.0,
-124.0
-],
-"Camel": [
-216.0,
-129.0,
-135.0
-],
-"Navy Blue with White": [
-39.0,
-129.0,
-119.0
-],
-"Navy Blue with Sky Blue": [
-39.0,
-129.0,
-117.0
-],
-"Blackish Green with White": [
-74.0,
-121.0,
-133.0
-],
-"Black with Mild Apricot": [
-31.0,
-128.0,
-126.0
-],
-"Mild Apricot with Navy Blue": [
-237.0,
-126.0,
-134.0
-],
-"Charcoal Gray": [
-77.0,
-129.0,
-125.0
-],
-"Olive Green": [
-99.0,
-129.0,
-139.0
-]
+ "New Era v1 Open Leg Jogger|Flower Gray": "#c6c8c5",
+ "New Era v1 Open Leg Jogger|Apricot": "#f2e7d6",
+ "New Era v1 Open Leg Jogger|Dark Green": "#284a3f",
+ "New Era v1 Open Leg Jogger|Haze Blue": "#355467",
+ "New Era v1 Open Leg Jogger|Light Purple": "#e4cce7",
+ "New Era v1 Open Leg Jogger|Black": "#212322",
+ "New Era v1 Open Leg Jogger|Dark Gray": "#484a46",
+ "New Era v1 Open Leg Jogger|Navy Blue": "#2d404a",
+ "New Era v1 Open Leg Jogger|Coffee": "#45322b",
+ "New Era v1 Boxy Zipper|Dark Green": "#324c43",
+ "New Era v1 Boxy Zipper|Haze Blue": "#3e6076",
+ "New Era v1 Boxy Zipper|Light Purple": "#e1cde8",
+ "New Era v1 Boxy Zipper|Black": "#242426",
+ "New Era v1 Boxy Zipper|Dark Gray": "#3d3e3c",
+ "New Era v1 Boxy Zipper|Coffee": "#4a3630",
+ "New Era v1 Boxy Zipper|Navy Blue": "#344355",
+ "New Era v1 Boxy Zipper|Flower Gray": "#d1d0d4",
+ "New Era v1 Boxy Zipper|Apricot": "#f4ebdb",
+ "Basic Quarter Zip|Brown": "#322f27",
+ "Basic Quarter Zip|Black": "#121315",
+ "Basic Quarter Zip|Dark Gray": "#292e2f",
+ "Basic Quarter Zip|Beige": "#f2efe8",
+ "New Era v1 Tee|Khaki": "#d7d1c1",
+ "New Era v1 Tee|White": "#ededed",
+ "New Era v1 Tee|Flower Gray": "#d7d7d7",
+ "New Era v1 Tee|Light Gray": "#cecece",
+ "New Era v1 Tee|Sky Blue": "#bbc4d1",
+ "New Era v1 Tee|Royal Blue": "#152130",
+ "New Era v1 Tee|Black": "#1b1b1b",
+ "Basic Tee|Khaki": "#d7d1c1",
+ "Basic Tee|White": "#ededed",
+ "Basic Tee|Flower Gray": "#d7d7d7",
+ "Basic Tee|Light Gray": "#cecece",
+ "Basic Waffle Long Sleeve Tee|Flower Gray": "#9a9b9d",
+ "Basic Waffle Long Sleeve Tee|Khaki Camo": "#554d3b",
+ "Basic Waffle Long Sleeve Tee|Haze Blue": "#243f56",
+ "Basic Waffle Long Sleeve Tee|Gray Camo": "#222926",
+ "Basic Waffle Long Sleeve Tee|Black": "#161719",
+ "Script Open Leg Jogger|Oat Gray": "#e4e3e0",
+ "Script Open Leg Jogger|White": "#eaeaea",
+ "Script Open Leg Jogger|Dull Red": "#65282e",
+ "Script Open Leg Jogger|Flower Gray": "#bebfc3",
+ "Script Open Leg Jogger|Apricot": "#dbceb7",
+ "Script Open Leg Jogger|Light Gray": "#b7b2a6",
+ "Script Open Leg Jogger|Blackish Green": "#283d33",
+ "Script Open Leg Jogger|Pink": "#f7d6d7",
+ "Script Open Leg Jogger|Blue": "#d9e9f2",
+ "Script Open Leg Jogger|Black": "#1f1f21",
+ "Script Open Leg Jogger|Navy Blue": "#2b2f3f",
+ "Script Open Leg Jogger|Coffee": "#624839",
+ "Script Open Leg Jogger|Dark Gray": "#404345",
+ "Script Tech Zipper|Plum Purple": "#4c2136",
+ "Script Tech Zipper|Flower Gray": "#bbbbbb",
+ "Script Tech Zipper|Camel": "#dad2c5",
+ "Script Tech Zipper|Black": "#202022",
+ "Script Tech Zipper|Navy Blue": "#262936",
+ "Script Zipper|Black": "#212122",
+ "Script Zipper|Navy Blue": "#2b2e39",
+ "Script Zipper|Oat Gray": "#dddddd",
+ "Script Zipper|Flower Gray": "#b4b7ba",
+ "Script Club Jacket|Navy Blue with White": "#202635",
+ "Script Club Jacket|Navy Blue with Sky Blue": "#212635",
+ "Script Club Jacket|Blackish Green with White": "#3b473c",
+ "Script Club Jacket|Black with Mild Apricot": "#1f1f23",
+ "Script Club Jacket|Mild Apricot with Navy Blue": "#ecebdf",
+ "Eternal Tee (frontprinted)|Sky Blue": "#bac4d1",
+ "Eternal Tee (frontprinted)|Khaki": "#d8d1c1",
+ "Eternal Tee (frontprinted)|White": "#eeeeee",
+ "Eternal Tee (frontprinted)|Flower Gray": "#d7d7d7",
+ "Eternal Tee (frontprinted)|Royal Blue": "#162130",
+ "Eternal Tee (frontprinted)|Light Gray": "#cecece",
+ "Eternal Tee (frontprinted)|Black": "#1c1c1c",
+ "Basic Tee|Sky Blue": "#bbc4d1",
+ "Basic Tee|Royal Blue": "#152130",
+ "Basic Tee|Black": "#1b1b1b",
+ "Eternal Tee (backprinted)|Sky Blue": "#b5bdca",
+ "Eternal Tee (backprinted)|Royal Blue": "#162130",
+ "Eternal Tee (backprinted)|Black": "#1b1b1b",
+ "Eternal Tee (backprinted)|White": "#e4e4e4",
+ "Eternal Tee (backprinted)|Flower Gray": "#cfcfcf",
+ "Eternal Tee (backprinted)|Light Gray": "#c6c6c6",
+ "Script Tee (backprinted)|Sky Blue": "#b5bdca",
+ "Script Tee (backprinted)|Royal Blue": "#16212f",
+ "Script Tee (backprinted)|Black": "#1b1b1b",
+ "Script Tee (backprinted)|Khaki": "#cfcaba",
+ "Script Tee (backprinted)|White": "#e4e4e4",
+ "Script Tee (backprinted)|Flower Gray": "#d0d0d0",
+ "Script Tee (backprinted)|Light Gray": "#c6c6c6",
+ "Script Tee (frontprinted)|Khaki": "#d7d1c1",
+ "Script Tee (frontprinted)|White": "#ededed",
+ "Script Tee (frontprinted)|Flower Gray": "#d7d7d7",
+ "Script Tee (frontprinted)|Light Gray": "#cecece",
+ "Script Tee (frontprinted)|Sky Blue": "#bbc4d1",
+ "Script Tee (frontprinted)|Royal Blue": "#152130",
+ "Script Tee (frontprinted)|Black": "#1b1b1b",
+ "Basic Zipper|Navy Blue": "#2b2e39",
+ "Basic Zipper|Black": "#212122",
+ "Basic Zipper|Oat Gray": "#dddddd",
+ "Basic Zipper|Flower Gray": "#b4b7ba",
+ "Basic Shorts|Black": "#262628",
+ "Basic Shorts|Charcoal Gray": "#46464b",
+ "Basic Shorts|Olive Green": "#635a49",
+ "Basic Shorts|White": "#e8e8e6",
+ "Basic Shorts|Flower Gray": "#bfc2c6",
+ "Carpe Diem Shorts|Black": "#262628",
+ "Carpe Diem Shorts|Charcoal Gray": "#46464b",
+ "Carpe Diem Shorts|Olive Green": "#635a49",
+ "Carpe Diem Shorts|White": "#e8e8e6",
+ "Carpe Diem Shorts|Flower Gray": "#bfc2c6"
 }

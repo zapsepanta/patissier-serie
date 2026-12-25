@@ -1,6 +1,8 @@
 """Normalize the Shopify product query (see AGENTS.md) into work/products.json, newest first.
 
-    python3 -I tools/products.py <shopify_result.json|.txt> [work/products.json]
+    python3 tools/products.py <shopify_result.json|.txt> [work/products.json]
+    python3 tools/products.py pics episodes/025      # shop photos of everything worn in the episode -> work/shop/*.png
+    python3 tools/products.py colors                 # fabric colour of every colourway, measured in its shop photo -> assets/art/colors.json
 
 Accepts the raw GraphQL JSON, or a file the tool host saved ([{type, text}, ...] with the JSON inside a text item).
 Prints the ranking: drop date, product, handle, colorways. Gift cards and products without images are dropped.
@@ -64,7 +66,40 @@ def normalize(nodes):
     return out
 
 
-if __name__ == '__main__':
+def photo(url, dst):
+    import os
+    import subprocess
+    if not os.path.exists(dst):   # a cut-off download must not stay behind as a finished file
+        subprocess.run(['curl', '-sS', '--fail', '--retry', '4', '--retry-all-errors', '-o', dst + '.part', url + ('&' if '?' in url else '?') + 'width=700'], check=True)
+        os.replace(dst + '.part', dst)
+
+
+def extra(cmd, *a):
+    import os
+    os.makedirs('work/shop', exist_ok=True); shop = json.load(open('work/products.json'))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from timeline import slug
+    if cmd == 'pics':
+        for fits in json.load(open(os.path.join(a[0], 'episode.json')))['outfits'].values():
+            for p in (x for f in fits.values() for x in f.values() if isinstance(x, list)):
+                url = next((s['colors'][p[1]] for s in shop if s['title'] == p[0] and p[1] in s['colors']), None)
+                if not url:
+                    raise SystemExit(f'"{p[0]}" in "{p[1]}" is not active in the shop')
+                photo(url, f'work/shop/{slug(*p)}.png')
+        return
+    import cv2
+    import numpy as np
+    out, dst = {}, 'assets/art/colors.json'
+    for s in shop:
+        for c, url in s['colors'].items():
+            f = f'work/shop/{slug(s["title"], c)}.png'; photo(url, f); im = cv2.imread(f, -1)
+            px = im[im[..., 3] > 250][:, :3] if im.shape[2] == 4 else im.reshape(-1, 3)
+            out[f'{s["title"]}|{c}'] = '#%02x%02x%02x' % tuple(int(v) for v in np.median(px, axis=0)[::-1])
+    json.dump(out, open(dst, 'w'), indent=1); print(len(out), 'colours ->', dst)
+
+
+if __name__ == '__main__' and sys.argv[1] in ('pics', 'colors'):
+    extra(*sys.argv[1:])
+elif __name__ == '__main__':
     prods = normalize(load(sys.argv[1]))
     dst = sys.argv[2] if len(sys.argv) > 2 else 'work/products.json'
     import os

@@ -1,10 +1,10 @@
 """episode.json + vo/<take>.mp3/.json -> timeline.json and vo/voice.wav
 
-    python3 tools/timeline.py episodes/001
+    python3 tools/timeline.py episodes/025
 
 Every voice speaks its whole part in ONE take (a take split into tiny lines sounds glued together). `beats` walk through
 the takes in order: each beat says who speaks and the exact words, with | where the picture cuts. This tool finds the words
-in the take, takes the dead air out, sets the pace and derives cuts, captions, mouth movement and popups from the audio.
+in the take, takes the dead air out, sets the pace and derives cuts, word times (captions, coins, counter), mouths and popups from the audio.
 """
 import json
 import os
@@ -17,9 +17,8 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS, SR = 30, 48000
 TAG = re.compile(r'\[[^\]]*\]')
-TEMPO = 1.10                 # the narrator, a touch faster than the take
-GAP_END, GAP_COMMA = 0.22, 0.08   # what stays of a pause after . ? ! and after a comma
-MAXW, MAXC = 4, 24           # caption chunk: words, characters
+TEMPO = 1.12                 # the narrator, a touch faster than the take
+GAP_END, GAP_COMMA = 0.13, 0.06   # what stays of a pause after . ? ! and after a comma
 
 
 def pcm(path, sr=SR):
@@ -48,6 +47,10 @@ def trim(x, ws):
         on = np.nonzero(r[int(a * 100):int(np.ceil(b * 100))] > .012)[0]
         out.append((w, a, min(b, a + (on[-1] + 1) / 100 + .03) if len(on) else b))
     return out
+
+
+def slug(product, color):
+    return re.sub(r'[^a-z0-9]+', '-', f'{product} {color}'.lower()).strip('-')
 
 
 def norm(w):
@@ -93,12 +96,11 @@ def loud(y):
 
 def build(ep_dir):
     ep = json.load(open(os.path.join(ep_dir, 'episode.json')))
-    cast = json.load(open(os.path.join(ROOT, 'cast.json')))
     takes, pos = {}, {}
     for k in ep['takes']:
         p = os.path.join(ep_dir, 'vo', k)
         x = loud(pcm(p + '.mp3')); takes[k] = (x, trim(x, words_of(p + '.json'))); pos[k] = 0
-    voice, shots, lines, subs, popups = np.zeros(SR * 90, np.float32), [], [], [], []
+    voice, shots, lines, popups = np.zeros(SR * 90, np.float32), [], [], []
     cur = 0.0
     for bi, B in enumerate(ep['beats'], 1):
         t0, cuts = cur, B['cuts']
@@ -115,55 +117,41 @@ def build(ep_dir):
             if [norm(w) for w, _, _ in ws] != [norm(w) for w in want]:
                 raise SystemExit(f'beat {bi}: the take "{k}" does not continue with "{" ".join(want)}" (found "{" ".join(w for w, _, _ in ws)}")')
             pos[k] = i + len(want)
-            y, ws = speak(x, ws, B.get('tempo', TEMPO if B['who'] == 'nino' else 1.0))
+            y, ws = speak(x, ws, B.get('tempo', TEMPO if B['who'] == 'ich' else 1.0))
             ws = [(w, a, b) for w, (_, a, b) in zip(want, ws)]   # spelling and punctuation of the script, not of the take
+            y = loud(y)   # every sentence equally loud, also the ones the voice mumbles
             s = t0 + B.get('lead', 0.0)
             j = int(s * SR); voice[j:j + len(y)] += y * B.get('gain', 1.0)
             end = s + len(y) / SR
             ws = [(w, s + a, s + b) for w, a, b in ws]
             n = np.cumsum([len(p) for p in parts])[:-1]
-            edges = [t0] + [ws[q][1] - 0.04 for q in n] + [end + B.get('tail', 0.14)]
+            edges = [t0] + [ws[q][1] - 0.04 for q in n] + [end + B.get('tail', 0.1)]
             hop = SR // FPS
             rms = np.array([np.sqrt(np.mean(y[q * hop:(q + 1) * hop] ** 2) + 1e-12) for q in range(-(-len(y) // hop))])
             rms = np.clip(rms / (np.percentile(rms, 90) + 1e-6), 0, 1); rms[rms < 0.15] = 0
             lines.append({'who': B['who'], 't0': round(s, 3), 't1': round(end, 3), 'env': [round(float(v), 2) for v in rms],
-                          'text': ' '.join(want)})
-            # captions: up to four words, never across the end of a sentence
-            ch = []
-            for q, w in enumerate(ws):
-                ch.append(w)
-                nx = ws[q + 1] if q + 1 < len(ws) else None
-                left = next((k for k, v in enumerate(ws[q:]) if v[0][-1] in '.?!:'), len(ws) - 1 - q)   # words until the end of the sentence
-                if nx is None or w[0][-1] in '.?!:' or len(ch) >= MAXW or len(' '.join(c[0] for c in ch) + ' ' + nx[0]) > MAXC \
-                        or (len(ch) > 2 and w[0][-1] == ',') or (len(ch) > 1 and left == 3 and len(ch) + left > MAXW):   # no lonely last word
-                    subs.append({'who': B['who'], 't0': round(ch[0][1], 3), 't1': round(nx[1] if nx else edges[-1], 3),
-                                 'w': [[c[0], round(c[1], 3)] for c in ch]})
-                    ch = []
+                          'text': ' '.join(want), 'words': [[w, round(a, 3), round(b, 3)] for w, a, b in ws]})
         else:
             edges = [t0]
             for c in cuts:
                 edges.append(edges[-1] + c['dur'])
         for c, a, b in zip(cuts, edges, edges[1:]):
             shots.append({**c, 't0': round(a, 3), 't1': round(b, 3)})
-            for who in c.get('popup', []):
-                fit = ep['outfits'][who]
-                popups.append({'who': who, 'name': cast[who]['name'], 't0': round(a + 0.12, 3), 'new': bool(c.get('unlock')),
-                               'items': [[p['product'], p['color']] for p in fit.values()]})
+            if c.get('popup'):   # {"who", "fit", "pieces": ["top"]}: the shop photo of what he or she wears
+                p = c['popup']; fit = ep['outfits'][p['who']][p['fit']]; ps = [fit[k] for k in p.get('pieces', ['top'])]
+                popups.append({'t0': round(a + p.get('at', 0.1), 3), 'dur': p.get('dur', 2.4), 'name': ' + '.join(q[0] for q in ps), 'color': ' / '.join(dict.fromkeys(q[1] for q in ps)),
+                               'pics': [f'work/shop/{slug(*q)}.png' for q in ps]})
         cur = edges[-1]
     for k, (_, W) in takes.items():
         if pos[k] < len(W):
             print(f'note: take "{k}" has {len(W) - pos[k]} unused words at the end')
-    for p in popups:   # a popup stays while its wearer is on screen
-        s = next(s for s in shots if s['t0'] <= p['t0'] < s['t1'])
-        i = shots.index(s)
-        while i + 1 < len(shots) and p['who'] in shots[i + 1].get('shows', []):
-            i += 1
-        p['t1'] = round(min(p['t0'] + 3.4, shots[i]['t1'] - (0 if i == len(shots) - 1 else 0.05)), 3)
     dur = round(cur, 3)
+    for p in popups:
+        p['t1'] = round(min(p['t0'] + p.pop('dur'), dur), 3)
     from scipy.io import wavfile
     wavfile.write(os.path.join(ep_dir, 'vo', 'voice.wav'), SR, voice[:int(dur * SR)])
-    tl = {'n': ep['n'], 'rule': ep['rule'], 'title': ep['title'], 'hook': ep['hook'], 'next': ep.get('next'), 'fps': FPS, 'dur': dur,
-          'shots': shots, 'lines': lines, 'subs': subs, 'popups': popups}
+    tl = {'n': ep['n'], 'title': ep['title'], 'hook': {'t1': 2.3, **ep['hook']}, 'next': {'dur': 1.9, **ep['next']}, 'meter': ep.get('meter'), 'gold': ep.get('gold', []), 'fps': FPS, 'dur': dur,
+          'scenes': ep['scenes'], 'outfits': ep['outfits'], 'shots': shots, 'lines': lines, 'popups': popups}
     json.dump(tl, open(os.path.join(ep_dir, 'timeline.json'), 'w'), ensure_ascii=False, indent=0)
     spoken = sum(len(L['text'].split()) for L in lines)
     print(f'{dur:.1f}s, {len(shots)} cuts (average {dur / len(shots):.2f}s), {spoken / dur:.2f} words/s, first word at {lines[0]["t0"] + 0.04:.2f}s')

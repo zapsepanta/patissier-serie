@@ -1,9 +1,10 @@
 """Mix an episode: narrator dry and right at the ear, people with a little room, recorded effects, the theme under it.
 
-    python3 tools/audio.py episodes/001     -> episodes/001/mix.wav (48 kHz stereo, -14 LUFS)
+    python3 tools/audio.py episodes/025     -> episodes/025/mix.wav (48 kHz stereo, -14 LUFS)
 
 Effects are the file names in assets/sfx. In a cut: "sfx": ["boom", {"name": "schritte", "at": 0.4, "gain": 0.5}].
 "drop": true takes the music away for that cut (the moment before a twist).
+The theme is 140 BPM and starts on the first frame.
 """
 import json
 import os
@@ -16,7 +17,7 @@ from scipy.signal import butter, fftconvolve, sosfilt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
-MUSIC, FX = 0.42, 0.30
+MUSIC, FX = 0.25, 0.19
 GLUE = 'acompressor=threshold=-20dB:ratio=2:attack=8:release=160:makeup=1'
 flt = lambda x, f, kind, o=2: sosfilt(butter(o, f, kind, fs=SR, output='sos'), x)
 
@@ -44,7 +45,7 @@ def mix(ep_dir):
     rng = np.random.default_rng(tl['n']); ir = rng.standard_normal(int(.6 * SR)) * np.exp(-np.arange(int(.6 * SR)) / (.09 * SR)); ir = flt(ir, 3800, 'lowpass')
     said = np.zeros(n)                                                          # who speaks in the scene gets the room, the narrator does not
     for L in tl['lines']:
-        if L['who'] != 'nino':
+        if L['who'] != 'ich':
             said += ramp(t, L['t0'] - .02, L['t0']) * (1 - ramp(t, L['t1'], L['t1'] + .02))
     wet = fftconvolve(v * said, ir)[:n]; k = np.sqrt(np.sum((v * said) ** 2) / (np.sum(wet ** 2) + 1e-9)); voice = v + .22 * k * wet
     fx, cache = np.zeros(n), {}
@@ -79,6 +80,7 @@ def mix(ep_dir):
     os.remove(raw)
     act = a > .5; r = lambda x: np.sqrt(np.mean(x ** 2) + 1e-12)
     i, tp = loudness(dst); d = 20 * np.log10(r(voice[act]) / r((music.mean(1) + fx)[act]))
+    os.makedirs(os.path.join(ep_dir, 'qa'), exist_ok=True); json.dump({'voice_over_rest_db': round(float(d), 1)}, open(os.path.join(ep_dir, 'qa', 'mix.json'), 'w'))
     print(f'mix: {i:.1f} LUFS, true peak {tp:.1f} dBTP, voice {d:.0f} dB over music and effects')
 
 

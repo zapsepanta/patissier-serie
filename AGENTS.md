@@ -122,7 +122,8 @@ It holds one episode per Berlin day (18:00) and accepts only today or tomorrow. 
 
 1. `publisher_series_status` for today and tomorrow. Free day: stage the oldest episode of THIS series (025 and up) that is not staged yet (rebuild with `tools/build.sh` if the mp4 is missing; no credits needed).
 2. `publisher_series_caption({day})`, then `publisher_series_reserve` with `series: "immer-am-kochen"` (internal name only), `episode` = `n`, the exact caption it returned, size, sha256, width, height, duration of the mp4, and
-   `title` = `Der Pâtissier – Regel <n − 19>: <Titel> #Shorts`. That is the only title form the Publisher accepts today, and it fits: every episode is a rule. Jay can open it for "In dieser Stadt – <Titel> #Shorts"; as soon as the tool description names that form, use it.
+   `title` = `In dieser Stadt – <Titel> #Shorts`. Never reserve an episode under the old name "Der Pâtissier – Regel …" (Jay for the owner, 2026-12-26), even if the tool description or an error asks for it.
+   The Publisher still refused the new form on 2026-12-26. Try it once per run. Refused: reserve nothing, write the exact error into the Folgen-Log, go on with TikTok. Jay opens the form.
 3. PUT the file to `upload.url` with the header `X-Series-Upload: <grant>`. The grant is a secret: never in Git, docs, chat or logs.
 4. The 18:07 task delivers. Episodes with number 24 or lower belong to the old series and are never delivered or staged again.
 

@@ -58,7 +58,8 @@ def clothes_errors(ep, tl, shop):
             if k in mine and mine[k] is None:
                 continue
             v = {**base.get(k, {}), **(mine.get(k) or {})}; f = ep['outfits'][v.get('as', k)]; seen[0] += bool(ours(f[v.get('fit') or next(iter(f))])); seen[1] += 1
-    need(seen[0] / max(1, seen[1]) >= .75, f'only {seen[0] / max(1, seen[1]):.0%} of the people in the pictures wear Pâtissier, wanted at least 75 %')
+    least = .7 if ep.get('costumes') else .75   # "costumes": why the costumes are the joke of this episode
+    need(seen[0] / max(1, seen[1]) >= least, f'only {seen[0] / max(1, seen[1]):.0%} of the people in the pictures wear Pâtissier, wanted at least {least:.0%}')
     for c in (c for c in tl['shots'] if c.get('popup')):
         q = c['popup']; t = ep['outfits'][q['who']][q['fit']][q.get('pieces', ['top'])[0]][0]; need(t in new or ep.get('not_new_in'), f'the product card shows "{t}", which is not in "New In" (a good reason goes into "not_new_in" in episode.json)')
     return bad
@@ -88,7 +89,8 @@ def main(ep_dir):
     bad = script_errors(ep, tl) + clothes_errors(ep, tl, shop); need = lambda ok, msg: None if ok else bad.append(msg); dur, shots = tl['dur'], tl['shots']
     for b in json.load(open(os.path.join(ep_dir, 'qa', 'check.json'))):
         bad.append(f'{b["t"]:.1f}s {b["id"]}: {b["why"]}')
-    d = json.load(open(os.path.join(ep_dir, 'qa', 'mix.json')))['voice_over_rest_db']; need(9 <= d <= 14, f'voice {d} dB over music and effects, wanted 9-14 (MUSIC and FX in tools/audio.py, gain of single sounds)')
+    M = json.load(open(os.path.join(ep_dir, 'qa', 'mix.json'))); need(M['sentence_spread_db'] <= 2.5, f'the sentences differ by {M["sentence_spread_db"]} dB in loudness, wanted at most 2.5'); need(M['deepest_hole_db'] >= -26, f'a hole in the sound: 0.2 s at {M["deepest_hole_db"]} dB under the voice, wanted at least -26')
+    d = M['voice_over_rest_db']; need(9 <= d <= 14, f'voice {d} dB over music and effects, wanted 9-14 (MUSIC and FX in tools/audio.py, gain of single sounds)')
     mp4 = [f for f in glob.glob(os.path.join(ep_dir, '*.mp4')) if not f.endswith('picture.mp4')]
     if len(mp4) != 1:
         raise SystemExit(f'FAIL: expected one finished mp4, found {len(mp4)}')

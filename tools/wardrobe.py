@@ -20,7 +20,7 @@ def worn(before):
     out = {}
     for p in sorted(glob.glob(os.path.join(ROOT, 'episodes', '[0-9]*', 'episode.json'))):
         ep = json.load(open(p))
-        if ep['n'] < before:
+        if ep['n'] < before and not ep.get('rejected'):
             out.update({tuple(x): ep['n'] for fits in ep['outfits'].values() for f in fits.values() for x in f.values() if isinstance(x, list)})
     return out
 

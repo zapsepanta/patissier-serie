@@ -32,14 +32,14 @@
     ]
    },
    "kind": {
-    "top": {
-     "kind": "plain",
-     "c": "#d8c7a6",
-     "short": true
-    },
-    "bottom": {
-     "c": "#b9a98a"
-    }
+    "top": [
+     "New Era v1 Tee",
+     "Light Gray"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Dark Gray"
+    ]
    }
   },
   "ich_alt": {
@@ -56,25 +56,24 @@
   },
   "deniz": {
    "kind": {
-    "top": {
-     "kind": "plain",
-     "c": "#d8c7a6",
-     "short": true
-    },
-    "bottom": {
-     "c": "#b9a98a"
-    }
+    "top": [
+     "New Era v1 Tee",
+     "Royal Blue"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Navy Blue"
+    ]
    },
    "ring": {
-    "top": {
-     "kind": "stripes",
-     "c": "#ffffff",
-     "c2": "#3fa7d6",
-     "short": true
-    },
-    "bottom": {
-     "c": "#e2574c"
-    }
+    "top": [
+     "New Era v1 Tee",
+     "Royal Blue"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Navy Blue"
+    ]
    }
   },
   "kevin": {
@@ -100,15 +99,14 @@
   },
   "lehrerin": {
    "a": {
-    "top": {
-     "kind": "robe",
-     "c": "#f3b6cf",
-     "c2": "#ffffff"
-    },
-    "bottom": {
-     "kind": "skirt",
-     "c": "#f3b6cf"
-    }
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Black"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Apricot"
+    ]
    }
   },
   "papa": {
@@ -1697,5 +1695,6 @@
    ],
    "tail": 0.5
   }
- ]
+ ],
+ "costumes": "the knight, the suit and the chicken are the joke of this rule"
 }

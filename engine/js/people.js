@@ -15,6 +15,7 @@ export function piece(name, color) {   // -> how a shop piece looks in 3D
   if (/^Basic Quarter Zip$/.test(name)) return { ...base, kind: 'quarter', chest: 'p' };
   if (/^Script Club Jacket$/.test(name)) return { ...base, kind: 'club', chest: 'script' };
   if (/^New Era v1 Tee$/.test(name)) return { ...base, kind: 'tee', chest: 'big' };
+  if (/^Basic Waffle Long Sleeve Tee$/.test(name) && !/Camo/.test(color)) return { ...base, kind: 'long', chest: 'p' };
   if (/^New Era v1 Open Leg Jogger$/.test(name)) return { ...base, kind: 'jogger', thigh: true, leg: true };
   if (/^Script Open Leg Jogger$/.test(name)) return { ...base, kind: 'jogger', leg: true };
   throw new Error(`"${name}" has no 3D version yet: add it to piece() in engine/js/people.js after looking at the shop photo`);

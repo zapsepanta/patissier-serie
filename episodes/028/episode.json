@@ -1,0 +1,1141 @@
+{
+ "n": 28,
+ "format": "nacht",
+ "title": "Der Stuhl vom Boss",
+ "premise": "The new guy screams at a man in a zipper who sits in the boss's chair. The man is the boss; nobody recognises him, because he wears no suit. The new guy ends up at the kids' table he threatened him with.",
+ "hook": {
+  "text": "Er sitzt auf dem\nStuhl vom Boss."
+ },
+ "next": {
+  "text": "Wer muss an den\nKindertisch? Markier ihn."
+ },
+ "takes": {
+  "rico": "[shouting, furious] RUNTER von dem Stuhl! [shouting] Weißt du, wem der GEHÖRT? [proud, loud] Dem BOSS! Ich arbeite seit GESTERN für ihn! [ominous, quieter] Eiskalt. Der Letzte auf dem Stuhl... [dead serious] sitzt jetzt am KINDERTISCH. [horrified] Auf JEDER Hochzeit. Für immer. [mocking, loud] Und der Boss trägt ANZUG! Du trägst 'nen ZIPPER! [triumphant, shouting] BOSS! Der sitzt auf IHREM Stuhl! [tiny, shocked] Was? [stammering, small] Aber... der Anzug? [meek, polite, like a little boy] Krieg ich mal Rot?",
+  "kaspar": "[calm, bored, deadpan] Nö. [calm] Wem? [calm, slightly curious] Und? Wie ist er so? [deadpan] Autsch. [calm, deep, satisfied] Passt. [calm, deadpan] Kratzt. [calm, matter-of-fact] Kindertisch. [deadpan] Nö.",
+  "falk": "[very polite, dry] Auf seinem. [warm, respectful] Guten Abend, Boss. [dry, polite] Und der hier?"
+ },
+ "outfits": {
+  "kaspar": {
+   "set": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Haze Blue"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Haze Blue"
+    ]
+   }
+  },
+  "rico": {
+   "a": {
+    "top": [
+     "New Era v1 Tee",
+     "White"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Coffee"
+    ],
+    "chain": true
+   }
+  },
+  "falk": {
+   "a": {
+    "top": {
+     "kind": "suit",
+     "c": "#4b4e57",
+     "tie": "#8e1c20",
+     "stripe": true,
+     "square": "#8e1c20"
+    },
+    "bottom": {
+     "c": "#3e4149"
+    },
+    "shoes": "#141110"
+   }
+  }
+ },
+ "scenes": {
+  "zimmer": {
+   "set": "hinterzimmer",
+   "who": {}
+  },
+  "party": {
+   "set": "fest",
+   "who": {}
+  }
+ },
+ "beats": [
+  {
+   "who": "rico",
+   "text": "RUNTER von dem Stuhl!",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -1.12
+       ],
+       "sit": 0.44,
+       "do": "rest",
+       "face": "calm",
+       "look": [
+        0.15,
+        0
+       ],
+       "head": 18
+      },
+      "rico": {
+       "at": [
+        0.98,
+        -0.45
+       ],
+       "rot": 222,
+       "lean": 14,
+       "armR": "point",
+       "armL": "fist",
+       "face": "shout",
+       "energy": 1
+      }
+     },
+     "cam": {
+      "on": [
+       0.42,
+       1.22,
+       -0.8
+      ],
+      "size": "half",
+      "abs": true,
+      "dist": [
+       1.36,
+       1.24
+      ],
+      "az": [
+       -26,
+       -21
+      ],
+      "el": 3
+     },
+     "punch": 0.05,
+     "shake": 0.5
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Nö.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -1.12
+       ],
+       "sit": 0.44,
+       "do": "rest",
+       "face": "calm",
+       "look": [
+        0.15,
+        0
+       ],
+       "head": 14
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "face",
+      "az": [
+       -10,
+       -8
+      ],
+      "dist": [
+       1.1,
+       1.0
+      ]
+     }
+    }
+   ],
+   "lead": 0.22,
+   "tail": 0.16
+  },
+  {
+   "who": "rico",
+   "text": "Weißt du, wem der GEHÖRT?",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "rico": {
+       "at": [
+        0.55,
+        0.62
+       ],
+       "rot": 196,
+       "do": "spread",
+       "face": "shout",
+       "energy": 1
+      }
+     },
+     "cam": {
+      "on": "rico",
+      "size": "bust",
+      "az": [
+       14,
+       10
+      ],
+      "dist": [
+       1.06,
+       0.96
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Wem?",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -1.12
+       ],
+       "sit": 0.44,
+       "do": "rest",
+       "face": "bored",
+       "look": [
+        0.15,
+        0
+       ],
+       "head": 14
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "bust",
+      "az": [
+       -16,
+       -14
+      ],
+      "dist": [
+       1.06,
+       1.0
+      ]
+     }
+    }
+   ],
+   "lead": 0.12,
+   "tail": 0.12
+  },
+  {
+   "who": "rico",
+   "text": "Dem BOSS! | Ich arbeite seit GESTERN für ihn!",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {},
+     "cam": {
+      "on": [
+       1.42,
+       1.63,
+       -2.5
+      ],
+      "size": "face",
+      "dist": [
+       1.62,
+       1.42
+      ],
+      "az": [
+       8,
+       2
+      ],
+      "el": -4
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "s": "zimmer",
+     "who": {
+      "rico": {
+       "at": [
+        0.55,
+        0.62
+       ],
+       "rot": 196,
+       "do": "chest",
+       "face": "smug",
+       "energy": 0.8,
+       "nod": -6
+      }
+     },
+     "cam": {
+      "on": "rico",
+      "size": "bust",
+      "az": [
+       -14,
+       -10
+      ],
+      "el": -4,
+      "dist": [
+       1.05,
+       0.95
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Und? Wie ist er so?",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -1.12
+       ],
+       "sit": 0.44,
+       "do": "rest",
+       "face": "calm",
+       "look": [
+        0.15,
+        0
+       ],
+       "armR": "chest",
+       "head": 10,
+       "tilt": 5
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "half",
+      "az": [
+       -22,
+       -18
+      ],
+      "dist": [
+       1.1,
+       1.02
+      ]
+     }
+    }
+   ],
+   "lead": 0.1,
+   "tail": 0.1
+  },
+  {
+   "who": "rico",
+   "text": "Eiskalt. | Der Letzte auf dem Stuhl...",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "rico": {
+       "at": [
+        0.55,
+        0.62
+       ],
+       "rot": 196,
+       "do": "hang",
+       "face": "cold",
+       "energy": 0.1
+      }
+     },
+     "cam": {
+      "on": "rico",
+      "size": "face",
+      "az": [
+       10,
+       8
+      ],
+      "dist": [
+       1.05,
+       1.0
+      ]
+     }
+    },
+    {
+     "s": "zimmer",
+     "who": {
+      "rico": {
+       "at": [
+        0.55,
+        0.62
+       ],
+       "rot": 196,
+       "do": "hang",
+       "face": "cold",
+       "energy": 0.1,
+       "lean": 6
+      }
+     },
+     "cam": {
+      "on": "rico",
+      "size": "face",
+      "az": [
+       -16,
+       -12
+      ],
+      "dist": [
+       1.0,
+       0.9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "rico",
+   "text": "sitzt jetzt am KINDERTISCH.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "rico": {
+       "at": [
+        0.55,
+        0.62
+       ],
+       "rot": 196,
+       "do": "hang",
+       "face": "fear",
+       "energy": 0.1,
+       "lean": 8
+      }
+     },
+     "cam": {
+      "on": "rico",
+      "size": "eyes",
+      "az": [
+       6,
+       2
+      ],
+      "dist": [
+       1.5,
+       1.15
+      ],
+      "up": -0.03
+     },
+     "drop": true
+    }
+   ],
+   "tail": 0.12
+  },
+  {
+   "who": "kaspar",
+   "text": "Autsch.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -1.12
+       ],
+       "sit": 0.44,
+       "do": "rest",
+       "face": "sus",
+       "look": [
+        0.15,
+        0
+       ],
+       "head": 14
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "face",
+      "az": [
+       -8,
+       -6
+      ],
+      "dist": [
+       1.0,
+       0.94
+      ]
+     }
+    }
+   ],
+   "lead": 0.16,
+   "tail": 0.1
+  },
+  {
+   "who": "rico",
+   "text": "Auf JEDER Hochzeit. | Für immer.",
+   "cuts": [
+    {
+     "s": "party",
+     "who": {},
+     "cam": {
+      "on": [
+       0,
+       0.42,
+       -0.1
+      ],
+      "size": "half",
+      "dist": [
+       1.25,
+       1.0
+      ],
+      "az": [
+       -12,
+       -4
+      ],
+      "el": 14
+     },
+     "trans": "flash"
+    },
+    {
+     "s": "zimmer",
+     "who": {
+      "rico": {
+       "at": [
+        0.55,
+        0.62
+       ],
+       "rot": 196,
+       "do": "spread",
+       "face": "fear",
+       "energy": 0.4
+      }
+     },
+     "cam": {
+      "on": "rico",
+      "size": "bust",
+      "az": [
+       8,
+       4
+      ],
+      "dist": [
+       1.0,
+       0.92
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "rico",
+   "text": "Und der Boss trägt ANZUG! | Du trägst 'nen ZIPPER!",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "rico": {
+       "at": [
+        0.55,
+        0.62
+       ],
+       "rot": 196,
+       "armR": "chest",
+       "armL": "spread",
+       "face": "shout",
+       "energy": 1
+      }
+     },
+     "cam": {
+      "on": "rico",
+      "size": "bust",
+      "az": [
+       -12,
+       -8
+      ],
+      "dist": [
+       1.02,
+       0.95
+      ]
+     }
+    },
+    {
+     "s": "zimmer",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -1.12
+       ],
+       "sit": 0.44,
+       "do": "rest",
+       "face": "bored",
+       "look": [
+        0,
+        -1
+       ],
+       "head": 6,
+       "nod": 12
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "bust",
+      "up": -0.08,
+      "az": [
+       -12,
+       -6
+      ],
+      "dist": [
+       1.12,
+       0.92
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "rico",
+   "text": "BOSS! | Der sitzt auf IHREM Stuhl!",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "falk": {
+       "at": [
+        2.45,
+        0.2
+       ],
+       "to": [
+        1.9,
+        0.15
+       ],
+       "rot": -90,
+       "walk": true,
+       "face": "neutral"
+      }
+     },
+     "cam": {
+      "on": "falk",
+      "size": "half",
+      "az": [
+       24,
+       20
+      ],
+      "dist": [
+       1.0,
+       0.95
+      ]
+     },
+     "sfx": [
+      {
+       "name": "schritte",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "zimmer",
+     "who": {
+      "rico": {
+       "at": [
+        0.55,
+        0.55
+       ],
+       "rot": 118,
+       "armR": "door",
+       "armL": "hang",
+       "turn": -6,
+       "face": "happy",
+       "energy": 1
+      },
+      "kaspar": {
+       "at": [
+        0,
+        -1.12
+       ],
+       "sit": 0.44,
+       "do": "rest",
+       "face": "calm",
+       "look": [
+        0.15,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": "rico",
+      "size": "half",
+      "az": [
+       -44,
+       -40
+      ],
+      "dist": [
+       1.0,
+       0.94
+      ]
+     }
+    }
+   ],
+   "lead": 0.75
+  },
+  {
+   "who": "falk",
+   "text": "Auf seinem.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "falk": {
+       "at": [
+        1.75,
+        0.15
+       ],
+       "rot": -100,
+       "do": "behind",
+       "face": "cold"
+      }
+     },
+     "cam": {
+      "on": "falk",
+      "size": "face",
+      "az": [
+       10,
+       6
+      ],
+      "dist": [
+       1.06,
+       0.94
+      ]
+     },
+     "drop": true
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.2
+  },
+  {
+   "who": "rico",
+   "text": "Was?",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "rico": {
+       "at": [
+        0.55,
+        0.55
+       ],
+       "rot": 118,
+       "do": "hang",
+       "face": "shock",
+       "energy": 0.1
+      }
+     },
+     "cam": {
+      "on": "rico",
+      "size": "face",
+      "az": [
+       -14,
+       -10
+      ],
+      "dist": [
+       1.1,
+       0.92
+      ]
+     },
+     "drop": true
+    }
+   ],
+   "tail": 0.12
+  },
+  {
+   "who": "falk",
+   "text": "Guten Abend, Boss.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "falk": {
+       "at": [
+        0.98,
+        -0.3
+       ],
+       "rot": 232,
+       "do": "behind",
+       "lean": 16,
+       "nod": 12,
+       "face": "neutral"
+      },
+      "kaspar": {
+       "at": [
+        0,
+        -1.12
+       ],
+       "sit": 0.44,
+       "do": "rest",
+       "face": "calm",
+       "look": [
+        0.15,
+        0
+       ],
+       "head": 20
+      }
+     },
+     "cam": {
+      "on": [
+       0.44,
+       1.22,
+       -0.75
+      ],
+      "size": "half",
+      "abs": true,
+      "dist": [
+       1.34,
+       1.24
+      ],
+      "az": [
+       -24,
+       -20
+      ],
+      "el": 3
+     },
+     "drop": true
+    }
+   ],
+   "lead": 0.15
+  },
+  {
+   "who": "kaspar",
+   "text": "Passt.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -1.12
+       ],
+       "sit": 0.44,
+       "do": "rest",
+       "face": "smug",
+       "look": [
+        0.15,
+        0
+       ],
+       "head": 6
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "half",
+      "up": 0.02,
+      "az": [
+       -8,
+       -3
+      ],
+      "el": -3,
+      "dist": [
+       1.12,
+       0.98
+      ]
+     },
+     "popup": {
+      "who": "kaspar",
+      "fit": "set",
+      "pieces": [
+       "top",
+       "bottom"
+      ],
+      "at": 0.05,
+      "dur": 2.0
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.9
+      }
+     ]
+    }
+   ],
+   "lead": 0.35,
+   "tail": 0.55
+  },
+  {
+   "who": "rico",
+   "text": "Aber... der Anzug?",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "rico": {
+       "at": [
+        0.55,
+        0.62
+       ],
+       "rot": 196,
+       "do": "hang",
+       "face": "fear",
+       "energy": 0.1,
+       "shrug": 0.5
+      }
+     },
+     "cam": {
+      "on": "rico",
+      "size": "bust",
+      "az": [
+       12,
+       8
+      ],
+      "el": 8,
+      "dist": [
+       1.02,
+       0.95
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Kratzt.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -1.12
+       ],
+       "sit": 0.44,
+       "do": "rest",
+       "face": "bored",
+       "look": [
+        0.15,
+        0
+       ],
+       "head": 14
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "face",
+      "az": [
+       -10,
+       -8
+      ],
+      "dist": [
+       1.02,
+       0.96
+      ]
+     }
+    }
+   ],
+   "lead": 0.15,
+   "tail": 0.12
+  },
+  {
+   "who": "falk",
+   "text": "Und der hier?",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "falk": {
+       "at": [
+        1.35,
+        0.3
+       ],
+       "rot": 214,
+       "do": "behind",
+       "head": 28,
+       "face": "neutral"
+      },
+      "rico": {
+       "at": [
+        0.5,
+        0.62
+       ],
+       "rot": 190,
+       "do": "hang",
+       "face": "fear",
+       "shrug": 0.4
+      }
+     },
+     "cam": {
+      "on": [
+       0.92,
+       1.22,
+       0.45
+      ],
+      "size": "half",
+      "dist": [
+       1.2,
+       1.12
+      ],
+      "az": [
+       186,
+       190
+      ],
+      "el": 2
+     }
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Kindertisch.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -1.12
+       ],
+       "sit": 0.44,
+       "do": "rest",
+       "face": "cold",
+       "look": [
+        0.15,
+        0
+       ],
+       "head": 14
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "eyes",
+      "az": [
+       -6,
+       -3
+      ],
+      "dist": [
+       1.4,
+       1.1
+      ],
+      "up": -0.03
+     },
+     "drop": true,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.3
+  },
+  {
+   "who": "rico",
+   "text": "Krieg ich mal Rot?",
+   "cuts": [
+    {
+     "s": "party",
+     "who": {
+      "rico": {
+       "at": [
+        0,
+        -0.6
+       ],
+       "sit": 0.28,
+       "do": "knees",
+       "kneeUp": 0.42,
+       "open": 0.5,
+       "face": "sad",
+       "energy": 0
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       0.8,
+       -0.35
+      ],
+      "size": "body",
+      "dist": [
+       0.98,
+       0.84
+      ],
+      "az": [
+       -8,
+       -3
+      ],
+      "el": 8
+     },
+     "trans": "flash"
+    }
+   ],
+   "lead": 0.55,
+   "tail": 0.1
+  },
+  {
+   "who": "kaspar",
+   "text": "Nö.",
+   "cuts": [
+    {
+     "s": "party",
+     "who": {
+      "rico": {
+       "at": [
+        0,
+        -0.6
+       ],
+       "sit": 0.28,
+       "do": "knees",
+       "kneeUp": 0.42,
+       "open": 0.5,
+       "face": "sad",
+       "head": 24,
+       "look": [
+        0.6,
+        0.5
+       ]
+      },
+      "kaspar": {
+       "at": [
+        0.62,
+        -1.15
+       ],
+       "rot": -14,
+       "do": "pockets",
+       "face": "smug",
+       "head": -10,
+       "look": [
+        -0.4,
+        -0.4
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.25,
+       1.04,
+       -0.75
+      ],
+      "size": "body",
+      "dist": [
+       0.96,
+       0.88
+      ],
+      "az": [
+       -4,
+       0
+      ],
+      "el": 5
+     }
+    }
+   ],
+   "lead": 0.35,
+   "tail": 1.5
+  }
+ ]
+}

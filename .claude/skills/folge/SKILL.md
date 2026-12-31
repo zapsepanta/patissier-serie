@@ -7,4 +7,4 @@ effort: xhigh
 The owner wants this series made with Claude Opus 5.6 at effort "Extra" (xhigh). This skill sets that effort.
 
 Read AGENTS.md in the repository root completely and follow "Production run" from step 1 to the end.
-Spend the effort on two things: the script (step 4) and looking at every single cut (steps 6 and 7).
+Take the format from "The formats". Spend the effort on two things: the script (step 4) and looking at every single cut (steps 6 and 7).

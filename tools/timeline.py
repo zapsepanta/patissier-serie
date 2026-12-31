@@ -152,7 +152,7 @@ def build(ep_dir):
         p['t1'] = round(min(p['t0'] + p.pop('dur'), dur), 3)
     from scipy.io import wavfile
     wavfile.write(os.path.join(ep_dir, 'vo', 'voice.wav'), SR, voice[:int(dur * SR)])
-    tl = {'n': ep['n'], 'title': ep['title'], 'hook': {'t1': 2.3, **ep['hook']}, 'next': {'dur': 1.9, **ep['next']}, 'meter': ep.get('meter'), 'gold': ep.get('gold', []), 'fps': FPS, 'dur': dur,
+    tl = {'n': ep['n'], 'title': ep['title'], 'format': ep.get('format', 'stadt'), 'hook': {'t1': 2.3, **ep['hook']}, 'next': {'dur': 1.9, **ep['next']}, 'meter': ep.get('meter'), 'gold': ep.get('gold', []), 'fps': FPS, 'dur': dur,
           'scenes': ep['scenes'], 'outfits': ep['outfits'], 'shots': shots, 'lines': lines, 'popups': popups}
     json.dump(tl, open(os.path.join(ep_dir, 'timeline.json'), 'w'), ensure_ascii=False, indent=0)
     spoken = sum(len(L['text'].split()) for L in lines)

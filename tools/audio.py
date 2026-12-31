@@ -60,7 +60,7 @@ def mix(ep_dir):
                 cache[nm] = x / (np.abs(x).max() + 1e-9)                          # recordings come at wildly different levels
             x = cache[nm]; i = max(0, int((s['t0'] + e.get('at', 0)) * SR)); j = min(n, i + len(x))
             fx[i:j] += x[:j - i] * FX * e.get('gain', .55 if nm == 'whoosh' else 1)
-    m = load(os.path.join(ROOT, 'assets', 'theme.mp3'), 2)
+    m = load(os.path.join(ROOT, 'assets', 'theme.mp3' if tl.get('format', 'stadt') == 'stadt' else 'nacht.mp3'), 2)
     m = np.vstack([m] * int(np.ceil(n / len(m))))[:n]
     env = np.ones(n)
     for s in tl['shots']:

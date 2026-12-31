@@ -1,0 +1,553 @@
+{
+ "n": 29,
+ "format": "solo",
+ "title": "Vertrau mir",
+ "premise": "A calm man on a roof above the clouds tells how his brother turned his 400 euros into 4 in forty minutes. His mother lends him five, he calls it plus 125 percent. The zipper fits.",
+ "hook": {
+  "text": "400 € auf dem Konto.\nDann kam mein Bruder."
+ },
+ "next": {
+  "text": "Wer hat auch so einen\nBruder? Markier ihn."
+ },
+ "takes": {
+  "kaspar": "[calm, deadpan, telling it as if nothing happened] Ich hatte vierhundert Euro. [flat] Dann hat mein Bruder gesagt: Vertrau mir. [dry] Jetzt hab ich vier. In vierzig Minuten. Ich saß noch beim Friseur. [flat] Er schreibt: Nicht verkaufen. [dry, slightly confused] Was soll ich verkaufen? Es sind vier Euro. [calm] Meine Mutter hat mir fünf geliehen. [calm, a little proud] Jetzt hab ich neun. Hundertfünfundzwanzig Prozent. [dead serious] Ich geb bald Kurse. [pause] [calm, satisfied] Egal. Der Zipper sitzt."
+ },
+ "outfits": {
+  "kaspar": {
+   "set": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Light Purple"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Light Purple"
+    ]
+   }
+  }
+ },
+ "scenes": {
+  "dach": {
+   "set": "dach",
+   "who": {}
+  },
+  "handy": {
+   "set": "handy",
+   "who": {}
+  }
+ },
+ "beats": [
+  {
+   "who": "kaspar",
+   "text": "Ich hatte vierhundert Euro.",
+   "lead": 0.0,
+   "cuts": [
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "calm",
+       "do": "pockets",
+       "rot": 8,
+       "head": -6
+      }
+     },
+     "cam": {
+      "on": [
+       0.25,
+       1.15,
+       -0.95
+      ],
+      "size": "wide",
+      "abs": true,
+      "dist": [
+       0.98,
+       0.8
+      ],
+      "az": [
+       -14,
+       -10
+      ],
+      "el": [
+       -6,
+       -4
+      ]
+     },
+     "sfx": [
+      {
+       "name": "wind",
+       "gain": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Dann hat mein Bruder gesagt: | Vertrau mir.",
+   "cuts": [
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "calm",
+       "do": "pockets",
+       "rot": 8,
+       "head": 4
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "half",
+      "az": [
+       -26,
+       -22
+      ],
+      "dist": [
+       1.1,
+       1.0
+      ]
+     }
+    },
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "cold",
+       "do": "hang",
+       "rot": 0
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "face",
+      "az": [
+       10,
+       7
+      ],
+      "dist": [
+       1.08,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Jetzt hab ich vier.",
+   "tail": 0.35,
+   "cuts": [
+    {
+     "s": "handy",
+     "cam": {
+      "on": [
+       0,
+       1.27,
+       0.04
+      ],
+      "size": "face",
+      "dist": [
+       1.62,
+       1.46
+      ],
+      "az": [
+       6,
+       3
+      ],
+      "el": 2
+     },
+     "screen": {
+      "title": "Kontostand",
+      "from": 400,
+      "to": 4
+     },
+     "trans": "flash",
+     "drop": true
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "In vierzig Minuten. | Ich saß noch beim Friseur.",
+   "cuts": [
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "bored",
+       "do": "pockets",
+       "rot": 0
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "bust",
+      "az": [
+       18,
+       14
+      ],
+      "dist": [
+       1.06,
+       0.98
+      ]
+     }
+    },
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "sad",
+       "look": [
+        0,
+        -0.4
+       ],
+       "do": "cross",
+       "nod": 8
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "bust",
+      "az": [
+       -14,
+       -10
+      ],
+      "dist": [
+       1.02,
+       0.95
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Er schreibt: Nicht verkaufen.",
+   "tail": 0.25,
+   "cuts": [
+    {
+     "s": "handy",
+     "cam": {
+      "on": [
+       0,
+       1.27,
+       0.04
+      ],
+      "size": "face",
+      "dist": [
+       1.62,
+       1.46
+      ],
+      "az": [
+       6,
+       3
+      ],
+      "el": 2
+     },
+     "screen": {
+      "chat": "Bruder",
+      "msg": "NICHT\nVERKAUFEN!!"
+     }
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Was soll ich verkaufen? | Es sind vier Euro.",
+   "cuts": [
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "sus",
+       "do": "spread",
+       "energy": 0.3
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "half",
+      "az": [
+       12,
+       8
+      ],
+      "dist": [
+       1.02,
+       0.96
+      ]
+     }
+    },
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "cold",
+       "do": "hang"
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "eyes",
+      "az": [
+       -6,
+       -3
+      ],
+      "dist": [
+       1.5,
+       1.25
+      ],
+      "up": -0.03
+     }
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Meine Mutter hat mir fünf geliehen.",
+   "cuts": [
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "sad",
+       "do": "behind",
+       "nod": 10,
+       "look": [
+        0,
+        -0.6
+       ]
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "bust",
+      "az": [
+       -22,
+       -18
+      ],
+      "dist": [
+       1.08,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Jetzt hab ich neun.",
+   "tail": 0.3,
+   "cuts": [
+    {
+     "s": "handy",
+     "cam": {
+      "on": [
+       0,
+       1.27,
+       0.04
+      ],
+      "size": "face",
+      "dist": [
+       1.62,
+       1.46
+      ],
+      "az": [
+       6,
+       3
+      ],
+      "el": 2
+     },
+     "screen": {
+      "title": "Kontostand",
+      "from": 4,
+      "to": 9
+     },
+     "trans": "flash"
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Hundertfünfundzwanzig Prozent. | Ich geb bald Kurse.",
+   "cuts": [
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "smug",
+       "do": "cross",
+       "nod": -5
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "bust",
+      "az": [
+       16,
+       12
+      ],
+      "el": [
+       -9,
+       -7
+      ],
+      "dist": [
+       1.05,
+       0.98
+      ]
+     }
+    },
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "cold",
+       "do": "cross",
+       "nod": -3
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "face",
+      "az": [
+       -10,
+       -7
+      ],
+      "el": -3,
+      "dist": [
+       1.05,
+       0.95
+      ]
+     },
+     "drop": true
+    }
+   ]
+  },
+  {
+   "who": "kaspar",
+   "text": "Egal. | Der Zipper sitzt.",
+   "tail": 1.9,
+   "cuts": [
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "bored",
+       "do": "hang",
+       "head": 30,
+       "look": [
+        0.7,
+        0.3
+       ],
+       "rot": 0
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "bust",
+      "az": [
+       -8,
+       -6
+      ],
+      "dist": [
+       1.0,
+       0.96
+      ]
+     },
+     "drop": true,
+     "popup": {
+      "who": "kaspar",
+      "fit": "set",
+      "pieces": [
+       "top",
+       "bottom"
+      ],
+      "at": 0.0,
+      "dur": 1.75
+     }
+    },
+    {
+     "s": "dach",
+     "who": {
+      "kaspar": {
+       "at": [
+        0,
+        -0.95
+       ],
+       "face": "smug",
+       "rot": 4,
+       "do": "pockets"
+      }
+     },
+     "cam": {
+      "on": "kaspar",
+      "size": "half",
+      "up": 0.04,
+      "az": [
+       -12,
+       -4
+      ],
+      "el": [
+       -4,
+       -3
+      ],
+      "dist": [
+       1.02,
+       0.86
+      ]
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.9
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -56,7 +56,7 @@
   "name": "Frau Kunze",
   "role": "Teacher. Strict, glasses, knows everything.",
   "voice": null,
-  "brand": false,
+  "brand": true,
   "color": "#c6f29a",
   "look": {
    "skin": "#f1c9ab",
@@ -77,7 +77,7 @@
   "name": "Kevin",
   "role": "Barber. Never listens.",
   "voice": null,
-  "brand": false,
+  "brand": true,
   "color": "#ffd36b",
   "look": {
    "skin": "#e9b48e",
@@ -95,7 +95,7 @@
   "name": "Der Bürgermeister",
   "role": "Mayor. Rich, loud, top hat.",
   "voice": null,
-  "brand": false,
+  "brand": true,
   "color": "#ffd23f",
   "look": {
    "skin": "#f2bfa3",
@@ -115,7 +115,7 @@
   "name": "Der Polizist",
   "role": "Policeman. Takes the rule of the day far too seriously.",
   "voice": null,
-  "brand": false,
+  "brand": true,
   "color": "#8fb7ff",
   "look": {
    "skin": "#dca27c",
@@ -156,7 +156,7 @@
   "name": "Mama",
   "role": "His mother.",
   "voice": "X3pPkRqi74RbpbXMpacI",
-  "brand": false,
+  "brand": true,
   "color": "#ffc2a1",
   "look": {
    "skin": "#c98d62",
@@ -177,7 +177,7 @@
   "role": "His father. Deep voice, few words, has given up.",
   "voice": "VatflTWtrbEh3nBzvwpy",
   "voice_name": "Marek - Rough, Dry & Direct",
-  "brand": false,
+  "brand": true,
   "color": "#ffcf70",
   "look": {
    "skin": "#c08258",
@@ -197,7 +197,7 @@
   "role": "Returns desk. Bored, sees everything, chews gum.",
   "voice": "YSsw6Xh8H4vnTOiBI2n5",
   "voice_name": "Fiona - raspy, charismatic, cheeky young",
-  "brand": false,
+  "brand": true,
   "color": "#9ff0c0",
   "look": {
    "skin": "#edc09c",
@@ -217,7 +217,7 @@
   "name": "Passant",
   "role": "Anybody.",
   "voice": null,
-  "brand": false,
+  "brand": true,
   "look": {
    "skin": "#e6b08a",
    "hair": {
@@ -232,7 +232,7 @@
   "name": "Passantin",
   "role": "Anybody.",
   "voice": null,
-  "brand": false,
+  "brand": true,
   "look": {
    "skin": "#8a5636",
    "hair": {
@@ -250,7 +250,7 @@
   "name": "Passant",
   "role": "Anybody.",
   "voice": null,
-  "brand": false,
+  "brand": true,
   "look": {
    "skin": "#f3cbb0",
    "hair": {
@@ -266,7 +266,7 @@
   "name": "Deine Mama",
   "role": "The viewer's mother. Only ever seen looking for something.",
   "voice": null,
-  "brand": false,
+  "brand": true,
   "look": {
    "skin": "#f0c8a8",
    "hair": {
@@ -297,5 +297,30 @@
    "old": true,
    "shoes": "#f4f4f4"
   }
+ },
+ "kaspar": {
+  "name": "Kaspar",
+  "role": "Night format. The calm one. 24, never raises his voice, answers with one or two words. Nobody recognises him as the boss, because he wears a zipper instead of a suit. His word is \"Passt.\"",
+  "voice": "1RqQZf1DSt04oYSqaxNK",
+  "brand": true,
+  "human": "kaspar",
+  "curly": true,
+  "voice_name": "Lucas - Calm and Deep Voice"
+ },
+ "rico": {
+  "name": "Rico",
+  "role": "Night format. Loud, gold chain, moustache. Works here since yesterday and knows every rule. Always wrong.",
+  "voice": "LvlM6UD7pLIgPGDeuuxU",
+  "brand": true,
+  "human": "rico",
+  "voice_name": "Kalle – Raspy & Energetic"
+ },
+ "falk": {
+  "name": "Falk",
+  "role": "Night format. Old, grey suit, red tie, very polite. Says the sentence that turns everything.",
+  "voice": "4Xg9AicinH9mkjyX3jai",
+  "brand": true,
+  "human": "falk",
+  "voice_name": "Hans - Rich, Steady & Expressive"
  }
 }

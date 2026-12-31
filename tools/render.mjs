@@ -3,7 +3,7 @@
 //   node tools/render.mjs episodes/025 --snap 0.1,3.2     stills -> episodes/025/snaps/   ("cuts" = first and last moment of every cut)
 //   node tools/render.mjs episodes/025 --check            is everybody the camera is on really visible? -> episodes/025/qa/check.json
 import { createRequire } from 'module';
-import { mkdirSync, readFile, writeFileSync, renameSync, rmSync } from 'fs';
+import { mkdirSync, readFile, readFileSync, writeFileSync, renameSync, rmSync } from 'fs';
 import { spawn, execFileSync } from 'child_process';
 import http from 'http';
 import path from 'path';
@@ -20,7 +20,7 @@ const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle
 const stop = async (code) => { await browser.close(); server.close(); process.exit(code); };
 async function open() {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } }); page.on('pageerror', (e) => console.log('PAGE ERROR:', e.message));
-  await page.goto(`http://127.0.0.1:${server.address().port}/engine/index.html?ep=${ep}`); await page.waitForFunction(() => window.__ready || window.__error, null, { timeout: 120000 });
+  await page.goto(`http://127.0.0.1:${server.address().port}/engine/${(JSON.parse(readFileSync(`${ep}/timeline.json`)).format || "stadt") === "stadt" ? "index" : "nacht"}.html?ep=${ep}`); await page.waitForFunction(() => window.__ready || window.__error, null, { timeout: 120000 });
   const e = await page.evaluate(() => window.__error); if (e) { console.log('ERROR:', e); await stop(1); } return page;
 }
 const first = await open(), TL = await first.evaluate(() => window.__TL), FPS = TL.fps, N = Math.round(TL.dur * FPS);

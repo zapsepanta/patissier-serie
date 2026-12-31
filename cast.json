@@ -96,7 +96,7 @@
  "buergermeister": {
   "name": "Der Bürgermeister",
   "role": "Mayor. Rich, loud, top hat.",
-  "voice": null,
+  "voice": "4Xg9AicinH9mkjyX3jai",
   "brand": true,
   "color": "#ffd23f",
   "look": {
@@ -111,12 +111,13 @@
    "hat": "tophat",
    "shoes": "#17171c",
    "size": 1.08
-  }
+  },
+  "voice_name": "Hans - Rich, Steady & Expressive"
  },
  "polizist": {
   "name": "Der Polizist",
   "role": "Policeman. Takes the rule of the day far too seriously.",
-  "voice": null,
+  "voice": "1RqQZf1DSt04oYSqaxNK",
   "brand": true,
   "color": "#8fb7ff",
   "look": {
@@ -130,7 +131,8 @@
    "beard": "#3a2a20",
    "moustache": true,
    "shoes": "#17171c"
-  }
+  },
+  "voice_name": "Lucas - Calm and Deep Voice"
  },
  "oma": {
   "name": "Oma Gerda",

@@ -1,0 +1,1939 @@
+{
+ "n": 32,
+ "tempo": 1.2,
+ "title": "Jeden Tag ein neuer Chef",
+ "topic": "Angeber",
+ "rule": "Los: jeden Tag ist ein anderer dran",
+ "premise": "Every day somebody else is the boss: whoever finds the golden ticket in his pocket in the morning. The mayor was boss once, eleven years ago, and still wears the velvet robe. He looks down on the narrator's zipper. Then the door opens and the policeman greets the boss. Not him. The robe has no pockets.",
+ "sends_to": "to the friend who always behaves like the boss",
+ "model": "nightbus.shop reel of 2026-12-30 (285,000 likes in a day), structure only: insult about the clothes, a polite silence, the door opens, somebody greets the insulted one as the boss, the insulter looks at his own clothes",
+ "costumes": "the velvet robe of the ex-boss is the joke: it has no pockets, at the end he wears the zipper",
+ "meter": {
+  "label": "CHEF HEUTE",
+  "unit": "",
+  "start": "TOASTER",
+  "mode": "keys",
+  "color": "#ffd23f"
+ },
+ "hook": {
+  "text": "JEDEN TAG EIN NEUER"
+ },
+ "next": {
+  "text": "WER HÄLT SICH BEI EUCH\nFÜR DEN CHEF?"
+ },
+ "gold": [
+  "chef",
+  "los",
+  "tasche",
+  "taschen"
+ ],
+ "takes": {
+  "ich": "[fast, deadpan, telling a crazy story to a friend] In dieser Stadt ist jeden Tag jemand anderes Chef. Das Los steckt morgens in irgendeiner Tasche. Montag war es Oma. Mittagsschlaf für alle. Dienstag der Toaster. [serious] Bester Chef bisher. [dry, gossiping] Das ist der Bürgermeister. Der war mal Chef. Vor elf Jahren. Den Mantel trägt er immer noch. [fast, deadpan] Heute steh ich neben ihm vorm Rathaus. Er guckt auf meinen Zipper. [flat] Ich sag nichts. Hände in die Taschen. [surprised, quieter] Da ist was drin. [fast, tense] Dann geht die Tür auf. [dry, amused] Elf Jahre sucht er schon das Los. [deadpan] Sein Mantel hat keine Taschen. [proud] Mein erster Befehl: Taschen für alle. [conspiratorial] Und du? Greif mal in deine Tasche. Vielleicht bist du heute dran.",
+  "buergermeister": "[pompous, condescending, amused] Im Zipper? So wirst du nie Chef. [dignified, self-satisfied] Morgen.",
+  "polizist": "[calm, official, respectful] Morgen, Chef. [flat, dry, correcting him] Nicht Sie."
+ },
+ "outfits": {
+  "ich": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Dark Gray"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Dark Gray"
+    ]
+   }
+  },
+  "buergermeister": {
+   "mantel": {
+    "top": {
+     "kind": "mantel",
+     "c": "#94203c",
+     "c2": "#f7f2e8"
+    },
+    "bottom": {
+     "kind": "plain",
+     "c": "#2b2430"
+    }
+   },
+   "neu": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Dark Gray"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Navy Blue"
+    ]
+   }
+  },
+  "polizist": {
+   "a": {
+    "top": [
+     "Basic Quarter Zip",
+     "Black"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Navy Blue"
+    ]
+   }
+  },
+  "oma": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Flower Gray"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Pink"
+    ]
+   }
+  },
+  "mila": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Haze Blue"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Blue"
+    ]
+   }
+  },
+  "deniz": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Dark Green"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Oat Gray"
+    ]
+   }
+  },
+  "kevin": {
+   "a": {
+    "top": [
+     "New Era v1 Tee",
+     "White"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Coffee"
+    ]
+   }
+  },
+  "typ1": {
+   "a": {
+    "top": [
+     "New Era v1 Tee",
+     "Sky Blue"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Black"
+    ]
+   }
+  },
+  "typ2": {
+   "a": {
+    "top": [
+     "Basic Quarter Zip",
+     "Beige"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Dull Red"
+    ]
+   }
+  }
+ },
+ "scenes": {
+  "thron": {
+   "set": "plaza",
+   "who": {},
+   "props": [
+    {
+     "prop": "thron",
+     "at": [
+      0,
+      0.74,
+      -4.0
+     ]
+    }
+   ]
+  },
+  "strasse": {
+   "set": "street",
+   "who": {}
+  },
+  "platz": {
+   "set": "plaza",
+   "who": {}
+  },
+  "see": {
+   "set": "park",
+   "who": {},
+   "props": [
+    {
+     "prop": "see",
+     "at": [
+      0,
+      0,
+      -2.2
+     ],
+     "r": 4.2
+    }
+   ]
+  },
+  "tor": {
+   "set": "rathaus",
+   "who": {},
+   "props": [
+    {
+     "prop": "tor",
+     "at": [
+      0,
+      0,
+      -2.2
+     ],
+     "shut": true
+    }
+   ]
+  },
+  "offen": {
+   "set": "rathaus",
+   "who": {},
+   "props": [
+    {
+     "prop": "tor",
+     "at": [
+      0,
+      0,
+      -2.2
+     ],
+     "open": true
+    }
+   ]
+  },
+  "auf": {
+   "set": "rathaus",
+   "who": {},
+   "props": [
+    {
+     "prop": "tor",
+     "at": [
+      0,
+      0,
+      -2.2
+     ],
+     "wait": 0.12
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "who": "ich",
+   "text": "In dieser Stadt ist jeden Tag | jemand anderes Chef.",
+   "cuts": [
+    {
+     "s": "thron",
+     "who": {
+      "polizist": {
+       "at": [
+        -1.42,
+        -3.0
+       ],
+       "y": 0.74,
+       "rot": 30,
+       "do": "salute",
+       "face": "strict",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "kevin": {
+       "at": [
+        1.42,
+        -3.0
+       ],
+       "y": 0.74,
+       "rot": -30,
+       "do": "pray",
+       "face": "love"
+      }
+     },
+     "props": [
+      {
+       "prop": "toaster",
+       "at": [
+        0,
+        1.16,
+        -3.8
+       ],
+       "scale": 1.7
+      },
+      {
+       "prop": "krone",
+       "at": [
+        0,
+        2.74,
+        -3.8
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.55,
+       -3.4
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.86,
+       1.7
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "kasse",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "thron",
+     "trans": "flash",
+     "meter": "OMA",
+     "who": {
+      "oma": {
+       "at": [
+        0,
+        -3.85
+       ],
+       "y": 0.74,
+       "do": "yay",
+       "hat": "crown",
+       "face": "happy"
+      },
+      "polizist": {
+       "at": [
+        -1.42,
+        -3.0
+       ],
+       "y": 0.74,
+       "rot": 30,
+       "do": "salute",
+       "face": "strict",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "kevin": {
+       "at": [
+        1.42,
+        -3.0
+       ],
+       "y": 0.74,
+       "rot": -30,
+       "do": "pray",
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.6,
+       -3.4
+      ],
+      "size": "half",
+      "az": [
+       -2,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.7,
+       1.58
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Das Los steckt morgens | in irgendeiner Tasche.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "meter": "?",
+     "who": {
+      "mila": {
+       "at": [
+        0.18,
+        0
+       ],
+       "do": "reach",
+       "face": "shock",
+       "look": [
+        -0.6,
+        0.5
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "los",
+       "at": [
+        -0.5,
+        2.12,
+        1.05
+       ],
+       "rot": -8,
+       "scale": 0.86,
+       "bob": 0.03
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.05,
+       2.72,
+       0.2
+      ],
+      "size": "bust",
+      "az": [
+       -8,
+       -3
+      ],
+      "el": 3,
+      "dist": [
+       1.24,
+       1.14
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "deniz": {
+       "at": [
+        -1.05,
+        0.1
+       ],
+       "rot": 10,
+       "do": "pat",
+       "face": "nervous"
+      },
+      "typ2": {
+       "at": [
+        0.1,
+        -1.3
+       ],
+       "do": "pat",
+       "face": "sus"
+      },
+      "kevin": {
+       "at": [
+        1.1,
+        0.1
+       ],
+       "rot": -12,
+       "do": "pat",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.35,
+       0
+      ],
+      "size": "half",
+      "az": [
+       4,
+       -2
+      ],
+      "el": 4,
+      "dist": [
+       1.72,
+       1.62
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "rascheln",
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Montag war es Oma. | Mittagsschlaf für alle.",
+   "cuts": [
+    {
+     "s": "thron",
+     "trans": "whip",
+     "meter": "OMA",
+     "who": {
+      "oma": {
+       "at": [
+        0,
+        -3.85
+       ],
+       "y": 0.74,
+       "do": "megaphone",
+       "hold": "megaphone",
+       "hat": "crown",
+       "face": "angry"
+      }
+     },
+     "cam": {
+      "on": "oma",
+      "size": "half",
+      "az": [
+       -14,
+       -6
+      ],
+      "el": -2,
+      "dist": [
+       1.0,
+       0.94
+      ]
+     }
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "deniz": {
+       "at": [
+        -1.3,
+        1.0
+       ],
+       "y": 0.34,
+       "pitch": -1.5708,
+       "do": "lie",
+       "face": "sleep"
+      },
+      "mila": {
+       "at": [
+        0,
+        1.3
+       ],
+       "y": 0.34,
+       "pitch": -1.5708,
+       "do": "lie",
+       "face": "sleep"
+      },
+      "polizist": {
+       "at": [
+        1.3,
+        1.0
+       ],
+       "y": 0.34,
+       "pitch": -1.5708,
+       "do": "lie",
+       "face": "sleep"
+      },
+      "kevin": {
+       "at": [
+        -0.72,
+        -2.7
+       ],
+       "y": 0.34,
+       "pitch": -1.5708,
+       "do": "lie",
+       "face": "sleep"
+      },
+      "typ2": {
+       "at": [
+        0.72,
+        -2.7
+       ],
+       "y": 0.34,
+       "pitch": -1.5708,
+       "do": "lie",
+       "face": "sleep"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       0.4,
+       -1.5
+      ],
+      "size": "wide",
+      "az": [
+       -4,
+       2
+      ],
+      "el": 58,
+      "dist": [
+       1.02,
+       0.95
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "schnarchen",
+       "gain": 0.9
+      }
+     ]
+    }
+   ],
+   "tail": 0.12
+  },
+  {
+   "who": "ich",
+   "text": "Dienstag der Toaster. | Bester Chef bisher.",
+   "cuts": [
+    {
+     "s": "thron",
+     "trans": "whip",
+     "dir": -1,
+     "meter": "TOASTER",
+     "props": [
+      {
+       "prop": "toaster",
+       "at": [
+        0,
+        1.16,
+        -3.8
+       ],
+       "scale": 1.7
+      },
+      {
+       "prop": "toast",
+       "at": [
+        0,
+        2.3899999999999997,
+        -3.8
+       ],
+       "to": [
+        0,
+        2.99,
+        -3.8
+       ],
+       "scale": 1.6
+      },
+      {
+       "prop": "krone",
+       "at": [
+        0,
+        3.04,
+        -3.8
+       ],
+       "to": [
+        0,
+        3.79,
+        -3.8
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.75,
+       -3.8
+      ],
+      "size": "half",
+      "az": [
+       14,
+       6
+      ],
+      "el": 1,
+      "dist": [
+       1.3,
+       1.2
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "toaster",
+       "gain": 0.9
+      }
+     ]
+    },
+    {
+     "s": "thron",
+     "who": {
+      "deniz": {
+       "at": [
+        -1.4,
+        -3.2
+       ],
+       "y": 0.74,
+       "rot": 34,
+       "do": "hug",
+       "face": "love"
+      },
+      "mila": {
+       "at": [
+        1.4,
+        -3.2
+       ],
+       "y": 0.74,
+       "rot": -34,
+       "do": "pray",
+       "face": "love"
+      }
+     },
+     "props": [
+      {
+       "prop": "toaster",
+       "at": [
+        0,
+        1.16,
+        -3.8
+       ],
+       "scale": 1.7
+      },
+      {
+       "prop": "krone",
+       "at": [
+        0,
+        2.74,
+        -3.8
+       ]
+      },
+      {
+       "prop": "heart",
+       "at": [
+        -0.45,
+        3.75,
+        -2.9
+       ],
+       "bob": 0.1,
+       "scale": 0.32
+      },
+      {
+       "prop": "heart",
+       "at": [
+        0.5,
+        4.0,
+        -2.9
+       ],
+       "bob": 0.14,
+       "scale": 0.4
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.5,
+       -3.4
+      ],
+      "size": "half",
+      "az": [
+       -6,
+       -2
+      ],
+      "el": 6,
+      "dist": [
+       1.62,
+       1.5
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.5
+      }
+     ]
+    }
+   ],
+   "tail": 0.12
+  },
+  {
+   "who": "ich",
+   "text": "Das ist der Bürgermeister. | Der war mal Chef. Vor elf Jahren.",
+   "cuts": [
+    {
+     "s": "platz",
+     "trans": "whip",
+     "meter": "NICHT ER",
+     "who": {
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        0,
+        0
+       ],
+       "do": "hero",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "buergermeister",
+      "size": "body",
+      "az": [
+       -16,
+       -8
+      ],
+      "el": 0,
+      "dist": [
+       0.98,
+       0.9
+      ]
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "thron",
+     "gray": true,
+     "who": {
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        0,
+        -3.85
+       ],
+       "y": 0.74,
+       "do": "yay",
+       "hat": "crown",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "buergermeister",
+      "size": "half",
+      "az": [
+       8,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.12,
+       1.04
+      ]
+     },
+     "tag": [
+      "VOR 11 JAHREN",
+      "#ffffff"
+     ],
+     "sfx": [
+      {
+       "name": "kratzer",
+       "gain": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Den Mantel trägt er immer noch.",
+   "cuts": [
+    {
+     "s": "see",
+     "trans": "whip",
+     "who": {
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        0,
+        -0.8
+       ],
+       "y": -1.05,
+       "do": "wave",
+       "ring": "duck",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       1.55,
+       -0.4
+      ],
+      "size": "half",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": 6,
+      "dist": [
+       1.3,
+       1.2
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "platsch",
+       "gain": 0.8
+      }
+     ]
+    }
+   ],
+   "tail": 0.12
+  },
+  {
+   "who": "ich",
+   "text": "Heute steh ich neben ihm vorm Rathaus.",
+   "cuts": [
+    {
+     "s": "tor",
+     "trans": "whip",
+     "meter": "?",
+     "who": {
+      "ich": {
+       "at": [
+        -0.95,
+        0
+       ],
+       "do": "stand",
+       "face": "neutral",
+       "pocket": "los"
+      },
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        0.95,
+        0
+       ],
+       "do": "hero",
+       "face": "smug",
+       "look": [
+        0,
+        -0.6
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.06,
+       2.75,
+       0
+      ],
+      "size": "body",
+      "az": [
+       -6,
+       2
+      ],
+      "el": 1,
+      "dist": [
+       1.2,
+       1.08
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Er guckt | auf meinen Zipper.",
+   "cuts": [
+    {
+     "s": "tor",
+     "who": {
+      "ich": {
+       "at": [
+        -0.86,
+        0
+       ],
+       "do": "stand",
+       "face": "nervous",
+       "look": [
+        1,
+        -0.4
+       ],
+       "pocket": "los"
+      },
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        0.86,
+        0
+       ],
+       "rot": -48,
+       "do": "stand",
+       "face": "sus",
+       "look": [
+        -0.6,
+        0.9
+       ],
+       "nod": 0.22
+      }
+     },
+     "cam": {
+      "on": [
+       0.04,
+       2.72,
+       0
+      ],
+      "size": "half",
+      "az": [
+       6,
+       3
+      ],
+      "el": 2,
+      "dist": [
+       1.5,
+       1.42
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "tor",
+     "talk": null,
+     "who": {
+      "ich": {
+       "at": [
+        -0.95,
+        0
+       ],
+       "do": "stand",
+       "face": "nervous",
+       "pocket": "los"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.95,
+       1.72,
+       0.3
+      ],
+      "size": "face",
+      "az": [
+       10,
+       -4
+      ],
+      "el": 2,
+      "dist": [
+       1.05,
+       0.86
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.35,
+       "at": 0.25
+      }
+     ]
+    }
+   ],
+   "tail": 0.25
+  },
+  {
+   "who": "buergermeister",
+   "text": "Im Zipper? | So wirst du nie Chef.",
+   "cuts": [
+    {
+     "s": "tor",
+     "who": {
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        0.95,
+        0
+       ],
+       "rot": -30,
+       "do": "stand",
+       "face": "sus",
+       "look": [
+        -0.8,
+        0.5
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.95,
+       3.05,
+       0
+      ],
+      "size": "face",
+      "az": [
+       -12,
+       -8
+      ],
+      "el": -4,
+      "dist": [
+       1.12,
+       1.05
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "tor",
+     "who": {
+      "ich": {
+       "at": [
+        -0.86,
+        0.1
+       ],
+       "rot": 14,
+       "do": "stand",
+       "face": "sad",
+       "look": [
+        1,
+        -0.6
+       ],
+       "pocket": "los"
+      },
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        0.9,
+        0
+       ],
+       "rot": -46,
+       "do": "point",
+       "face": "smug",
+       "look": [
+        -0.7,
+        0.4
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.02,
+       2.7,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -5,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.52,
+       1.42
+      ],
+      "abs": true
+     }
+    }
+   ],
+   "lead": 0.1,
+   "tail": 0.2
+  },
+  {
+   "who": "ich",
+   "text": "Ich sag nichts. | Hände in die Taschen. | Da ist was drin.",
+   "cuts": [
+    {
+     "s": "tor",
+     "talk": null,
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        -0.95,
+        0
+       ],
+       "do": "stand",
+       "face": "dead",
+       "pocket": "los"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.95,
+       2.95,
+       0
+      ],
+      "size": "face",
+      "az": [
+       -6,
+       -2
+      ],
+      "el": 0,
+      "dist": [
+       1.18,
+       1.08
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "tor",
+     "who": {
+      "ich": {
+       "at": [
+        -0.95,
+        0
+       ],
+       "do": "warm",
+       "face": "neutral",
+       "look": [
+        0.4,
+        0
+       ],
+       "pocket": "los"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.95,
+       2.42,
+       0
+      ],
+      "size": "bust",
+      "az": [
+       8,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.3,
+       1.18
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "rascheln",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "s": "tor",
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        -0.95,
+        0
+       ],
+       "do": "give",
+       "face": "shock",
+       "look": [
+        0,
+        0.9
+       ],
+       "nod": 0.12
+      }
+     },
+     "props": [
+      {
+       "prop": "los",
+       "at": [
+        -0.93,
+        1.98,
+        1.02
+       ],
+       "pitch": -0.25,
+       "scale": 0.92,
+       "pop": true,
+       "bob": 0.03
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.95,
+       2.72,
+       0
+      ],
+      "size": "bust",
+      "az": [
+       -6,
+       -2
+      ],
+      "el": 5,
+      "dist": [
+       1.3,
+       1.18
+      ],
+      "abs": true,
+      "side": 0.46
+     },
+     "popup": {
+      "who": "ich",
+      "fit": "a",
+      "pieces": [
+       "top"
+      ],
+      "at": 0.04,
+      "dur": 1.3
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.9
+      }
+     ]
+    }
+   ],
+   "tail": 0.8
+  },
+  {
+   "who": "ich",
+   "text": "Dann geht die Tür auf.",
+   "cuts": [
+    {
+     "s": "auf",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "at": [
+        -1.15,
+        0.4
+       ],
+       "rot": 180,
+       "do": "stand"
+      },
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        1.15,
+        0.4
+       ],
+       "rot": 180,
+       "do": "stand"
+      },
+      "polizist": {
+       "at": [
+        0,
+        -4.6
+       ],
+       "to": [
+        0,
+        -3.6
+       ],
+       "do": "walk",
+       "face": "strict"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.75,
+       -1.6
+      ],
+      "size": "body",
+      "az": [
+       -3,
+       1
+      ],
+      "el": 3,
+      "dist": [
+       1.36,
+       1.18
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "quietschen",
+       "gain": 0.7
+      },
+      {
+       "name": "boom",
+       "gain": 0.5,
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "tail": 0.45
+  },
+  {
+   "who": "polizist",
+   "text": "Morgen, Chef.",
+   "cuts": [
+    {
+     "s": "offen",
+     "who": {
+      "polizist": {
+       "at": [
+        0,
+        -2.6
+       ],
+       "do": "salute",
+       "face": "strict"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.75,
+       -2.6
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       0
+      ],
+      "el": -2,
+      "dist": [
+       1.05,
+       0.98
+      ],
+      "abs": true
+     }
+    }
+   ],
+   "lead": 0.12,
+   "tail": 0.06,
+   "gain": 1.42
+  },
+  {
+   "who": "buergermeister",
+   "text": "Morgen.",
+   "cuts": [
+    {
+     "s": "tor",
+     "who": {
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        0.95,
+        0
+       ],
+       "rot": 0,
+       "do": "hero",
+       "face": "smug",
+       "look": [
+        0,
+        -1
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.95,
+       3.0,
+       0
+      ],
+      "size": "face",
+      "az": [
+       6,
+       2
+      ],
+      "el": -4,
+      "dist": [
+       1.25,
+       1.15
+      ],
+      "abs": true
+     }
+    }
+   ],
+   "lead": 0.1,
+   "tail": 0.3,
+   "gain": 1.5
+  },
+  {
+   "who": "polizist",
+   "text": "Nicht Sie.",
+   "cuts": [
+    {
+     "s": "offen",
+     "drop": true,
+     "who": {
+      "polizist": {
+       "at": [
+        0,
+        -2.6
+       ],
+       "do": "hero",
+       "face": "strict",
+       "look": [
+        0.5,
+        0
+       ],
+       "tilt": 0.08
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.75,
+       -2.6
+      ],
+      "size": "bust",
+      "az": [
+       4,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.08,
+       0.98
+      ],
+      "abs": true
+     },
+     "punch": 0.08
+    }
+   ],
+   "lead": 0.08,
+   "tail": 0.1,
+   "gain": 1.12
+  },
+  {
+   "cuts": [
+    {
+     "s": "tor",
+     "dur": 0.6,
+     "drop": true,
+     "who": {
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        0.95,
+        0
+       ],
+       "rot": 0,
+       "do": "stand",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": [
+       0.95,
+       3.0,
+       0
+      ],
+      "size": "face",
+      "az": [
+       0,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.15,
+       0.95
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "grille",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "s": "tor",
+     "dur": 0.95,
+     "trans": "flash",
+     "meter": "ICH",
+     "lines": true,
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "hero",
+       "hat": "crown",
+       "face": "smug"
+      },
+      "polizist": {
+       "at": [
+        -1.25,
+        -0.7
+       ],
+       "rot": 25,
+       "do": "salute",
+       "face": "strict"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.2,
+       2.75,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": -1,
+      "dist": [
+       1.2,
+       1.1
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "kasse",
+       "gain": 0.8
+      },
+      {
+       "name": "boom",
+       "gain": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Elf Jahre sucht er schon das Los. | Sein Mantel hat keine Taschen.",
+   "cuts": [
+    {
+     "s": "platz",
+     "trans": "whip",
+     "who": {
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        0,
+        0.2
+       ],
+       "do": "pat",
+       "face": "sad"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.2,
+       0.2
+      ],
+      "size": "half",
+      "az": [
+       10,
+       4
+      ],
+      "el": 3,
+      "dist": [
+       1.2,
+       1.12
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "rascheln",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "platz",
+     "drop": true,
+     "who": {
+      "buergermeister": {
+       "fit": "mantel",
+       "at": [
+        0,
+        0.2
+       ],
+       "do": "shrug",
+       "face": "cry"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.35,
+       0.2
+      ],
+      "size": "body",
+      "az": [
+       -6,
+       -1
+      ],
+      "el": 2,
+      "dist": [
+       1.02,
+       0.95
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "wind",
+       "gain": 0.5
+      }
+     ]
+    }
+   ],
+   "tail": 0.2
+  },
+  {
+   "who": "ich",
+   "text": "Mein erster Befehl: | Taschen für alle.",
+   "cuts": [
+    {
+     "s": "thron",
+     "trans": "flash",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        -3.85
+       ],
+       "y": 0.74,
+       "do": "megaphone",
+       "hold": "megaphone",
+       "hat": "crown",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -10,
+       -4
+      ],
+      "el": -2,
+      "dist": [
+       1.02,
+       0.95
+      ]
+     }
+    },
+    {
+     "s": "platz",
+     "lines": true,
+     "who": {
+      "buergermeister": {
+       "fit": "neu",
+       "hat": "",
+       "at": [
+        0,
+        0.5
+       ],
+       "do": "cheer",
+       "face": "happy"
+      },
+      "oma": {
+       "at": [
+        -1.35,
+        0.1
+       ],
+       "rot": 8,
+       "do": "cheer",
+       "face": "happy"
+      },
+      "mila": {
+       "at": [
+        1.35,
+        0.1
+       ],
+       "rot": -8,
+       "do": "cheer",
+       "face": "happy"
+      },
+      "deniz": {
+       "at": [
+        -0.78,
+        -1.9
+       ],
+       "do": "cheer",
+       "face": "happy"
+      },
+      "typ2": {
+       "at": [
+        0.78,
+        -1.9
+       ],
+       "do": "cheer",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.35,
+       -0.2
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       2
+      ],
+      "el": 13,
+      "dist": [
+       2.0,
+       1.86
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "kasse",
+       "gain": 0.6
+      },
+      {
+       "name": "glitzer",
+       "gain": 0.5
+      }
+     ]
+    }
+   ],
+   "tail": 0.12
+  },
+  {
+   "who": "ich",
+   "text": "Und du? | Greif mal in deine Tasche. | Vielleicht bist du heute dran.",
+   "cuts": [
+    {
+     "s": "thron",
+     "trans": "whip",
+     "talk": "ich",
+     "meter": "DU?",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        -3.85
+       ],
+       "y": 0.74,
+       "do": "point",
+       "hat": "crown",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       -6,
+       -2
+      ],
+      "el": 0,
+      "dist": [
+       1.12,
+       1.05
+      ]
+     }
+    },
+    {
+     "s": "tor",
+     "who": {
+      "buergermeister": {
+       "fit": "neu",
+       "hat": "",
+       "at": [
+        0,
+        0
+       ],
+       "do": "warm",
+       "face": "happy",
+       "look": [
+        0,
+        0.8
+       ]
+      }
+     },
+     "cam": {
+      "on": "buergermeister",
+      "size": "half",
+      "az": [
+       8,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.1,
+       1.02
+      ]
+     },
+     "sfx": [
+      {
+       "name": "rascheln",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "thron",
+     "trans": "flash",
+     "props": [
+      {
+       "prop": "krone",
+       "at": [
+        0,
+        2.74,
+        -3.8
+       ],
+       "bob": 0.08,
+       "spin": 1.2
+      },
+      {
+       "prop": "los",
+       "at": [
+        0,
+        2.09,
+        -3.6
+       ],
+       "bob": 0.06,
+       "scale": 1.2
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.55,
+       -3.7
+      ],
+      "size": "half",
+      "az": [
+       -5,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.45,
+       1.15
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.7
+      }
+     ]
+    }
+   ],
+   "tail": 0.45
+  }
+ ]
+}

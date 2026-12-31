@@ -32,7 +32,7 @@ function camera(c, S, P, k, t) {   // cam: {on, size, az:[from,to], el, dist, up
   } else tgt.set(...on);
   if (C.abs) rot = 0; const az = rot + mix(C.az, 0) * Math.PI / 180, el = mix(C.el, 6) * Math.PI / 180, d = dist * mix(C.dist, 1);
   // put the head where the size wants it, but always with its hair below the counter and labels
-  if (ids) { const ppu = H / (2 * d * Math.tan(mix(C.fov, 38) * Math.PI / 360)), top = TL.hook && c.t0 < TL.hook.t1 ? 470 : TL.next && c.t1 > TL.dur - TL.next.dur + 0.1 ? 500 : TL.meter ? 310 : 200, hat = ids.some((i) => /tophat|santa|police/.test(P[i].state?.hat ?? P[i].L.hat ?? '')) ? 0.42 : 0; tgt.y -= (H / 2 - 170 - Math.max({ eyes: 800, face: 760, bust: 640, half: 560, body: 450, wide: 520 }[size], top + (0.72 + hat) * ppu)) / ppu; }
+  if (ids) { const ppu = H / (2 * d * Math.tan(mix(C.fov, 38) * Math.PI / 360)), top = TL.hook && c.t0 < TL.hook.t1 ? 470 : TL.next && c.t1 > TL.dur - TL.next.dur + 0.1 ? 500 : TL.meter ? 310 : 200, hat = ids.some((i) => /tophat|santa|police|crown/.test(P[i].state?.hat ?? P[i].L.hat ?? '')) ? 0.42 : 0; tgt.y -= (H / 2 - 170 - Math.max({ eyes: 800, face: 760, bust: 640, half: 560, body: 450, wide: 520 }[size], top + (0.72 + hat) * ppu)) / ppu; }
   tgt.y += mix(C.up, 0); tgt.x += Math.cos(az) * mix(C.side, 0); tgt.z -= Math.sin(az) * mix(C.side, 0);
   const sh = (c.shake || 0) * 0.09, n = (f) => Math.sin(t * f) * Math.sin(t * f * 0.37 + 1); const hand = 0.012;
   cam.fov = mix(C.fov, 38); cam.setViewOffset(W, H, 0, 170, W, H);   // the stage is the band between counter and captions

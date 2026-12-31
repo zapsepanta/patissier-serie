@@ -1,7 +1,7 @@
 // The places of the town. Each set returns {g, sky:[top, bottom], sun:[x,y,z], fog} and is built once. Rooms have walls that are only visible from inside,
 // so a camera may stand behind a wall. People play around the origin.
 import { THREE, rbox, mat, pic, mesh, box, cyl, ball, group, put, board, shade, rng, hash, smooth, back } from './core.js';
-import { ART, coin, bottle, milk, garment, hangtag, dummy } from './people.js';
+import { ART, coin, bottle, milk, garment, hangtag, dummy, los, wear, logo } from './people.js';
 
 const TIMES = {
   day: { sky: ['#4aa8f0', '#cdeefb'], sun: [6, 11, 8], power: 2.5, amb: 1.75, tint: '#fff6e4' },
@@ -70,6 +70,18 @@ const SETS = {
     g.add(box(6.4, 0.5, 3.4, '#b9493f', 0, 0, -3.6, 0.05), box(6.8, 0.24, 3.8, '#8f3a33', 0, 0, -3.6, 0.04));
     for (const s of [-1, 1]) { g.add(put(house(6, 8.5, 5, PASTEL[s > 0 ? 2 : 4], { snow: S, shop: s > 0 ? 'BANK' : 'CAFÉ' }), s * 11.5, 0, -7, -s * 0.5), put(tree(S), s * 5.2, 0, -5), put(lamp(), s * 3.9, 0, -1.4)); for (let i = 0; i < 6; i++) { const f = box(0.42, 0.5, 0.03, PASTEL[i], s * (0.6 + i * 1.05), 4.6 - Math.sin(i / 5 * 3.14) * 0.5, -1.6, 0.02); f.rotation.z = s * 0.1; g.add(f); } }
     if (o.gold) g.add(put(goldpile(120, 2.1, 4), -2.1, 0.5, -4.4), put(goldpile(120, 2.1, 9), 2.1, 0.5, -4.4)); return g;
+  },
+  // in front of the town hall. The hole for the prop "tor" (the double door, same place) is at x 0, z -2.2, 2.7 wide and 4.5 high; behind it the hall with the throne at z -8.4 (floor y 0.5)
+  rathaus(o) {
+    const wall = '#f3dca6', g = group(ground('#d9d2c2'), clouds()), Z = -2.5, W2 = (w, h, x, y) => box(w, h, 0.6, wall, x, y, Z, 0.02);
+    g.add(W2(7, 10, -4.85, 0), W2(7, 10, 4.85, 0), W2(2.72, 5.5, 0, 4.5), box(17, 0.5, 1.1, '#7a3f38', 0, 9.9, Z, 0.06), box(16.8, 0.9, 0.66, '#c9a870', 0, 0, Z + 0.02, 0.02));
+    for (const s of [-1, 1]) { g.add(cyl(0.3, 0.34, 5.0, '#fff8ea', s * 1.95, 0.22, Z + 0.72, 24), box(0.95, 0.24, 0.95, '#e8dcc2', s * 1.95, 0, Z + 0.72, 0.04), box(0.95, 0.24, 0.95, '#fff8ea', s * 1.95, 5.15, Z + 0.72, 0.04), box(0.2, 4.6, 0.7, '#c9a870', s * 1.44, 0, Z, 0.03)); for (const y of [1.6, 5.6]) for (const x of [3.9, 6.4]) g.add(put(win(1.2, 1.9), s * x, y + 0.2, Z + 0.33)); }
+    g.add(box(5.2, 0.5, 1.2, '#fff8ea', 0, 5.36, Z + 0.72, 0.05), put(board('RATHAUS', 4.4, 0.9, '#7a3f38', '#ffffff'), 0, 6.5, Z + 0.34), box(3.1, 0.22, 0.7, '#c9a870', 0, 4.5, Z, 0.03));
+    const carpet = box(2.0, 0.04, 9.6, '#b8283a', 0, 0, -4.6, 0.01); carpet.castShadow = false; g.add(carpet);
+    // the hall behind the door
+    const v = mat('#7c1f38'), P = (w, h, x, y, z, ry, m) => { const q = mesh(new THREE.PlaneGeometry(w, h), m || v, x, y, z, false); q.rotation.y = ry; g.add(q); }; P(9, 8, 0, 4, -10.4, 0); P(8, 8, -4.4, 4, -6.5, Math.PI / 2); P(8, 8, 4.4, 4, -6.5, -Math.PI / 2); const fl = ground('#e9d9b8', 8.8, 7.6); fl.position.set(0, 0.012, -6.6); g.add(fl);
+    g.add(box(4.6, 0.25, 3.0, '#e9c25a', 0, 0, -8.9, 0.04), box(3.9, 0.25, 2.4, '#b8283a', 0, 0.25, -8.9, 0.04), put(PROPS.thron(), 0, 0.5, -8.9)); for (const s of [-1, 1]) g.add(put(mesh(new THREE.PlaneGeometry(1.35, 3.6), pic(300, 800, (q, W, H) => { q.fillStyle = '#17171c'; q.fillRect(0, 0, W, H); q.strokeStyle = '#f0b429'; q.lineWidth = 16; q.strokeRect(14, 14, W - 28, H - 28); logo(q, 'p', '#ffffff', W / 2, H * 0.42, 210); }), 0, 0, 0, false), s * 2.35, 4.0, -10.3), put(lamp(true), s * 2.7, 0, -7.4));
+    return g;
   },
   class(o) {
     const g = room(12, 11, 5, '#f5ead0', '#caa877', { base: '#7fb3a0', dado: 1.3 });
@@ -144,6 +156,11 @@ export function place(name, o = {}) {
 // things a cut can put anywhere: {"prop":"coins","at":[x,y,z],"rot":0,"scale":1}
 export const PROPS = {
   coins: () => goldpile(20, 0.9, 6), gold: () => goldpile(110, 2, 8), coin: () => coin(), bench, tree: () => tree(false), pine: () => tree(true), chair: () => SETS.chair(), car: (p) => car(p.color || '#e2574c'), lamp: () => lamp(true),
+  thron: () => { const G = mat('#f0b429', { shine: 1 }), R = '#c8283c', g = group(box(2.3, 0.2, 1.7, G, 0, 0, 0, 0.05), box(1.9, 0.2, 1.4, R, 0, 0.2, 0.05, 0.08), box(2.1, 3.5, 0.26, G, 0, 0.2, -0.72, 0.1), box(1.7, 2.7, 0.12, R, 0, 0.55, -0.56, 0.08)); for (const s of [-1, 1]) g.add(box(0.22, 0.95, 1.3, G, s * 1.02, 0.2, -0.05, 0.06), box(0.32, 0.16, 1.4, R, s * 1.02, 1.14, -0.02, 0.06), ball(0.2, G, s * 0.95, 3.85, -0.72)); for (const [x, h] of [[-0.42, 0.42], [0, 0.66], [0.42, 0.42]]) g.add(box(0.3, h, 0.2, G, x, 3.62, -0.72, 0.05), ball(0.1, mat('#ff5470', { shine: 1 }), x, 3.7 + h, -0.72)); for (const x of [-0.5, 0, 0.5]) for (const y of [1.0, 1.6, 2.2, 2.8]) g.add(ball(0.05, G, x + (y * 10 % 12 > 5 ? 0.25 : 0) - 0.12, y, -0.49)); return g; },
+  krone: () => group(put(wear('crown'), 0, -0.42, 0)),
+  los: () => los(),
+  // the double door of the set "rathaus", put it at [0, 0, -2.2]. It opens inwards by itself after "wait" seconds; "open": true it already is, "shut": true it stays closed
+  tor: (p) => { const leaf = (s) => { const d = group(box(1.34, 4.46, 0.16, '#6b3a22', -s * 0.67, 0, 0, 0.03)); for (const y of [0.35, 1.75, 3.15]) d.add(box(0.98, 1.1, 0.06, '#8a4f2f', -s * 0.67, y, 0.08, 0.03), box(0.7, 0.82, 0.05, '#7a4429', -s * 0.67, y + 0.14, 0.11, 0.03)); d.add(ball(0.12, mat('#f0b429', { shine: 1 }), -s * 1.17, 2.2, 0.2)); d.position.x = s * 1.34; return d; }, L = [leaf(-1), leaf(1)], g = group(...L); g.userData.tick = (lt) => { const q = p.shut ? 0 : p.open ? 1 : smooth((lt - (p.wait ?? 0.1)) / 0.55); L[0].rotation.y = 1.75 * q; L[1].rotation.y = -1.75 * q; }; return g; },
   bottles: () => { const g = group(), r = rng(9); for (let i = 0; i < 26; i++) { const b = bottle(['#3aa655', '#8b5a2b', '#bfe8f5', '#e2574c'][i % 4]); b.position.set((r() - 0.5) * 2, 0, (r() - 0.5) * 1.2); b.rotation.y = r() * 6; if (r() < 0.4) { b.rotation.z = 1.57; b.position.y = 0.1; } g.add(b); } return g; },
   bag: () => { const b = mesh(new THREE.IcosahedronGeometry(1.15, 2), mat('#2f6fe0'), 0, 1.0, 0); b.scale.set(1, 1.05, 0.9); const g = group(b), r = rng(2); for (let i = 0; i < 26; i++) { const q = bottle(['#3aa655', '#8b5a2b', '#bfe8f5', '#e2574c'][i % 4]), a = r() * 6.28, d = r() * 0.8; q.position.set(Math.cos(a) * d, 1.75 + r() * 0.35, Math.sin(a) * d); q.rotation.set(r() - 0.5, 0, r() - 0.5); g.add(q); } return g; },
   piece: (p) => { const g = garment(...p.piece); if (p.hang) g.add(put(hangtag(p.hang), -0.3, 0.98, 0.24)); return g; },

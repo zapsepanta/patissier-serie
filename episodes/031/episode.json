@@ -1,0 +1,2131 @@
+{
+ "n": 31,
+ "tempo": 1.2,
+ "title": "Doppelt zurück",
+ "topic": "Freunde",
+ "rule": "Tausch: alles Verlorene kommt doppelt",
+ "premise": "Everything you lose comes back twice. Mila wants his only camo long sleeve, so he tries to lose it, but Deniz is too honest and brings it back every time. In the bushes not even Deniz can find camo: two of them. Then Mila wears hers, he loses her, and gets two Milas.",
+ "sends_to": "to the friend who loses everything, and to the one who is too honest",
+ "hook": {
+  "text": "VERLOREN?\nKOMMT DOPPELT."
+ },
+ "next": {
+  "text": "WER VERLIERT IMMER\nALLES?"
+ },
+ "gold": [
+  "doppelt",
+  "zwei",
+  "camo",
+  "verloren",
+  "verlieren"
+ ],
+ "takes": {
+  "ich": "[fast, deadpan, telling a crazy story to a friend] In dieser Stadt kommt alles, was du verlierst, doppelt zurück. Der Bürgermeister verliert jeden Morgen seinen Geldkoffer. Deshalb ist er reich. Mama hat mal meinen kleinen Bruder verloren. [annoyed] Jetzt sind es zwei. [fast, deadpan] Mila will mein Longsleeve. [stubborn] Ich auch. [clever] Also muss ich es verlieren. [annoyed] Das ist Deniz. Viel zu ehrlich. [determined] Ich werf es in den See. [smug] Dann leg ich es ins Gebüsch. Es ist Camo. Viel Glück, Deniz. [happy] Zack. Zwei. [fast, deadpan] Eins für mich. Eins für Mila. [flat] Großer Fehler. Einmal geblinzelt. [alarmed] Mila weg. [slowly realizing] Verloren. [panicking] Jetzt wollen zwei Milas mein Longsleeve. [conspiratorial] Und du? Scroll ruhig weiter. Dann kommt das Video doppelt zurück.",
+  "deniz": "[loud, cheerful, proud, big friendly guy] Hast du verloren! [even louder, out of breath, proud] Hast du verloren!",
+  "mila": "[confused, suspicious] Wer ist die? [jealous, sharp, offended] Wer ist die?"
+ },
+ "outfits": {
+  "ich": {
+   "camo": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Gray Camo"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Dark Gray"
+    ]
+   },
+   "tee": {
+    "top": [
+     "New Era v1 Tee",
+     "Black"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Dark Gray"
+    ]
+   }
+  },
+  "mila": {
+   "a": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Flower Gray"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Apricot"
+    ]
+   },
+   "camo": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Gray Camo"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Apricot"
+    ]
+   }
+  },
+  "deniz": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Coffee"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Navy Blue"
+    ]
+   }
+  },
+  "buergermeister": {
+   "a": {
+    "top": [
+     "Basic Quarter Zip",
+     "Dark Gray"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Navy Blue"
+    ]
+   }
+  },
+  "mama": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Black"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Apricot"
+    ]
+   }
+  },
+  "bruder": {
+   "a": {
+    "top": [
+     "New Era v1 Tee",
+     "Royal Blue"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Flower Gray"
+    ]
+   }
+  }
+ },
+ "scenes": {
+  "strasse": {
+   "set": "street",
+   "who": {
+    "ich": {
+     "fit": "tee"
+    }
+   }
+  },
+  "platz": {
+   "set": "plaza",
+   "opts": {
+    "gold": true
+   },
+   "who": {
+    "buergermeister": {}
+   }
+  },
+  "laden": {
+   "set": "market",
+   "who": {
+    "mama": {}
+   }
+  },
+  "kueche": {
+   "set": "kitchen",
+   "who": {
+    "ich": {
+     "fit": "tee"
+    }
+   }
+  },
+  "schule": {
+   "set": "class",
+   "opts": {
+    "board": "PAUSE\n \n "
+   },
+   "who": {
+    "ich": {
+     "fit": "camo"
+    },
+    "mila": {
+     "fit": "a"
+    }
+   }
+  },
+  "see": {
+   "set": "park",
+   "who": {},
+   "props": [
+    {
+     "prop": "see",
+     "at": [
+      0,
+      0,
+      -2.2
+     ],
+     "r": 4.2
+    }
+   ]
+  },
+  "hecke": {
+   "set": "park",
+   "who": {},
+   "props": [
+    {
+     "prop": "hedge",
+     "at": [
+      0,
+      0,
+      -0.95
+     ],
+     "w": 9,
+     "h": 3.55,
+     "d": 1.5,
+     "camo": "gray"
+    }
+   ]
+  },
+  "park": {
+   "set": "park",
+   "who": {}
+  },
+  "zimmer": {
+   "set": "bedroom",
+   "who": {
+    "ich": {
+     "fit": "camo"
+    }
+   }
+  }
+ },
+ "beats": [
+  {
+   "who": "ich",
+   "text": "In dieser Stadt kommt alles, | was du verlierst, doppelt zurück.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0.5,
+        -0.6
+       ],
+       "to": [
+        0.5,
+        0.5
+       ],
+       "do": "walk",
+       "face": "happy",
+       "look": [
+        0.6,
+        -0.6
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "phone",
+       "at": [
+        -0.75,
+        2.3,
+        1.2
+       ],
+       "to": [
+        -0.95,
+        0.9,
+        1.5
+       ],
+       "tumble": -1.1,
+       "rot": 14,
+       "spin": 0.5,
+       "scale": 1.35
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.05,
+       2.4,
+       0.2
+      ],
+      "size": "body",
+      "az": [
+       -8,
+       -3
+      ],
+      "el": 2,
+      "dist": [
+       1.02,
+       0.94
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "blech",
+       "at": 0.75,
+       "gain": 0.35
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "trans": "flash",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0.6
+       ],
+       "do": "give",
+       "face": "shock",
+       "look": [
+        0,
+        -0.6
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "phone",
+       "at": [
+        -0.72,
+        2.05,
+        1.55
+       ],
+       "fall": 0.3,
+       "rot": 8
+      },
+      {
+       "prop": "phone",
+       "at": [
+        0.72,
+        2.05,
+        1.55
+       ],
+       "fall": 0.42,
+       "rot": -8
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.55,
+       0.6
+      ],
+      "size": "half",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.42,
+       1.3
+      ],
+      "abs": true
+     },
+     "lines": true,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.6,
+       "at": 0.3
+      },
+      {
+       "name": "glitzer",
+       "gain": 0.6,
+       "at": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Der Bürgermeister verliert jeden Morgen | seinen Geldkoffer. Deshalb ist er reich.",
+   "cuts": [
+    {
+     "s": "platz",
+     "trans": "whip",
+     "who": {
+      "buergermeister": {
+       "at": [
+        0.2,
+        0.2
+       ],
+       "to": [
+        0.2,
+        1.2
+       ],
+       "do": "walk",
+       "face": "smug",
+       "look": [
+        0,
+        -0.4
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "koffer",
+       "at": [
+        -1.0,
+        1.6,
+        -0.6
+       ],
+       "to": [
+        -1.5,
+        0.4,
+        -2.4
+       ],
+       "tumble": -5
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.2,
+       2.7,
+       0.3
+      ],
+      "size": "body",
+      "az": [
+       -10,
+       -4
+      ],
+      "el": 4,
+      "dist": [
+       1.08,
+       1.0
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "blech",
+       "gain": 0.4,
+       "at": 0.8
+      }
+     ]
+    },
+    {
+     "s": "platz",
+     "who": {
+      "buergermeister": {
+       "at": [
+        0,
+        -1.0
+       ],
+       "y": 1.35,
+       "do": "dangle",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "koffer",
+       "at": [
+        -0.66,
+        0,
+        -1.2
+       ]
+      },
+      {
+       "prop": "koffer",
+       "at": [
+        0.7,
+        0,
+        -1.2
+       ],
+       "rot": 6
+      },
+      {
+       "prop": "koffer",
+       "at": [
+        0,
+        0.95,
+        -1.2
+       ],
+       "rot": -4
+      },
+      {
+       "prop": "koffer",
+       "at": [
+        -1.75,
+        0,
+        -0.8
+       ],
+       "rot": 14
+      },
+      {
+       "prop": "koffer",
+       "at": [
+        1.8,
+        0,
+        -0.8
+       ],
+       "rot": -12
+      },
+      {
+       "prop": "koffer",
+       "at": [
+        -1.45,
+        0.95,
+        -1.1
+       ],
+       "rot": 8
+      },
+      {
+       "prop": "koffer",
+       "at": [
+        1.45,
+        0.95,
+        -1.1
+       ],
+       "rot": -7
+      },
+      {
+       "prop": "koffer",
+       "at": [
+        -1.2,
+        6,
+        0.4
+       ],
+       "to": [
+        -1.2,
+        0.0,
+        0.4
+       ],
+       "rot": 20
+      },
+      {
+       "prop": "koffer",
+       "at": [
+        1.3,
+        8,
+        0.4
+       ],
+       "to": [
+        1.3,
+        0.0,
+        0.4
+       ],
+       "rot": -16
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.6,
+       -0.8
+      ],
+      "size": "body",
+      "az": [
+       8,
+       0
+      ],
+      "el": 5,
+      "dist": [
+       1.22,
+       1.12
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "kasse",
+       "gain": 0.7
+      },
+      {
+       "name": "boom",
+       "gain": 0.5,
+       "at": 0.95
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Mama hat mal meinen kleinen Bruder verloren. | Jetzt sind es zwei.",
+   "cuts": [
+    {
+     "s": "laden",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "mama": {
+       "at": [
+        0.35,
+        -0.6
+       ],
+       "rot": -12,
+       "do": "phone",
+       "hold": "phone",
+       "face": "neutral",
+       "look": [
+        0,
+        1
+       ]
+      },
+      "bruder": {
+       "at": [
+        -0.55,
+        0.3
+       ],
+       "to": [
+        -1.25,
+        0.9
+       ],
+       "rot": -38,
+       "do": "run",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.35,
+       2.1,
+       0.0
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       2
+      ],
+      "el": 4,
+      "dist": [
+       1.6,
+       1.55
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "schritte",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "kueche",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        -0.5
+       ],
+       "do": "stand",
+       "face": "dead"
+      },
+      "b1": {
+       "as": "bruder",
+       "at": [
+        -1.12,
+        0.5
+       ],
+       "rot": 12,
+       "do": "cheer",
+       "face": "happy"
+      },
+      "b2": {
+       "as": "bruder",
+       "at": [
+        1.12,
+        0.5
+       ],
+       "rot": -12,
+       "do": "cheer",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.3,
+       0
+      ],
+      "size": "half",
+      "az": [
+       4,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.72,
+       1.6
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "panik",
+       "gain": 0.55
+      }
+     ],
+     "shake": 0.3
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Mila will mein Longsleeve. | Ich auch.",
+   "cuts": [
+    {
+     "s": "schule",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "at": [
+        -0.8,
+        -3.1
+       ],
+       "rot": 12,
+       "do": "stand",
+       "face": "nervous",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "mila": {
+       "at": [
+        0.85,
+        -3.05
+       ],
+       "rot": -42,
+       "do": "give",
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.55,
+       -3.1
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       2
+      ],
+      "el": 1,
+      "dist": [
+       1.46,
+       1.38
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.45
+      }
+     ]
+    },
+    {
+     "s": "schule",
+     "talk": "ich",
+     "who": {
+      "mila": null,
+      "ich": {
+       "at": [
+        0,
+        -3.1
+       ],
+       "do": "hug",
+       "face": "angry"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 1,
+      "dist": [
+       1.12,
+       1.02
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Also muss ich es verlieren.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0.45,
+        0.2
+       ],
+       "to": [
+        0.45,
+        1.5
+       ],
+       "do": "walk",
+       "face": "smug",
+       "look": [
+        -1,
+        -0.3
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "Basic Waffle Long Sleeve Tee",
+        "Gray Camo"
+       ],
+       "at": [
+        -0.85,
+        0.25,
+        -0.5
+       ],
+       "pitch": -1.2,
+       "rot": 0,
+       "scale": 1.15
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.2,
+       1.9,
+       0.2
+      ],
+      "size": "body",
+      "az": [
+       -6,
+       -2
+      ],
+      "el": 13,
+      "dist": [
+       1.12,
+       1.06
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "deniz",
+   "text": "Hast du verloren!",
+   "cuts": [
+    {
+     "s": "strasse",
+     "who": {
+      "ich": null,
+      "deniz": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "give",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "Basic Waffle Long Sleeve Tee",
+        "Gray Camo"
+       ],
+       "at": [
+        0,
+        1.15,
+        1.35
+       ],
+       "bob": 0.05,
+       "scale": 0.92
+      }
+     ],
+     "cam": {
+      "on": "deniz",
+      "size": "half",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 1,
+      "dist": [
+       1.08,
+       1.0
+      ]
+     },
+     "sfx": [
+      {
+       "name": "bremsen",
+       "gain": 0.45
+      }
+     ],
+     "punch": 0.08
+    }
+   ],
+   "lead": 0.12,
+   "tail": 0.05,
+   "tempo": 1.05
+  },
+  {
+   "who": "ich",
+   "text": "Das ist Deniz. | Viel zu ehrlich.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "flash",
+     "who": {
+      "ich": null,
+      "deniz": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "hero",
+       "hat": "halo",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "deniz",
+      "size": "bust",
+      "az": [
+       8,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.2,
+       1.1
+      ],
+      "up": 0.1
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "who": {
+      "deniz": {
+       "at": [
+        1.0,
+        -0.9
+       ],
+       "rot": -10,
+       "do": "wave",
+       "hat": "halo",
+       "face": "happy"
+      },
+      "ich": {
+       "at": [
+        -0.55,
+        0.4
+       ],
+       "rot": 10,
+       "do": "facepalm",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": [
+       0.1,
+       2.55,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.4,
+       1.32
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ich werf es in den See.",
+   "cuts": [
+    {
+     "s": "see",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.9,
+        2.6
+       ],
+       "rot": 150,
+       "do": "slam",
+       "face": "angry"
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "Basic Waffle Long Sleeve Tee",
+        "Gray Camo"
+       ],
+       "at": [
+        -0.2,
+        3.0,
+        1.4
+       ],
+       "scale": 0.7,
+       "spin": 6,
+       "to": [
+        0.9,
+        0.1,
+        -2.6
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.15,
+       1.9,
+       0.4
+      ],
+      "size": "body",
+      "az": [
+       10,
+       5
+      ],
+      "el": 12,
+      "dist": [
+       1.28,
+       1.2
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "platsch",
+       "at": 0.62,
+       "gain": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "deniz",
+   "text": "Hast du verloren!",
+   "cuts": [
+    {
+     "s": "see",
+     "who": {
+      "deniz": {
+       "at": [
+        0,
+        -0.6
+       ],
+       "y": -2.9,
+       "toY": -1.05,
+       "ease": "out",
+       "do": "cheer",
+       "hat": "goggles",
+       "ring": "duck",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "Basic Waffle Long Sleeve Tee",
+        "Gray Camo"
+       ],
+       "at": [
+        0,
+        1.0,
+        -0.45
+       ],
+       "scale": 0.9,
+       "to": [
+        0,
+        2.55,
+        -0.45
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       1.75,
+       -0.4
+      ],
+      "size": "half",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 5,
+      "dist": [
+       1.36,
+       1.22
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "platsch",
+       "gain": 1.2
+      }
+     ],
+     "lines": true,
+     "shake": 0.4
+    }
+   ],
+   "lead": 0.3,
+   "tail": 0.08,
+   "tempo": 1.05
+  },
+  {
+   "who": "ich",
+   "text": "Dann leg ich es ins Gebüsch. | Es ist Camo.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.6,
+        0.5
+       ],
+       "rot": 74,
+       "do": "dig",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "Basic Waffle Long Sleeve Tee",
+        "Gray Camo"
+       ],
+       "at": [
+        0.75,
+        1.0,
+        -0.33
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0.0,
+       2.35,
+       0.2
+      ],
+      "size": "half",
+      "az": [
+       -8,
+       -3
+      ],
+      "el": 4,
+      "dist": [
+       1.62,
+       1.54
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "rascheln",
+       "gain": 1,
+       "at": -0.2
+      },
+      {
+       "name": "rascheln",
+       "gain": 0.8,
+       "at": 0.25
+      }
+     ],
+     "shake": 0.2
+    },
+    {
+     "s": "hecke",
+     "drop": true,
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.8,
+        0.35
+       ],
+       "rot": 14,
+       "do": "point",
+       "face": "smug",
+       "look": [
+        1,
+        0
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "Basic Waffle Long Sleeve Tee",
+        "Gray Camo"
+       ],
+       "at": [
+        0.62,
+        1.05,
+        -0.33
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0.12,
+       2.45,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -2,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.52,
+       1.44
+      ],
+      "abs": true
+     },
+     "popup": {
+      "who": "ich",
+      "fit": "camo",
+      "pieces": [
+       "top"
+      ],
+      "at": 0.02,
+      "dur": 1.45
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.6
+      }
+     ]
+    }
+   ],
+   "tail": 0.45
+  },
+  {
+   "who": "ich",
+   "text": "Viel Glück, Deniz.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "who": {
+      "deniz": {
+       "at": [
+        -0.35,
+        0.75
+       ],
+       "to": [
+        0.05,
+        0.75
+       ],
+       "rot": 0,
+       "do": "peek",
+       "face": "sad",
+       "look": [
+        -1,
+        0.6
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "Basic Waffle Long Sleeve Tee",
+        "Gray Camo"
+       ],
+       "at": [
+        1.05,
+        1.05,
+        -0.33
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0.2,
+       2.45,
+       0.2
+      ],
+      "size": "half",
+      "az": [
+       4,
+       -2
+      ],
+      "el": 3,
+      "dist": [
+       1.56,
+       1.48
+      ],
+      "abs": true
+     },
+     "tag": [
+      "TAG 3",
+      "#ffd23f"
+     ],
+     "sfx": [
+      {
+       "name": "grille",
+       "gain": 0.6
+      }
+     ]
+    }
+   ],
+   "tail": 0.2
+  },
+  {
+   "who": "ich",
+   "text": "Zack. | Zwei.",
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "flash",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        0,
+        0
+       ],
+       "do": "shock",
+       "face": "happy",
+       "look": [
+        0,
+        -1
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "Basic Waffle Long Sleeve Tee",
+        "Gray Camo"
+       ],
+       "at": [
+        -0.75,
+        6.2,
+        0.9
+       ],
+       "scale": 0.85,
+       "to": [
+        -0.75,
+        2.2,
+        0.9
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.8,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       0
+      ],
+      "el": -3,
+      "dist": [
+       1.3,
+       1.25
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.6,
+       "at": 0.2
+      }
+     ]
+    },
+    {
+     "s": "park",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        0,
+        0
+       ],
+       "do": "cheer",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "Basic Waffle Long Sleeve Tee",
+        "Gray Camo"
+       ],
+       "at": [
+        -1.0,
+        1.7,
+        0.6
+       ],
+       "bob": 0.06,
+       "rot": 8,
+       "scale": 0.9
+      },
+      {
+       "prop": "piece",
+       "piece": [
+        "Basic Waffle Long Sleeve Tee",
+        "Gray Camo"
+       ],
+       "at": [
+        1.0,
+        1.7,
+        0.6
+       ],
+       "bob": 0.06,
+       "rot": -8,
+       "scale": 0.9
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.7,
+       0.2
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       2
+      ],
+      "el": 1,
+      "dist": [
+       1.6,
+       1.5
+      ],
+      "abs": true
+     },
+     "lines": true,
+     "sfx": [
+      {
+       "name": "kasse",
+       "gain": 0.6
+      }
+     ]
+    }
+   ],
+   "tail": 0.15
+  },
+  {
+   "who": "ich",
+   "text": "Eins für mich. | Eins für Mila.",
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "flash",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        0,
+        0
+       ],
+       "do": "hero",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -14,
+       -4
+      ],
+      "el": 1,
+      "dist": [
+       1.06,
+       0.98
+      ]
+     }
+    },
+    {
+     "s": "park",
+     "trans": "flash",
+     "who": {
+      "ich": null,
+      "mila": {
+       "fit": "camo",
+       "at": [
+        0,
+        0
+       ],
+       "do": "hero",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "heart",
+       "at": [
+        1.0,
+        3.7,
+        -0.3
+       ],
+       "bob": 0.12,
+       "scale": 0.4
+      }
+     ],
+     "cam": {
+      "on": "mila",
+      "size": "half",
+      "az": [
+       14,
+       4
+      ],
+      "el": 1,
+      "dist": [
+       1.06,
+       0.98
+      ]
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Großer Fehler. | Einmal geblinzelt. | Mila weg.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        -0.95,
+        0.7
+       ],
+       "rot": 16,
+       "do": "stand",
+       "face": "happy",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "mila": {
+       "fit": "camo",
+       "at": [
+        0.8,
+        -0.42
+       ],
+       "do": "wave",
+       "face": "happy",
+       "look": [
+        -0.6,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       -0.05,
+       2.45,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -3,
+       1
+      ],
+      "el": 2,
+      "dist": [
+       1.4,
+       1.34
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "hecke",
+     "talk": null,
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        -0.95,
+        0.7
+       ],
+       "do": "stand",
+       "face": "sleep"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.15,
+       1.08
+      ]
+     }
+    },
+    {
+     "s": "hecke",
+     "drop": true,
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        -0.95,
+        0.7
+       ],
+       "rot": 32,
+       "do": "shock",
+       "face": "shock",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "mila": {
+       "fit": "camo",
+       "at": [
+        0.8,
+        -0.5
+       ],
+       "to": [
+        0.8,
+        -1.0
+       ],
+       "do": "stand",
+       "face": "happy",
+       "look": [
+        -0.5,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       -0.05,
+       2.45,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -1,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.4,
+       1.34
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "wind",
+       "gain": 0.5
+      }
+     ]
+    }
+   ],
+   "tail": 0.12
+  },
+  {
+   "who": "ich",
+   "text": "Verloren.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "talk": "ich",
+     "drop": true,
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        -0.6,
+        0.8
+       ],
+       "do": "stand",
+       "face": "nervous",
+       "look": [
+        0,
+        -1
+       ]
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       4,
+       -2
+      ],
+      "el": 6,
+      "dist": [
+       1.2,
+       0.95
+      ]
+     }
+    }
+   ],
+   "tail": 0.3
+  },
+  {
+   "who": "mila",
+   "text": "Wer ist die?",
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "flash",
+     "talk": "mila",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        0,
+        -1.5
+       ],
+       "do": "shock",
+       "face": "shock"
+      },
+      "mila": {
+       "fit": "camo",
+       "at": [
+        -1.0,
+        0.3
+       ],
+       "rot": 52,
+       "do": "reach",
+       "face": "angry",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "m2": {
+       "as": "mila",
+       "fit": "camo",
+       "at": [
+        1.0,
+        0.3
+       ],
+       "rot": -52,
+       "do": "stand",
+       "face": "shock",
+       "look": [
+        -1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.5,
+       -0.1
+      ],
+      "size": "half",
+      "az": [
+       -5,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.55,
+       1.48
+      ],
+      "abs": true
+     },
+     "shake": 0.7,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.9
+      }
+     ]
+    }
+   ],
+   "lead": 0.18,
+   "tail": 0.02,
+   "tempo": 1.05
+  },
+  {
+   "who": "mila",
+   "text": "Wer ist die?",
+   "cuts": [
+    {
+     "s": "park",
+     "talk": "m2",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        0,
+        -1.5
+       ],
+       "do": "stand",
+       "face": "nervous",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "mila": {
+       "fit": "camo",
+       "at": [
+        -0.9,
+        0.3
+       ],
+       "rot": 52,
+       "do": "crossed",
+       "face": "shock",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "m2": {
+       "as": "mila",
+       "fit": "camo",
+       "at": [
+        0.9,
+        0.3
+       ],
+       "rot": -40,
+       "do": "reach",
+       "face": "angry",
+       "look": [
+        -1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.3,
+       2.55,
+       0
+      ],
+      "size": "half",
+      "az": [
+       8,
+       4
+      ],
+      "el": 2,
+      "dist": [
+       1.2,
+       1.12
+      ],
+      "abs": true
+     },
+     "punch": 0.07
+    }
+   ],
+   "tail": 0.12,
+   "tempo": 1.05
+  },
+  {
+   "who": "ich",
+   "text": "Jetzt wollen zwei Milas | mein Longsleeve.",
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        0,
+        0
+       ],
+       "do": "shock",
+       "face": "shock"
+      },
+      "mila": {
+       "fit": "camo",
+       "at": [
+        -1.35,
+        0.05
+       ],
+       "rot": 78,
+       "do": "give",
+       "face": "angry"
+      },
+      "m2": {
+       "as": "mila",
+       "fit": "camo",
+       "at": [
+        1.35,
+        0.05
+       ],
+       "rot": -78,
+       "do": "give",
+       "face": "angry"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.5,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.62,
+       1.54
+      ],
+      "abs": true
+     },
+     "shake": 0.8,
+     "lines": true,
+     "sfx": [
+      {
+       "name": "panik",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "s": "park",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        0,
+        0.2
+       ],
+       "do": "hug",
+       "face": "cry"
+      },
+      "mila": {
+       "fit": "camo",
+       "at": [
+        -1.15,
+        -0.8
+       ],
+       "rot": 30,
+       "do": "give",
+       "face": "love"
+      },
+      "m2": {
+       "as": "mila",
+       "fit": "camo",
+       "at": [
+        1.15,
+        -0.8
+       ],
+       "rot": -30,
+       "do": "give",
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.55,
+       0
+      ],
+      "size": "half",
+      "az": [
+       3,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.35,
+       1.26
+      ],
+      "abs": true
+     }
+    }
+   ],
+   "tail": 0.12
+  },
+  {
+   "who": "ich",
+   "text": "Und du? | Scroll ruhig weiter. | Dann kommt das Video doppelt zurück.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "trans": "flash",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0.3,
+        0
+       ],
+       "do": "point",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": 1,
+      "dist": [
+       1.15,
+       1.08
+      ]
+     }
+    },
+    {
+     "s": "zimmer",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0.3,
+        0
+       ],
+       "do": "phone",
+       "hold": "phone",
+       "face": "sus"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       12,
+       6
+      ],
+      "el": 2,
+      "dist": [
+       1.05,
+       0.98
+      ]
+     }
+    },
+    {
+     "s": "zimmer",
+     "trans": "flash",
+     "who": {
+      "ich": {
+       "at": [
+        -0.55,
+        0
+       ],
+       "rot": 6,
+       "do": "hero",
+       "face": "smug"
+      },
+      "i2": {
+       "as": "ich",
+       "fit": "camo",
+       "at": [
+        1.15,
+        0
+       ],
+       "rot": -6,
+       "do": "hero",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": [
+       0.3,
+       2.55,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.5,
+       1.36
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.6
+      },
+      {
+       "name": "kasse",
+       "gain": 0.4,
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "tail": 0.5
+  }
+ ]
+}

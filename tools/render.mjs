@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url);
 let chromium; for (const p of ['playwright', '/opt/npm-tools/node_modules/playwright', '/usr/local/lib/node_modules/playwright']) { try { ({ chromium } = require(p)); break; } catch {} }
 if (!chromium) throw new Error('playwright not found (npm i -g playwright)');
 const args = process.argv.slice(2), ep = args[0], opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.otf': 'font/otf' };
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.otf': 'font/otf' };
 const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!p.startsWith(ROOT + path.sep)) { r.writeHead(403); return r.end(); } readFile(p, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); }).listen(0, '127.0.0.1');
 await new Promise((ok) => server.once('listening', ok));
 const exe = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => { try { require('fs').accessSync(p); return true; } catch { return false; } });

@@ -52,6 +52,8 @@ We never use the original audio, the word "Roblox" or its look one to one: own f
 
 - **Cut the voice only where the take is silent.** The times of the recogniser are up to 0.2 s off. `borders()` in `tools/timeline.py` looks at the waveform, and the build stops when a piece of a take would be used twice.
 - **Even loudness.** Every sentence is levelled by ear (`level()`), quiet words are lifted, and the music never goes silent and never jumps up between words. `"drop"` only takes the music down a little.
+- **The voice sometimes says more than the script** (episode 30: a line spoken twice, episode 31: two pants before a line). `extra_speech()` in `tools/timeline.py` stops the build when a word holds a real pause inside.
+  Then look at the energy there, cut or mute the surplus in `vo/<who>.mp3` and move the times in `vo/<who>.json`. Never record again for that, and leave "out of breath" out of the voice tags.
 - `qa.py` checks both: sentences at most 2.5 dB apart, no hole deeper than 26 dB under the voice.
 
 ## Rules that always hold
@@ -128,6 +130,7 @@ query($first:Int!,$after:String){ products(first:$first, after:$after, query:"st
 
 ## episode.json
 
+- `topic`, `rule` (kind of rule) and `sends_to` (who sends it to whom, and why): one line each, for the Writers Room.
 - `n`, `format`, `title`, `premise` (one English sentence), `hook.text` (label for the first 2.3 s: the rule in at most 24 characters, one line if there is a counter), `next.text` (end label, a question).
 - `meter` (optional): `{"label", "unit", "max", "mode": "words"}` counts every word of the narrator, or `{"label", "unit", "start", "mode": "keys"}` with `"meter": value` in the cuts where it changes. `pre` = sign before the number.
 - `gold`: words that turn yellow in the captions (lower case).
@@ -135,17 +138,19 @@ query($first:Int!,$after:String){ products(first:$first, after:$after, query:"st
 - `takes`: exact text per person with voice tags. `outfits`: `person → fit name → {"top", "bottom"}`; a shop piece is `[product, colour]`, everything else `{"kind", "c", "c2", "tie", "short"}`
   with kind `plain stripes puffer suit shirt apron cardigan armor robe feathers` (tops) or `plain jeans skirt` (bottoms).
 - `scenes`: `name → {"set", "opts": {"snow", "time": day|sunset|snow|night, "gold", "board"}, "who": {person: state}, "props": []}`. Sets: `street plaza class salon park market bedroom shop returns shelf kitchen wardrobe` (`shelf` takes `labels`, `wardrobe` also `"time": "dark"`). New places go into `engine/js/sets.js`.
-- `beats` run through the takes in order: `who`, `text` (words exactly as in the take, `|` = cut), `cuts` (as many as text parts), `lead`/`tail` seconds of air, `tempo`.
+- `beats` run through the takes in order: `who`, `text` (words exactly as in the take, `|` = cut), `cuts` (as many as text parts), `lead`/`tail` seconds of air, `tempo`. A text that starts with `|` gives a silent first cut as long as `lead` (something appears, then somebody speaks).
 - cut: `s` scene · `who` changes to the people of the scene (`null` = not in this cut) · `cam` · `talk` whose mouth moves for the narrator's words (others move by themselves) · `trans` `whip` (`dir` ±1) or `flash` · `drop: true` music a little quieter ·
   `lines` speed lines · `punch` size of the zoom hit · `shake` · `gray` · `coins` who spits a coin per word (`coinsAll` for everybody's words, `pre` = coins already flying) · `tag` `[text, colour]` small label under the captions · `props` · `popup` `{"who", "fit", "pieces", "dur"}` (`at` may be negative: the card comes with the cut before; it must be gone before a second face stands at the right) ·
   `sfx` files in `assets/sfx`, `{"name", "at", "gain"}` · `capY` moves the caption.
-- person: `at` `[x, z]`, `to`, `y`/`toY`, `rot` degrees (0 looks at the camera side +z), `fit`, `face` `neutral happy smug shock sad angry love dead cold sus cry nervous sleep`, `look` `[x, y]`,
-  `do` `idle stand walk run sneak talk point board shock cheer shiver give reach shrug pockets hug vibe dance sit dangle yay nope push peek dig lie snip megaphone phone wave facepalm fall carry pray crossed slam hero`
-  (`dangle` sits on an edge, `yay` the same with arms up, `nope` shakes the head, `peek` looks into something, `lie` needs `"pitch": -1.5708`),
-  `hold` `bag megaphone stick scissors phone bottle coin paper` (`left: true`), `hat` `headphones tophat cap beanie police crown santa towel helmet helmet_rust chicken goggles`, `hang` text on a paper tag at the chest, `sticker` text on the forehead, `ring` a swimming ring, `hood: true` (zippers), `hair`, `over` text above the head, `grow` `{"head"|"neck"|"all": [from, to]}`, `spin`, `as` (the same person twice).
+- person: `at` `[x, z]`, `to`, `y`/`toY`, `rot` degrees (0 looks at the camera side +z), `fit`, `face` `neutral happy smug shock sad angry love dead cold strict sus cry nervous sleep`, `look` `[x, y]`,
+  `do` `idle stand walk run sneak talk point board shock cheer shiver give reach shrug pockets hug vibe dance sit dangle yay nope push peek dig lie snip megaphone phone wave facepalm fall carry pray crossed slam hero desk`
+  (`desk` sits and writes at the prop `schooldesk` at the same place, `dangle` sits on an edge, `yay` the same with arms up, `nope` shakes the head, `peek` looks into something, `lie` needs `"pitch": -1.5708`),
+  `hold` `bag megaphone stick scissors phone bottle coin paper milk pen` (`left: true`; `hold2` = the left hand as well), `show` seconds until the person appears, `hat` `headphones tophat cap beanie police crown santa towel helmet helmet_rust chicken goggles peel halo`, `hang` text on a paper tag at the chest, `sticker` text on the forehead, `ring` a swimming ring, `hood: true` (zippers), `hair`, `over` text above the head, `grow` `{"head"|"neck"|"all": [from, to]}`, `spin`, `as` (the same person twice).
 - `cam`: `on` person, list of persons or `[x, y, z]` · `size` `eyes face bust half body wide` · `az`, `el` degrees, `dist` factor, `side`, `up`, `roll`, `fov`: a value or `[from, to]` · `abs: true` angles in the room instead of around the person. The head is kept below the counter by itself.
   No cut under 0.3 s: move the `|` or give the beat `lead`. With a product card (it sits at the right) use `side` 0.4–0.6 so that the person stands left. Two people: `size` `bust` or `half`, `abs: true`.
-- props: `coins gold coin bench tree pine chair car lamp bottles bag table desk box heart sign door toaster toast shopbag bagview pallet laundry receipts receipt dummy count arch feather plug socket puddle rack` and `{"prop": "piece", "piece": [product, colour]}` for a piece on its own; `at`, `to`, `rot`, `scale`, `spin`, `bob`, `pop`.
+  The picture is only 0.39 × distance wide: two people at x = ±0.9 need `on` `[0, 2.5, 0]`, `half`, `dist` 1.4–1.5; with a school desk or three people 1.6–1.8.
+- props: `coins gold coin bench tree pine chair car lamp bottles bag table desk box heart sign door toaster toast shopbag bagview pallet laundry receipts receipt dummy count arch feather plug socket puddle rack hedge fridge tonne schooldesk zebra ampel milk phone koffer see` and `{"prop": "piece", "piece": [product, colour]}` for a piece on its own; `at`, `to`, `rot`, `pitch`, `scale`, `spin`, `tumble`, `bob`, `pop`, `fall` (drops from the sky in so many seconds).
+  `hedge` (`w h d`, `camo` `khaki`/`gray`) has exactly the print of the camo long sleeve: who stands half inside (front of the hedge = front of the chest) is only a face and two hands. `fridge` and `tonne` open by themselves, somebody can sit or stand in them (kitchen: `"nofridge": true`). `see` is a lake, a swimmer stands at y -1.1.
 
 A new action, face, prop or place is a few lines in `engine/js/`. Add it when a story needs it, never bend a story around what exists. Every episode should have one picture nobody has seen before.
 
@@ -175,4 +180,4 @@ Three episodes in a row under 6 s: change the first three seconds first.
 ## Files
 
 `cast.json` people, voices, looks · `engine/` the 3D town (three.js r169: `core.js` geometry, `people.js` figures and clothes, `sets.js` places and props, `main.js` camera, captions, counter; `nacht.js`, `human.js` and `humans/` belong to the rejected episodes 28 and 29, do not use them) ·
-`assets/` theme, sounds, logos, measured shop colours · `tools/` products, voices, timeline, beat, audio, render, sheet, qa, wardrobe (what to wear next), build · `episodes/NNN/` episode.json, timeline.json, vo. mp4, qa and snaps are not committed.
+`assets/` theme, sounds, logos, measured shop colours, camo prints cut out of the shop photos (`art/camo-*.jpg`, a new print works the same way: `camo` in `piece()`) · `tools/` products, voices, timeline, beat, audio, render, sheet, qa, wardrobe (what to wear next), build · `episodes/NNN/` episode.json, timeline.json, vo. mp4, qa and snaps are not committed.

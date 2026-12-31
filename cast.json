@@ -38,7 +38,8 @@
  "deniz": {
   "name": "Deniz",
   "role": "17, best friend. Big, loyal, always hungry, wrong about everything.",
-  "voice": null,
+  "voice": "Eg3QT8irxkeRRCznvYga",
+  "voice_name": "Julian - Social Media (deep, a bit nasal, energetic)",
   "brand": true,
   "color": "#8fd3ff",
   "look": {
@@ -55,7 +56,8 @@
  "lehrerin": {
   "name": "Frau Kunze",
   "role": "Teacher. Strict, glasses, knows everything.",
-  "voice": null,
+  "voice": "gDQfVolj9RbmXgumLcOq",
+  "voice_name": "Elinor - The Gruff Aunt",
   "brand": true,
   "color": "#c6f29a",
   "look": {
@@ -260,6 +262,22 @@
    "eyes": "#3f7a55",
    "shoes": "#7a5133",
    "size": 0.93
+  }
+ },
+ "bruder": {
+  "name": "Der kleine Bruder",
+  "role": "His little brother. Only in pictures, never says a word.",
+  "voice": null,
+  "brand": true,
+  "look": {
+   "skin": "#c98d62",
+   "hair": {
+    "style": "buzz",
+    "c": "#1d1412"
+   },
+   "eyes": "#3a2114",
+   "shoes": "#f4f4f4",
+   "size": 0.68
   }
  },
  "deine_mama": {

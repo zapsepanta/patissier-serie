@@ -63,6 +63,18 @@ def borders(x, ws):
     return [(w, gap[k - 1][1] if k else first, gap[k][0] if k < n else last) for k, (w, _, _) in enumerate(ws)]
 
 
+def extra_speech(x, ws):
+    """Words that hold a real pause inside: the voice said something twice or more than the script there, and it would be heard as a double word."""
+    h = SR // 200; bad = []
+    for w, s, e in ws:
+        q = np.array([20 * np.log10(np.sqrt(np.mean(x[i:i + h] ** 2)) + 1e-9) for i in range(int((s + .05) * SR), int((e - .05) * SR), h)]) < QUIET; n = 0
+        for i, z in enumerate(q):
+            n = n + 1 if z else 0
+            if n == 50 and (~q[i:]).any() and (~q[:i - 48]).any():
+                bad.append(f'"{w}" {s:.2f}-{e:.2f} s'); break
+    return bad
+
+
 def slug(product, color):
     return re.sub(r'[^a-z0-9]+', '-', f'{product} {color}'.lower()).strip('-')
 
@@ -118,6 +130,9 @@ def build(ep_dir):
     for k in ep['takes']:
         p = os.path.join(ep_dir, 'vo', k)
         x = loud(pcm(p + '.mp3')); takes[k] = (x, borders(x, words_of(p + '.json'))); pos[k] = 0; used[k] = []
+        more = extra_speech(x, takes[k][1])
+        if more:
+            raise SystemExit(f'take "{k}" says more than the script at {", ".join(more)}: listen to the energy there, cut the surplus out of vo/{k}.mp3 and move the times in vo/{k}.json')
     voice, shots, lines, popups = np.zeros(SR * 90, np.float32), [], [], []
     cur = 0.0
     for bi, B in enumerate(ep['beats'], 1):

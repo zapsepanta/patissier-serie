@@ -82,10 +82,10 @@ function setup(t) {
   for (const id in who) {
     const s = { id, ...who[id] }, L = TL.lines.find((l) => t >= l.t0 && t < l.t1 && l.who === (s.as || id)); let m = 0;
     if (L && (c.talk === id || (c.talk == null && L.who !== 'ich'))) { const e = L.env[Math.min(L.env.length - 1, Math.floor((t - L.t0) * TL.fps))] || 0; m = e < 0.16 ? 0 : e < 0.42 ? 1 : e < 0.72 ? 2 : 3; }
-    const p = person(id, s.as || id, s.fit); p.g.visible = true; p.pose(s, lt, t, k, m); p.state = s; P[id] = p;
+    const p = person(id, s.as || id, s.fit); p.g.visible = lt >= (s.show || 0); p.pose(s, lt, t, k, m); p.state = s; P[id] = p;
   }
   for (const n in props) props[n].visible = false;
-  for (const [n, p] of [...(S.props || []), ...(c.props || [])].entries()) { const kk = n + JSON.stringify(p); if (!props[kk]) { if (!PROPS[p.prop]) throw new Error(`unknown prop "${p.prop}" (have: ${Object.keys(PROPS).join(', ')})`); props[kk] = PROPS[p.prop](p); live.add(props[kk]); } const q = props[kk], a = p.at || [0, 0, 0], b = p.to || a; q.visible = true; q.position.set(lerp(a[0], b[0], k), lerp(a[1], b[1], k) + (p.bob ? Math.sin(t * 5) * p.bob : 0), lerp(a[2], b[2], k)); q.rotation.set(0, (p.rot || 0) * Math.PI / 180 + (p.spin || 0) * t, 0); q.scale.setScalar((p.scale || 1) * (p.pop ? Math.max(0.001, back(lt / 0.25)) : 1)); }
+  for (const [n, p] of [...(S.props || []), ...(c.props || [])].entries()) { const kk = n + JSON.stringify(p); if (!props[kk]) { if (!PROPS[p.prop]) throw new Error(`unknown prop "${p.prop}" (have: ${Object.keys(PROPS).join(', ')})`); props[kk] = PROPS[p.prop](p); live.add(props[kk]); } const q = props[kk], a = p.at || [0, 0, 0], b = p.to || a; q.visible = true; q.position.set(lerp(a[0], b[0], k), lerp(a[1], b[1], k) + (p.bob ? Math.sin(t * 5) * p.bob : 0) + (p.fall ? 6 * (1 - clamp(lt / p.fall)) : 0), lerp(a[2], b[2], k)); q.rotation.set((p.pitch || 0) + (p.tumble || 0) * lt, (p.rot || 0) * Math.PI / 180 + (p.spin || 0) * t, 0); q.scale.setScalar((p.scale || 1) * (p.pop ? Math.max(0.001, back(lt / 0.25)) : 1)); q.userData.tick?.(lt); }
   const tgt = camera(c, S, P, k, t);
   return { c, S, Q, P, k, lt, tgt, o };
 }
@@ -111,7 +111,7 @@ window.jpegAt = (t, q = 0.95) => { window.renderAt(t); return cv.toDataURL('imag
 window.check = (ts) => { const bad = [], ray = new THREE.Raycaster(); for (const t of ts) { const { c, Q, P } = setup(t); scene.updateMatrixWorld(true); cam.updateMatrixWorld(); const on = c.cam?.on ?? Object.keys(P)[0], ids = typeof on === 'string' ? [on] : Array.isArray(on) && typeof on[0] === 'string' ? on : []; for (const id of ids) { if (c.back) continue; const h = P[id].point('head'), s = h.clone().project(cam); if (Math.abs(s.x) > 0.97 || Math.abs(s.y) > 0.97 || s.z > 1) { bad.push({ t, id, why: 'head outside the picture' }); continue; } const d = h.clone().sub(cam.position); ray.set(cam.position, d.clone().normalize()); ray.far = d.length() - 0.75; const others = [Q.g, ...live.children.filter((o) => o.visible && o !== P[id].g)], hit = ray.intersectObjects(others, true).find((x) => x.object.visible && x.object.isMesh); if (hit) bad.push({ t, id, why: 'something stands in front of the head' }); } } return bad; };
 
 (async () => {
-  const [tl, cast, colors, p, script] = await Promise.all([J(`/${EP}/timeline.json`), J('/cast.json'), J('/assets/art/colors.json'), IMG('/assets/art/p.png'), IMG('/assets/art/script.png')]); TL = tl; CAST = cast; Object.assign(ART, { colors, p, script });
+  const [tl, cast, colors, p, script, khaki, gray] = await Promise.all([J(`/${EP}/timeline.json`), J('/cast.json'), J('/assets/art/colors.json'), IMG('/assets/art/p.png'), IMG('/assets/art/script.png'), IMG('/assets/art/camo-khaki.jpg'), IMG('/assets/art/camo-gray.jpg')]); TL = tl; CAST = cast; Object.assign(ART, { colors, p, script, 'camo-khaki': khaki, 'camo-gray': gray });
   await Promise.all([document.fonts.load('900 40px Town', 'Aä€'), document.fonts.load('700 40px Town', 'Aä€')]);
   for (const l of TL.lines) for (const w of l.words) words.push({ w: w[0], t: w[1], e: w[2], who: l.who }); words.sort((a, b) => a.t - b.t);
   POP = await Promise.all(TL.popups.map(async (q) => ({ ...q, imgs: await Promise.all(q.pics.map((u) => IMG('/' + u))) })));

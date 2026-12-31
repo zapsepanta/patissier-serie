@@ -1,0 +1,2110 @@
+{
+ "n": 30,
+ "tempo": 1.27,
+ "title": "Überall abgefragt",
+ "topic": "Schule",
+ "rule": "jemand darf etwas, überall",
+ "premise": "Your teacher may test you anywhere, at any time: in the fridge, in the bin. Wrong answer means detention on the spot. He hides in a hedge in the camo long sleeve to reach Mila. The teacher wears it too. Mila, best in class, answers wrong on purpose to sit next to him.",
+ "sends_to": "to the friend who cannot do the times tables, and to the one you would sit in detention with",
+ "hook": {
+  "text": "ABFRAGE.\nÜBERALL."
+ },
+ "next": {
+  "text": "WAS IST 7 × 8?\nSCHNELL!"
+ },
+ "gold": [
+  "überall",
+  "camo",
+  "hecke",
+  "sieben",
+  "mal",
+  "acht"
+ ],
+ "takes": {
+  "ich": "[fast, deadpan, telling a crazy story to a friend] In dieser Stadt darf dich deine Lehrerin überall abfragen. [flat, innocent] Ich wollte nur Milch. [fast, deadpan] Wer falsch liegt, sitzt nach. Genau da, wo er steht. Der Bürgermeister sitzt seit Dienstag auf der Kreuzung. [proud] Ich kann alles. [embarrassed] Nur nicht die Siebenerreihe. [fast, excited] Und heute wartet Mila im Park. [secretive] Ich versteck mich in der Tonne. [flat] Besetzt. [determined] Also zieh ich Camo an. [smug] Jetzt bin ich Hecke. [proud] Keiner sieht mich. [disappointed] Nicht mal Mila. [relaxed, smug] Frau Kunze? Nirgends. [flat, defeated] Nachsitzen. In der Hecke. [fast, deadpan] Dann fragt sie Mila. Die kann das im Schlaf. [surprised, softer] Mila guckt mich an. [grinning, happy] Jetzt sitzt sie neben mir. [conspiratorial] Und du? Sieben mal acht. Sie steht hinter dir.",
+  "lehrerin": "[strict old teacher, sharp, out of nowhere] Sieben mal acht? [strict, impatient, louder] Sieben mal acht? [very calm, close, quiet triumph] Sieben mal acht?",
+  "mila": "[playful, pretending to think hard] Hmm. [cheeky, grinning] Drei."
+ },
+ "outfits": {
+  "ich": {
+   "a": {
+    "top": [
+     "New Era v1 Tee",
+     "Flower Gray"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Coffee"
+    ]
+   },
+   "camo": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Khaki Camo"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Coffee"
+    ]
+   }
+  },
+  "lehrerin": {
+   "a": {
+    "top": [
+     "Basic Quarter Zip",
+     "Brown"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Black"
+    ]
+   },
+   "camo": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Khaki Camo"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Black"
+    ]
+   }
+  },
+  "mila": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Light Purple"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Light Purple"
+    ]
+   }
+  },
+  "buergermeister": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Navy Blue"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Haze Blue"
+    ]
+   }
+  },
+  "kevin": {
+   "a": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Haze Blue"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Dark Green"
+    ]
+   }
+  },
+  "typ2": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Apricot"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Haze Blue"
+    ]
+   }
+  }
+ },
+ "scenes": {
+  "kueche": {
+   "set": "kitchen",
+   "opts": {
+    "nofridge": true
+   },
+   "who": {
+    "lehrerin": {
+     "at": [
+      0.75,
+      -1.05
+     ],
+     "y": 0.35,
+     "do": "dangle",
+     "face": "strict",
+     "hold": "pen"
+    },
+    "ich": {
+     "fit": "a"
+    }
+   },
+   "props": []
+  },
+  "kreuzung": {
+   "set": "street",
+   "who": {
+    "buergermeister": {
+     "at": [
+      0,
+      0
+     ],
+     "do": "desk"
+    }
+   },
+   "props": [
+    {
+     "prop": "zebra",
+     "at": [
+      0,
+      0,
+      0.4
+     ]
+    },
+    {
+     "prop": "ampel",
+     "at": [
+      3.5,
+      0,
+      -1.4
+     ]
+    }
+   ]
+  },
+  "klasse": {
+   "set": "class",
+   "opts": {
+    "board": "E = mc²\n√144 = 12\na² + b² = c²"
+   },
+   "who": {
+    "ich": {
+     "fit": "a"
+    }
+   }
+  },
+  "klasse2": {
+   "set": "class",
+   "opts": {
+    "board": "7 × 8 = ?\n \n "
+   },
+   "who": {
+    "ich": {
+     "fit": "a"
+    }
+   }
+  },
+  "park": {
+   "set": "park",
+   "who": {
+    "mila": {}
+   }
+  },
+  "tonne": {
+   "set": "street",
+   "who": {}
+  },
+  "hecke": {
+   "set": "park",
+   "who": {
+    "ich": {
+     "fit": "camo",
+     "at": [
+      -0.75,
+      -0.42
+     ],
+     "do": "stand"
+    }
+   },
+   "props": [
+    {
+     "prop": "hedge",
+     "at": [
+      0,
+      0,
+      -0.95
+     ],
+     "w": 9,
+     "h": 3.55,
+     "d": 1.5,
+     "camo": "khaki"
+    }
+   ]
+  },
+  "zimmer": {
+   "set": "bedroom",
+   "opts": {
+    "time": "night"
+   },
+   "who": {
+    "lehrerin": {
+     "fit": "camo"
+    }
+   }
+  }
+ },
+ "beats": [
+  {
+   "who": "ich",
+   "text": "In dieser Stadt darf dich deine | Lehrerin überall abfragen.",
+   "cuts": [
+    {
+     "s": "kueche",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        -1.3,
+        0.1
+       ],
+       "rot": 48,
+       "do": "reach",
+       "face": "happy",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "lehrerin": {
+       "at": [
+        0.75,
+        -1.05
+       ],
+       "y": 0.35,
+       "do": "dangle",
+       "face": "strict",
+       "hold": "pen",
+       "show": 0.2
+      }
+     },
+     "props": [
+      {
+       "prop": "fridge",
+       "at": [
+        0.75,
+        0,
+        -1.4
+       ],
+       "open": false
+      }
+     ],
+     "cam": {
+      "on": [
+       0.05,
+       2.6,
+       -0.6
+      ],
+      "size": "body",
+      "az": [
+       -5,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.3,
+       1.12
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "licht_aus",
+       "gain": 0.5,
+       "at": 0.1
+      },
+      {
+       "name": "glitzer",
+       "gain": 0.4,
+       "at": 0.2
+      }
+     ]
+    },
+    {
+     "s": "kueche",
+     "who": {
+      "lehrerin": null,
+      "ich": {
+       "at": [
+        0.6,
+        2.3
+       ],
+       "rot": 180,
+       "do": "shock",
+       "face": "shock"
+      }
+     },
+     "props": [
+      {
+       "prop": "box",
+       "size": [
+        0.3,
+        6,
+        0.6
+       ],
+       "color": "#dff1f8",
+       "at": [
+        2.1,
+        0,
+        -0.6
+       ]
+      },
+      {
+       "prop": "box",
+       "size": [
+        0.3,
+        6,
+        0.6
+       ],
+       "color": "#dff1f8",
+       "at": [
+        -0.9,
+        0,
+        -0.6
+       ]
+      },
+      {
+       "prop": "box",
+       "size": [
+        3.4,
+        0.12,
+        0.7
+       ],
+       "color": "#bfe3ee",
+       "at": [
+        0.6,
+        1.35,
+        -0.6
+       ]
+      },
+      {
+       "prop": "milk",
+       "at": [
+        1.35,
+        1.47,
+        -0.55
+       ],
+       "rot": 170,
+       "scale": 1.25
+      },
+      {
+       "prop": "milk",
+       "at": [
+        -0.2,
+        1.47,
+        -0.6
+       ],
+       "rot": 200,
+       "scale": 1.25
+      },
+      {
+       "prop": "box",
+       "size": [
+        3.4,
+        0.12,
+        0.7
+       ],
+       "color": "#bfe3ee",
+       "at": [
+        0.6,
+        4.35,
+        -0.6
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0.6,
+       2.75,
+       2.3
+      ],
+      "size": "half",
+      "az": [
+       184,
+       180
+      ],
+      "el": 2,
+      "dist": [
+       1.0,
+       0.94
+      ],
+      "abs": true
+     },
+     "shake": 0.4,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "lehrerin",
+   "text": "Sieben mal acht?",
+   "cuts": [
+    {
+     "s": "kueche",
+     "who": {
+      "ich": null,
+      "lehrerin": {
+       "at": [
+        0.75,
+        -1.05
+       ],
+       "y": 0.35,
+       "do": "dangle",
+       "face": "strict",
+       "hold": "pen"
+      }
+     },
+     "props": [
+      {
+       "prop": "fridge",
+       "at": [
+        0.75,
+        0,
+        -1.4
+       ],
+       "open": true
+      }
+     ],
+     "cam": {
+      "on": "lehrerin",
+      "size": "bust",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.08,
+       0.95
+      ]
+     }
+    }
+   ],
+   "lead": 0.03,
+   "tail": 0.08,
+   "tempo": 1.08
+  },
+  {
+   "who": "ich",
+   "text": "Ich wollte nur Milch.",
+   "cuts": [
+    {
+     "s": "kueche",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        -0.8,
+        0.55
+       ],
+       "rot": 8,
+       "do": "stand",
+       "face": "dead"
+      },
+      "lehrerin": {
+       "at": [
+        1.05,
+        -1.05
+       ],
+       "y": 0.35,
+       "do": "give",
+       "face": "strict",
+       "hold": "milk",
+       "rot": -4
+      }
+     },
+     "props": [
+      {
+       "prop": "fridge",
+       "at": [
+        0.75,
+        0,
+        -1.4
+       ],
+       "open": true
+      }
+     ],
+     "cam": {
+      "on": [
+       0.02,
+       2.6,
+       0.0
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.46,
+       1.38
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Wer falsch liegt, sitzt nach. | Genau da, wo er steht.",
+   "cuts": [
+    {
+     "s": "kueche",
+     "who": {
+      "ich": {
+       "at": [
+        -0.5,
+        0.6
+       ],
+       "do": "desk",
+       "face": "shock"
+      },
+      "lehrerin": {
+       "at": [
+        1.0,
+        -1.05
+       ],
+       "y": 0.35,
+       "do": "dangle",
+       "face": "smug",
+       "hold": "pen"
+      }
+     },
+     "props": [
+      {
+       "prop": "fridge",
+       "at": [
+        0.75,
+        0,
+        -1.4
+       ],
+       "open": true
+      },
+      {
+       "prop": "schooldesk",
+       "at": [
+        -0.5,
+        0,
+        0.6
+       ],
+       "fall": 0.14
+      }
+     ],
+     "cam": {
+      "on": [
+       0.1,
+       2.35,
+       0.2
+      ],
+      "size": "half",
+      "az": [
+       -8,
+       -4
+      ],
+      "el": 6,
+      "dist": [
+       1.5,
+       1.42
+      ],
+      "abs": true
+     },
+     "shake": 1.0,
+     "sfx": [
+      {
+       "name": "boom",
+       "at": 0.12,
+       "gain": 1
+      },
+      {
+       "name": "blech",
+       "at": 0.12,
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "kueche",
+     "who": {
+      "ich": {
+       "at": [
+        -0.5,
+        0.6
+       ],
+       "do": "desk",
+       "face": "dead"
+      },
+      "lehrerin": {
+       "at": [
+        0.75,
+        -1.05
+       ],
+       "y": 0.35,
+       "do": "dangle",
+       "face": "strict",
+       "hold": "pen"
+      }
+     },
+     "props": [
+      {
+       "prop": "fridge",
+       "at": [
+        0.75,
+        0,
+        -1.4
+       ],
+       "open": true
+      },
+      {
+       "prop": "schooldesk",
+       "at": [
+        -0.5,
+        0,
+        0.6
+       ]
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -24,
+       -16
+      ],
+      "el": 9,
+      "dist": [
+       1.2,
+       1.1
+      ],
+      "abs": true
+     },
+     "tag": [
+      "NOCH 45 MINUTEN",
+      "#ff5252"
+     ]
+    }
+   ],
+   "lead": 0.05
+  },
+  {
+   "who": "ich",
+   "text": "Der Bürgermeister sitzt seit Dienstag | auf der Kreuzung.",
+   "cuts": [
+    {
+     "s": "kreuzung",
+     "trans": "whip",
+     "who": {
+      "buergermeister": {
+       "face": "dead",
+       "at": [
+        0,
+        0.4
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "schooldesk",
+       "at": [
+        0,
+        0,
+        0.4
+       ]
+      },
+      {
+       "prop": "car",
+       "color": "#e2574c",
+       "at": [
+        -1.7,
+        0,
+        -4.6
+       ]
+      },
+      {
+       "prop": "car",
+       "color": "#3f7fd6",
+       "at": [
+        1.5,
+        0,
+        -4.9
+       ]
+      }
+     ],
+     "cam": {
+      "on": "buergermeister",
+      "size": "half",
+      "az": [
+       -12,
+       -4
+      ],
+      "el": 6,
+      "dist": [
+       1.12,
+       1.04
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "kreuzung",
+     "who": {
+      "buergermeister": {
+       "face": "cry",
+       "at": [
+        0,
+        0.4
+       ]
+      },
+      "kevin": {
+       "at": [
+        -2.2,
+        -6.6
+       ],
+       "do": "desk",
+       "face": "dead"
+      },
+      "typ2": {
+       "at": [
+        2.2,
+        -8.6
+       ],
+       "do": "desk",
+       "face": "sleep"
+      }
+     },
+     "props": [
+      {
+       "prop": "schooldesk",
+       "at": [
+        0,
+        0,
+        0.4
+       ]
+      },
+      {
+       "prop": "schooldesk",
+       "at": [
+        -2.2,
+        0,
+        -6.6
+       ]
+      },
+      {
+       "prop": "schooldesk",
+       "at": [
+        2.2,
+        0,
+        -8.6
+       ]
+      },
+      {
+       "prop": "car",
+       "color": "#f0c14b",
+       "at": [
+        1.6,
+        0,
+        -3.6
+       ],
+       "to": [
+        1.6,
+        0,
+        -3.3
+       ]
+      },
+      {
+       "prop": "car",
+       "color": "#e2574c",
+       "at": [
+        -1.7,
+        0,
+        -3.9
+       ],
+       "to": [
+        -1.7,
+        0,
+        -3.5
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.2,
+       -0.6
+      ],
+      "size": "body",
+      "az": [
+       8,
+       0
+      ],
+      "el": 16,
+      "dist": [
+       1.02,
+       1.12
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "hupe",
+       "gain": 0.9
+      },
+      {
+       "name": "hupe",
+       "gain": 0.6,
+       "at": 0.55
+      }
+     ],
+     "shake": 0.15
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ich kann alles. | Nur nicht die Siebenerreihe.",
+   "cuts": [
+    {
+     "s": "klasse",
+     "trans": "whip",
+     "dir": -1,
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        -1.15,
+        -3.3
+       ],
+       "rot": 12,
+       "do": "hero",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.35,
+       2.75,
+       -3.6
+      ],
+      "size": "half",
+      "az": [
+       -5,
+       0
+      ],
+      "el": 1,
+      "dist": [
+       1.5,
+       1.38
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "klasse2",
+     "talk": "ich",
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        -4.75
+       ],
+       "y": -0.42,
+       "do": "stand",
+       "face": "nervous",
+       "look": [
+        0,
+        -0.8
+       ]
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       3,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.28,
+       1.12
+      ],
+      "up": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und heute wartet Mila im Park.",
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "flash",
+     "who": {
+      "mila": {
+       "at": [
+        0,
+        -0.55
+       ],
+       "y": 0.28,
+       "do": "dangle",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "bench",
+       "at": [
+        0,
+        0,
+        -0.75
+       ]
+      },
+      {
+       "prop": "heart",
+       "at": [
+        -1.25,
+        3.5,
+        -0.6
+       ],
+       "bob": 0.12,
+       "scale": 0.55
+      },
+      {
+       "prop": "heart",
+       "at": [
+        1.2,
+        3.1,
+        -0.6
+       ],
+       "bob": 0.1,
+       "scale": 0.4
+      }
+     ],
+     "cam": {
+      "on": "mila",
+      "size": "half",
+      "az": [
+       -14,
+       -4
+      ],
+      "el": 3,
+      "dist": [
+       1.12,
+       1.02
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.5
+      }
+     ]
+    }
+   ],
+   "tail": 0.12
+  },
+  {
+   "who": "ich",
+   "text": "Ich versteck mich in der Tonne.",
+   "cuts": [
+    {
+     "s": "tonne",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "a",
+       "at": [
+        -1.7,
+        0.7
+       ],
+       "to": [
+        -0.75,
+        0.5
+       ],
+       "rot": 52,
+       "do": "sneak",
+       "face": "nervous",
+       "look": [
+        1,
+        0
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "tonne",
+       "at": [
+        1.15,
+        0,
+        -0.9
+       ],
+       "shut": true
+      }
+     ],
+     "cam": {
+      "on": [
+       0.05,
+       2.1,
+       0.0
+      ],
+      "size": "body",
+      "az": [
+       -6,
+       -2
+      ],
+      "el": 5,
+      "dist": [
+       1.28,
+       1.2
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "lehrerin",
+   "text": "Sieben mal acht?",
+   "cuts": [
+    {
+     "s": "tonne",
+     "who": {
+      "lehrerin": {
+       "at": [
+        0,
+        -1.0
+       ],
+       "y": -1.3,
+       "toY": 0.35,
+       "ease": "out",
+       "do": "point",
+       "hold": "pen",
+       "hat": "peel",
+       "face": "strict"
+      }
+     },
+     "props": [
+      {
+       "prop": "tonne",
+       "at": [
+        0,
+        0,
+        -1.0
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       3.0,
+       -0.8
+      ],
+      "size": "half",
+      "az": [
+       -8,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.12,
+       0.98
+      ],
+      "abs": true
+     },
+     "shake": 0.6,
+     "lines": true,
+     "sfx": [
+      {
+       "name": "blech",
+       "gain": 0.9
+      }
+     ]
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.06,
+   "tempo": 1.12
+  },
+  {
+   "who": "ich",
+   "text": "Besetzt.",
+   "cuts": [
+    {
+     "s": "tonne",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "a",
+       "at": [
+        0,
+        1.4
+       ],
+       "do": "stand",
+       "face": "dead"
+      }
+     },
+     "props": [],
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.12,
+       1.02
+      ]
+     }
+    }
+   ],
+   "tail": 0.22
+  },
+  {
+   "who": "ich",
+   "text": "Also zieh ich Camo an. | Jetzt bin ich | Hecke.",
+   "cuts": [
+    {
+     "s": "tonne",
+     "trans": "flash",
+     "drop": true,
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        0,
+        1.4
+       ],
+       "do": "hero",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "body",
+      "az": [
+       -10,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       0.82,
+       0.76
+      ],
+      "side": 0.62
+     },
+     "popup": {
+      "who": "ich",
+      "fit": "camo",
+      "pieces": [
+       "top"
+      ],
+      "at": 0.02,
+      "dur": 1.75
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "hecke",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        -0.75,
+        1.7
+       ],
+       "to": [
+        -0.75,
+        -0.31999999999999995
+       ],
+       "rot": 0,
+       "do": "sneak",
+       "face": "sus"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.2,
+       2.3,
+       0
+      ],
+      "size": "body",
+      "az": [
+       -8,
+       -3
+      ],
+      "el": 4,
+      "dist": [
+       1.0,
+       0.95
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "hecke",
+     "who": {
+      "ich": {
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 1,
+      "dist": [
+       1.0,
+       0.94
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "rascheln",
+       "at": -0.38,
+       "gain": 0.9
+      }
+     ]
+    }
+   ],
+   "tail": 0.25
+  },
+  {
+   "who": "ich",
+   "text": "Keiner sieht mich. | Nicht mal Mila.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "who": {
+      "ich": {
+       "face": "smug",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "lehrerin": {
+       "fit": "a",
+       "at": [
+        0.4,
+        0.95
+       ],
+       "to": [
+        1.25,
+        0.95
+       ],
+       "rot": 42,
+       "do": "sneak",
+       "hold": "pen",
+       "face": "strict",
+       "look": [
+        1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.25,
+       2.5,
+       0.2
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.5,
+       1.44
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "hecke",
+     "trans": "whip",
+     "drop": true,
+     "who": {
+      "ich": {
+       "face": "sad",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "mila": {
+       "at": [
+        0.95,
+        0.8
+       ],
+       "rot": -6,
+       "do": "phone",
+       "hold": "phone",
+       "face": "sad",
+       "look": [
+        0,
+        1
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.15,
+       2.45,
+       0.3
+      ],
+      "size": "half",
+      "az": [
+       4,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.5,
+       1.4
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Frau Kunze? Nirgends.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "drop": true,
+     "talk": null,
+     "who": {
+      "ich": {
+       "face": "sus",
+       "look": [
+        1,
+        0
+       ],
+       "turn": 0.25
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.6,
+       0
+      ],
+      "size": "half",
+      "az": [
+       0,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.36,
+       1.28
+      ],
+      "abs": true
+     }
+    }
+   ],
+   "lead": 0.05,
+   "tail": 0.25
+  },
+  {
+   "who": "lehrerin",
+   "text": "| Sieben mal acht?",
+   "cuts": [
+    {
+     "s": "hecke",
+     "drop": true,
+     "who": {
+      "ich": {
+       "face": "sus",
+       "look": [
+        1,
+        0
+       ],
+       "turn": 0.25
+      },
+      "lehrerin": {
+       "fit": "camo",
+       "at": [
+        0.72,
+        -0.9199999999999999
+       ],
+       "to": [
+        0.72,
+        -0.42
+       ],
+       "ease": "out",
+       "do": "stand",
+       "face": "strict"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.6,
+       0
+      ],
+      "size": "half",
+      "az": [
+       2,
+       1
+      ],
+      "el": 2,
+      "dist": [
+       1.28,
+       1.24
+      ],
+      "abs": true
+     },
+     "punch": 0,
+     "sfx": [
+      {
+       "name": "rascheln",
+       "at": -0.32,
+       "gain": 1.2
+      }
+     ]
+    },
+    {
+     "s": "hecke",
+     "drop": true,
+     "who": {
+      "ich": {
+       "face": "shock",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "lehrerin": {
+       "fit": "camo",
+       "at": [
+        0.72,
+        -0.42
+       ],
+       "do": "stand",
+       "face": "strict",
+       "look": [
+        -1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.65,
+       0
+      ],
+      "size": "half",
+      "az": [
+       0,
+       -2
+      ],
+      "el": 2,
+      "dist": [
+       1.16,
+       1.08
+      ],
+      "abs": true
+     },
+     "shake": 0.35,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.5
+      }
+     ],
+     "punch": 0.08
+    }
+   ],
+   "lead": 0.62,
+   "tail": 0.2
+  },
+  {
+   "who": "ich",
+   "text": "Nachsitzen. | In der Hecke.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        -0.9,
+        0.75
+       ],
+       "do": "desk",
+       "face": "shock"
+      },
+      "lehrerin": {
+       "fit": "camo",
+       "at": [
+        0.72,
+        -0.42
+       ],
+       "do": "stand",
+       "face": "smug",
+       "look": [
+        -1,
+        0
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "schooldesk",
+       "at": [
+        -0.9,
+        0,
+        0.75
+       ],
+       "fall": 0.14
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.3,
+       0.2
+      ],
+      "size": "half",
+      "az": [
+       -6,
+       -2
+      ],
+      "el": 5,
+      "dist": [
+       1.5,
+       1.42
+      ],
+      "abs": true
+     },
+     "shake": 1.0,
+     "sfx": [
+      {
+       "name": "boom",
+       "at": 0.12
+      },
+      {
+       "name": "blech",
+       "at": 0.12,
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "hecke",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        -0.9,
+        0.75
+       ],
+       "do": "desk",
+       "face": "dead"
+      },
+      "lehrerin": {
+       "fit": "camo",
+       "at": [
+        0.15,
+        -0.42
+       ],
+       "do": "stand",
+       "face": "strict",
+       "look": [
+        -0.6,
+        0.6
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "schooldesk",
+       "at": [
+        -0.9,
+        0,
+        0.75
+       ]
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       10,
+       4
+      ],
+      "el": 6,
+      "dist": [
+       1.4,
+       1.3
+      ],
+      "abs": true,
+      "side": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Dann fragt sie Mila. | Die kann das im Schlaf.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "trans": "whip",
+     "who": {
+      "ich": null,
+      "lehrerin": {
+       "fit": "camo",
+       "at": [
+        -0.95,
+        0.5
+       ],
+       "rot": 48,
+       "do": "point",
+       "hold": "pen",
+       "face": "strict",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "mila": {
+       "at": [
+        0.95,
+        0.7
+       ],
+       "rot": -24,
+       "do": "crossed",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.55,
+       0.5
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       1.5,
+       1.42
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "klasse2",
+     "trans": "flash",
+     "who": {
+      "ich": null,
+      "mila": {
+       "at": [
+        0,
+        -4.75
+       ],
+       "do": "pockets",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "bust",
+      "az": [
+       -5,
+       -1
+      ],
+      "el": 0,
+      "dist": [
+       1.28,
+       1.18
+      ],
+      "up": 0.1
+     },
+     "tag": [
+      "KLASSENBESTE",
+      "#ffd23f"
+     ],
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Mila guckt mich an.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "trans": "whip",
+     "drop": true,
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        -0.95,
+        0.4
+       ],
+       "do": "desk",
+       "face": "nervous",
+       "look": [
+        1,
+        -0.4
+       ]
+      },
+      "mila": {
+       "at": [
+        0.95,
+        0.9
+       ],
+       "rot": -42,
+       "do": "stand",
+       "face": "happy",
+       "look": [
+        -1,
+        0.5
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "schooldesk",
+       "at": [
+        -0.95,
+        0,
+        0.4
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.4,
+       0.5
+      ],
+      "size": "half",
+      "az": [
+       6,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.55,
+       1.46
+      ],
+      "abs": true
+     }
+    }
+   ],
+   "tail": 0.05
+  },
+  {
+   "who": "mila",
+   "text": "Hmm. | Drei.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "drop": true,
+     "who": {
+      "ich": null,
+      "mila": {
+       "at": [
+        0.9,
+        0.9
+       ],
+       "do": "stand",
+       "face": "neutral",
+       "look": [
+        0.8,
+        -1
+       ],
+       "tilt": 0.12
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "face",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.12,
+       1.04
+      ]
+     }
+    },
+    {
+     "s": "hecke",
+     "drop": true,
+     "who": {
+      "ich": null,
+      "mila": {
+       "at": [
+        0.9,
+        0.9
+       ],
+       "do": "stand",
+       "face": "smug",
+       "look": [
+        0,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "face",
+      "az": [
+       0,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       0.98,
+       0.9
+      ]
+     }
+    }
+   ],
+   "tail": 0.15,
+   "tempo": 1.15
+  },
+  {
+   "who": "ich",
+   "text": "Jetzt sitzt sie neben mir.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        -0.95,
+        0.75
+       ],
+       "do": "desk",
+       "face": "love",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "mila": {
+       "at": [
+        1.05,
+        0.75
+       ],
+       "do": "desk",
+       "face": "happy",
+       "look": [
+        -1,
+        0
+       ]
+      },
+      "lehrerin": {
+       "fit": "camo",
+       "at": [
+        0.05,
+        -0.42
+       ],
+       "do": "stand",
+       "face": "strict",
+       "look": [
+        0,
+        0.5
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "schooldesk",
+       "at": [
+        -0.95,
+        0,
+        0.75
+       ]
+      },
+      {
+       "prop": "schooldesk",
+       "at": [
+        1.05,
+        0,
+        0.75
+       ],
+       "fall": 0.14
+      }
+     ],
+     "cam": {
+      "on": [
+       0.05,
+       2.3,
+       0.3
+      ],
+      "size": "half",
+      "az": [
+       -3,
+       2
+      ],
+      "el": 5,
+      "dist": [
+       1.86,
+       1.74
+      ],
+      "abs": true
+     },
+     "shake": 0.8,
+     "sfx": [
+      {
+       "name": "boom",
+       "at": 0.12
+      },
+      {
+       "name": "glitzer",
+       "at": 0.3,
+       "gain": 0.7
+      }
+     ]
+    }
+   ],
+   "tail": 0.25
+  },
+  {
+   "who": "ich",
+   "text": "Und du? | Sieben mal acht. | Sie steht hinter dir.",
+   "cuts": [
+    {
+     "s": "hecke",
+     "trans": "whip",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        0,
+        0.9
+       ],
+       "do": "point",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       8,
+       2
+      ],
+      "el": 1,
+      "dist": [
+       1.1,
+       1.02
+      ]
+     }
+    },
+    {
+     "s": "klasse2",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "camo",
+       "at": [
+        0,
+        -4.75
+       ],
+       "y": -0.42,
+       "do": "stand",
+       "face": "sus"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.32,
+       1.22
+      ],
+      "up": 0.42
+     }
+    },
+    {
+     "s": "zimmer",
+     "drop": true,
+     "trans": "flash",
+     "who": {
+      "lehrerin": {
+       "at": [
+        0.6,
+        -2.6
+       ],
+       "do": "stand",
+       "hold": "pen",
+       "face": "strict"
+      }
+     },
+     "cam": {
+      "on": "lehrerin",
+      "size": "half",
+      "az": [
+       4,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.3,
+       0.6
+      ],
+      "ease": "in"
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.6
+      }
+     ]
+    }
+   ],
+   "tail": 0.6
+  }
+ ]
+}

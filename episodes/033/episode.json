@@ -1,0 +1,1784 @@
+{
+ "n": 33,
+ "tempo": 1.2,
+ "title": "So groß wie dein Selbstvertrauen",
+ "topic": "Körper (und Liebe)",
+ "rule": "eine Größe, die jeder sieht: Selbstvertrauen = Körpergröße",
+ "premise": "Everybody is as tall as his self-confidence. He is 1.80 m until Mila comes, then he is 10 cm and she takes him for a mosquito. Her zipper has a hood: he climbs in, for the first time at eye level. She says Hi. 20 metres. Now she sits in his hood, until she says: don't think of Monday.",
+ "sends_to": "to the friend who can do nothing and would be four metres tall, and to everybody who has school again on Monday",
+ "hook": {
+  "text": "SO GROSS WIE DEIN EGO"
+ },
+ "next": {
+  "text": "WER IST BEI EUCH\nVIER METER GROSS?"
+ },
+ "meter": {
+  "label": "DENIZ",
+  "unit": " cm",
+  "start": 400,
+  "max": 2000,
+  "mode": "keys"
+ },
+ "gold": [
+  "selbstvertrauen",
+  "zwanzig",
+  "meter",
+  "zentimeter",
+  "kapuze",
+  "montag"
+ ],
+ "takes": {
+  "ich": "[fast, deadpan, telling a crazy story to a friend] In dieser Stadt bist du so groß wie dein Selbstvertrauen. Deniz kann nichts. [dry, impressed] Vier Meter. [fast, deadpan] Frau Kunze: zwei Meter. Bis der Beamer streikt. [cool, confident] Ich bin eins achtzig. [flat] Bis Mila kommt. [defeated] Zehn Zentimeter. [fast, deadpan] Ich sag ihr jeden Tag Hallo. [annoyed] Sie denkt, ich bin eine Mücke. [clever] Aber ihr Zipper hat eine Kapuze. [determined] Ich steig ein. [amazed, happy] Zum ersten Mal auf Augenhöhe. [shy, nervous] Hi. [stunned, in love] Ein Wort. [excited, proud] Zwanzig Meter! [happy, in love] Jetzt sitzt sie in meiner Kapuze. [flat, defeated] Zehn Zentimeter. [dry, straight to the viewer] Und du hast grade auch an Montag gedacht. [warm, inviting] Komm rein. Ist noch Platz.",
+  "mila": "[warm, surprised, smiling] Hi. [playful, teasing, cheeky] Denk jetzt bloß nicht an Montag."
+ },
+ "outfits": {
+  "ich": {
+   "zip": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Flower Gray"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Dull Red"
+    ]
+   }
+  },
+  "mila": {
+   "tee": {
+    "top": [
+     "New Era v1 Tee",
+     "Sky Blue"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Light Gray"
+    ]
+   },
+   "zip": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Haze Blue"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Light Gray"
+    ]
+   }
+  },
+  "deniz": {
+   "a": {
+    "top": [
+     "Script Club Jacket",
+     "Navy Blue with White"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Oat Gray"
+    ]
+   }
+  },
+  "lehrerin": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Apricot"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Blackish Green"
+    ]
+   }
+  },
+  "typ3": {
+   "a": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Haze Blue"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Coffee"
+    ]
+   }
+  }
+ },
+ "scenes": {
+  "strasse": {
+   "set": "street",
+   "opts": {
+    "snow": true
+   },
+   "who": {}
+  },
+  "klasse": {
+   "set": "class",
+   "opts": {
+    "board": "",
+    "leer": true
+   },
+   "who": {}
+  },
+  "mathe": {
+   "set": "class",
+   "opts": {
+    "board": "MATHE",
+    "leer": true
+   },
+   "who": {}
+  },
+  "flur": {
+   "set": "flur",
+   "who": {}
+  },
+  "abend": {
+   "set": "street",
+   "opts": {
+    "snow": true,
+    "time": "sunset"
+   },
+   "who": {}
+  },
+  "stadt": {
+   "set": "mini",
+   "opts": {
+    "time": "sunset"
+   },
+   "who": {}
+  },
+  "park": {
+   "set": "park",
+   "opts": {
+    "snow": true,
+    "time": "sunset"
+   },
+   "who": {}
+  }
+ },
+ "beats": [
+  {
+   "who": "ich",
+   "text": "In dieser Stadt bist du so groß | wie dein Selbstvertrauen.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "meter": 400,
+     "meterLabel": "DENIZ",
+     "who": {
+      "deniz": {
+       "at": [
+        -0.5,
+        -7.5
+       ],
+       "to": [
+        -0.5,
+        -3.5
+       ],
+       "do": "walk",
+       "face": "smug",
+       "grow": {
+        "all": 2.3
+       }
+      },
+      "ich": {
+       "at": [
+        1.35,
+        1.1
+       ],
+       "rot": -150,
+       "do": "stand",
+       "face": "shock",
+       "nod": -0.35
+      }
+     },
+     "cam": {
+      "on": [
+       0.1,
+       5.05,
+       0
+      ],
+      "size": "wide",
+      "az": [
+       6,
+       3
+      ],
+      "el": [
+       -9,
+       -11
+      ],
+      "dist": [
+       1.2,
+       1.14
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.5,
+       "at": 0.05
+      },
+      {
+       "name": "boom",
+       "gain": 0.45,
+       "at": 0.62
+      }
+     ]
+    },
+    {
+     "s": "mathe",
+     "trans": "whip",
+     "meter": [
+      170,
+      320
+     ],
+     "meterLabel": "MIT EINER 1+",
+     "who": {
+      "typ3": {
+       "at": [
+        0,
+        -2.6
+       ],
+       "do": "zeig",
+       "hold": "note:1+",
+       "face": "happy",
+       "grow": {
+        "all": [
+         0.62,
+         1.17
+        ]
+       }
+      }
+     },
+     "cam": {
+      "on": [
+       -0.25,
+       2.3,
+       -2.6
+      ],
+      "size": "body",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": [
+       3,
+       0
+      ],
+      "dist": [
+       1.16,
+       1.24
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "wachsen",
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Deniz kann nichts. | Vier Meter.",
+   "tail": 0.16,
+   "cuts": [
+    {
+     "s": "mathe",
+     "trans": "whip",
+     "dir": -1,
+     "meter": 400,
+     "meterLabel": "DENIZ",
+     "who": {
+      "deniz": {
+       "at": [
+        0,
+        -2.4
+       ],
+       "do": "zeig",
+       "hold": "note:6",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "deniz",
+      "size": "half",
+      "az": [
+       -8,
+       -3
+      ],
+      "el": 1,
+      "dist": [
+       1.2,
+       1.1
+      ],
+      "side": -0.35
+     }
+    },
+    {
+     "s": "strasse",
+     "trans": "flash",
+     "who": {
+      "deniz": {
+       "at": [
+        -7.3,
+        -13.0
+       ],
+       "y": 3.1,
+       "rot": 66,
+       "do": "hero",
+       "face": "smug",
+       "grow": {
+        "all": 2.3
+       }
+      },
+      "ich": {
+       "at": [
+        -2.9,
+        -12.9
+       ],
+       "rot": -120,
+       "do": "stand",
+       "face": "shock",
+       "nod": -0.4
+      }
+     },
+     "props": [
+      {
+       "prop": "box",
+       "size": [
+        1.3,
+        0.3,
+        1.0
+       ],
+       "color": "#8c4a3a",
+       "at": [
+        -5.9,
+        6.5,
+        -11.2
+       ],
+       "rot": 24
+      },
+      {
+       "prop": "box",
+       "size": [
+        1.0,
+        0.3,
+        1.2
+       ],
+       "color": "#ffffff",
+       "at": [
+        -6.6,
+        6.6,
+        -14.9
+       ],
+       "rot": -30
+      }
+     ],
+     "cam": {
+      "on": [
+       -6.9,
+       7.6,
+       -13.0
+      ],
+      "size": "wide",
+      "az": [
+       50,
+       46
+      ],
+      "el": [
+       -12,
+       -10
+      ],
+      "dist": [
+       1.72,
+       1.6
+      ],
+      "abs": true
+     },
+     "shake": 0.7,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.8
+      },
+      {
+       "name": "blech",
+       "gain": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Frau Kunze: zwei Meter. | Bis der Beamer streikt.",
+   "tail": 0.22,
+   "cuts": [
+    {
+     "s": "klasse",
+     "trans": "whip",
+     "meter": 200,
+     "meterLabel": "FRAU KUNZE",
+     "who": {
+      "lehrerin": {
+       "at": [
+        1.3,
+        -3.3
+       ],
+       "rot": -12,
+       "do": "crossed",
+       "face": "strict",
+       "grow": {
+        "all": 1.15
+       }
+      }
+     },
+     "props": [
+      {
+       "prop": "leinwand",
+       "text": "DREISATZ",
+       "at": [
+        -0.95,
+        2.75,
+        -5.0
+       ],
+       "scale": 0.82
+      }
+     ],
+     "cam": {
+      "on": [
+       0.25,
+       2.35,
+       -3.3
+      ],
+      "size": "half",
+      "az": [
+       4,
+       1
+      ],
+      "el": 1,
+      "dist": [
+       1.72,
+       1.62
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "stock",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "klasse",
+     "meter": [
+      200,
+      20
+     ],
+     "who": {
+      "lehrerin": {
+       "at": [
+        1.3,
+        -3.3
+       ],
+       "rot": -12,
+       "do": "shock",
+       "face": "shock",
+       "grow": {
+        "all": [
+         1.15,
+         0.2
+        ]
+       }
+      }
+     },
+     "props": [
+      {
+       "prop": "leinwand",
+       "text": "DREISATZ",
+       "at": [
+        -0.95,
+        2.75,
+        -5.0
+       ],
+       "scale": 0.82,
+       "off": 0.02
+      }
+     ],
+     "cam": {
+      "on": [
+       0.0,
+       1.75,
+       -3.3
+      ],
+      "size": "body",
+      "az": [
+       1,
+       -2
+      ],
+      "el": [
+       3,
+       7
+      ],
+      "dist": [
+       1.32,
+       1.24
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "licht_aus",
+       "gain": 0.6
+      },
+      {
+       "name": "schrumpfen",
+       "gain": 0.8,
+       "at": 0.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ich bin eins achtzig. | Bis Mila kommt.",
+   "cuts": [
+    {
+     "s": "flur",
+     "trans": "whip",
+     "dir": -1,
+     "meter": 180,
+     "meterLabel": "ICH",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0.0,
+        -1.2
+       ],
+       "do": "hero",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       12,
+       3
+      ],
+      "el": 0,
+      "dist": [
+       1.02,
+       0.94
+      ]
+     }
+    },
+    {
+     "s": "flur",
+     "meter": [
+      180,
+      10
+     ],
+     "who": {
+      "ich": {
+       "at": [
+        -0.75,
+        -0.9
+       ],
+       "do": "shock",
+       "face": "nervous",
+       "look": [
+        1,
+        0.2
+       ],
+       "grow": {
+        "all": [
+         1,
+         0.11
+        ]
+       }
+      },
+      "mila": {
+       "fit": "tee",
+       "at": [
+        3.0,
+        -1.1
+       ],
+       "to": [
+        0.75,
+        -0.9
+       ],
+       "rot": -18,
+       "do": "walk",
+       "face": "happy",
+       "ease": "out"
+      }
+     },
+     "cam": {
+      "on": [
+       0.05,
+       1.5,
+       -0.9
+      ],
+      "size": "body",
+      "az": [
+       -3,
+       0
+      ],
+      "el": 4,
+      "dist": [
+       1.24,
+       1.18
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "schrumpfen",
+       "gain": 0.9,
+       "at": 0.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Zehn Zentimeter.",
+   "tail": 0.2,
+   "cuts": [
+    {
+     "s": "flur",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        -0.16,
+        -0.25
+       ],
+       "do": "stand",
+       "face": "sad",
+       "look": [
+        0.4,
+        -0.6
+       ],
+       "grow": {
+        "all": 0.11
+       }
+      },
+      "mila": {
+       "fit": "tee",
+       "at": [
+        0.42,
+        -0.5
+       ],
+       "rot": -14,
+       "do": "stand",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.05,
+       0.3,
+       -0.25
+      ],
+      "size": "bust",
+      "az": [
+       -10,
+       -4
+      ],
+      "el": [
+       5,
+       8
+      ],
+      "dist": [
+       0.3,
+       0.26
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "piep",
+       "gain": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ich sag ihr jeden Tag Hallo. | Sie denkt, ich bin eine Mücke.",
+   "cuts": [
+    {
+     "s": "flur",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "at": [
+        -0.3,
+        2.3
+       ],
+       "rot": 112,
+       "do": "megaphone",
+       "hold": "megaphone",
+       "face": "angry",
+       "grow": {
+        "all": 0.11
+       }
+      },
+      "mila": {
+       "fit": "tee",
+       "at": [
+        0.55,
+        -3.1
+       ],
+       "rot": -10,
+       "do": "phone",
+       "hold": "phone",
+       "face": "neutral",
+       "look": [
+        0,
+        0.8
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.1,
+       1.56,
+       -3.1
+      ],
+      "size": "half",
+      "az": [
+       -3,
+       0
+      ],
+      "el": -8.6,
+      "dist": [
+       1.5,
+       1.44
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "muecke",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "flur",
+     "who": {
+      "mila": {
+       "fit": "tee",
+       "at": [
+        0,
+        -0.9
+       ],
+       "do": "scheuch",
+       "face": "sus",
+       "look": [
+        -1,
+        0.3
+       ]
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "half",
+      "az": [
+       7,
+       2
+      ],
+      "el": 1,
+      "dist": [
+       1.06,
+       0.98
+      ]
+     },
+     "sfx": [
+      {
+       "name": "muecke",
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Aber ihr Zipper hat eine Kapuze. | Ich steig ein.",
+   "tail": 0.16,
+   "cuts": [
+    {
+     "s": "flur",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "ich": {
+       "at": [
+        -0.66,
+        -3.72
+       ],
+       "rot": 105,
+       "do": "cheer",
+       "face": "happy",
+       "nod": -0.4,
+       "grow": {
+        "all": 0.17
+       },
+       "y": 0.74
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Haze Blue"
+       ],
+       "hood": true,
+       "at": [
+        0,
+        1.62,
+        -3.95
+       ],
+       "scale": 1.08
+      }
+     ],
+     "cam": {
+      "on": [
+       0.0,
+       2.3,
+       -3.9
+      ],
+      "size": "body",
+      "az": [
+       -10,
+       -4
+      ],
+      "el": [
+       1,
+       2
+      ],
+      "dist": [
+       1.12,
+       1.02
+      ],
+      "side": 0.5,
+      "abs": true
+     },
+     "popup": {
+      "who": "mila",
+      "fit": "zip",
+      "pieces": [
+       "top"
+      ],
+      "at": 0.1,
+      "dur": 1.36
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.6,
+       "at": 0.2
+      }
+     ]
+    },
+    {
+     "s": "flur",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0.07,
+        -3.52
+       ],
+       "y": 2.28,
+       "toY": 2.5,
+       "rot": 140,
+       "do": "climb",
+       "face": "happy",
+       "turn": -1.1,
+       "grow": {
+        "all": 0.15
+       }
+      }
+     },
+     "props": [
+      {
+       "prop": "piece",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Haze Blue"
+       ],
+       "hood": true,
+       "at": [
+        0,
+        1.62,
+        -3.95
+       ],
+       "scale": 1.08
+      }
+     ],
+     "cam": {
+      "on": [
+       0.0,
+       2.75,
+       -3.6
+      ],
+      "size": "bust",
+      "az": [
+       42,
+       36
+      ],
+      "el": [
+       8,
+       4
+      ],
+      "dist": [
+       0.42,
+       0.36
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "reissverschluss",
+       "gain": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Zum ersten Mal auf Augenhöhe.",
+   "tail": 0.12,
+   "cuts": [
+    {
+     "s": "abend",
+     "trans": "whip",
+     "talk": "ich",
+     "who": {
+      "mila": {
+       "fit": "zip",
+       "sack": true,
+       "at": [
+        -0.1,
+        -0.7
+       ],
+       "to": [
+        -0.1,
+        0
+       ],
+       "do": "walk",
+       "face": "happy"
+      },
+      "ich": {
+       "ride": {
+        "on": "mila",
+        "at": [
+         0.76,
+         1.03,
+         -0.16
+        ]
+       },
+       "grow": {
+        "all": 0.2
+       },
+       "do": "cheer",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       0.2,
+       2.62,
+       0
+      ],
+      "size": "face",
+      "az": [
+       5,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.22,
+       1.06
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Hi.",
+   "lead": 0.15,
+   "tail": 0.25,
+   "cuts": [
+    {
+     "s": "abend",
+     "drop": true,
+     "talk": "ich",
+     "who": {
+      "mila": {
+       "fit": "zip",
+       "sack": true,
+       "at": [
+        -0.1,
+        0
+       ],
+       "do": "stand",
+       "face": "neutral"
+      },
+      "ich": {
+       "ride": {
+        "on": "mila",
+        "at": [
+         0.76,
+         1.03,
+         -0.16
+        ]
+       },
+       "grow": {
+        "all": 0.2
+       },
+       "do": "wave",
+       "face": "nervous",
+       "look": [
+        -1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.52,
+       2.55,
+       -0.1
+      ],
+      "size": "eyes",
+      "az": [
+       14,
+       10
+      ],
+      "el": 4,
+      "dist": [
+       0.72,
+       0.66
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "mila",
+   "text": "Hi.",
+   "lead": 0.2,
+   "tail": 0.25,
+   "cuts": [
+    {
+     "s": "abend",
+     "drop": true,
+     "who": {
+      "mila": {
+       "fit": "zip",
+       "sack": true,
+       "at": [
+        -0.1,
+        0
+       ],
+       "do": "stand",
+       "face": "happy",
+       "turn": 0.5,
+       "look": [
+        1,
+        0
+       ],
+       "tilt": -0.06
+      },
+      "ich": {
+       "ride": {
+        "on": "mila",
+        "at": [
+         0.76,
+         1.03,
+         -0.16
+        ]
+       },
+       "grow": {
+        "all": 0.2
+       },
+       "do": "stand",
+       "face": "shock",
+       "look": [
+        -1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.2,
+       2.62,
+       0
+      ],
+      "size": "face",
+      "az": [
+       20,
+       16
+      ],
+      "el": 3,
+      "dist": [
+       0.95,
+       0.88
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "klingel",
+       "gain": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ein Wort. | Zwanzig Meter.",
+   "tail": 0.45,
+   "cuts": [
+    {
+     "s": "abend",
+     "drop": true,
+     "meter": 10,
+     "who": {
+      "mila": {
+       "fit": "zip",
+       "sack": true,
+       "at": [
+        -0.1,
+        0
+       ],
+       "do": "stand",
+       "face": "happy",
+       "turn": 0.5,
+       "look": [
+        1,
+        0
+       ]
+      },
+      "ich": {
+       "ride": {
+        "on": "mila",
+        "at": [
+         0.76,
+         1.03,
+         -0.16
+        ]
+       },
+       "grow": {
+        "all": 0.2
+       },
+       "do": "hug",
+       "face": "love"
+      }
+     },
+     "props": [
+      {
+       "prop": "heart",
+       "at": [
+        0.87,
+        2.7,
+        -0.1
+       ],
+       "scale": 0.06,
+       "bob": 0.012
+      },
+      {
+       "prop": "heart",
+       "at": [
+        0.49,
+        2.74,
+        -0.1
+       ],
+       "scale": 0.045,
+       "bob": 0.015
+      }
+     ],
+     "cam": {
+      "on": [
+       0.68,
+       2.58,
+       -0.1
+      ],
+      "size": "eyes",
+      "az": [
+       6,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       0.6,
+       0.5
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "s": "stadt",
+     "trans": "flash",
+     "meter": [
+      10,
+      2000
+     ],
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "cheer",
+       "face": "happy",
+       "sack": true,
+       "grow": {
+        "all": [
+         0.11,
+         1
+        ]
+       }
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.1,
+       0
+      ],
+      "size": "body",
+      "az": [
+       -10,
+       0
+      ],
+      "el": [
+       10,
+       3
+      ],
+      "dist": [
+       1.0,
+       1.08
+      ],
+      "abs": true
+     },
+     "shake": 1.0,
+     "lines": true,
+     "sfx": [
+      {
+       "name": "wachsen",
+       "gain": 1
+      },
+      {
+       "name": "boom",
+       "gain": 0.9,
+       "at": 0.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Jetzt sitzt sie in meiner Kapuze.",
+   "tail": 0.1,
+   "cuts": [
+    {
+     "s": "stadt",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "idle",
+       "face": "love",
+       "sack": true,
+       "look": [
+        1,
+        0
+       ],
+       "turn": 0.16
+      },
+      "mila": {
+       "fit": "zip",
+       "ride": {
+        "on": "ich",
+        "at": [
+         0.76,
+         1.03,
+         -0.16
+        ]
+       },
+       "grow": {
+        "all": 0.2
+       },
+       "do": "wave",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       14,
+       5
+      ],
+      "el": [
+       2,
+       4
+      ],
+      "dist": [
+       1.1,
+       1.0
+      ],
+      "side": 0.2
+     },
+     "sfx": [
+      {
+       "name": "wind",
+       "gain": 0.35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mila",
+   "text": "Denk jetzt bloß nicht an Montag.",
+   "tail": 0.08,
+   "tempo": 1.1,
+   "cuts": [
+    {
+     "s": "stadt",
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "happy",
+       "sack": true,
+       "look": [
+        1,
+        0
+       ]
+      },
+      "mila": {
+       "fit": "zip",
+       "ride": {
+        "on": "ich",
+        "at": [
+         0.76,
+         1.03,
+         -0.16
+        ]
+       },
+       "grow": {
+        "all": 0.2
+       },
+       "do": "point",
+       "rot": -20,
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": [
+       0.62,
+       2.66,
+       -0.1
+      ],
+      "size": "eyes",
+      "az": [
+       12,
+       8
+      ],
+      "el": 3,
+      "dist": [
+       0.78,
+       0.66
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "| Zehn Zentimeter.",
+   "lead": 0.75,
+   "tail": 0.15,
+   "cuts": [
+    {
+     "s": "stadt",
+     "drop": true,
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "shock",
+       "sack": true
+      },
+      "mila": {
+       "fit": "zip",
+       "ride": {
+        "on": "ich",
+        "at": [
+         0.76,
+         1.03,
+         -0.16
+        ]
+       },
+       "grow": {
+        "all": 0.2
+       },
+       "do": "facepalm",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       0,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.3,
+       1.02
+      ]
+     },
+     "tag": [
+      "MONTAG, 8 UHR: MATHE",
+      "#ff5252"
+     ],
+     "sfx": [
+      {
+       "name": "kratzer",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "stadt",
+     "meter": [
+      2000,
+      10
+     ],
+     "who": {
+      "ich": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "fall",
+       "face": "cry",
+       "sack": true,
+       "grow": {
+        "all": [
+         1,
+         0.11
+        ]
+       }
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.0,
+       0
+      ],
+      "size": "body",
+      "az": [
+       4,
+       -4
+      ],
+      "el": [
+       4,
+       34
+      ],
+      "dist": [
+       1.06,
+       0.27
+      ],
+      "up": [
+       0,
+       -1.8
+      ],
+      "abs": true
+     },
+     "lines": true,
+     "shake": 0.6,
+     "sfx": [
+      {
+       "name": "schrumpfen",
+       "gain": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und du hast grade auch an Montag gedacht.",
+   "tail": 0.12,
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "whip",
+     "meter": [
+      180,
+      10
+     ],
+     "meterLabel": "DU",
+     "talk": "ich",
+     "who": {
+      "mila": {
+       "fit": "zip",
+       "sack": true,
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "smug"
+      },
+      "ich": {
+       "ride": {
+        "on": "mila",
+        "at": [
+         0.76,
+         1.03,
+         -0.16
+        ]
+       },
+       "grow": {
+        "all": 0.2
+       },
+       "do": "point",
+       "face": "sus"
+      }
+     },
+     "cam": {
+      "on": [
+       0.27,
+       2.62,
+       0
+      ],
+      "size": "face",
+      "az": [
+       8,
+       3
+      ],
+      "el": 2,
+      "dist": [
+       0.98,
+       0.84
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "schrumpfen",
+       "gain": 0.7,
+       "at": 0.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Komm rein. Ist noch Platz.",
+   "tail": 0.05,
+   "cuts": [
+    {
+     "s": "park",
+     "talk": "ich",
+     "who": {
+      "mila": {
+       "fit": "zip",
+       "sack": true,
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "happy",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "ich": {
+       "ride": {
+        "on": "mila",
+        "at": [
+         0.76,
+         1.03,
+         -0.16
+        ]
+       },
+       "grow": {
+        "all": 0.2
+       },
+       "do": "wave",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       0.72,
+       2.64,
+       -0.1
+      ],
+      "size": "eyes",
+      "az": [
+       6,
+       2
+      ],
+      "el": 5,
+      "dist": [
+       0.72,
+       0.64
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "cuts": [
+    {
+     "s": "park",
+     "dur": 1.3,
+     "drop": true,
+     "meter": 10,
+     "who": {
+      "mila": {
+       "fit": "zip",
+       "sack": true,
+       "at": [
+        -0.6,
+        0
+       ],
+       "do": "stand",
+       "face": "shock",
+       "look": [
+        0.6,
+        -1
+       ]
+      },
+      "ich": {
+       "ride": {
+        "on": "mila",
+        "at": [
+         0.76,
+         1.03,
+         -0.16
+        ]
+       },
+       "grow": {
+        "all": 0.2
+       },
+       "do": "shock",
+       "face": "shock",
+       "look": [
+        0,
+        -1
+       ]
+      },
+      "deniz": {
+       "at": [
+        1.4,
+        -5.4
+       ],
+       "to": [
+        0.98,
+        -3.6
+       ],
+       "y": -2.55,
+       "ease": "out",
+       "do": "peek",
+       "face": "happy",
+       "look": [
+        0,
+        0.8
+       ],
+       "grow": {
+        "all": 2.3
+       }
+      }
+     },
+     "cam": {
+      "on": [
+       0.2,
+       3.3,
+       0
+      ],
+      "size": "half",
+      "az": [
+       2,
+       0
+      ],
+      "el": [
+       -3,
+       -5
+      ],
+      "dist": [
+       1.16,
+       1.26
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.7
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

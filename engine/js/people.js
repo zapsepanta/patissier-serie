@@ -196,17 +196,24 @@ function held(n) {
   if (n === 'coin') { const c = coin(); c.scale.setScalar(1.5); c.position.set(0, -0.2, 0.05); g.add(c); }
   if (n === 'milk') { const m = milk(); m.rotation.x = 1.7; m.position.set(0, -0.32, -0.3); g.add(m); }   // upright with do "give"
   if (n === 'pen') g.add(cyl(0.035, 0.035, 0.5, '#e0322b', 0, -0.42, 0.04, 8), cyl(0.036, 0.005, 0.09, '#f4e2c0', 0, -0.51, 0.04, 8));
+  if (n.startsWith('note:')) { const f = pic(300, 390, (q, W, H) => { q.fillStyle = '#fdfdf8'; q.fillRect(0, 0, W, H); q.fillStyle = '#b9c6d8'; for (let y = 60; y < H - 20; y += 30) q.fillRect(24, y, W - 48, 4); q.fillStyle = '#17171c'; q.font = '900 46px Town'; q.fillText('MATHE', 26, 46); q.fillStyle = q.strokeStyle = '#e0322b'; q.lineWidth = 14; q.beginPath(); q.arc(W / 2, 228, 118, 0, 7); q.stroke(); q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = '900 180px Town'; q.fillText(n.slice(5), W / 2, 240); }), w = mat('#fdfdf8'), m = mesh(rbox(0.78, 1.0, 0.03, 0.01), M6(w, w, w, w, f, w), 0, 0, 0), h = group(m); h.name = 'note'; g.add(h); }   // a marked test, held upright and facing the same way as the person
   if (n === 'paper') g.add(put(box(0.5, 0.66, 0.02, '#fbfbf5', 0, 0, 0, 0.01), 0, -0.3, 0.1));
   return g;
 }
+// an open hood, big enough for somebody very small: {"sack": true} on a person in a zipper, who sits in it has {"ride": {"on": person, "at": [0.7, 1.18, -0.3]}}
+function hoodSack(c) {
+  const out = mesh(new THREE.SphereGeometry(1, 36, 18, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), mat(c)), inn = mesh(new THREE.SphereGeometry(0.95, 36, 18, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), new THREE.MeshLambertMaterial({ color: shade(c, 0.62), side: THREE.BackSide })), rim = mesh(new THREE.TorusGeometry(0.985, 0.075, 12, 44), mat(shade(c, 0.9))); rim.rotation.x = Math.PI / 2; rim.scale.z = 1.5;
+  const g = group(out, inn, rim); g.scale.set(0.96, 0.66, 0.6); g.position.set(0, TOR + 0.2, -0.38); g.rotation.x = -0.1; return g;
+}
 // a shop piece on its own, front to +z, hanging in the air (a prop: {"prop": "piece", "piece": [product, colour]})
-export function garment(name, color) {
+export function garment(name, color, hood) {
   const T = piece(name, color), sd = side(T), g = group();
   if (T.kind === 'jogger') { for (const s of [-1, 1]) for (const p of [0, 1]) { const m = legTex(T, p, s < 0, true), n = legTex(T, p, s < 0, false); g.add(mesh(rbox(0.54, 0.62, 0.3, 0.08), M6(n, n, n, n, m, n), s * 0.27, 1.0 - p * 0.58, 0)); } return g; }
   g.add(mesh(rbox(1.16, 1.12, 0.36, 0.12), M6(sd, sd, T.camo ? sd : mat(T.c), mat(T.c), topFront(T), topFront(T, true)), 0, 0.6, 0));
   for (const s of [-1, 1]) { const a = group(), o = sleeve(T, 0, s < 0 || T.kind === 'club'), o1 = sleeve(T, 1, s < 0 || T.kind === 'club'); a.position.set(s * 0.58, 1.02, 0); a.rotation.z = s * 0.42; const k = T.kind === 'tee' ? 0 : 1; a.add(mesh(rbox(0.36, 0.6, 0.32, 0.1), M6(o, o, T.camo ? o : mat(T.c), o, o, o), 0, -0.22, 0)); if (k) a.add(mesh(rbox(0.36, 0.56, 0.32, 0.1), M6(o1, o1, o1, o1, o1, o1), 0, -0.68, 0)); g.add(a); }
   if (T.kind === 'long') g.add(mesh(rbox(0.6, 0.12, 0.3, 0.05), mat(T.trim || shade(T.c, 0.93)), 0, 1.17, 0));
-  if (T.kind === 'zipper') g.add(mesh(rbox(0.8, 0.34, 0.34, 0.14), mat(T.c), 0, 1.24, -0.05), mesh(rbox(0.5, 0.1, 0.36, 0.05), mat(shade(T.c, 0.66)), 0, 1.2, 0)); return g;
+  if (T.kind === 'zipper' && hood) { const a = Math.PI * 0.62, s = mesh(new THREE.SphereGeometry(0.56, 32, 24, 0, Math.PI * 2, 0, a), new THREE.MeshLambertMaterial({ color: T.c })), i = mesh(new THREE.SphereGeometry(0.52, 32, 24, 0, Math.PI * 2, 0, a), new THREE.MeshLambertMaterial({ color: shade(T.c, 0.55), side: THREE.BackSide })), h = mesh(new THREE.TorusGeometry(0.56 * Math.sin(a), 0.045, 10, 40), mat(shade(T.c, 0.85)), 0, -0.56 * Math.cos(a), 0), q = group(s, i, h); q.rotation.x = Math.PI / 2; q.scale.set(1, 0.8, 1.12); h.rotation.x = Math.PI / 2; s.rotation.x = i.rotation.x = Math.PI; h.position.y = -0.56 * Math.cos(a) * -1; q.position.set(0, 1.55, -0.02); g.add(q); }   // hangs on a hook with the hood open
+  else if (T.kind === 'zipper') g.add(mesh(rbox(0.8, 0.34, 0.34, 0.14), mat(T.c), 0, 1.24, -0.05), mesh(rbox(0.5, 0.1, 0.36, 0.05), mat(shade(T.c, 0.66)), 0, 1.2, 0)); return g;
 }
 // one zipper for several people: {"prop": "zipperxl", "piece": [product, colour], "n": 2 | 3, "skins": [left, right], "arms": "walk" | "wide" | "wave" | "point", "walk": true}. The people stand in it with "in": true at x = +-0.6 (n 2) or -1, 0, 1 (n 3)
 export function zipperXL(p) {
@@ -241,7 +248,7 @@ export class Person {
     // torso
     this.tor = group(); this.hips.add(this.tor); const tw = big ? 1.16 : 1.04, td = big ? 0.66 : 0.58, sd = side(T);
     this.tor.add(mesh(rbox(tw, TOR + (T.kind === 'tee' ? 0.08 : 0.02), td, 0.12), M6(sd, sd, T.camo ? sd : mat(T.c), mat(T.c), topFront(T), topFront(T, true)), 0, TOR / 2 - 0.02, 0));
-    if (T.kind === 'zipper') { const hm = mat(T.c), hd = mat(shade(T.c, 0.8)); this.hoodDown = group(mesh(rbox(0.86, 0.3, 0.34, 0.13), hm, 0, TOR + 0.03, -0.36), mesh(rbox(0.22, 0.26, 0.5, 0.1), hm, -0.4, TOR + 0.02, -0.06), mesh(rbox(0.22, 0.26, 0.5, 0.1), hm, 0.4, TOR + 0.02, -0.06), mesh(rbox(0.6, 0.12, 0.2, 0.05), hd, 0, TOR + 0.13, -0.33)); this.tor.add(this.hoodDown); this.hoodCol = T.c; }
+    if (T.kind === 'zipper') { const hm = mat(T.c), hd = mat(shade(T.c, 0.8)); this.hoodDown = group(mesh(rbox(0.86, 0.3, 0.34, 0.13), hm, 0, TOR + 0.03, -0.36), mesh(rbox(0.22, 0.26, 0.5, 0.1), hm, -0.4, TOR + 0.02, -0.06), mesh(rbox(0.22, 0.26, 0.5, 0.1), hm, 0.4, TOR + 0.02, -0.06), mesh(rbox(0.6, 0.12, 0.2, 0.05), hd, 0, TOR + 0.13, -0.33)); this.tor.add(this.hoodDown); this.hoodCol = T.c; this.sack = hoodSack(T.c); this.tor.add(this.sack); }
     if (T.kind === 'club') this.tor.add(mesh(rbox(0.7, 0.24, 0.6, 0.08), mat(T.c2), 0, TOR + 0.02, 0));
     if (T.kind === 'long') this.tor.add(mesh(rbox(0.6, 0.12, 0.52, 0.05), mat(T.trim || shade(T.c, 0.93)), 0, TOR + 0.01, 0));
     if (T.kind === 'quarter') this.tor.add(mesh(rbox(0.68, 0.34, 0.58, 0.1), mat(shade(T.c, 0.94)), 0, TOR + 0.04, 0));
@@ -262,7 +269,7 @@ export class Person {
     this.faceMat = new THREE.MeshLambertMaterial({ color: 0xffffff }); this.skull.add(mesh(rbox(0.94, 0.9, 0.86, 0.17), M6(skin, skin, skin, skin, this.faceMat, skin), 0, 0, 0));
     for (const s of [-1, 1]) this.skull.add(mesh(rbox(0.1, 0.2, 0.18, 0.05), skin, s * 0.49, -0.04, 0));
     if (L.earrings) for (const s of [-1, 1]) this.skull.add(mesh(new THREE.TorusGeometry(0.08, 0.02, 6, 14), mat('#f0b429', { shine: 1 }), s * 0.53, -0.2, 0));
-    this.body = this.tor.children.filter((o) => o !== this.neck && o !== this.hoodDown); this.tags = {}; this.stick = {}; this.rings = {}; this.front = td / 2; this.hairs = {}; this.hats = {}; this.holds = {}; this.holds2 = {}; this.faces = {};
+    this.body = this.tor.children.filter((o) => o !== this.neck && o !== this.hoodDown && o !== this.sack); this.tags = {}; this.stick = {}; this.rings = {}; this.front = td / 2; this.hairs = {}; this.hats = {}; this.holds = {}; this.holds2 = {}; this.faces = {};
     if (this.hoodCol) { const m = mat(this.hoodCol), q = mat(shade(this.hoodCol, 0.7)); const R = 0.74, sh = mesh(new THREE.SphereGeometry(R, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.585), new THREE.MeshLambertMaterial({ color: m.color, side: THREE.DoubleSide }), 0, 0.06, -0.02), hem = mesh(new THREE.TorusGeometry(R * Math.sin(Math.PI * 0.585), 0.05, 10, 40), q, 0, 0.06, -0.02 - R * Math.cos(Math.PI * 0.585)); sh.rotation.x = -Math.PI / 2; this.hoodUp = group(sh, hem); this.hoodUp.scale.set(1, 1.06, 1); this.skull.add(this.hoodUp); }
   }
   swap(store, key, make, parent) { for (const k in store) store[k].visible = k === key; if (key && !store[key]) { store[key] = make(key); parent.add(store[key]); } }
@@ -273,7 +280,7 @@ export class Person {
     this.swap(this.hats, s.hat ?? L.hat ?? '', (x) => wear(x), this.skull); this.swap(this.holds, s.hold || '', (x) => held(x), s.left ? aL.hand : aR.hand); this.swap(this.holds2, s.hold2 || '', (x) => held(x), aL.hand);   // hold2: something in the left hand as well
     this.swap(this.tags, s.hang || '', (x) => put(hangtag(x), -0.3, TOR * 0.8, this.front + 0.05), this.tor); this.swap(this.stick, s.sticker || '', (x) => sticker(x), this.skull); if (s.hang) this.tags[s.hang].rotation.z = Math.sin(T * 5) * 0.16;
     this.swap(this.rings, s.ring || '', () => put(ring(), 0, 0.02, 0), this.hips);
-    if (this.hoodUp) { this.hoodUp.visible = !!s.hood; this.hoodDown.visible = !s.hood; }
+    if (this.hoodUp) { this.hoodUp.visible = !!s.hood; this.hoodDown.visible = !s.hood && !s.sack; this.sack.visible = !!s.sack && !s.in; }
     for (const o of this.body) o.visible = !s.in; if (s.in && this.hoodDown) this.hoodDown.visible = false;   // "in": true = only head and legs, the body is inside the prop "zipperxl"
     this.pock.visible = act === 'pockets';
     // rest pose; r = arm forward, o = arm out, e = elbow bend, hz = head tilt
@@ -306,6 +313,9 @@ export class Person {
       peek() { P.rR = P.rL = 0.95; P.eR = P.eL = 1.0; P.iR = P.iL = 0.15; P.tx = 0.12; P.hx = 0.42; },
       dig() { P.tx = 0.5; P.hx = -0.25; P.rR = 1.0 + sin(T * 17) * 0.75; P.rL = 1.0 - sin(T * 17) * 0.75; P.eR = P.eL = 0.7; P.oR = P.oL = 0.35; P.ty = sin(T * 17) * 0.12; },
       lie() { P.oR = 0.9; P.oL = 0.5; P.eR = 0.5; P.eL = 0.2; P.lR = 0.02; P.lL = 0.12; P.kL = 0.2; P.hz = 0.08; P.y = sin(T * 2) * 0.01; },   // with "pitch": -1.5708 flat on the back, head towards -z
+      zeig() { P.rR = 1.0; P.eR = 1.35; P.oR = 0.5; P.iR = -0.35; P.rL = -0.1; P.oL = 0.42; P.eL = 1.05; P.iL = 0.55; P.y += Math.abs(sin(T * 6)) * 0.03; P.hz = sin(T * 3) * 0.05; },   // holds something up beside the face: "hold": "note:6"
+      scheuch() { P.oR = 2.45 + sin(T * 19) * 0.16; P.rR = 0.3; P.eR = 0.95 + sin(T * 19) * 0.3; P.iR = -0.5; P.hz = -0.16; P.hy = 0.12 + sin(T * 7) * 0.08; },   // waves something away from the ear
+      climb() { const p = T * 11 + seed; P.oR = P.oL = 0.42; P.rR = 2.75 + sin(p) * 0.38; P.rL = 2.75 - sin(p) * 0.38; P.eR = 0.5 - sin(p) * 0.35; P.eL = 0.5 + sin(p) * 0.35; P.lR = 1.0 + sin(p) * 0.55; P.lL = 1.0 - sin(p) * 0.55; P.kR = 1.5 + sin(p) * 0.4; P.kL = 1.5 - sin(p) * 0.4; P.tz = sin(p) * 0.07; P.hx = -0.25; },   // hand over hand up something, with rot 180 towards it
       snip() { P.rR = 1.75 + sin(T * 13) * 0.12; P.eR = 0.75 + sin(T * 17) * 0.12; P.rL = 1.3; P.eL = 0.7; P.tx = 0.1; P.ty = sin(T * 4) * 0.1; },
       megaphone() { P.rR = 1.25; P.eR = 1.55; P.iR = 0.35; P.rL = 1.6 + sin(T * 8) * 0.5; P.oL = 0.7; P.eL = 0.4; P.hx = -0.1; P.tz = sin(T * 6) * 0.05; },
       phone() { P.rR = 0.75; P.eR = 1.55; P.iR = 0.3; P.hx = 0.3; },
@@ -325,10 +335,11 @@ export class Person {
     if (s.lean) P.tx += s.lean; if (s.nod) P.hx += s.nod; if (s.turn) P.hy += s.turn; if (s.tilt) P.hz += s.tilt;
     this.hips.position.set(P.gx, HIP + P.y, 0); this.tor.rotation.set(P.tx, P.ty, P.tz); this.head.rotation.set(P.hx, P.hy, P.hz);
     for (const [a, r, o, e, i, s1] of [[aR, P.rR, P.oR, P.eR, P.iR, -1], [aL, P.rL, P.oL, P.eL, P.iL, 1]]) { a.sh.rotation.set(-r, 0, s1 * o, 'ZXY'); a.el.rotation.set(-e, 0, 0); a.sh.rotation.y = -s1 * i; }
-    for (const [l, r, kn] of [[lR, P.lR, P.kR], [lL, P.lL, P.kL]]) { l.thigh.rotation.x = -r; l.shin.rotation.x = kn; }
+    for (const [l, r, kn] of [[lR, P.lR, P.kR], [lL, P.lL, P.kL]]) { l.thigh.rotation.x = -r; l.shin.rotation.x = kn; l.thigh.visible = !s.ride; }
     // sizes that change: {"grow": {"head": [1, 2.4]}} etc.
     const G = (n) => { const v = s.grow?.[n]; return v == null ? 1 : Array.isArray(v) ? lerp(v[0], v[1], smoothstep(k * 1.4)) : v; };
     this.head.scale.setScalar(G('head')); const nk = 0.1 + (G('neck') - 1); this.neckMesh.scale.y = nk + 0.24; this.neckMesh.position.y = nk / 2; this.head.position.y = nk - 0.06; this.g.scale.setScalar((L.size || 1) * G('all'));
+    if (s.hold?.startsWith('note:')) { const q = this.holds[s.hold], h = q.getObjectByName('note'), a = new THREE.Quaternion(), b = new THREE.Quaternion(); this.g.updateMatrixWorld(true); q.getWorldQuaternion(a).invert(); h.quaternion.copy(a.multiply(this.g.getWorldQuaternion(b))); h.position.set(0, 0.36, 0.16).applyQuaternion(h.quaternion); }
     const at = s.at || [0, 0], to = s.to || at, q = s.ease === 'out' ? 1 - (1 - k) ** 3 : k; const y0 = s.y || 0, y1 = s.toY ?? y0;
     this.g.position.set(lerp(at[0], to[0], q), lerp(y0, y1, s.ease === 'out' ? q : k * k), lerp(at[1], to[1], q)); this.g.rotation.set(s.pitch || 0, (s.rot || 0) * Math.PI / 180 + (s.spin || 0) * t, 0);
     // face

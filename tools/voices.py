@@ -20,7 +20,7 @@ def main(cmd, ep_dir, *files):
     if cmd == 'plan':
         for who, text in takes.items():
             print(json.dumps({'who': who, 'voice_id': cast[who]['voice'], 'text': text, 'characters': len(text)}, ensure_ascii=False))
-        print(f'# {sum(map(len, takes.values()))} characters, about {sum(map(len, takes.values())) // 2} credits with eleven_v4')
+        print(f'# {sum(map(len, takes.values()))} characters, that many credits with eleven_v4' + (' <- more than 600, shorten the voice tags' if sum(map(len, takes.values())) > 600 else ''))
         return
     vo = os.path.join(ep_dir, 'vo'); os.makedirs(vo, exist_ok=True)
     media = {(m['voice']['voice_id'], flat(m['prompt'])): m for f in files for m in json.load(open(f))['media'] if m.get('voice')}

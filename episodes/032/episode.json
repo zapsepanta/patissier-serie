@@ -1,0 +1,2248 @@
+{
+ "n": 32,
+ "tempo": 1.27,
+ "title": "Vorsatz ist Gesetz",
+ "topic": "Verbotenes (Neujahr)",
+ "rule": "Zwang: was du dir selbst vornimmst, ist Gesetz",
+ "premise": "New Year's resolutions are law. His: never lend a zipper again. Hers: get his fifth zipper. Two laws, one zipper, one of them must go to jail. The boxy cut saves them: both wear it at the same time, for a whole year, just the two of them. Then Grandma's head comes out in the middle: her resolution was more time with him.",
+ "sends_to": "to the friend who has already broken his resolution, and to the girl who still has your zippers",
+ "hook": {
+  "text": "VORSATZ = GESETZ"
+ },
+ "next": {
+  "text": "WER BRICHT SEINEN\nVORSATZ ZUERST?"
+ },
+ "gold": [
+  "gesetz",
+  "gesetze",
+  "zipper",
+  "boxy",
+  "knast",
+  "vier"
+ ],
+ "takes": {
+  "ich": "[fast, deadpan, telling a crazy story to a friend] In dieser Stadt sind gute Vorsätze Gesetz. Der Bürgermeister wollte mehr laufen. [flat] Er läuft seit Mitternacht. [fast, deadpan] Frau Kunze wollte mehr lächeln. [horrified] Seitdem schläft keiner mehr. [proud, determined] Mein Vorsatz: Ich verleih nie wieder einen Zipper. [annoyed] Mila hat schon vier. [suspicious] Ihr Vorsatz? [flat, defeated] Zwei Gesetze. Ein Zipper. [fast, panicking] Geb ich ihn her, muss ich in den Knast. Behalt ich ihn, muss sie. [clever, smug] Zum Glück ist er boxy. [innocent] Nein. Ich bin ja noch drin. [happy, in love] Und das gilt ein ganzes Jahr. Nur Mila und ich. [conspiratorial, dry] Und du wolltest weniger Handy. [deadpan] Er schreibt schon mit.",
+  "mila": "[playful, pretending to think hard] Hmm. [cheeky, grinning] Fünf.",
+  "polizist": "[strict German policeman, loud, official] Halt! [suspicious, sharp] Verliehen?",
+  "oma": "[cheerful old grandmother, cheeky, delighted, big smile] Mein Vorsatz: mehr Zeit mit dir."
+ },
+ "outfits": {
+  "ich": {
+   "zip": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Dark Gray"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Dark Gray"
+    ]
+   },
+   "tee": {
+    "top": [
+     "New Era v1 Tee",
+     "White"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Dark Gray"
+    ]
+   }
+  },
+  "mila": {
+   "a": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Black"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Pink"
+    ]
+   }
+  },
+  "polizist": {
+   "a": {
+    "top": [
+     "Basic Quarter Zip",
+     "Black"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Navy Blue"
+    ]
+   }
+  },
+  "oma": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Dark Green"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Apricot"
+    ]
+   }
+  },
+  "buergermeister": {
+   "a": {
+    "top": [
+     "Basic Quarter Zip",
+     "Beige"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Coffee"
+    ]
+   }
+  },
+  "lehrerin": {
+   "a": {
+    "top": [
+     "New Era v1 Tee",
+     "Khaki"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Black"
+    ]
+   }
+  }
+ },
+ "scenes": {
+  "nacht": {
+   "set": "street",
+   "opts": {
+    "snow": true,
+    "time": "night"
+   },
+   "who": {}
+  },
+  "morgen": {
+   "set": "street",
+   "opts": {
+    "snow": true,
+    "time": "sunset"
+   },
+   "who": {}
+  },
+  "tag": {
+   "set": "street",
+   "opts": {
+    "snow": true
+   },
+   "who": {}
+  },
+  "klasse": {
+   "set": "class",
+   "opts": {
+    "board": "MATHE\n7 × 8 = ?"
+   },
+   "who": {}
+  },
+  "bett": {
+   "set": "bedroom",
+   "opts": {
+    "time": "night"
+   },
+   "who": {}
+  },
+  "zimmer": {
+   "set": "bedroom",
+   "who": {}
+  },
+  "park": {
+   "set": "park",
+   "opts": {
+    "snow": true
+   },
+   "who": {}
+  },
+  "platz": {
+   "set": "plaza",
+   "opts": {
+    "snow": true
+   },
+   "who": {}
+  },
+  "zelle": {
+   "set": "zelle",
+   "who": {}
+  }
+ },
+ "beats": [
+  {
+   "who": "ich",
+   "text": "In dieser Stadt sind gute Vorsätze | Gesetz.",
+   "cuts": [
+    {
+     "s": "nacht",
+     "who": {
+      "buergermeister": {
+       "at": [
+        -0.75,
+        -3.4
+       ],
+       "to": [
+        -0.75,
+        3.2
+       ],
+       "do": "run",
+       "face": "shock"
+      },
+      "polizist": {
+       "at": [
+        0.95,
+        -8.0
+       ],
+       "to": [
+        0.95,
+        -1.4
+       ],
+       "y": 0.62,
+       "do": "megaphone",
+       "hold": "megaphone",
+       "face": "angry"
+      }
+     },
+     "props": [
+      {
+       "prop": "polizei",
+       "at": [
+        0.95,
+        0,
+        -7.9
+       ],
+       "to": [
+        0.95,
+        0,
+        -1.3
+       ]
+      },
+      {
+       "prop": "feuerwerk",
+       "at": [
+        0,
+        9.2,
+        -20
+       ],
+       "w": 5,
+       "r": 3.4
+      }
+     ],
+     "cam": {
+      "on": "buergermeister",
+      "size": "body",
+      "az": [
+       7,
+       3
+      ],
+      "el": 2,
+      "dist": [
+       1.2,
+       1.1
+      ],
+      "side": 0.7,
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "sirene",
+       "gain": 0.55
+      },
+      {
+       "name": "feuerwerk",
+       "gain": 0.6
+      },
+      {
+       "name": "schritte",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "s": "nacht",
+     "trans": "flash",
+     "who": {
+      "polizist": {
+       "at": [
+        0.55,
+        0
+       ],
+       "rot": -6,
+       "do": "reach",
+       "face": "strict"
+      }
+     },
+     "props": [
+      {
+       "prop": "urkunde",
+       "text": "MEHR\nLAUFEN",
+       "at": [
+        -0.42,
+        2.35,
+        1.15
+       ],
+       "rot": 6,
+       "stamp": 0.14
+      }
+     ],
+     "cam": {
+      "on": [
+       0.12,
+       2.75,
+       0.3
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 1,
+      "dist": [
+       1.22,
+       1.14
+      ],
+      "abs": true
+     },
+     "shake": 0.5,
+     "sfx": [
+      {
+       "name": "stock",
+       "at": 0.16,
+       "gain": 0.9
+      },
+      {
+       "name": "boom",
+       "at": 0.16,
+       "gain": 0.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Der Bürgermeister wollte mehr laufen. | Er läuft seit Mitternacht.",
+   "cuts": [
+    {
+     "s": "morgen",
+     "trans": "whip",
+     "who": {
+      "buergermeister": {
+       "at": [
+        0.2,
+        -5
+       ],
+       "to": [
+        0.2,
+        1.6
+       ],
+       "do": "run",
+       "face": "nervous",
+       "over": "MEHR LAUFEN",
+       "overColor": "#ffd23f"
+      },
+      "polizist": {
+       "at": [
+        -0.5,
+        -10.2
+       ],
+       "to": [
+        -0.5,
+        -3.6
+       ],
+       "y": 0.62,
+       "do": "megaphone",
+       "hold": "megaphone",
+       "face": "angry"
+      }
+     },
+     "props": [
+      {
+       "prop": "polizei",
+       "at": [
+        -0.5,
+        0,
+        -10.1
+       ],
+       "to": [
+        -0.5,
+        0,
+        -3.5
+       ]
+      }
+     ],
+     "cam": {
+      "on": "buergermeister",
+      "size": "body",
+      "az": [
+       -24,
+       -18
+      ],
+      "el": 5,
+      "dist": [
+       1.16,
+       1.08
+      ],
+      "side": 0.2,
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "schritte",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "s": "tag",
+     "who": {
+      "buergermeister": {
+       "at": [
+        -0.55,
+        -3
+       ],
+       "to": [
+        -0.55,
+        1.4
+       ],
+       "do": "run",
+       "face": "cry",
+       "tilt": 0.18
+      },
+      "polizist": {
+       "at": [
+        0.85,
+        -6.4
+       ],
+       "to": [
+        0.85,
+        -2.0
+       ],
+       "y": 0.62,
+       "do": "megaphone",
+       "hold": "megaphone",
+       "face": "angry"
+      }
+     },
+     "props": [
+      {
+       "prop": "polizei",
+       "at": [
+        0.85,
+        0,
+        -6.3
+       ],
+       "to": [
+        0.85,
+        0,
+        -1.9
+       ]
+      }
+     ],
+     "cam": {
+      "on": "buergermeister",
+      "size": "half",
+      "az": [
+       -6,
+       -2
+      ],
+      "el": 3,
+      "dist": [
+       1.3,
+       1.2
+      ],
+      "side": 0.45,
+      "abs": true
+     },
+     "tag": [
+      "KILOMETER 94",
+      "#ffd23f"
+     ],
+     "sfx": [
+      {
+       "name": "sirene",
+       "gain": 0.4
+      },
+      {
+       "name": "schritte",
+       "gain": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Frau Kunze wollte | mehr lächeln. | Seitdem schläft keiner mehr.",
+   "cuts": [
+    {
+     "s": "klasse",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "lehrerin": {
+       "at": [
+        0,
+        -3.2
+       ],
+       "do": "stand",
+       "face": "strict",
+       "over": "MEHR LÄCHELN",
+       "overColor": "#ffd23f"
+      }
+     },
+     "cam": {
+      "on": "lehrerin",
+      "size": "bust",
+      "az": [
+       -3,
+       -1
+      ],
+      "el": 1,
+      "dist": [
+       1.42,
+       1.36
+      ],
+      "up": 0.42
+     }
+    },
+    {
+     "s": "klasse",
+     "who": {
+      "lehrerin": {
+       "at": [
+        0,
+        -3.2
+       ],
+       "do": "stand",
+       "face": "grin",
+       "lean": 0.12
+      }
+     },
+     "cam": {
+      "on": "lehrerin",
+      "size": "face",
+      "az": [
+       0,
+       0
+      ],
+      "el": -3,
+      "dist": [
+       1.18,
+       0.86
+      ]
+     },
+     "punch": 0.12,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.7
+      },
+      {
+       "name": "kratzer",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "s": "bett",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -2.9,
+        0.15
+       ],
+       "y": 1.3,
+       "pitch": -1.5708,
+       "do": "lie",
+       "face": "shock"
+      }
+     },
+     "props": [
+      {
+       "prop": "box",
+       "size": [
+        2.36,
+        0.34,
+        2.5
+       ],
+       "color": "#e2574c",
+       "at": [
+        -2.9,
+        1.32,
+        -0.62
+       ]
+      },
+      {
+       "prop": "box",
+       "size": [
+        2.38,
+        0.36,
+        0.4
+       ],
+       "color": "#ffffff",
+       "at": [
+        -2.9,
+        1.32,
+        -1.95
+       ]
+      },
+      {
+       "prop": "box",
+       "size": [
+        1.7,
+        0.62,
+        0.7
+       ],
+       "color": "#e2574c",
+       "at": [
+        -2.9,
+        1.3,
+        0.16
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       -2.9,
+       1.3,
+       -2.0
+      ],
+      "size": "half",
+      "abs": true,
+      "az": [
+       16,
+       6
+      ],
+      "el": [
+       54,
+       60
+      ],
+      "dist": [
+       1.25,
+       1.05
+      ]
+     },
+     "sfx": [
+      {
+       "name": "grille",
+       "gain": 0.7
+      }
+     ]
+    }
+   ],
+   "tail": 0.12
+  },
+  {
+   "who": "ich",
+   "text": "Mein Vorsatz: | Ich verleih nie wieder einen Zipper.",
+   "cuts": [
+    {
+     "s": "tag",
+     "trans": "whip",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "at": [
+        0.5,
+        0
+       ],
+       "do": "reach",
+       "face": "smug"
+      }
+     },
+     "props": [
+      {
+       "prop": "urkunde",
+       "text": "NIE WIEDER\nVERLEIHEN",
+       "at": [
+        -0.45,
+        2.6,
+        1.15
+       ],
+       "rot": 6
+      }
+     ],
+     "cam": {
+      "on": [
+       0.08,
+       2.75,
+       0.3
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       -1
+      ],
+      "el": 1,
+      "dist": [
+       1.24,
+       1.16
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "stock",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "s": "tag",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "at": [
+        0,
+        0
+       ],
+       "do": "hug",
+       "face": "love"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       14,
+       4
+      ],
+      "el": 2,
+      "dist": [
+       1.08,
+       0.98
+      ]
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Mila hat schon vier.",
+   "cuts": [
+    {
+     "s": "zimmer",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "mila": {
+       "at": [
+        0.3,
+        0.6
+       ],
+       "do": "hero",
+       "face": "smug"
+      }
+     },
+     "props": [
+      {
+       "prop": "box",
+       "size": [
+        5.4,
+        0.09,
+        0.09
+       ],
+       "color": "#c9a24a",
+       "at": [
+        0.3,
+        3.98,
+        -1.0
+       ]
+      },
+      {
+       "prop": "piece",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Haze Blue"
+       ],
+       "at": [
+        -0.7,
+        2.62,
+        -1.0
+       ],
+       "scale": 1.0
+      },
+      {
+       "prop": "piece",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Flower Gray"
+       ],
+       "at": [
+        1.3,
+        2.62,
+        -1.0
+       ],
+       "scale": 1.0
+      },
+      {
+       "prop": "piece",
+       "piece": [
+        "Script Zipper",
+        "Oat Gray"
+       ],
+       "at": [
+        -0.7,
+        1.0,
+        -1.0
+       ],
+       "scale": 1.0
+      },
+      {
+       "prop": "piece",
+       "piece": [
+        "Basic Zipper",
+        "Navy Blue"
+       ],
+       "at": [
+        1.3,
+        1.0,
+        -1.0
+       ],
+       "scale": 1.0
+      }
+     ],
+     "cam": {
+      "on": [
+       0.3,
+       2.5,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -5,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.62,
+       1.5
+      ],
+      "abs": true
+     },
+     "tag": [
+      "ALLE VON MIR",
+      "#ff5252"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ihr Vorsatz?",
+   "tail": 0.08,
+   "cuts": [
+    {
+     "s": "tag",
+     "trans": "whip",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "at": [
+        -0.72,
+        0
+       ],
+       "rot": 14,
+       "do": "hug",
+       "face": "nervous",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "mila": {
+       "at": [
+        0.78,
+        0.1
+       ],
+       "rot": -34,
+       "do": "stand",
+       "face": "love",
+       "look": [
+        -1,
+        0.3
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.6,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -3,
+       1
+      ],
+      "el": 2,
+      "dist": [
+       1.38,
+       1.3
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "mila",
+   "text": "Fünf.",
+   "lead": 0.22,
+   "tail": 0.2,
+   "tempo": 1.1,
+   "cuts": [
+    {
+     "s": "tag",
+     "drop": true,
+     "who": {
+      "mila": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "point",
+       "face": "smug",
+       "look": [
+        0,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "bust",
+      "az": [
+       -7,
+       -2
+      ],
+      "el": 1,
+      "dist": [
+       1.12,
+       0.98
+      ]
+     },
+     "punch": 0.08,
+     "sfx": [
+      {
+       "name": "klingel",
+       "gain": 0.5,
+       "at": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Zwei Gesetze. | Ein Zipper.",
+   "tail": 0.12,
+   "cuts": [
+    {
+     "s": "tag",
+     "trans": "whip",
+     "who": {
+      "polizist": {
+       "at": [
+        0,
+        -0.2
+       ],
+       "do": "give",
+       "face": "nervous",
+       "look": [
+        0.7,
+        0.4
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "urkunde",
+       "text": "NIE WIEDER\nVERLEIHEN",
+       "at": [
+        -0.8,
+        1.86,
+        1.1
+       ],
+       "rot": 8,
+       "scale": 0.9
+      },
+      {
+       "prop": "urkunde",
+       "text": "NOCH EINEN\nZIPPER",
+       "at": [
+        0.8,
+        1.86,
+        1.1
+       ],
+       "rot": -8,
+       "scale": 0.9
+      }
+     ],
+     "capY": 1420,
+     "cam": {
+      "on": [
+       0,
+       2.5,
+       0.2
+      ],
+      "size": "half",
+      "az": [
+       -3,
+       1
+      ],
+      "el": 5,
+      "dist": [
+       1.46,
+       1.38
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "stock",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "s": "tag",
+     "who": {
+      "mila": {
+       "at": [
+        1.0,
+        0.25
+       ],
+       "rot": -48,
+       "do": "give",
+       "face": "angry",
+       "look": [
+        -1,
+        0
+       ]
+      },
+      "ich": {
+       "fit": "zip",
+       "at": [
+        -0.75,
+        0
+       ],
+       "rot": 8,
+       "do": "hug",
+       "face": "angry",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "polizist": {
+       "at": [
+        0.22,
+        -2.3
+       ],
+       "y": 0.3,
+       "do": "shock",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": [
+       0.05,
+       2.6,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -2,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.46,
+       1.38
+      ],
+      "abs": true
+     },
+     "shake": 0.7,
+     "lines": true,
+     "sfx": [
+      {
+       "name": "quietschen",
+       "gain": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Geb ich ihn her, muss ich in den Knast. | Behalt ich ihn, muss sie.",
+   "tail": 0.15,
+   "cuts": [
+    {
+     "s": "zelle",
+     "trans": "flash",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        0,
+        -0.3
+       ],
+       "do": "give",
+       "face": "cry"
+      }
+     },
+     "props": [
+      {
+       "prop": "gitter",
+       "at": [
+        0,
+        0,
+        0.95
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.5,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -5,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.22,
+       1.1
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "blech",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "s": "zelle",
+     "trans": "flash",
+     "who": {
+      "mila": {
+       "at": [
+        0,
+        -0.3
+       ],
+       "do": "crossed",
+       "face": "strict",
+       "look": [
+        -0.6,
+        0
+       ]
+      },
+      "ich": {
+       "fit": "zip",
+       "at": [
+        -1.45,
+        1.5
+       ],
+       "rot": 62,
+       "do": "stand",
+       "face": "nervous",
+       "look": [
+        1,
+        0
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "gitter",
+       "at": [
+        0,
+        0,
+        0.95
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.45,
+       2.5,
+       0
+      ],
+      "size": "half",
+      "az": [
+       1,
+       -2
+      ],
+      "el": 2,
+      "dist": [
+       1.52,
+       1.44
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "blech",
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Zum Glück ist er boxy.",
+   "tail": 0.52,
+   "cuts": [
+    {
+     "s": "tag",
+     "trans": "flash",
+     "talk": "ich",
+     "drop": true,
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "at": [
+        0,
+        0
+       ],
+       "do": "breit",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "body",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       0.98,
+       0.92
+      ],
+      "side": 0.62
+     },
+     "popup": {
+      "who": "ich",
+      "fit": "zip",
+      "pieces": [
+       "top"
+      ],
+      "at": 0.02,
+      "dur": 1.4
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "polizist",
+   "text": "| Halt! Verliehen?",
+   "lead": 0.95,
+   "tail": 0.08,
+   "tempo": 1.1,
+   "cuts": [
+    {
+     "s": "tag",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "in": true,
+       "at": [
+        -0.6,
+        -1.6
+       ],
+       "to": [
+        -0.6,
+        0.2
+       ],
+       "do": "walk",
+       "face": "smug",
+       "look": [
+        0,
+        0
+       ]
+      },
+      "mila": {
+       "in": true,
+       "at": [
+        0.6,
+        -1.6
+       ],
+       "to": [
+        0.6,
+        0.2
+       ],
+       "do": "walk",
+       "face": "smug",
+       "look": [
+        0,
+        0
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "zipperxl",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Dark Gray"
+       ],
+       "n": 2,
+       "skins": [
+        "#c98d62",
+        "#f0c3a0"
+       ],
+       "at": [
+        0,
+        0,
+        -1.6
+       ],
+       "to": [
+        0,
+        0,
+        0.2
+       ],
+       "walk": true
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.0,
+       -0.2
+      ],
+      "size": "body",
+      "az": [
+       -6,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.12,
+       1.02
+      ],
+      "abs": true
+     },
+     "lines": true,
+     "sfx": [
+      {
+       "name": "reissverschluss",
+       "gain": 1.1,
+       "at": -0.1
+      },
+      {
+       "name": "boom",
+       "gain": 0.7,
+       "at": 0.1
+      }
+     ]
+    },
+    {
+     "s": "tag",
+     "who": {
+      "polizist": {
+       "at": [
+        0.15,
+        0
+       ],
+       "do": "point",
+       "face": "angry",
+       "look": [
+        0,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": "polizist",
+      "size": "bust",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": 0,
+      "dist": [
+       1.25,
+       1.1
+      ]
+     },
+     "punch": 0.09,
+     "sfx": [
+      {
+       "name": "pfeife",
+       "gain": 0.55,
+       "at": -0.32
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Nein. | Ich bin ja noch drin.",
+   "tail": 0.12,
+   "cuts": [
+    {
+     "s": "tag",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "in": true,
+       "at": [
+        -0.6,
+        0
+       ],
+       "to": [
+        -0.6,
+        0
+       ],
+       "do": "stand",
+       "face": "happy",
+       "look": [
+        0,
+        0
+       ]
+      },
+      "mila": {
+       "in": true,
+       "at": [
+        0.6,
+        0
+       ],
+       "to": [
+        0.6,
+        0
+       ],
+       "do": "stand",
+       "face": "happy",
+       "look": [
+        0,
+        0
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "zipperxl",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Dark Gray"
+       ],
+       "n": 2,
+       "skins": [
+        "#c98d62",
+        "#f0c3a0"
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "arms": "rest"
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.75,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -2,
+       1
+      ],
+      "el": 1,
+      "dist": [
+       1.3,
+       1.22
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "tag",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "in": true,
+       "at": [
+        -0.09999999999999998,
+        -0.3
+       ],
+       "to": [
+        -0.09999999999999998,
+        -0.3
+       ],
+       "do": "stand",
+       "face": "smug",
+       "look": [
+        -1,
+        0
+       ]
+      },
+      "mila": {
+       "in": true,
+       "at": [
+        1.1,
+        -0.3
+       ],
+       "to": [
+        1.1,
+        -0.3
+       ],
+       "do": "stand",
+       "face": "smug",
+       "look": [
+        -1,
+        0
+       ]
+      },
+      "polizist": {
+       "at": [
+        -1.95,
+        0.35
+       ],
+       "rot": 64,
+       "do": "peek",
+       "face": "sus",
+       "hold": "paper",
+       "look": [
+        1,
+        0.3
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "zipperxl",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Dark Gray"
+       ],
+       "n": 2,
+       "skins": [
+        "#c98d62",
+        "#f0c3a0"
+       ],
+       "at": [
+        0.5,
+        0,
+        -0.3
+       ],
+       "arms": "wave"
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.25,
+       2.1,
+       0
+      ],
+      "size": "body",
+      "az": [
+       -3,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.26,
+       1.18
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und das gilt ein ganzes Jahr. | Nur Mila und ich.",
+   "tail": 0.3,
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "in": true,
+       "at": [
+        -0.6,
+        -1.2
+       ],
+       "to": [
+        -0.6,
+        0.8
+       ],
+       "do": "walk",
+       "face": "love",
+       "look": [
+        0,
+        0
+       ]
+      },
+      "mila": {
+       "in": true,
+       "at": [
+        0.6,
+        -1.2
+       ],
+       "to": [
+        0.6,
+        0.8
+       ],
+       "do": "walk",
+       "face": "happy",
+       "look": [
+        0,
+        0
+       ]
+      },
+      "buergermeister": {
+       "at": [
+        2.9,
+        -12
+       ],
+       "to": [
+        2.5,
+        -4.6
+       ],
+       "do": "run",
+       "face": "cry"
+      },
+      "oma": {
+       "at": [
+        -3.1,
+        -13
+       ],
+       "to": [
+        -2.75,
+        -7.5
+       ],
+       "do": "run",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "zipperxl",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Dark Gray"
+       ],
+       "n": 2,
+       "skins": [
+        "#c98d62",
+        "#f0c3a0"
+       ],
+       "at": [
+        0,
+        0,
+        -1.2
+       ],
+       "to": [
+        0,
+        0,
+        0.8
+       ],
+       "walk": true
+      }
+     ],
+     "cam": {
+      "on": [
+       0.1,
+       2.2,
+       0
+      ],
+      "size": "body",
+      "az": [
+       -5,
+       1
+      ],
+      "el": 4,
+      "dist": [
+       1.25,
+       1.2
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "s": "park",
+     "drop": true,
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "in": true,
+       "at": [
+        -0.6,
+        0
+       ],
+       "to": [
+        -0.6,
+        0
+       ],
+       "do": "idle",
+       "face": "love",
+       "look": [
+        1,
+        0
+       ],
+       "turn": 0.22,
+       "tilt": -0.06
+      },
+      "mila": {
+       "in": true,
+       "at": [
+        0.6,
+        0
+       ],
+       "to": [
+        0.6,
+        0
+       ],
+       "do": "idle",
+       "face": "happy",
+       "look": [
+        -1,
+        0
+       ],
+       "turn": -0.22,
+       "tilt": 0.06
+      }
+     },
+     "props": [
+      {
+       "prop": "zipperxl",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Dark Gray"
+       ],
+       "n": 2,
+       "skins": [
+        "#c98d62",
+        "#f0c3a0"
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "arms": "rest"
+      },
+      {
+       "prop": "heart",
+       "at": [
+        0,
+        4.25,
+        -0.4
+       ],
+       "bob": 0.1,
+       "scale": 0.45
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.85,
+       0
+      ],
+      "size": "half",
+      "az": [
+       2,
+       0
+      ],
+      "el": 1,
+      "dist": [
+       1.22,
+       1.1
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "oma",
+   "text": "| Mein Vorsatz: | mehr Zeit mit dir.",
+   "lead": 0.5,
+   "tail": 0.25,
+   "tempo": 1.08,
+   "cuts": [
+    {
+     "s": "park",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "in": true,
+       "at": [
+        -1.0,
+        0
+       ],
+       "do": "stand",
+       "face": "shock",
+       "look": [
+        1,
+        1
+       ]
+      },
+      "oma": {
+       "in": true,
+       "at": [
+        0,
+        -0.1
+       ],
+       "y": -0.8,
+       "do": "stand",
+       "face": "happy",
+       "toY": 0.3,
+       "ease": "out"
+      },
+      "mila": {
+       "in": true,
+       "at": [
+        1.0,
+        0
+       ],
+       "do": "stand",
+       "face": "shock",
+       "look": [
+        -1,
+        1
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "zipperxl",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Dark Gray"
+       ],
+       "n": 3,
+       "skins": [
+        "#c98d62",
+        "#f0c3a0"
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "arms": "rest"
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.85,
+       0
+      ],
+      "size": "half",
+      "az": [
+       0,
+       0
+      ],
+      "el": 1,
+      "dist": [
+       1.62,
+       1.56
+      ],
+      "abs": true
+     },
+     "shake": 0.6,
+     "sfx": [
+      {
+       "name": "rascheln",
+       "gain": 1,
+       "at": -0.1
+      },
+      {
+       "name": "boom",
+       "gain": 0.7,
+       "at": 0.22
+      }
+     ]
+    },
+    {
+     "s": "park",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "in": true,
+       "at": [
+        -1.0,
+        0
+       ],
+       "do": "stand",
+       "face": "shock",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "oma": {
+       "in": true,
+       "at": [
+        0,
+        0.05
+       ],
+       "y": 0.3,
+       "do": "stand",
+       "face": "happy"
+      },
+      "mila": {
+       "in": true,
+       "at": [
+        1.0,
+        0
+       ],
+       "do": "stand",
+       "face": "shock",
+       "look": [
+        -1,
+        0
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "zipperxl",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Dark Gray"
+       ],
+       "n": 3,
+       "skins": [
+        "#c98d62",
+        "#f0c3a0"
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "arms": "rest"
+      }
+     ],
+     "cam": {
+      "on": "oma",
+      "size": "bust",
+      "az": [
+       -3,
+       0
+      ],
+      "el": 1,
+      "dist": [
+       1.35,
+       1.28
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "park",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "in": true,
+       "at": [
+        -1.0,
+        0
+       ],
+       "do": "stand",
+       "face": "dead"
+      },
+      "oma": {
+       "in": true,
+       "at": [
+        0,
+        0.05
+       ],
+       "y": 0.3,
+       "do": "stand",
+       "face": "happy",
+       "turn": -0.5,
+       "look": [
+        -1,
+        0
+       ],
+       "tilt": 0.1
+      },
+      "mila": {
+       "in": true,
+       "at": [
+        1.0,
+        0
+       ],
+       "do": "stand",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "zipperxl",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Dark Gray"
+       ],
+       "n": 3,
+       "skins": [
+        "#c98d62",
+        "#f0c3a0"
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "arms": "wide"
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.6,
+       0
+      ],
+      "size": "half",
+      "az": [
+       4,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.85,
+       1.75
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und du wolltest weniger Handy. | Er schreibt schon mit.",
+   "tail": 0.75,
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "whip",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "in": true,
+       "at": [
+        -1.0,
+        0
+       ],
+       "do": "stand",
+       "face": "smug"
+      },
+      "oma": {
+       "in": true,
+       "at": [
+        0,
+        0.05
+       ],
+       "y": 0.3,
+       "do": "stand",
+       "face": "smug"
+      },
+      "mila": {
+       "in": true,
+       "at": [
+        1.0,
+        0
+       ],
+       "do": "stand",
+       "face": "smug"
+      }
+     },
+     "props": [
+      {
+       "prop": "zipperxl",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Dark Gray"
+       ],
+       "n": 3,
+       "skins": [
+        "#c98d62",
+        "#f0c3a0"
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "arms": "point"
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.55,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 1,
+      "dist": [
+       1.85,
+       1.72
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "park",
+     "drop": true,
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "zip",
+       "in": true,
+       "at": [
+        -1.35,
+        -2.4
+       ],
+       "do": "stand",
+       "face": "smug"
+      },
+      "oma": {
+       "in": true,
+       "at": [
+        -0.35,
+        -2.35
+       ],
+       "y": 0.3,
+       "do": "stand",
+       "face": "happy"
+      },
+      "mila": {
+       "in": true,
+       "at": [
+        0.65,
+        -2.4
+       ],
+       "do": "stand",
+       "face": "happy"
+      },
+      "polizist": {
+       "at": [
+        0.62,
+        0.9
+       ],
+       "do": "notiz",
+       "hold": "pen",
+       "hold2": "paper",
+       "face": "strict",
+       "look": [
+        0,
+        0
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "zipperxl",
+       "piece": [
+        "New Era v1 Boxy Zipper",
+        "Dark Gray"
+       ],
+       "n": 3,
+       "skins": [
+        "#c98d62",
+        "#f0c3a0"
+       ],
+       "at": [
+        -0.35,
+        0,
+        -2.4
+       ],
+       "arms": "wave"
+      }
+     ],
+     "cam": {
+      "on": [
+       0.24,
+       2.45,
+       0
+      ],
+      "size": "half",
+      "az": [
+       3,
+       0
+      ],
+      "el": [
+       12,
+       9
+      ],
+      "dist": [
+       1.6,
+       1.3
+      ],
+      "ease": "in",
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.45
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -34,14 +34,14 @@ const bright2 = (hex, k) => shade(hex, k);
 const seam = (g, c, w, ...p) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
 function rib(g, W, y, h, c) { g.fillStyle = shade(c, 0.93); g.fillRect(0, y, W, h); for (let x = 3; x < W; x += 9) { g.fillStyle = shade(c, 0.82); g.fillRect(x, y, 3, h); } g.fillStyle = shade(c, 0.72); g.fillRect(0, y, W, 3); }
 
-function topFront(s, backside) {
-  return pic(560, 580, (g, W, H) => {
+function topFront(s, backside, wide = 1) {   // wide: the zipper for several people, stretched only between the details
+  return pic(560 * wide | 0, 580, (g, W, H) => {
     fabric(g, W, H, s); const d = shade(s.c, 0.78), dd = shade(s.c, 0.6), m = W / 2;
     if (s.kind === 'zipper' || s.kind === 'quarter' || s.kind === 'club') rib(g, W, H - 62, 62, s.kind === 'club' ? s.c2 : s.c);
     if (s.kind === 'long') { g.strokeStyle = s.trim || shade(s.c, 0.93); g.lineWidth = 44; g.beginPath(); g.ellipse(m, -22, 128, 62, 0, 0, Math.PI); g.stroke(); seam(g, shade(s.trim || s.c, 0.78), 3, [0, H - 22], [W, H - 22]); }
     if (backside) return;
     if (s.kind === 'zipper') {
-      seam(g, d, 5, [m - 190, H - 62], [m - 128, H - 235], [m - 14, H - 235]); seam(g, d, 5, [m + 190, H - 62], [m + 128, H - 235], [m + 14, H - 235]);
+      const q = (wide - 1) * 200; seam(g, d, 5, [m - 190 - q, H - 62], [m - 128 - q, H - 235], [m - 14, H - 235]); seam(g, d, 5, [m + 190 + q, H - 62], [m + 128 + q, H - 235], [m + 14, H - 235]);
     }
     if (s.kind === 'club') { seam(g, d, 5, [m - 170, H - 90], [m - 150, H - 230]); seam(g, d, 5, [m + 170, H - 90], [m + 150, H - 230]); }
     if (s.kind === 'zipper' || s.kind === 'club') {
@@ -50,7 +50,7 @@ function topFront(s, backside) {
     }
     if (s.kind === 'quarter') { g.fillStyle = dd; g.fillRect(m - 8, 0, 16, 190); for (let y = 0; y < 185; y += 9) { g.fillStyle = y % 18 ? '#c9ccd2' : '#8b9098'; g.fillRect(m - 4, y, 8, 6); } seam(g, d, 5, [m - 60, 0], [m - 46, 200], [m + 46, 200], [m + 60, 0]); }
     if (s.kind === 'tee') { g.strokeStyle = d; g.lineWidth = 9; g.beginPath(); g.ellipse(m, -14, 118, 58, 0, 0, Math.PI); g.stroke(); }
-    if (s.chest === 'p') logo(g, 'p', s.ink, m + 132, 165, 122);
+    if (s.chest === 'p') logo(g, 'p', s.ink, m + 132 + (wide - 1) * 110, 165, 122);
     if (s.chest === 'script') logo(g, 'script', s.ink, s.kind === 'club' ? m - 140 : m + 140, 175, 190);
     if (s.chest === 'big') logo(g, 'p', s.ink, m, 235, 372);
     if (s.kind === 'suit' || s.kind === 'shirt') {
@@ -89,19 +89,19 @@ function legTex(s, part, right, front) {   // part 0 thigh, 1 shin
 const M6 = (a, b, c, d, e, f) => [a, b, c, d, e, f];   // +x -x top bottom front back
 
 // ------------------------------------------------------------------ faces: drawn, one picture per expression / mouth / blink
-const MOUTH = { neutral: 'flat', happy: 'smile', smug: 'smirk', shock: 'o', sad: 'frown', angry: 'grit', love: 'smile', dead: 'flat', cold: 'teeth', sus: 'smirk', strict: 'flat', cry: 'frown', nervous: 'wobble', sleep: 'o' };
+const MOUTH = { neutral: 'flat', happy: 'smile', smug: 'smirk', shock: 'o', sad: 'frown', angry: 'grit', love: 'smile', dead: 'flat', cold: 'teeth', sus: 'smirk', strict: 'flat', cry: 'frown', nervous: 'wobble', sleep: 'o', grin: 'grin' };
 function face(L, expr, talk, blink, look) {
   return tex(384, 384, (g, W, H) => {
     g.fillStyle = L.skin; g.fillRect(0, 0, W, H); const dark = shade(L.skin, 0.72), hair = L.brow || L.hair?.c || '#1a1210', cx = W / 2, ey = 178, ex = 78;
     if (L.blush !== false) { g.fillStyle = 'rgba(255,96,96,.20)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 122, 248, 34, 20, 0, 0, 7); g.fill(); } }
     if (L.old) { seam(g, dark, 5, [cx - 60, 84], [cx + 60, 84]); seam(g, dark, 4, [cx - 128, 226], [cx - 108, 236]); seam(g, dark, 4, [cx + 128, 226], [cx + 108, 236]); }
-    const lid = blink ? 1 : { smug: 0.42, sus: 0.5, dead: 0.42, strict: 0.2, sad: 0.2, cry: 0.3, love: 0 }[expr] || 0, wide = expr === 'shock' ? 1.22 : expr === 'cold' ? 1.1 : 1;
+    const lid = blink ? 1 : { smug: 0.42, sus: 0.5, dead: 0.42, strict: 0.2, sad: 0.2, cry: 0.3, love: 0 }[expr] || 0, wide = expr === 'shock' ? 1.22 : expr === 'grin' ? 1.16 : expr === 'cold' ? 1.1 : 1;
     for (const s of [-1, 1]) {
       const x = cx + s * ex, rx = 40 * wide, ry = 50 * wide;
       if (expr === 'love' && !blink) { g.fillStyle = '#ff2f55'; g.save(); g.translate(x, ey + 4); g.scale(1.5, 1.5); g.beginPath(); g.moveTo(0, 26); g.bezierCurveTo(-46, -4, -24, -34, 0, -12); g.bezierCurveTo(24, -34, 46, -4, 0, 26); g.fill(); g.restore(); continue; }
       if (blink) { g.strokeStyle = 'rgba(20,10,10,.85)'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.arc(x, ey - 22, 44, 0.5, Math.PI - 0.5); g.stroke(); }
       else { g.save(); g.beginPath(); g.ellipse(x, ey, rx, ry, 0, 0, 7); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 5; g.strokeStyle = 'rgba(20,10,10,.55)'; g.stroke(); g.clip();
-      const px = x + look[0] * 14, py = ey + 4 + look[1] * 14, pr = expr === 'shock' ? 13 : 25;
+      const px = x + look[0] * 14, py = ey + 4 + look[1] * 14, pr = expr === 'shock' ? 13 : expr === 'grin' ? 15 : 25;
       g.fillStyle = L.eyes || '#3a2114'; g.beginPath(); g.arc(px, py, pr, 0, 7); g.fill(); g.fillStyle = '#0b0708'; g.beginPath(); g.arc(px, py, pr * 0.62, 0, 7); g.fill();
       g.fillStyle = '#ffffff'; g.beginPath(); g.arc(px - pr * 0.36, py - pr * 0.4, pr * 0.32, 0, 7); g.fill();
       if (lid) { g.fillStyle = shade(L.skin, 0.93); g.fillRect(x - 60, ey - 70, 120, 70 - 50 + 100 * lid); seam(g, 'rgba(20,10,10,.8)', 7, [x - 44, ey - 50 + 100 * lid], [x + 44, ey - 50 + 100 * lid]); }
@@ -109,7 +109,7 @@ function face(L, expr, talk, blink, look) {
       if (L.lashes) { seam(g, '#1a0d10', 9, [x + s * 20, ey - 48 * wide], [x + s * 48, ey - 62 * wide]); seam(g, '#1a0d10', 8, [x + s * 34, ey - 36 * wide], [x + s * 58, ey - 42 * wide]); }
       if (expr === 'cry') { g.fillStyle = '#6cc7ff'; g.beginPath(); g.ellipse(x + s * 8, ey + 92, 13, 30, 0, 0, 7); g.fill(); }
       // brows carry the emotion
-      const up = { shock: -26, happy: -10, love: -12, sad: -4, cry: -4, cold: -6, nervous: -10, angry: 14, strict: 12, dead: 6 }[expr] || 0, tilt = { angry: 24, strict: 22, sad: -22, cry: -24, cold: -18, nervous: -18 }[expr] || 0, one = (expr === 'smug' || expr === 'sus') && s === 1 ? -22 : 0;
+      const up = { shock: -26, grin: -30, happy: -10, love: -12, sad: -4, cry: -4, cold: -6, nervous: -10, angry: 14, strict: 12, dead: 6 }[expr] || 0, tilt = { angry: 24, strict: 22, sad: -22, cry: -24, cold: -18, nervous: -18 }[expr] || 0, one = (expr === 'smug' || expr === 'sus') && s === 1 ? -22 : 0;
       seam(g, hair, L.lashes ? 11 : 17, [x - s * 34, ey - 78 + up + tilt + one], [x + s * 38, ey - 80 + up - tilt * 0.5 + one]);
     }
     if (L.glasses) { g.strokeStyle = L.glasses; g.lineWidth = 11; for (const s of [-1, 1]) { g.beginPath(); g.roundRect(cx + s * ex - 56, ey - 58, 112, 116, 26); g.stroke(); } seam(g, L.glasses, 11, [cx - 22, ey - 6], [cx + 22, ey - 6]); }
@@ -119,6 +119,7 @@ function face(L, expr, talk, blink, look) {
     g.lineCap = 'round';
     if (talk > 0) {
       const o = 14 + talk * 17, w = (talk > 2 ? 44 : 52) * mw; g.fillStyle = '#4a0f17'; g.beginPath(); g.ellipse(cx, my, w, o, 0, 0, 7); g.fill(); g.save(); g.clip(); g.fillStyle = '#ffffff'; g.fillRect(cx - 60, my - o - 4, 120, 15); g.fillStyle = '#e4566a'; g.beginPath(); g.ellipse(cx, my + o, w * 0.7, o * 0.62, 0, 0, 7); g.fill(); g.restore(); g.strokeStyle = lip; g.lineWidth = L.lips ? 9 : 5; g.beginPath(); g.ellipse(cx, my, w, o, 0, 0, 7); g.stroke();
+    } else if (kind === 'grin') { g.beginPath(); g.moveTo(cx - 136, my - 58); g.quadraticCurveTo(cx, my + 4, cx + 136, my - 58); g.quadraticCurveTo(cx + 92, my + 74, cx, my + 76); g.quadraticCurveTo(cx - 92, my + 74, cx - 136, my - 58); g.closePath(); g.fillStyle = '#ffffff'; g.fill(); g.save(); g.clip(); for (let x = -120; x <= 120; x += 27) seam(g, '#b9b2b4', 4, [cx + x, my - 70], [cx + x * 0.9, my + 90]); seam(g, '#8a8488', 5, [cx - 130, my - 30], [cx - 60, my + 12], [cx, my + 22], [cx + 60, my + 12], [cx + 130, my - 30]); g.restore(); g.strokeStyle = lip; g.lineWidth = 12; g.stroke();   // far too many teeth, from ear to ear
     } else if (kind === 'o') { g.fillStyle = '#4a0f17'; g.beginPath(); g.ellipse(cx, my + 6, 30, 40, 0, 0, 7); g.fill(); g.fillStyle = '#e4566a'; g.beginPath(); g.ellipse(cx, my + 30, 19, 13, 0, 0, 7); g.fill(); }
     else if (kind === 'teeth' || kind === 'grit') { g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(cx - 54, my - 18, 108, 36, 12); g.fill(); g.strokeStyle = '#3a1518'; g.lineWidth = 7; g.stroke(); for (let x = -36; x <= 36; x += 18) seam(g, '#8a8488', 3, [cx + x, my - 15], [cx + x, my + 15]); seam(g, '#3a1518', 4, [cx - 50, my], [cx + 50, my]); }
     else {
@@ -207,6 +208,15 @@ export function garment(name, color) {
   if (T.kind === 'long') g.add(mesh(rbox(0.6, 0.12, 0.3, 0.05), mat(T.trim || shade(T.c, 0.93)), 0, 1.17, 0));
   if (T.kind === 'zipper') g.add(mesh(rbox(0.8, 0.34, 0.34, 0.14), mat(T.c), 0, 1.24, -0.05), mesh(rbox(0.5, 0.1, 0.36, 0.05), mat(shade(T.c, 0.66)), 0, 1.2, 0)); return g;
 }
+// one zipper for several people: {"prop": "zipperxl", "piece": [product, colour], "n": 2 | 3, "skins": [left, right], "arms": "walk" | "wide" | "wave" | "point", "walk": true}. The people stand in it with "in": true at x = +-0.6 (n 2) or -1, 0, 1 (n 3)
+export function zipperXL(p) {
+  const T = piece(...p.piece), n = p.n || 2, w = n === 2 ? 2.5 : 3.25, d = 0.8, sd = side(T), m = mat(T.c), g = group(), b = group(); b.position.y = HIP; g.add(b);
+  b.add(mesh(rbox(w, TOR + 0.06, d, 0.13), M6(sd, sd, m, m, topFront(T, false, w / 1.16), topFront(T, true, w / 1.16)), 0, TOR / 2 - 0.02, 0), mesh(rbox(w * 0.86, 0.32, 0.36, 0.13), m, 0, TOR + 0.05, -0.42), mesh(rbox(w * 0.66, 0.12, 0.2, 0.05), mat(shade(T.c, 0.8)), 0, TOR + 0.16, -0.4));
+  for (const s of [-1, 1]) b.add(mesh(rbox(0.26, 0.28, 0.6, 0.11), m, s * w * 0.41, TOR + 0.03, -0.08));
+  const arms = [-1, 1].map((s) => { const right = s < 0, sh = group(), el = group(), hand = mat(p.skins?.[right ? 0 : 1] || '#c98d62'), am = (part) => { const o = sleeve(T, part, right), q = sleeve({ ...T, sleeve: false }, part, false); return M6(q, right ? o : q, m, q, q, q); }; sh.position.set(s * (w / 2 + 0.14), TOR - 0.16, 0); sh.add(mesh(rbox(0.38, 0.62, 0.38, 0.11), am(0), 0, -0.2, 0)); el.position.y = -0.46; el.add(mesh(rbox(0.38, 0.54, 0.38, 0.1), am(1), 0, -0.2, 0), mesh(rbox(0.25, 0.25, 0.27, 0.09), hand, 0, -0.52, 0.01)); sh.add(el); b.add(sh); return { s, sh, el }; });
+  const sin = Math.sin, A = { walk: (t, s) => [s * sin(t * 7.4) * 0.5, 0.16, 0.4], wide: (t) => [0.1, 1.38 + sin(t * 9) * 0.05, 0.05], wave: (t, s) => s < 0 ? [0.1, 2.6, 0.3 + sin(t * 13) * 0.35] : [0.06, 0.16, 0.2], point: (t, s) => s < 0 ? [1.5 + sin(t * 9) * 0.05, 0.1, 0.05] : [0.06, 0.16, 0.2], rest: () => [0.06, 0.16, 0.2] }[p.arms || 'walk'];
+  g.userData.tick = (t) => { b.position.y = HIP + (p.walk ? Math.abs(Math.cos(t * 7.4)) * 0.07 - 0.03 : sin(t * 2.4) * 0.012); b.rotation.z = p.walk ? sin(t * 7.4) * 0.02 : 0; for (const { s, sh, el } of arms) { const [r, o, e] = A(t, s); sh.rotation.set(-r, 0, s * o, 'ZXY'); el.rotation.x = -e; } }; g.userData.tick(0); return g;
+}
 // a dummy in a shop window: {"prop": "dummy", "top": {"kind": "suit", …}, "bottom": {…}}
 export function dummy(p) { const d = new Person({ skin: '#e6dfd0', hair: { style: 'bald' }, shoes: '#17171c' }, { top: { c: '#ffffff', ...p.top }, bottom: { kind: 'plain', c: '#ffffff', ...p.bottom } }); d.pose({ id: 'dummy', do: 'stand' }, 0, 0, 0, 0); d.skull.visible = false; return d.g; }
 export const milk = () => { const f = pic(200, 280, (g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.fillStyle = '#3b8fe0'; g.fillRect(0, H - 90, W, 90); g.fillRect(0, 0, W, 26); g.font = '900 58px Town'; g.textAlign = 'center'; g.fillText('MILCH', W / 2, 128); }), w = mat('#ffffff'), r = mesh(rbox(0.42, 0.16, 0.06, 0.02), mat('#3b8fe0'), 0, 0.8, 0); return group(mesh(rbox(0.42, 0.62, 0.42, 0.03), M6(f, f, w, w, f, f), 0, 0.31, 0), mesh(rbox(0.36, 0.14, 0.28, 0.05), w, 0, 0.67, 0), r); };
@@ -252,7 +262,7 @@ export class Person {
     this.faceMat = new THREE.MeshLambertMaterial({ color: 0xffffff }); this.skull.add(mesh(rbox(0.94, 0.9, 0.86, 0.17), M6(skin, skin, skin, skin, this.faceMat, skin), 0, 0, 0));
     for (const s of [-1, 1]) this.skull.add(mesh(rbox(0.1, 0.2, 0.18, 0.05), skin, s * 0.49, -0.04, 0));
     if (L.earrings) for (const s of [-1, 1]) this.skull.add(mesh(new THREE.TorusGeometry(0.08, 0.02, 6, 14), mat('#f0b429', { shine: 1 }), s * 0.53, -0.2, 0));
-    this.tags = {}; this.stick = {}; this.rings = {}; this.front = td / 2; this.hairs = {}; this.hats = {}; this.holds = {}; this.holds2 = {}; this.faces = {};
+    this.body = this.tor.children.filter((o) => o !== this.neck && o !== this.hoodDown); this.tags = {}; this.stick = {}; this.rings = {}; this.front = td / 2; this.hairs = {}; this.hats = {}; this.holds = {}; this.holds2 = {}; this.faces = {};
     if (this.hoodCol) { const m = mat(this.hoodCol), q = mat(shade(this.hoodCol, 0.7)); const R = 0.74, sh = mesh(new THREE.SphereGeometry(R, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.585), new THREE.MeshLambertMaterial({ color: m.color, side: THREE.DoubleSide }), 0, 0.06, -0.02), hem = mesh(new THREE.TorusGeometry(R * Math.sin(Math.PI * 0.585), 0.05, 10, 40), q, 0, 0.06, -0.02 - R * Math.cos(Math.PI * 0.585)); sh.rotation.x = -Math.PI / 2; this.hoodUp = group(sh, hem); this.hoodUp.scale.set(1, 1.06, 1); this.skull.add(this.hoodUp); }
   }
   swap(store, key, make, parent) { for (const k in store) store[k].visible = k === key; if (key && !store[key]) { store[key] = make(key); parent.add(store[key]); } }
@@ -264,6 +274,7 @@ export class Person {
     this.swap(this.tags, s.hang || '', (x) => put(hangtag(x), -0.3, TOR * 0.8, this.front + 0.05), this.tor); this.swap(this.stick, s.sticker || '', (x) => sticker(x), this.skull); if (s.hang) this.tags[s.hang].rotation.z = Math.sin(T * 5) * 0.16;
     this.swap(this.rings, s.ring || '', () => put(ring(), 0, 0.02, 0), this.hips);
     if (this.hoodUp) { this.hoodUp.visible = !!s.hood; this.hoodDown.visible = !s.hood; }
+    for (const o of this.body) o.visible = !s.in; if (s.in && this.hoodDown) this.hoodDown.visible = false;   // "in": true = only head and legs, the body is inside the prop "zipperxl"
     this.pock.visible = act === 'pockets';
     // rest pose; r = arm forward, o = arm out, e = elbow bend, hz = head tilt
     const P = { y: 0, tx: 0, ty: 0, tz: 0, hx: 0, hy: 0, hz: 0, rR: 0.06, rL: 0.06, oR: 0.12, oL: 0.12, eR: 0.18, eL: 0.18, iR: 0, iL: 0, lR: 0, lL: 0, kR: 0, kL: 0, gx: 0, gz: 0 };
@@ -298,6 +309,8 @@ export class Person {
       snip() { P.rR = 1.75 + sin(T * 13) * 0.12; P.eR = 0.75 + sin(T * 17) * 0.12; P.rL = 1.3; P.eL = 0.7; P.tx = 0.1; P.ty = sin(T * 4) * 0.1; },
       megaphone() { P.rR = 1.25; P.eR = 1.55; P.iR = 0.35; P.rL = 1.6 + sin(T * 8) * 0.5; P.oL = 0.7; P.eL = 0.4; P.hx = -0.1; P.tz = sin(T * 6) * 0.05; },
       phone() { P.rR = 0.75; P.eR = 1.55; P.iR = 0.3; P.hx = 0.3; },
+      breit() { P.oR = P.oL = 1.38 + sin(T * 9) * 0.05; P.eR = P.eL = 0.05; P.rR = P.rL = 0.1; P.hz = sin(T * 4.5) * 0.05; },   // shows how wide the piece is
+      notiz() { P.rL = 0.75; P.eL = 1.45; P.iL = 0.4; P.rR = 0.95 + sin(T * 9) * 0.05; P.eR = 1.3 + sin(T * 23) * 0.07; P.iR = 0.5 + sin(T * 13) * 0.1; P.tx = 0.04; },   // writes something down: "hold": "pen", "hold2": "paper"
       wave() { P.oR = 2.6; P.rR = 0.1; P.eR = 0.3; P.iR = sin(T * 13) * 0.4; },
       facepalm() { P.rR = 1.55; P.eR = 2.15; P.iR = 0.42; P.hx = 0.28; },
       fall() { P.gx = 0; P.tx = -0.2; P.rR = P.rL = 2.4 + sin(T * 18) * 0.5; P.oR = P.oL = 0.7; P.lR = 0.6 + sin(T * 16) * 0.4; P.lL = 0.6 - sin(T * 16) * 0.4; P.kR = P.kL = 0.8; },

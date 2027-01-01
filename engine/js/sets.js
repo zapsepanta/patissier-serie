@@ -1,7 +1,7 @@
 // The places of the town. Each set returns {g, sky:[top, bottom], sun:[x,y,z], fog} and is built once. Rooms have walls that are only visible from inside,
 // so a camera may stand behind a wall. People play around the origin.
 import { THREE, rbox, mat, pic, mesh, box, cyl, ball, group, put, board, shade, rng, hash, smooth, back } from './core.js';
-import { ART, coin, bottle, milk, garment, hangtag, dummy } from './people.js';
+import { ART, coin, bottle, milk, garment, hangtag, dummy, zipperXL } from './people.js';
 
 const TIMES = {
   day: { sky: ['#4aa8f0', '#cdeefb'], sun: [6, 11, 8], power: 2.5, amb: 1.75, tint: '#fff6e4' },
@@ -130,12 +130,16 @@ const SETS = {
     g.add(box(1.5, 3.4, 1.0, '#e2574c', 2.7, 0, -3.4, 0.1), box(0.07, 0.8, 0.08, '#f4f4f4', 2.15, 2.0, -2.86, 0.02), box(0.07, 0.8, 0.08, '#f4f4f4', 2.15, 0.7, -2.86, 0.02));
     for (const [x, t, c] of [[2.4, 'MILCH', '#8ecae6'], [3.0, 'EIER', '#ffd36b']]) g.add(put(board(t, 0.5, 0.34, c, '#22262e'), x, 2.4 + (x > 2.5 ? 0.3 : 0), -2.88)); return g;
   },
+  zelle() {   // the town prison: friendly, small, one bed. The bars are the prop "gitter"
+    const g = room(7.5, 6.5, 5, '#aab4bf', '#8d959e', { base: '#7f8b98', dado: 1.4 }), b = win(1.5, 1.2); g.add(put(b, 1.7, 2.9, -3.2)); for (let i = 0; i < 4; i++) g.add(box(0.09, 1.3, 0.1, '#33373e', 1.15 + i * 0.37, 2.9, -3.08, 0.02));
+    g.add(box(2.6, 0.16, 1.2, '#6b7681', -2.1, 1.0, -2.5, 0.03), box(2.5, 0.26, 1.1, '#e8ecef', -2.1, 1.16, -2.5, 0.1), put(board('||||  ||||  ||', 1.8, 0.7, null, '#59636e'), -2.1, 3.3, -3.2)); return g;
+  },
   shop() {   // clothes shop: rails with nothing readable on them
     const g = room(11, 9, 5, '#f3f1ec', '#c9b08a', { base: '#22262e', dado: 0.5 }); for (const x of [-3.6, 3.6]) { g.add(box(2.8, 0.07, 0.07, '#33373e', x, 2.5, -3.2, 0.02), box(0.07, 2.5, 0.07, '#33373e', x - 1.35, 0, -3.2, 0.02), box(0.07, 2.5, 0.07, '#33373e', x + 1.35, 0, -3.2, 0.02)); for (let i = 0; i < 9; i++) g.add(box(0.16, 1.3, 0.75, ['#8a8f99', '#b7bcc6', '#6b7079'][i % 3], x - 1.15 + i * 0.29, 1.1, -3.2, 0.06)); }
     g.add(box(3.4, 1.2, 1.0, '#8a5a34', 0, 0, -2.6, 0.05), box(3.6, 0.1, 1.2, '#f4efe4', 0, 1.2, -2.6, 0.03), box(0.8, 0.5, 0.5, '#2a2e36', 0.9, 1.3, -2.6, 0.05)); return g;
   },
 };
-const TIMEOF = { class: 'room', salon: 'room', market: 'room', bedroom: 'room', shop: 'room', returns: 'room', shelf: 'room', kitchen: 'room', wardrobe: 'room' };
+const TIMEOF = { class: 'room', salon: 'room', market: 'room', bedroom: 'room', shop: 'room', returns: 'room', shelf: 'room', kitchen: 'room', wardrobe: 'room', zelle: 'room' };
 export function place(name, o = {}) {
   if (!SETS[name] || ['hall', 'chair'].includes(name)) throw new Error(`unknown set "${name}" (have: ${Object.keys(SETS).filter((k) => !['hall', 'chair'].includes(k)).join(' ')})`);
   const t = TIMES[o.time || (o.snow ? 'snow' : TIMEOF[name] || 'day')]; if (!t) throw new Error(`unknown time "${o.time}"`);
@@ -144,6 +148,14 @@ export function place(name, o = {}) {
 // things a cut can put anywhere: {"prop":"coins","at":[x,y,z],"rot":0,"scale":1}
 export const PROPS = {
   coins: () => goldpile(20, 0.9, 6), gold: () => goldpile(110, 2, 8), coin: () => coin(), bench, tree: () => tree(false), pine: () => tree(true), chair: () => SETS.chair(), car: (p) => car(p.color || '#e2574c'), lamp: () => lamp(true),
+  zipperxl: (p) => zipperXL(p),
+  // police car, somebody can stand in its open roof: person at the same x, z - 0.1, y 0.62
+  polizei: () => { const g = car('#f4f6f8'), l = [-0.42, 0.42].map((x) => { const q = mesh(rbox(0.42, 0.2, 0.28, 0.05), new THREE.MeshBasicMaterial({ color: '#2f6bff' }), x, 1.62, 0.55); g.add(q); return q; }); g.add(box(1.73, 0.26, 3.3, '#1f5fd0', 0, 0.52, 0, 0.05), box(1.2, 0.08, 0.34, '#22262e', 0, 1.5, 0.55, 0.02), put(board('POLIZEI', 1.3, 0.3, null, '#ffffff'), 0, 0.72, 1.79)); for (const s of [-1, 1]) g.add(put(board('POLIZEI', 1.7, 0.3, null, '#ffffff'), s * 0.872, 0.65, 0, s * Math.PI / 2)); g.userData.tick = (t) => l.forEach((q, i) => q.material.color.set((Math.floor(t * 9) + i) % 2 ? '#7fb2ff' : '#0a2a9c')); return g; },
+  // fireworks: one burst per colour, one after the other
+  feuerwerk: (p) => { const C = p.colors || ['#ffd23f', '#ff5c7a', '#6fe3ff'], g = group(), B = C.map((c, k) => { const n = 90, r = rng(20 + k), I = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.2, 0.2), new THREE.MeshBasicMaterial({ color: c, fog: false }), n); I.frustumCulled = false; I.position.set((k - (C.length - 1) / 2) * (p.w || 4.5), (k % 2) * 1.8, 0); I.userData.v = Array.from({ length: n }, () => { const a = r() * 6.283, z = r() * 2 - 1, q = Math.sqrt(1 - z * z), s = 0.75 + r() * 0.3; return [Math.cos(a) * q * s, Math.sin(a) * q * s, z * s]; }); g.add(I); return I; }), M = new THREE.Matrix4(); g.userData.tick = (t) => B.forEach((I, k) => { const a = (t + (p.pre ?? 0.35) - k * 0.28) / 1.5, q = a < 0 ? 0 : 1 - (1 - Math.min(1, a)) ** 3; I.visible = a > 0 && a < 1; I.userData.v.forEach(([x, y, z], i) => { const s = (1 - a) * (0.7 + (i % 5) * 0.15); M.makeScale(s, s, s).setPosition(x * q * (p.r || 3), y * q * (p.r || 3) - a * a * 1.2, z * q * (p.r || 3)); I.setMatrixAt(i, M); }); I.instanceMatrix.needsUpdate = true; }); return g; },
+  gitter: (p) => { const w = p.w || 7, g = group(box(w, 0.16, 0.16, '#3a414a', 0, 0.35, 0, 0.03), box(w, 0.16, 0.16, '#3a414a', 0, 4.1, 0, 0.03)); for (let x = -w / 2; x <= w / 2 + 0.01; x += 1) g.add(cyl(0.065, 0.065, 4.9, '#4d555f', x, 0, 0, 10)); return g; },
+  // a resolution, written down and stamped: {"prop": "urkunde", "text": "MEHR\nLAUFEN"}. The stamp comes down after "stamp" seconds (default: it is already there)
+  urkunde: (p) => { const f = pic(420, 560, (g, W, H) => { g.fillStyle = '#fffdf4'; g.fillRect(0, 0, W, H); g.strokeStyle = '#c9a24a'; g.lineWidth = 10; g.strokeRect(16, 16, W - 32, H - 32); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#6a6e78'; g.font = '900 44px Town'; g.fillText('MEIN VORSATZ', W / 2, 70); g.fillStyle = '#17171c'; const L = p.text.split('\n'); L.forEach((l, i) => { let s = 100; g.font = `900 ${s}px Town`; s *= Math.min(1, (W - 70) / g.measureText(l).width); g.font = `900 ${s}px Town`; g.fillText(l, W / 2, 200 + (i - (L.length - 1) / 2) * 104 + 20); }); }), w = mat('#fffdf4'), st = mesh(new THREE.PlaneGeometry(1.02, 0.4), pic(420, 165, (g, W, H) => { g.strokeStyle = g.fillStyle = '#e0322b'; g.lineWidth = 16; g.strokeRect(12, 12, W - 24, H - 24); g.font = '900 88px Town'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('GESETZ', W / 2, H / 2 + 6); }, { transparent: true }), 0, -0.42, 0.03, false), g = group(mesh(rbox(1.2, 1.6, 0.03, 0.01), [w, w, w, w, f, w], 0, 0, 0), st); st.rotation.z = 0.14; g.userData.tick = (t) => { const k = p.stamp ? (t - p.stamp) / 0.1 : 1; st.visible = k > 0; st.scale.setScalar(k < 1 ? 2.6 - 1.6 * Math.max(0, k) : 1); }; return g; },
   bottles: () => { const g = group(), r = rng(9); for (let i = 0; i < 26; i++) { const b = bottle(['#3aa655', '#8b5a2b', '#bfe8f5', '#e2574c'][i % 4]); b.position.set((r() - 0.5) * 2, 0, (r() - 0.5) * 1.2); b.rotation.y = r() * 6; if (r() < 0.4) { b.rotation.z = 1.57; b.position.y = 0.1; } g.add(b); } return g; },
   bag: () => { const b = mesh(new THREE.IcosahedronGeometry(1.15, 2), mat('#2f6fe0'), 0, 1.0, 0); b.scale.set(1, 1.05, 0.9); const g = group(b), r = rng(2); for (let i = 0; i < 26; i++) { const q = bottle(['#3aa655', '#8b5a2b', '#bfe8f5', '#e2574c'][i % 4]), a = r() * 6.28, d = r() * 0.8; q.position.set(Math.cos(a) * d, 1.75 + r() * 0.35, Math.sin(a) * d); q.rotation.set(r() - 0.5, 0, r() - 0.5); g.add(q); } return g; },
   piece: (p) => { const g = garment(...p.piece); if (p.hang) g.add(put(hangtag(p.hang), -0.3, 0.98, 0.24)); return g; },

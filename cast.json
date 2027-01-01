@@ -116,7 +116,7 @@
  "polizist": {
   "name": "Der Polizist",
   "role": "Policeman. Takes the rule of the day far too seriously.",
-  "voice": null,
+  "voice": "FZI9WIiKSX4Tc340NLfq",
   "brand": true,
   "color": "#8fb7ff",
   "look": {
@@ -130,12 +130,13 @@
    "beard": "#3a2a20",
    "moustache": true,
    "shoes": "#17171c"
-  }
+  },
+  "voice_name": "Erich Steiner - Dominant & Strict"
  },
  "oma": {
   "name": "Oma Gerda",
   "role": "Grandmother of the narrator. Beats everybody at everything.",
-  "voice": null,
+  "voice": "SAOUP5N5SWWofScPAMW1",
   "brand": true,
   "color": "#e7b6ff",
   "look": {
@@ -152,7 +153,8 @@
    "earrings": true,
    "shoes": "#f4f4f4",
    "size": 0.88
-  }
+  },
+  "voice_name": "Lisa - Tea, Takes & TikTok (82, cheerful, cheeky)"
  },
  "mama": {
   "name": "Mama",

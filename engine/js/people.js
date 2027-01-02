@@ -183,7 +183,7 @@ export function hangtag(text) {
 }
 // a sticker on the forehead: {"sticker": "RETOURE"}
 function sticker(text) { const f = pic(420, 150, (g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.fillStyle = '#e0322b'; g.fillRect(10, 10, W - 20, H - 20); let f = 92; g.font = `900 ${f}px Town`; f *= Math.min(1, (W - 60) / g.measureText(text).width); g.font = `900 ${f}px Town`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText(text, W / 2, H / 2 + 5); }), w = mat('#ffffff'), m = mesh(rbox(0.78, 0.28, 0.02, 0.01), M6(w, w, w, w, f, w), 0.03, 0.4, 0.55); m.rotation.z = 0.1; return group(m); }
-// a swimming ring round the hips: {"ring": "duck"}
+// a swimming ring round the hips: {"ring": "duck"}, {"ring": 2} = two of them, one on the other
 function ring() { const g = group(); for (let i = 0; i < 12; i++) { const s = mesh(new THREE.TorusGeometry(0.8, 0.27, 14, 8, Math.PI / 6 + 0.02), mat(i % 2 ? '#ffffff' : '#ffc93c'), 0, 0, 0); s.rotation.set(Math.PI / 2, 0, i * Math.PI / 6); g.add(s); } g.add(mesh(rbox(0.5, 0.52, 0.48, 0.2), mat('#ffc93c'), 0, 0.42, 1.0), mesh(rbox(0.34, 0.12, 0.26, 0.05), mat('#f07a1f'), 0, 0.36, 1.3), ball(0.05, '#17171c', -0.14, 0.52, 1.23), ball(0.05, '#17171c', 0.14, 0.52, 1.23)); return g; }
 function held(n) {
   const g = new THREE.Group();
@@ -197,8 +197,15 @@ function held(n) {
   if (n === 'milk') { const m = milk(); m.rotation.x = 1.7; m.position.set(0, -0.32, -0.3); g.add(m); }   // upright with do "give"
   if (n === 'pen') g.add(cyl(0.035, 0.035, 0.5, '#e0322b', 0, -0.42, 0.04, 8), cyl(0.036, 0.005, 0.09, '#f4e2c0', 0, -0.51, 0.04, 8));
   if (n.startsWith('note:')) { const f = pic(300, 390, (q, W, H) => { q.fillStyle = '#fdfdf8'; q.fillRect(0, 0, W, H); q.fillStyle = '#b9c6d8'; for (let y = 60; y < H - 20; y += 30) q.fillRect(24, y, W - 48, 4); q.fillStyle = '#17171c'; q.font = '900 46px Town'; q.fillText('MATHE', 26, 46); q.fillStyle = q.strokeStyle = '#e0322b'; q.lineWidth = 14; q.beginPath(); q.arc(W / 2, 228, 118, 0, 7); q.stroke(); q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = '900 180px Town'; q.fillText(n.slice(5), W / 2, 240); }), w = mat('#fdfdf8'), m = mesh(rbox(0.78, 1.0, 0.03, 0.01), M6(w, w, w, w, f, w), 0, 0, 0), h = group(m); h.name = 'note'; g.add(h); }   // a marked test, held upright and facing the same way as the person
+  if (n === 'kelle') { const h = group(put(kelle(), 0, 0.02, 0)); h.name = 'note'; g.add(h); }   // the one NEIN everybody has: upright, faces the same way as the person
+  if (n.startsWith('piece:')) { const q = garment(...n.slice(6).split('|')); q.scale.setScalar(0.92); q.position.y = -1.2; const h = group(q, box(0.05, 0.3, 0.05, '#8a9098', 0, -0.02, 0, 0.01)); h.name = 'note'; g.add(h); }   // a shop piece on a hanger: "hold": "piece:New Era v1 Boxy Zipper|Navy Blue"
   if (n === 'paper') g.add(put(box(0.5, 0.66, 0.02, '#fbfbf5', 0, 0, 0, 0.01), 0, -0.3, 0.1));
   return g;
+}
+// the one NEIN everybody has for the day: a red sign on a stick, the stick starts at y 0. "broken": in two halves
+export function kelle(broken) {
+  const r = 0.5, half = (s) => { const t = pic(256, 256, (g, W, H) => { g.fillStyle = '#e5322d'; g.fillRect(0, 0, W, H); g.lineWidth = 14; g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(W / 2, H / 2, 106, 0, 7); g.stroke(); g.fillStyle = '#ffffff'; g.font = '900 78px Town'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.translate(W / 2, H / 2); g.rotate(-Math.PI / 2); g.fillText('NEIN', 0, 5); }), red = mat('#b81f1b'), c = mesh(new THREE.CylinderGeometry(r, r, 0.09, 36, 1, false, s < 0 ? Math.PI : 0, Math.PI), [red, t, t], 0, 0, 0); c.rotation.x = Math.PI / 2; c.rotation.y = 0; return group(c); };
+  const a = half(-1), b = half(1), st = cyl(0.045, 0.045, 0.62, '#f4f4f4', 0, -0.22, 0, 10); a.position.y = b.position.y = 0.8; if (broken) { a.position.set(-0.16, 0.75, 0); a.rotation.z = 0.42; b.position.set(0.18, 0.7, 0.02); b.rotation.z = -0.5; } return group(a, b, st);
 }
 // an open hood, big enough for somebody very small: {"sack": true} on a person in a zipper, who sits in it has {"ride": {"on": person, "at": [0.7, 1.18, -0.3]}}
 function hoodSack(c) {
@@ -279,12 +286,12 @@ export class Person {
     const st = s.hair || L.hair?.style || 'short'; this.swap(this.hairs, s.hood || (['tophat', 'cap', 'beanie', 'police', 'santa'].includes(s.hat) && /curls|strip/.test(st) || /helmet|chicken|towel/.test(s.hat)) ? 'buzz' : st, (x) => hair({ ...L.hair, style: x }), this.skull);
     this.swap(this.hats, s.hat ?? L.hat ?? '', (x) => wear(x), this.skull); this.swap(this.holds, s.hold || '', (x) => held(x), s.left ? aL.hand : aR.hand); this.swap(this.holds2, s.hold2 || '', (x) => held(x), aL.hand);   // hold2: something in the left hand as well
     this.swap(this.tags, s.hang || '', (x) => put(hangtag(x), -0.3, TOR * 0.8, this.front + 0.05), this.tor); this.swap(this.stick, s.sticker || '', (x) => sticker(x), this.skull); if (s.hang) this.tags[s.hang].rotation.z = Math.sin(T * 5) * 0.16;
-    this.swap(this.rings, s.ring || '', () => put(ring(), 0, 0.02, 0), this.hips);
+    this.swap(this.rings, `${s.ring || ''}`, (n) => put(group(...Array.from({ length: +n || 1 }, (_, i) => put(ring(), 0, i * 0.5, 0, i * 0.9))), 0, 0.02, 0), this.hips);
     if (this.hoodUp) { this.hoodUp.visible = !!s.hood; this.hoodDown.visible = !s.hood && !s.sack; this.sack.visible = !!s.sack && !s.in; }
     for (const o of this.body) o.visible = !s.in; if (s.in && this.hoodDown) this.hoodDown.visible = false;   // "in": true = only head and legs, the body is inside the prop "zipperxl"
     this.pock.visible = act === 'pockets';
     // rest pose; r = arm forward, o = arm out, e = elbow bend, hz = head tilt
-    const P = { y: 0, tx: 0, ty: 0, tz: 0, hx: 0, hy: 0, hz: 0, rR: 0.06, rL: 0.06, oR: 0.12, oL: 0.12, eR: 0.18, eL: 0.18, iR: 0, iL: 0, lR: 0, lL: 0, kR: 0, kL: 0, gx: 0, gz: 0 };
+    const P = { y: 0, tx: 0, ty: 0, tz: 0, hx: 0, hy: 0, hz: 0, rR: 0.06, rL: 0.06, oR: 0.12, oL: 0.12, eR: 0.18, eL: 0.18, iR: 0, iL: 0, lR: 0, lL: 0, kR: 0, kL: 0, gx: 0, gz: 0, sp: 0 };
     const b = sin(T * 2.4 + seed); P.y = b * 0.012; P.tx = 0.01 * b; P.hz = 0.03 * sin(T * 1.3 + seed);
     const A = {
       idle() {}, stand() { P.y = 0; P.hz = 0; },
@@ -314,6 +321,9 @@ export class Person {
       dig() { P.tx = 0.5; P.hx = -0.25; P.rR = 1.0 + sin(T * 17) * 0.75; P.rL = 1.0 - sin(T * 17) * 0.75; P.eR = P.eL = 0.7; P.oR = P.oL = 0.35; P.ty = sin(T * 17) * 0.12; },
       lie() { P.oR = 0.9; P.oL = 0.5; P.eR = 0.5; P.eL = 0.2; P.lR = 0.02; P.lL = 0.12; P.kL = 0.2; P.hz = 0.08; P.y = sin(T * 2) * 0.01; },   // with "pitch": -1.5708 flat on the back, head towards -z
       zeig() { P.rR = 1.0; P.eR = 1.35; P.oR = 0.5; P.iR = -0.35; P.rL = -0.1; P.oL = 0.42; P.eL = 1.05; P.iL = 0.55; P.y += Math.abs(sin(T * 6)) * 0.03; P.hz = sin(T * 3) * 0.05; },   // holds something up beside the face: "hold": "note:6"
+      trag() { A.walk(); P.rR = P.rL = 1.25; P.eR = P.eL = 1.75; P.iR = P.iL = 0.1; P.lR *= 0.6; P.lL *= 0.6; P.kR += 0.25; P.kL += 0.25; P.tz = sin(T * 7.4) * 0.05; P.tx = 0.06; },   // carries somebody on the shoulders, holds the legs ...
+      reit() { P.lR = P.lL = 1.5; P.kR = P.kL = 1.5; P.sp = 0.3; P.rR = P.rL = 0.5; P.eR = P.eL = 1.2; P.tz = sin(T * 7.4 - 0.5) * 0.06; },   // ... and the one who sits up there (model: episodes/035)
+      haelt() { P.oR = 1.42 + sin(T * 6) * 0.03; P.rR = 0.1; P.eR = 0.06; P.oL = 0.42; P.eL = 1.05; P.iL = 0.55; P.hz = -0.08; },   // holds something far out at the side: "hold": "piece:…|…"
       scheuch() { P.oR = 2.45 + sin(T * 19) * 0.16; P.rR = 0.3; P.eR = 0.95 + sin(T * 19) * 0.3; P.iR = -0.5; P.hz = -0.16; P.hy = 0.12 + sin(T * 7) * 0.08; },   // waves something away from the ear
       climb() { const p = T * 11 + seed; P.oR = P.oL = 0.42; P.rR = 2.75 + sin(p) * 0.38; P.rL = 2.75 - sin(p) * 0.38; P.eR = 0.5 - sin(p) * 0.35; P.eL = 0.5 + sin(p) * 0.35; P.lR = 1.0 + sin(p) * 0.55; P.lL = 1.0 - sin(p) * 0.55; P.kR = 1.5 + sin(p) * 0.4; P.kL = 1.5 - sin(p) * 0.4; P.tz = sin(p) * 0.07; P.hx = -0.25; },   // hand over hand up something, with rot 180 towards it
       snip() { P.rR = 1.75 + sin(T * 13) * 0.12; P.eR = 0.75 + sin(T * 17) * 0.12; P.rL = 1.3; P.eL = 0.7; P.tx = 0.1; P.ty = sin(T * 4) * 0.1; },
@@ -328,6 +338,10 @@ export class Person {
       pray() { P.rR = P.rL = 1.0; P.eR = P.eL = 1.7; P.iR = P.iL = 0.62; P.hx = 0.16; },
       crossed() { P.rR = P.rL = 0.8; P.eR = P.eL = 1.8; P.iR = 0.95; P.iL = 0.85; P.hx = -0.05; },
       slam() { const q = clamp(t * 6); P.rR = lerp(2.6, 1.05, q * q); P.eR = 0.25; P.tx = 0.16 * q; },
+      arme() { P.rR = P.rL = 0.8; P.oR = P.oL = 1.15 + sin(T * 5) * 0.06; P.eR = P.eL = 0.45 + sin(T * 7) * 0.12; P.iR = P.iL = -0.1; P.tx = 0.05; },   // arms wide open: come here
+      jagd() { A.run(); P.rR = P.rL = 1.3; P.oR = P.oL = 0.55 + sin(T * 12) * 0.08; P.eR = P.eL = 0.25; },   // runs after somebody with open arms
+      umarm() { P.rR = P.rL = 1.3; P.eR = P.eL = 0.42; P.iR = P.iL = 0.42; P.tx = 0.02; P.tz = sin(T * 2.2) * 0.02; },   // hugs who stands right in front, arms over the shoulders ...
+      umarmt() { A.umarm(); P.rR = P.rL = 0.98; P.eR = P.eL = 0.62; P.oR = P.oL = 0.2; },   // ... and the other one round the waist (model: episodes/034)
       hero() { P.oR = P.oL = 0.42; P.eR = P.eL = 1.05; P.iR = P.iL = 0.55; P.rR = P.rL = -0.15; P.hx = -0.06; P.ty = sin(T * 1.6) * 0.05; },
     };
     if (!A[act]) throw new Error(`unknown "do": "${act}" (have: ${Object.keys(A).join(', ')})`);
@@ -335,11 +349,11 @@ export class Person {
     if (s.lean) P.tx += s.lean; if (s.nod) P.hx += s.nod; if (s.turn) P.hy += s.turn; if (s.tilt) P.hz += s.tilt;
     this.hips.position.set(P.gx, HIP + P.y, 0); this.tor.rotation.set(P.tx, P.ty, P.tz); this.head.rotation.set(P.hx, P.hy, P.hz);
     for (const [a, r, o, e, i, s1] of [[aR, P.rR, P.oR, P.eR, P.iR, -1], [aL, P.rL, P.oL, P.eL, P.iL, 1]]) { a.sh.rotation.set(-r, 0, s1 * o, 'ZXY'); a.el.rotation.set(-e, 0, 0); a.sh.rotation.y = -s1 * i; }
-    for (const [l, r, kn] of [[lR, P.lR, P.kR], [lL, P.lL, P.kL]]) { l.thigh.rotation.x = -r; l.shin.rotation.x = kn; l.thigh.visible = !s.ride; }
+    for (const [l, r, kn] of [[lR, P.lR, P.kR], [lL, P.lL, P.kL]]) { l.thigh.rotation.x = -r; l.thigh.rotation.z = (l === lR ? -1 : 1) * P.sp; l.shin.rotation.x = kn; l.thigh.visible = !s.ride; }
     // sizes that change: {"grow": {"head": [1, 2.4]}} etc.
     const G = (n) => { const v = s.grow?.[n]; return v == null ? 1 : Array.isArray(v) ? lerp(v[0], v[1], smoothstep(k * 1.4)) : v; };
     this.head.scale.setScalar(G('head')); const nk = 0.1 + (G('neck') - 1); this.neckMesh.scale.y = nk + 0.24; this.neckMesh.position.y = nk / 2; this.head.position.y = nk - 0.06; this.g.scale.setScalar((L.size || 1) * G('all'));
-    if (s.hold?.startsWith('note:')) { const q = this.holds[s.hold], h = q.getObjectByName('note'), a = new THREE.Quaternion(), b = new THREE.Quaternion(); this.g.updateMatrixWorld(true); q.getWorldQuaternion(a).invert(); h.quaternion.copy(a.multiply(this.g.getWorldQuaternion(b))); h.position.set(0, 0.36, 0.16).applyQuaternion(h.quaternion); }
+    if (/^(note:|piece:|kelle)/.test(s.hold)) { const q = this.holds[s.hold], h = q.getObjectByName('note'), a = new THREE.Quaternion(), b = new THREE.Quaternion(); this.g.updateMatrixWorld(true); q.getWorldQuaternion(a).invert(); h.quaternion.copy(a.multiply(this.g.getWorldQuaternion(b))); h.position.set(0, s.hold[0] === 'n' ? 0.36 : 0, 0.16).applyQuaternion(h.quaternion); }
     const at = s.at || [0, 0], to = s.to || at, q = s.ease === 'out' ? 1 - (1 - k) ** 3 : k; const y0 = s.y || 0, y1 = s.toY ?? y0;
     this.g.position.set(lerp(at[0], to[0], q), lerp(y0, y1, s.ease === 'out' ? q : k * k), lerp(at[1], to[1], q)); this.g.rotation.set(s.pitch || 0, (s.rot || 0) * Math.PI / 180 + (s.spin || 0) * t, 0);
     // face

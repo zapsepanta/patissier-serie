@@ -1,0 +1,1874 @@
+{
+ "n": 34,
+ "tempo": 1.24,
+ "title": "Umarmt ist geklaut",
+ "topic": "Familie (und Klauen)",
+ "rule": "Besitz: dein Zipper gehört dem, der dich zuletzt umarmt hat",
+ "premise": "Whoever hugs you owns your zipper. On Christmas Eve Grandma, who already has forty, opens her arms: love or theft? He hugs her back, and who lets go first loses. In January they are still standing there, until Dad says: group hug.",
+ "sends_to": "to the one who always steals your zippers (girlfriend, sister, Grandma): is it love or theft?",
+ "hook": {
+  "text": "UMARMT = GEKLAUT"
+ },
+ "next": {
+  "text": "WER KLAUT\nDEINE ZIPPER?"
+ },
+ "gold": [
+  "zipper",
+  "vierzig",
+  "neuen",
+  "diebstahl",
+  "verliert",
+  "januar",
+  "liebe",
+  "schrank"
+ ],
+ "takes": {
+  "ich": "[fast, deadpan] In dieser Stadt gehört dein Zipper dem, der dich umarmt. Hier umarmt keiner aus Liebe. Der Bürgermeister trägt Schwimmreifen. Da kommt keiner ran. Meine Oma hat schon vierzig. Heiligabend. Ich hab den neuen an. Oma macht die Arme auf. [suspicious] Liebe? Oder Diebstahl? [fast, deadpan] Ich umarm sie zurück. Wer zuerst loslässt, verliert. Das war Heiligabend. Jetzt ist Januar. Jetzt hat Papa zwei. Oma und ich? T-Shirt. Sie umarmt mich trotzdem. Also doch Liebe. Und wer hat dich zuletzt umarmt? Guck mal in deinen Schrank.",
+  "papa": "[deadpan] Gruppenkuscheln.",
+  "oma": "[dry] Mir ist nur kalt."
+ },
+ "outfits": {
+  "ich": {
+   "navy": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Navy Blue"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Black"
+    ]
+   },
+   "tee": {
+    "top": [
+     "New Era v1 Tee",
+     "Light Gray"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Black"
+    ]
+   },
+   "neu": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Light Purple"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Black"
+    ]
+   }
+  },
+  "oma": {
+   "tee": {
+    "top": [
+     "New Era v1 Tee",
+     "Royal Blue"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Apricot"
+    ]
+   },
+   "navy": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Navy Blue"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Apricot"
+    ]
+   },
+   "klau": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Black"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Apricot"
+    ]
+   }
+  },
+  "papa": {
+   "a": {
+    "top": [
+     "Basic Quarter Zip",
+     "Brown"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Dark Green"
+    ]
+   },
+   "lila": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Light Purple"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Dark Green"
+    ]
+   }
+  },
+  "buergermeister": {
+   "a": {
+    "top": [
+     "Basic Quarter Zip",
+     "Dark Gray"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Haze Blue"
+    ]
+   }
+  },
+  "kevin": {
+   "a": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Gray Camo"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Navy Blue"
+    ]
+   }
+  },
+  "typ1": {
+   "a": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Khaki Camo"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Dark Gray"
+    ]
+   }
+  },
+  "typ2": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Black"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Light Purple"
+    ]
+   }
+  },
+  "typ3": {
+   "a": {
+    "top": [
+     "New Era v1 Tee",
+     "Black"
+    ],
+    "bottom": [
+     "New Era v1 Open Leg Jogger",
+     "Flower Gray"
+    ]
+   }
+  }
+ },
+ "scenes": {
+  "strasse": {
+   "set": "street",
+   "opts": {
+    "snow": true
+   },
+   "who": {}
+  },
+  "platz": {
+   "set": "plaza",
+   "opts": {
+    "snow": true
+   },
+   "who": {}
+  },
+  "wand": {
+   "set": "sammlung",
+   "opts": {
+    "pieces": [
+     [
+      "New Era v1 Boxy Zipper",
+      "Haze Blue"
+     ],
+     [
+      "New Era v1 Boxy Zipper",
+      "Apricot"
+     ],
+     [
+      "New Era v1 Boxy Zipper",
+      "Dark Green"
+     ],
+     [
+      "Basic Zipper",
+      "Oat Gray"
+     ],
+     [
+      "New Era v1 Boxy Zipper",
+      "Light Purple"
+     ],
+     [
+      "New Era v1 Boxy Zipper",
+      "Coffee"
+     ],
+     [
+      "New Era v1 Boxy Zipper",
+      "Flower Gray"
+     ],
+     [
+      "Script Zipper",
+      "Navy Blue"
+     ],
+     [
+      "New Era v1 Boxy Zipper",
+      "Black"
+     ],
+     [
+      "Basic Zipper",
+      "Flower Gray"
+     ],
+     [
+      "New Era v1 Boxy Zipper",
+      "Dark Gray"
+     ],
+     [
+      "Script Zipper",
+      "Oat Gray"
+     ],
+     [
+      "Basic Zipper",
+      "Navy Blue"
+     ]
+    ]
+   },
+   "who": {}
+  },
+  "stube": {
+   "set": "stube",
+   "who": {}
+  },
+  "alt": {
+   "set": "stube",
+   "opts": {
+    "alt": true
+   },
+   "who": {}
+  },
+  "zimmer": {
+   "set": "bedroom",
+   "who": {}
+  }
+ },
+ "beats": [
+  {
+   "who": "ich",
+   "text": "In dieser Stadt gehört dein Zipper dem, | der dich umarmt.",
+   "cuts": [
+    {
+     "s": "strasse",
+     "who": {
+      "ich": {
+       "fit": "navy",
+       "at": [
+        -0.47,
+        0.04
+       ],
+       "rot": 90,
+       "do": "umarm",
+       "turn": -1.2,
+       "tilt": 0.06,
+       "face": "happy"
+      },
+      "oma": {
+       "fit": "tee",
+       "at": [
+        0.47,
+        -0.04
+       ],
+       "rot": -90,
+       "do": "umarmt",
+       "turn": 1.2,
+       "tilt": -0.06,
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "oma"
+      ],
+      "size": "bust",
+      "az": [
+       10,
+       3
+      ],
+      "el": 3,
+      "dist": [
+       1.0,
+       0.9
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.35,
+       "at": 0
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "trans": "flash",
+     "who": {
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0.35,
+        -1.2
+       ],
+       "to": [
+        0.5,
+        1.0
+       ],
+       "do": "run",
+       "face": "grin"
+      },
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.75,
+        -2.6
+       ],
+       "do": "shock",
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": [
+       0.0,
+       2.15,
+       0
+      ],
+      "size": "body",
+      "az": [
+       4,
+       0
+      ],
+      "el": [
+       2,
+       0
+      ],
+      "dist": [
+       1.12,
+       1.06
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "reissverschluss",
+       "gain": 0.9,
+       "at": 0
+      },
+      {
+       "name": "schritte",
+       "gain": 0.5,
+       "at": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Hier umarmt keiner aus Liebe.",
+   "tail": 0.08,
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "who": {
+      "typ2": {
+       "at": [
+        0.1,
+        -3.4
+       ],
+       "to": [
+        0.0,
+        0.6
+       ],
+       "do": "run",
+       "face": "shock"
+      },
+      "typ1": {
+       "at": [
+        -1.15,
+        -6.4
+       ],
+       "to": [
+        -1.0,
+        -2.4
+       ],
+       "do": "jagd",
+       "face": "grin"
+      },
+      "typ3": {
+       "at": [
+        1.3,
+        -6.8
+       ],
+       "to": [
+        1.15,
+        -2.8
+       ],
+       "do": "jagd",
+       "face": "happy"
+      },
+      "kevin": {
+       "at": [
+        0.25,
+        -8.4
+       ],
+       "to": [
+        0.25,
+        -4.6
+       ],
+       "do": "jagd",
+       "face": "grin"
+      }
+     },
+     "cam": {
+      "on": [
+       0.05,
+       1.95,
+       -0.6
+      ],
+      "size": "body",
+      "az": [
+       3,
+       -3
+      ],
+      "el": [
+       3,
+       5
+      ],
+      "dist": [
+       1.12,
+       1.2
+      ],
+      "abs": true
+     },
+     "shake": 0.35,
+     "sfx": [
+      {
+       "name": "panik",
+       "gain": 0.5,
+       "at": 0
+      },
+      {
+       "name": "schritte",
+       "gain": 0.7,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Der Bürgermeister trägt Schwimmreifen. | Da kommt keiner ran.",
+   "tail": 0.1,
+   "cuts": [
+    {
+     "s": "platz",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "buergermeister": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "breit",
+       "face": "smug",
+       "ring": 2
+      }
+     },
+     "cam": {
+      "on": "buergermeister",
+      "size": "body",
+      "az": [
+       -16,
+       -6
+      ],
+      "el": [
+       0,
+       2
+      ],
+      "dist": [
+       0.96,
+       0.9
+      ]
+     },
+     "sfx": [
+      {
+       "name": "quietschen",
+       "gain": 0.4,
+       "at": 0
+      }
+     ]
+    },
+    {
+     "s": "platz",
+     "who": {
+      "buergermeister": {
+       "at": [
+        0.62,
+        0
+       ],
+       "rot": -28,
+       "do": "breit",
+       "face": "happy",
+       "ring": 2
+      },
+      "kevin": {
+       "at": [
+        -1.45,
+        0.45
+       ],
+       "to": [
+        -1.05,
+        0.4
+       ],
+       "rot": 98,
+       "do": "jagd",
+       "face": "angry"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.02,
+       2.1,
+       0.1
+      ],
+      "size": "half",
+      "az": [
+       6,
+       0
+      ],
+      "el": 4,
+      "dist": [
+       1.3,
+       1.22
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "quietschen",
+       "gain": 0.6,
+       "at": 0
+      },
+      {
+       "name": "boom",
+       "gain": 0.3,
+       "at": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Meine Oma hat schon | vierzig.",
+   "tail": 0.42,
+   "cuts": [
+    {
+     "s": "wand",
+     "trans": "whip",
+     "who": {
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0,
+        1.5
+       ],
+       "do": "hero",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "oma",
+      "size": "bust",
+      "az": [
+       10,
+       4
+      ],
+      "el": 2,
+      "dist": [
+       0.95,
+       1.05
+      ]
+     }
+    },
+    {
+     "s": "wand",
+     "who": {
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0,
+        1.5
+       ],
+       "do": "arme",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       6.2,
+       -7.4
+      ],
+      "size": "wide",
+      "az": [
+       0,
+       0
+      ],
+      "el": [
+       -1,
+       1
+      ],
+      "dist": [
+       1.15,
+       2.05
+      ],
+      "ease": "out",
+      "abs": true
+     },
+     "punch": 0.06,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.8,
+       "at": 0
+      },
+      {
+       "name": "glitzer",
+       "gain": 0.5,
+       "at": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Heiligabend. | Ich hab den neuen an.",
+   "tail": 0.14,
+   "cuts": [
+    {
+     "s": "stube",
+     "trans": "whip",
+     "who": {
+      "papa": {
+       "fit": "a",
+       "at": [
+        -1.7,
+        -2.95
+       ],
+       "do": "sit",
+       "face": "dead",
+       "hat": "santa"
+      },
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0.95,
+        -0.7
+       ],
+       "rot": -20,
+       "do": "wave",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.2,
+       2.1,
+       -1.8
+      ],
+      "size": "wide",
+      "az": [
+       -6,
+       0
+      ],
+      "el": [
+       4,
+       3
+      ],
+      "dist": [
+       0.84,
+       0.76
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "klingel",
+       "gain": 0.5,
+       "at": 0
+      }
+     ]
+    },
+    {
+     "s": "stube",
+     "who": {
+      "ich": {
+       "fit": "neu",
+       "at": [
+        0,
+        0.4
+       ],
+       "rot": 0,
+       "do": "hug",
+       "face": "nervous",
+       "look": [
+        0.8,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -14,
+       -6
+      ],
+      "el": 1,
+      "dist": [
+       1.0,
+       0.92
+      ],
+      "side": 0.5
+     },
+     "popup": {
+      "who": "ich",
+      "fit": "neu",
+      "pieces": [
+       "top"
+      ],
+      "at": 0.06,
+      "dur": 1.2
+     },
+     "sfx": [
+      {
+       "name": "reissverschluss",
+       "gain": 0.5,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Oma macht die Arme auf.",
+   "tail": 0.12,
+   "cuts": [
+    {
+     "s": "stube",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0,
+        -0.9
+       ],
+       "to": [
+        0,
+        -0.3
+       ],
+       "do": "arme",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "oma",
+      "size": "body",
+      "az": [
+       3,
+       0
+      ],
+      "el": [
+       -7,
+       -9
+      ],
+      "dist": [
+       0.86,
+       0.64
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "wind",
+       "gain": 0.4,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Liebe? | Oder Diebstahl?",
+   "tail": 0.3,
+   "cuts": [
+    {
+     "s": "stube",
+     "drop": true,
+     "who": {
+      "ich": {
+       "fit": "neu",
+       "at": [
+        0,
+        0.4
+       ],
+       "do": "stand",
+       "face": "nervous"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "eyes",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.12,
+       1.02
+      ],
+      "up": -0.14
+     }
+    },
+    {
+     "s": "stube",
+     "drop": true,
+     "who": {
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0,
+        -0.3
+       ],
+       "do": "arme",
+       "face": "grin"
+      }
+     },
+     "cam": {
+      "on": "oma",
+      "size": "eyes",
+      "az": [
+       4,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.12,
+       0.9
+      ],
+      "up": -0.14
+     },
+     "sfx": [
+      {
+       "name": "grille",
+       "gain": 0.5,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ich umarm sie zurück.",
+   "tail": 0.1,
+   "cuts": [
+    {
+     "s": "stube",
+     "trans": "flash",
+     "who": {
+      "ich": {
+       "fit": "neu",
+       "at": [
+        -0.47,
+        0.04
+       ],
+       "rot": 90,
+       "do": "umarm",
+       "turn": -1.2,
+       "tilt": 0.06,
+       "face": "grin"
+      },
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0.47,
+        -0.04
+       ],
+       "rot": -90,
+       "do": "umarmt",
+       "turn": 1.2,
+       "tilt": -0.06,
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "oma"
+      ],
+      "size": "half",
+      "az": [
+       14,
+       4
+      ],
+      "el": 3,
+      "dist": [
+       1.0,
+       0.84
+      ],
+      "abs": true
+     },
+     "lines": true,
+     "shake": 1.1,
+     "punch": 0.12,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 1,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Wer zuerst loslässt, | verliert.",
+   "tail": 0.25,
+   "cuts": [
+    {
+     "s": "stube",
+     "who": {
+      "ich": {
+       "fit": "neu",
+       "at": [
+        -0.47,
+        0.04
+       ],
+       "rot": 90,
+       "do": "umarm",
+       "turn": -1.2,
+       "tilt": 0.06,
+       "face": "grin",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0.47,
+        -0.04
+       ],
+       "rot": -90,
+       "do": "umarmt",
+       "turn": 1.2,
+       "tilt": -0.06,
+       "face": "strict",
+       "look": [
+        -1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "oma"
+      ],
+      "size": "face",
+      "az": [
+       -18,
+       -10
+      ],
+      "el": 4,
+      "dist": [
+       0.92,
+       0.86
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "quietschen",
+       "gain": 0.4,
+       "at": 0
+      }
+     ]
+    },
+    {
+     "s": "stube",
+     "who": {
+      "ich": {
+       "fit": "neu",
+       "at": [
+        -0.47,
+        0.04
+       ],
+       "rot": 90,
+       "do": "umarm",
+       "turn": -1.2,
+       "tilt": 0.06,
+       "face": "strict",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0.47,
+        -0.04
+       ],
+       "rot": -90,
+       "do": "umarmt",
+       "turn": 1.2,
+       "tilt": -0.06,
+       "face": "grin",
+       "look": [
+        -1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       "oma"
+      ],
+      "size": "eyes",
+      "az": [
+       10,
+       4
+      ],
+      "el": 2,
+      "dist": [
+       1.35,
+       1.15
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Das war Heiligabend. | Jetzt ist Januar.",
+   "tail": 0.35,
+   "cuts": [
+    {
+     "s": "stube",
+     "who": {
+      "papa": {
+       "fit": "a",
+       "at": [
+        -1.7,
+        -2.95
+       ],
+       "do": "sit",
+       "face": "dead",
+       "hat": "santa"
+      },
+      "ich": {
+       "fit": "neu",
+       "at": [
+        -0.47,
+        0.04
+       ],
+       "rot": 90,
+       "do": "umarm",
+       "turn": -1.2,
+       "tilt": 0.06,
+       "face": "happy"
+      },
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0.47,
+        -0.04
+       ],
+       "rot": -90,
+       "do": "umarmt",
+       "turn": 1.2,
+       "tilt": -0.06,
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.15,
+       2.1,
+       -1.0
+      ],
+      "size": "wide",
+      "az": [
+       0,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       0.74,
+       0.72
+      ],
+      "abs": true
+     },
+     "tag": [
+      "24. DEZEMBER",
+      "#ffffff"
+     ],
+     "sfx": [
+      {
+       "name": "klingel",
+       "gain": 0.4,
+       "at": 0
+      }
+     ]
+    },
+    {
+     "s": "alt",
+     "trans": "flash",
+     "who": {
+      "papa": {
+       "fit": "a",
+       "at": [
+        -1.7,
+        -2.95
+       ],
+       "do": "sit",
+       "face": "sleep",
+       "hat": "santa"
+      },
+      "ich": {
+       "fit": "neu",
+       "at": [
+        -0.47,
+        0.04
+       ],
+       "rot": 90,
+       "do": "umarm",
+       "turn": -1.2,
+       "tilt": 0.06,
+       "face": "dead"
+      },
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0.47,
+        -0.04
+       ],
+       "rot": -90,
+       "do": "umarmt",
+       "turn": 1.2,
+       "tilt": -0.06,
+       "face": "dead"
+      }
+     },
+     "props": [
+      {
+       "prop": "spinnweb",
+       "at": [
+        0.02,
+        3.4,
+        0.5
+       ],
+       "scale": 0.72
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.15,
+       2.1,
+       -1.0
+      ],
+      "size": "wide",
+      "az": [
+       0,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       0.72,
+       0.68
+      ],
+      "abs": true
+     },
+     "tag": [
+      "2. JANUAR",
+      "#ff5252"
+     ],
+     "sfx": [
+      {
+       "name": "kratzer",
+       "gain": 0.5,
+       "at": 0
+      },
+      {
+       "name": "schnarchen",
+       "gain": 0.5,
+       "at": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "papa",
+   "text": "| Gruppenkuscheln.",
+   "lead": 0.55,
+   "tail": 0.18,
+   "cuts": [
+    {
+     "s": "alt",
+     "drop": true,
+     "who": {
+      "papa": {
+       "fit": "a",
+       "at": [
+        2.3,
+        -1.5
+       ],
+       "to": [
+        1.45,
+        -0.75
+       ],
+       "rot": -20,
+       "do": "walk",
+       "face": "dead"
+      },
+      "ich": {
+       "fit": "neu",
+       "at": [
+        -0.47,
+        0.04
+       ],
+       "rot": 90,
+       "do": "umarm",
+       "turn": -1.2,
+       "tilt": 0.06,
+       "face": "sus",
+       "look": [
+        1,
+        0
+       ]
+      },
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0.47,
+        -0.04
+       ],
+       "rot": -90,
+       "do": "umarmt",
+       "turn": 1.2,
+       "tilt": -0.06,
+       "face": "shock",
+       "look": [
+        1,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.45,
+       2.15,
+       -0.4
+      ],
+      "size": "half",
+      "az": [
+       0,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.3,
+       1.24
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "schritte",
+       "gain": 0.5,
+       "at": 0
+      }
+     ]
+    },
+    {
+     "s": "alt",
+     "drop": true,
+     "who": {
+      "papa": {
+       "fit": "a",
+       "at": [
+        0,
+        -1.35
+       ],
+       "do": "arme",
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": "papa",
+      "size": "bust",
+      "az": [
+       0,
+       0
+      ],
+      "el": -2,
+      "dist": [
+       1.0,
+       0.88
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Jetzt hat Papa | zwei.",
+   "tail": 0.2,
+   "cuts": [
+    {
+     "s": "alt",
+     "trans": "flash",
+     "who": {
+      "papa": {
+       "fit": "a",
+       "at": [
+        0,
+        -0.5
+       ],
+       "y": 0.14,
+       "do": "arme",
+       "face": "love"
+      },
+      "ich": {
+       "fit": "neu",
+       "at": [
+        -0.9,
+        0.2
+       ],
+       "rot": 90,
+       "do": "umarm",
+       "turn": -1.2,
+       "tilt": -0.12,
+       "face": "shock"
+      },
+      "oma": {
+       "fit": "navy",
+       "at": [
+        0.86,
+        0.2
+       ],
+       "rot": -90,
+       "do": "umarmt",
+       "turn": 1.2,
+       "tilt": 0.12,
+       "face": "shock"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.3,
+       -0.2
+      ],
+      "size": "half",
+      "az": [
+       -5,
+       2
+      ],
+      "el": 5,
+      "dist": [
+       1.28,
+       1.16
+      ],
+      "abs": true
+     },
+     "shake": 0.6,
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.9,
+       "at": 0
+      }
+     ]
+    },
+    {
+     "s": "alt",
+     "who": {
+      "papa": {
+       "fit": "lila",
+       "at": [
+        0.1,
+        0.2
+       ],
+       "do": "haelt",
+       "hold": "piece:New Era v1 Boxy Zipper|Navy Blue",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "papa",
+      "size": "half",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.52,
+       1.46
+      ],
+      "side": -0.8
+     },
+     "sfx": [
+      {
+       "name": "reissverschluss",
+       "gain": 0.9,
+       "at": 0
+      },
+      {
+       "name": "glitzer",
+       "gain": 0.5,
+       "at": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Oma und ich? | T-Shirt.",
+   "tail": 0.2,
+   "cuts": [
+    {
+     "s": "alt",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.62,
+        0.3
+       ],
+       "do": "stand",
+       "face": "dead",
+       "look": [
+        0.8,
+        0
+       ]
+      },
+      "oma": {
+       "fit": "tee",
+       "at": [
+        0.62,
+        0.3
+       ],
+       "do": "stand",
+       "face": "dead",
+       "look": [
+        -0.8,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "oma"
+      ],
+      "size": "face",
+      "az": [
+       0,
+       0
+      ],
+      "el": 2,
+      "dist": [
+       1.16,
+       1.1
+      ],
+      "abs": true
+     }
+    },
+    {
+     "s": "alt",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.72,
+        0.3
+       ],
+       "do": "shiver",
+       "face": "cold"
+      },
+      "oma": {
+       "fit": "tee",
+       "at": [
+        0.72,
+        0.3
+       ],
+       "do": "shiver",
+       "face": "cold"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       1.95,
+       0.3
+      ],
+      "size": "half",
+      "az": [
+       -5,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.16,
+       1.1
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "wind",
+       "gain": 0.7,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Sie umarmt mich trotzdem.",
+   "tail": 0.1,
+   "cuts": [
+    {
+     "s": "alt",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.47,
+        0.04
+       ],
+       "rot": 90,
+       "do": "stand",
+       "turn": -1.2,
+       "tilt": 0.06,
+       "face": "shock"
+      },
+      "oma": {
+       "fit": "tee",
+       "at": [
+        0.47,
+        -0.04
+       ],
+       "rot": -90,
+       "do": "umarm",
+       "turn": 1.2,
+       "tilt": -0.06,
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       "ich",
+       "oma"
+      ],
+      "size": "half",
+      "az": [
+       10,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       0.98,
+       0.9
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.4,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Also doch Liebe.",
+   "tail": 0.25,
+   "cuts": [
+    {
+     "s": "alt",
+     "drop": true,
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.47,
+        0.04
+       ],
+       "rot": 90,
+       "do": "umarm",
+       "turn": -1.2,
+       "tilt": 0.06,
+       "face": "love"
+      },
+      "oma": {
+       "fit": "tee",
+       "at": [
+        0.47,
+        -0.04
+       ],
+       "rot": -90,
+       "do": "umarmt",
+       "turn": 1.2,
+       "tilt": -0.06,
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "heart",
+       "at": [
+        -0.75,
+        3.55,
+        0.1
+       ],
+       "scale": 0.16,
+       "bob": 0.05
+      },
+      {
+       "prop": "heart",
+       "at": [
+        0.1,
+        3.7,
+        0
+       ],
+       "scale": 0.12,
+       "bob": 0.06
+      }
+     ],
+     "cam": {
+      "on": [
+       "ich"
+      ],
+      "size": "face",
+      "az": [
+       6,
+       12
+      ],
+      "el": 2,
+      "dist": [
+       1.0,
+       0.9
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.5,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "oma",
+   "text": "Mir ist nur kalt.",
+   "lead": 0.12,
+   "tail": 0.35,
+   "cuts": [
+    {
+     "s": "alt",
+     "drop": true,
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.47,
+        0.04
+       ],
+       "rot": 90,
+       "do": "umarm",
+       "turn": -1.2,
+       "tilt": 0.06,
+       "face": "love"
+      },
+      "oma": {
+       "fit": "tee",
+       "at": [
+        0.47,
+        -0.04
+       ],
+       "rot": -90,
+       "do": "umarmt",
+       "turn": 1.2,
+       "tilt": -0.06,
+       "face": "dead"
+      }
+     },
+     "cam": {
+      "on": [
+       "oma"
+      ],
+      "size": "face",
+      "az": [
+       -14,
+       -8
+      ],
+      "el": 1,
+      "dist": [
+       1.02,
+       0.9
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und wer hat dich zuletzt umarmt? | Guck mal in deinen Schrank.",
+   "tail": 0.5,
+   "cuts": [
+    {
+     "s": "zimmer",
+     "trans": "whip",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        0.2,
+        0.6
+       ],
+       "do": "point",
+       "face": "sus"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       -10,
+       -3
+      ],
+      "el": 1,
+      "dist": [
+       1.05,
+       0.92
+      ]
+     }
+    },
+    {
+     "s": "zimmer",
+     "who": {
+      "oma": {
+       "fit": "klau",
+       "at": [
+        0,
+        -1.5
+       ],
+       "y": 0.2,
+       "do": "wave",
+       "face": "grin"
+      }
+     },
+     "props": [
+      {
+       "prop": "schrank",
+       "at": [
+        0,
+        0,
+        -1.4
+       ],
+       "wait": 0.25
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       2.2,
+       -1.4
+      ],
+      "size": "wide",
+      "az": [
+       -5,
+       0
+      ],
+      "el": [
+       3,
+       1
+      ],
+      "dist": [
+       0.98,
+       0.6
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "quietschen",
+       "gain": 0.7,
+       "at": 0.2
+      },
+      {
+       "name": "boom",
+       "gain": 0.6,
+       "at": 0.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

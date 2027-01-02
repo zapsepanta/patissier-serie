@@ -1,0 +1,1867 @@
+{
+ "n": 35,
+ "tempo": 1.24,
+ "title": "Nur ein Nein am Tag",
+ "topic": "Freunde (und Neinsagen)",
+ "rule": "eine Grenze: pro Tag nur ein Nein",
+ "premise": "Everybody has one No per day, a red sign. His is gone at seven in the morning, for broccoli, so he has to say yes to everybody: a haircut, the mayor on his shoulders, his whole wardrobe. He only wants to keep the new zipper until midnight. Mila asks at 23:59. At midnight he has a new No, but she kept hers.",
+ "sends_to": "to the friend who can never say no (and lends everything to everybody)",
+ "hook": {
+  "text": "NUR 1 NEIN AM TAG"
+ },
+ "next": {
+  "text": "WER KANN NIE\nNEIN SAGEN?"
+ },
+ "meter": {
+  "label": "NEIN ÜBRIG",
+  "unit": "",
+  "start": 1,
+  "max": 1,
+  "mode": "keys"
+ },
+ "gold": [
+  "nein",
+  "brokkoli",
+  "neue",
+  "mitternacht",
+  "null",
+  "uhr"
+ ],
+ "takes": {
+  "ich": "[fast, deadpan] In dieser Stadt hast du pro Tag nur ein Nein. Ich hab meins um sieben Uhr verbraucht. Für Brokkoli. Jetzt muss ich zu allem Ja sagen. Kevin will was ausprobieren. Ja. Der Bürgermeister will getragen werden. Ja. Deniz will meinen Zipper. Ja. Ja. Abends trägt die halbe Klasse meinen Schrank. Nur der neue ist noch da. Bis Mitternacht muss ich durchhalten. [defeated] Ja. [fast, deadpan] Null Uhr. Ich hab wieder ein Nein. Krieg ich ihn zurück? Sie hat ihrs aufgehoben. Und deins ist heute auch schon weg. Also: Guckst du noch mal?",
+  "deniz": "Und den? Und den?",
+  "mila": "Darf ich den anziehen? [cheeky] Nein."
+ },
+ "outfits": {
+  "ich": {
+   "alt": {
+    "top": [
+     "Basic Zipper",
+     "Navy Blue"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Blue"
+    ]
+   },
+   "neu": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Coffee"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Blue"
+    ]
+   },
+   "tee": {
+    "top": [
+     "New Era v1 Tee",
+     "Khaki"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Blue"
+    ]
+   }
+  },
+  "mila": {
+   "tee": {
+    "top": [
+     "New Era v1 Tee",
+     "Flower Gray"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "White"
+    ]
+   },
+   "neu": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Coffee"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "White"
+    ]
+   }
+  },
+  "deniz": {
+   "a": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Black"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Dark Gray"
+    ]
+   },
+   "navy": {
+    "top": [
+     "Basic Zipper",
+     "Navy Blue"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Dark Gray"
+    ]
+   }
+  },
+  "mama": {
+   "a": {
+    "top": [
+     "Script Club Jacket",
+     "Mild Apricot with Navy Blue"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Pink"
+    ]
+   }
+  },
+  "kevin": {
+   "a": {
+    "top": [
+     "Basic Waffle Long Sleeve Tee",
+     "Flower Gray"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Black"
+    ]
+   }
+  },
+  "buergermeister": {
+   "a": {
+    "top": [
+     "Script Club Jacket",
+     "Black with Mild Apricot"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Navy Blue"
+    ]
+   }
+  },
+  "lehrerin": {
+   "a": {
+    "top": [
+     "Basic Quarter Zip",
+     "Beige"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Coffee"
+    ]
+   }
+  },
+  "typ1": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Dark Green"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Flower Gray"
+    ]
+   }
+  },
+  "typ2": {
+   "a": {
+    "top": [
+     "New Era v1 Boxy Zipper",
+     "Dark Gray"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Apricot"
+    ]
+   }
+  },
+  "typ3": {
+   "a": {
+    "top": [
+     "Script Zipper",
+     "Flower Gray"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "Navy Blue"
+    ]
+   }
+  },
+  "kassiererin": {
+   "a": {
+    "top": [
+     "Script Club Jacket",
+     "Blackish Green with White"
+    ],
+    "bottom": [
+     "Script Open Leg Jogger",
+     "White"
+    ]
+   }
+  }
+ },
+ "scenes": {
+  "strasse": {
+   "set": "street",
+   "opts": {
+    "snow": true
+   },
+   "who": {}
+  },
+  "kueche": {
+   "set": "kitchen",
+   "who": {}
+  },
+  "salon": {
+   "set": "salon",
+   "who": {}
+  },
+  "flur": {
+   "set": "flur",
+   "who": {}
+  },
+  "zimmer": {
+   "set": "bedroom",
+   "who": {}
+  },
+  "nacht": {
+   "set": "street",
+   "opts": {
+    "snow": true,
+    "time": "night"
+   },
+   "who": {}
+  },
+  "park": {
+   "set": "park",
+   "opts": {
+    "snow": true,
+    "time": "night"
+   },
+   "who": {}
+  }
+ },
+ "beats": [
+  {
+   "who": "ich",
+   "text": "In dieser Stadt hast du pro Tag | nur ein Nein.",
+   "tail": 0.12,
+   "cuts": [
+    {
+     "s": "strasse",
+     "who": {
+      "ich": {
+       "fit": "alt",
+       "at": [
+        -0.2,
+        0.6
+       ],
+       "do": "zeig",
+       "hold": "kelle",
+       "face": "smug"
+      },
+      "typ1": {
+       "at": [
+        -1.7,
+        -3.4
+       ],
+       "rot": 10,
+       "do": "zeig",
+       "hold": "kelle",
+       "face": "happy"
+      },
+      "typ2": {
+       "at": [
+        1.55,
+        -3.0
+       ],
+       "rot": -14,
+       "do": "zeig",
+       "hold": "kelle",
+       "face": "neutral"
+      },
+      "lehrerin": {
+       "at": [
+        0.55,
+        -5.6
+       ],
+       "do": "zeig",
+       "hold": "kelle",
+       "face": "strict"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.5,
+       2.66,
+       0.2
+      ],
+      "size": "half",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": [
+       5,
+       3
+      ],
+      "dist": [
+       1.3,
+       1.16
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "klingel",
+       "gain": 0.35,
+       "at": 0
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "who": {
+      "ich": {
+       "fit": "alt",
+       "at": [
+        -0.2,
+        0.6
+       ],
+       "do": "zeig",
+       "hold": "kelle",
+       "face": "happy",
+       "look": [
+        -1,
+        -0.2
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       -1.02,
+       3.02,
+       0.9
+      ],
+      "size": "eyes",
+      "az": [
+       -4,
+       2
+      ],
+      "el": 2,
+      "dist": [
+       2.05,
+       1.75
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.6,
+       "at": 0.28
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ich hab meins um sieben Uhr verbraucht. | Für Brokkoli.",
+   "tail": 0.4,
+   "cuts": [
+    {
+     "s": "kueche",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "alt",
+       "at": [
+        0,
+        0.1
+       ],
+       "do": "slam",
+       "hold": "kelle",
+       "face": "angry"
+      }
+     },
+     "props": [
+      {
+       "prop": "table",
+       "at": [
+        0,
+        0,
+        1.35
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       -0.3,
+       2.3,
+       0.4
+      ],
+      "size": "half",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": [
+       4,
+       2
+      ],
+      "dist": [
+       1.24,
+       1.12
+      ],
+      "abs": true
+     },
+     "shake": 0.5,
+     "tag": [
+      "7:00 UHR",
+      "#ffffff"
+     ],
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.7,
+       "at": 0.1
+      }
+     ]
+    },
+    {
+     "s": "kueche",
+     "meter": 0,
+     "who": {
+      "ich": {
+       "fit": "alt",
+       "at": [
+        0.35,
+        0.1
+       ],
+       "do": "stand",
+       "face": "shock",
+       "look": [
+        -0.5,
+        0.8
+       ]
+      }
+     },
+     "props": [
+      {
+       "prop": "table",
+       "at": [
+        0,
+        0,
+        1.35
+       ]
+      },
+      {
+       "prop": "brokkoli",
+       "at": [
+        -0.3,
+        1.37,
+        1.55
+       ],
+       "scale": 1.0
+      },
+      {
+       "prop": "kelle",
+       "broken": true,
+       "at": [
+        0.92,
+        1.5,
+        1.55
+       ],
+       "scale": 0.66,
+       "rot": -14
+      }
+     ],
+     "cam": {
+      "on": [
+       0.06,
+       2.36,
+       1.0
+      ],
+      "size": "bust",
+      "az": [
+       4,
+       0
+      ],
+      "el": [
+       8,
+       5
+      ],
+      "dist": [
+       1.3,
+       1.14
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "kratzer",
+       "gain": 0.5,
+       "at": 0.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Jetzt muss ich zu allem Ja sagen.",
+   "tail": 0.12,
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "ich": {
+       "fit": "alt",
+       "at": [
+        0,
+        0.9
+       ],
+       "do": "stand",
+       "face": "nervous",
+       "look": [
+        0.9,
+        0
+       ]
+      },
+      "kevin": {
+       "at": [
+        -1.12,
+        -0.3
+       ],
+       "rot": 24,
+       "do": "peek",
+       "face": "grin",
+       "nod": -0.3
+      },
+      "deniz": {
+       "at": [
+        1.12,
+        -0.4
+       ],
+       "rot": -24,
+       "do": "peek",
+       "face": "grin",
+       "nod": -0.3
+      },
+      "buergermeister": {
+       "at": [
+        -0.78,
+        -1.5
+       ],
+       "y": 0.8,
+       "rot": 10,
+       "do": "peek",
+       "face": "grin",
+       "nod": -0.25
+      },
+      "lehrerin": {
+       "at": [
+        0.82,
+        -1.6
+       ],
+       "y": 1.0,
+       "rot": -10,
+       "do": "peek",
+       "face": "grin",
+       "nod": -0.25
+      }
+     },
+     "cam": {
+      "on": [
+       0.03,
+       2.5,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -3,
+       3
+      ],
+      "el": [
+       9,
+       12
+      ],
+      "dist": [
+       1.42,
+       1.26
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "panik",
+       "gain": 0.35,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Kevin will was ausprobieren. | Ja.",
+   "tail": 0.55,
+   "cuts": [
+    {
+     "s": "salon",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "alt",
+       "at": [
+        0,
+        0
+       ],
+       "do": "sit",
+       "face": "nervous",
+       "look": [
+        0.8,
+        0.3
+       ]
+      },
+      "kevin": {
+       "at": [
+        0.75,
+        -1.0
+       ],
+       "rot": -24,
+       "do": "snip",
+       "hold": "scissors",
+       "face": "grin"
+      }
+     },
+     "props": [
+      {
+       "prop": "chair",
+       "at": [
+        0,
+        0,
+        -0.1
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0.2,
+       2.35,
+       -0.3
+      ],
+      "size": "half",
+      "az": [
+       -10,
+       -3
+      ],
+      "el": 4,
+      "dist": [
+       1.02,
+       0.94
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "schere",
+       "gain": 0.8,
+       "at": 0
+      }
+     ]
+    },
+    {
+     "s": "salon",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "alt",
+       "at": [
+        0,
+        0
+       ],
+       "do": "sit",
+       "face": "dead",
+       "hair": "strip"
+      },
+      "kevin": {
+       "at": [
+        0.95,
+        -0.9
+       ],
+       "rot": -24,
+       "do": "cheer",
+       "hold": "scissors",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "chair",
+       "at": [
+        0,
+        0,
+        -0.1
+       ]
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       6,
+       0
+      ],
+      "el": [
+       16,
+       12
+      ],
+      "dist": [
+       1.1,
+       0.98
+      ]
+     },
+     "sfx": [
+      {
+       "name": "kratzer",
+       "gain": 0.5,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Der Bürgermeister will getragen werden. | Ja.",
+   "tail": 0.55,
+   "cuts": [
+    {
+     "s": "strasse",
+     "trans": "whip",
+     "who": {
+      "ich": {
+       "fit": "alt",
+       "at": [
+        0,
+        -0.9
+       ],
+       "to": [
+        0,
+        0.2
+       ],
+       "do": "trag",
+       "face": "cold",
+       "hair": "strip"
+      },
+      "buergermeister": {
+       "at": [
+        0,
+        -1.25
+       ],
+       "to": [
+        0,
+        -0.15
+       ],
+       "y": 1.28,
+       "do": "reit",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       3.1,
+       0
+      ],
+      "size": "body",
+      "az": [
+       -12,
+       -5
+      ],
+      "el": [
+       -3,
+       -1
+      ],
+      "dist": [
+       1.16,
+       1.1
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "schritte",
+       "gain": 0.6,
+       "at": 0
+      }
+     ]
+    },
+    {
+     "s": "strasse",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "alt",
+       "at": [
+        0,
+        -0.3
+       ],
+       "to": [
+        0,
+        0.2
+       ],
+       "do": "trag",
+       "face": "dead",
+       "hair": "strip"
+      },
+      "buergermeister": {
+       "at": [
+        0,
+        -0.65
+       ],
+       "to": [
+        0,
+        -0.15
+       ],
+       "y": 1.28,
+       "do": "reit",
+       "face": "happy"
+      },
+      "lehrerin": {
+       "at": [
+        0,
+        -0.98
+       ],
+       "to": [
+        0,
+        -0.48
+       ],
+       "y": 3.1,
+       "do": "reit",
+       "face": "strict"
+      },
+      "deniz": {
+       "at": [
+        0,
+        -1.3
+       ],
+       "to": [
+        0,
+        -0.8
+       ],
+       "y": 4.55,
+       "do": "reit",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       4.95,
+       0
+      ],
+      "size": "wide",
+      "az": [
+       8,
+       3
+      ],
+      "el": [
+       -14,
+       -10
+      ],
+      "dist": [
+       1.0,
+       1.3
+      ],
+      "ease": "out",
+      "abs": true
+     },
+     "shake": 0.3,
+     "sfx": [
+      {
+       "name": "quietschen",
+       "gain": 0.6,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Deniz will meinen Zipper.",
+   "tail": 0.06,
+   "cuts": [
+    {
+     "s": "zimmer",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.72,
+        0.1
+       ],
+       "rot": 24,
+       "do": "stand",
+       "face": "sad",
+       "look": [
+        0.9,
+        0
+       ],
+       "hair": "strip"
+      },
+      "deniz": {
+       "fit": "navy",
+       "at": [
+        0.72,
+        0.1
+       ],
+       "rot": -16,
+       "do": "breit",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       0.1,
+       2.25,
+       0
+      ],
+      "size": "half",
+      "az": [
+       0,
+       3
+      ],
+      "el": 2,
+      "dist": [
+       1.34,
+       1.24
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "reissverschluss",
+       "gain": 0.9,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "deniz",
+   "text": "Und den?",
+   "tail": 0.06,
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "deniz": {
+       "fit": "navy",
+       "at": [
+        0.35,
+        -0.6
+       ],
+       "do": "haelt",
+       "hold": "piece:New Era v1 Boxy Zipper|Dark Green",
+       "face": "happy"
+      }
+     },
+     "props": [
+      {
+       "prop": "schrank",
+       "open": true,
+       "at": [
+        0,
+        0,
+        -2.3
+       ]
+      }
+     ],
+     "cam": {
+      "on": "deniz",
+      "size": "half",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.52,
+       1.46
+      ],
+      "side": -0.8
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ja.",
+   "tail": 0.1,
+   "cuts": [
+    {
+     "s": "zimmer",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        0,
+        0.4
+       ],
+       "do": "stand",
+       "face": "sad",
+       "hair": "strip"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       -8,
+       -4
+      ],
+      "el": 8,
+      "dist": [
+       1.1,
+       1.04
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "deniz",
+   "text": "Und den?",
+   "tail": 0.06,
+   "cuts": [
+    {
+     "s": "zimmer",
+     "who": {
+      "deniz": {
+       "fit": "navy",
+       "at": [
+        0.35,
+        -0.6
+       ],
+       "do": "haelt",
+       "hold": "piece:New Era v1 Boxy Zipper|Dark Gray",
+       "face": "grin"
+      }
+     },
+     "props": [
+      {
+       "prop": "schrank",
+       "open": true,
+       "at": [
+        0,
+        0,
+        -2.3
+       ]
+      }
+     ],
+     "cam": {
+      "on": "deniz",
+      "size": "half",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.42,
+       1.36
+      ],
+      "side": -0.78
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ja.",
+   "tail": 0.2,
+   "cuts": [
+    {
+     "s": "zimmer",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        0,
+        0.4
+       ],
+       "do": "stand",
+       "face": "cry",
+       "hair": "strip"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "eyes",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 6,
+      "dist": [
+       1.3,
+       1.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Abends trägt die halbe Klasse meinen Schrank.",
+   "tail": 0.2,
+   "cuts": [
+    {
+     "s": "flur",
+     "trans": "whip",
+     "who": {
+      "deniz": {
+       "fit": "navy",
+       "at": [
+        0,
+        -1.6
+       ],
+       "to": [
+        0,
+        -0.2
+       ],
+       "do": "walk",
+       "face": "smug"
+      },
+      "typ1": {
+       "at": [
+        -1.05,
+        -2.4
+       ],
+       "to": [
+        -1.0,
+        -1.0
+       ],
+       "do": "walk",
+       "face": "smug"
+      },
+      "typ2": {
+       "at": [
+        1.05,
+        -2.5
+       ],
+       "to": [
+        1.0,
+        -1.1
+       ],
+       "do": "walk",
+       "face": "happy"
+      },
+      "typ3": {
+       "at": [
+        -1.75,
+        -3.3
+       ],
+       "to": [
+        -1.7,
+        -1.9
+       ],
+       "do": "walk",
+       "face": "smug"
+      },
+      "kassiererin": {
+       "at": [
+        1.8,
+        -3.3
+       ],
+       "to": [
+        1.75,
+        -1.9
+       ],
+       "do": "walk",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.16,
+       -0.6
+      ],
+      "size": "body",
+      "az": [
+       -5,
+       3
+      ],
+      "el": [
+       0,
+       -3
+      ],
+      "dist": [
+       1.06,
+       0.92
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "schritte",
+       "gain": 0.8,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Nur der neue ist noch da.",
+   "tail": 0.14,
+   "cuts": [
+    {
+     "s": "zimmer",
+     "trans": "whip",
+     "dir": -1,
+     "who": {
+      "ich": {
+       "fit": "neu",
+       "at": [
+        0,
+        -0.5
+       ],
+       "do": "hug",
+       "face": "nervous",
+       "look": [
+        -0.9,
+        0
+       ],
+       "hair": "strip"
+      }
+     },
+     "props": [
+      {
+       "prop": "schrank",
+       "open": true,
+       "at": [
+        -0.3,
+        0,
+        -2.3
+       ]
+      }
+     ],
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -10,
+       -3
+      ],
+      "el": 2,
+      "dist": [
+       1.06,
+       0.98
+      ],
+      "side": 0.5
+     },
+     "popup": {
+      "who": "ich",
+      "fit": "neu",
+      "pieces": [
+       "top"
+      ],
+      "at": 0.08,
+      "dur": 1.3
+     },
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.5,
+       "at": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Bis Mitternacht | muss ich durchhalten.",
+   "tail": 0.18,
+   "cuts": [
+    {
+     "s": "nacht",
+     "trans": "whip",
+     "who": {},
+     "props": [
+      {
+       "prop": "uhr",
+       "von": 1438,
+       "bis": 1439,
+       "at": [
+        0,
+        7.2,
+        -6
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       7.2,
+       -6
+      ],
+      "size": "half",
+      "az": [
+       -8,
+       0
+      ],
+      "el": [
+       -8,
+       -4
+      ],
+      "dist": [
+       1.9,
+       1.6
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "grille",
+       "gain": 0.5,
+       "at": 0
+      }
+     ]
+    },
+    {
+     "s": "nacht",
+     "who": {
+      "ich": {
+       "fit": "neu",
+       "at": [
+        -0.9,
+        -0.6
+       ],
+       "to": [
+        0.1,
+        0.4
+       ],
+       "rot": 30,
+       "do": "sneak",
+       "face": "nervous",
+       "look": [
+        1,
+        0
+       ],
+       "hood": true
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       -22,
+       -26
+      ],
+      "el": 3,
+      "dist": [
+       1.16,
+       1.04
+      ]
+     },
+     "sfx": [
+      {
+       "name": "schritte",
+       "gain": 0.35,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mila",
+   "text": "Darf ich den anziehen?",
+   "lead": 0.1,
+   "tail": 0.12,
+   "cuts": [
+    {
+     "s": "nacht",
+     "drop": true,
+     "who": {
+      "mila": {
+       "fit": "tee",
+       "at": [
+        0,
+        0
+       ],
+       "do": "hug",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "bust",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": 2,
+      "dist": [
+       1.04,
+       0.86
+      ]
+     },
+     "tag": [
+      "23:59 UHR",
+      "#ff5252"
+     ],
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.5,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Ja.",
+   "lead": 0.55,
+   "tail": 0.3,
+   "cuts": [
+    {
+     "s": "nacht",
+     "drop": true,
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "neu",
+       "at": [
+        0,
+        0
+       ],
+       "do": "stand",
+       "face": "cry",
+       "hair": "strip"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "face",
+      "az": [
+       0,
+       0
+      ],
+      "el": 3,
+      "dist": [
+       1.12,
+       0.92
+      ]
+     },
+     "tag": [
+      "23:59 UHR",
+      "#ff5252"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Null Uhr. | Ich hab wieder ein Nein.",
+   "tail": 0.15,
+   "cuts": [
+    {
+     "s": "nacht",
+     "trans": "flash",
+     "who": {},
+     "props": [
+      {
+       "prop": "uhr",
+       "von": 1439,
+       "bis": 1440,
+       "wait": 0.1,
+       "in": 0.12,
+       "at": [
+        0,
+        7.2,
+        -6
+       ]
+      }
+     ],
+     "cam": {
+      "on": [
+       0,
+       7.5,
+       -6
+      ],
+      "size": "half",
+      "az": [
+       0,
+       0
+      ],
+      "el": -3,
+      "dist": [
+       1.62,
+       1.45
+      ],
+      "abs": true
+     },
+     "shake": 0.7,
+     "sfx": [
+      {
+       "name": "klingel",
+       "gain": 0.8,
+       "at": 0.1
+      }
+     ]
+    },
+    {
+     "s": "nacht",
+     "meter": 1,
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        0,
+        0
+       ],
+       "do": "zeig",
+       "hold": "kelle",
+       "face": "happy",
+       "hair": "strip"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "half",
+      "az": [
+       10,
+       2
+      ],
+      "el": [
+       -2,
+       0
+      ],
+      "dist": [
+       1.2,
+       1.1
+      ],
+      "side": -0.42
+     },
+     "lines": true,
+     "sfx": [
+      {
+       "name": "glitzer",
+       "gain": 0.7,
+       "at": 0
+      },
+      {
+       "name": "boom",
+       "gain": 0.5,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Krieg ich ihn zurück?",
+   "tail": 0.1,
+   "cuts": [
+    {
+     "s": "nacht",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.75,
+        0.1
+       ],
+       "rot": 38,
+       "do": "pray",
+       "face": "nervous",
+       "look": [
+        1,
+        0
+       ],
+       "hair": "strip"
+      },
+      "mila": {
+       "fit": "neu",
+       "at": [
+        0.72,
+        0
+       ],
+       "rot": -20,
+       "do": "stand",
+       "face": "smug",
+       "look": [
+        -0.9,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "on": [
+       0.02,
+       2.3,
+       0
+      ],
+      "size": "half",
+      "az": [
+       -3,
+       2
+      ],
+      "el": 3,
+      "dist": [
+       1.22,
+       1.14
+      ],
+      "abs": true
+     }
+    }
+   ]
+  },
+  {
+   "who": "mila",
+   "text": "Nein.",
+   "lead": 0.32,
+   "tail": 0.3,
+   "cuts": [
+    {
+     "s": "nacht",
+     "drop": true,
+     "meter": [
+      1,
+      0
+     ],
+     "meterLabel": "MILA",
+     "who": {
+      "mila": {
+       "fit": "neu",
+       "at": [
+        0,
+        0
+       ],
+       "do": "zeig",
+       "hold": "kelle",
+       "face": "smug"
+      }
+     },
+     "cam": {
+      "on": "mila",
+      "size": "bust",
+      "az": [
+       4,
+       0
+      ],
+      "el": 0,
+      "dist": [
+       1.4,
+       1.2
+      ],
+      "side": -0.45
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.8,
+       "at": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Sie hat ihrs aufgehoben.",
+   "tail": 0.16,
+   "cuts": [
+    {
+     "s": "nacht",
+     "meter": 1,
+     "meterLabel": "ICH",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        -0.35,
+        0.6
+       ],
+       "do": "zeig",
+       "hold": "kelle",
+       "face": "dead",
+       "hair": "strip"
+      },
+      "mila": {
+       "fit": "neu",
+       "at": [
+        0.85,
+        -1.2
+       ],
+       "to": [
+        1.05,
+        -3.0
+       ],
+       "rot": 176,
+       "do": "walk",
+       "face": "happy"
+      }
+     },
+     "cam": {
+      "on": [
+       -0.32,
+       2.3,
+       0.2
+      ],
+      "size": "half",
+      "az": [
+       -4,
+       0
+      ],
+      "el": 4,
+      "dist": [
+       1.36,
+       1.3
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "wind",
+       "gain": 0.6,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ich",
+   "text": "Und deins ist heute auch schon weg. | Also: Guckst du noch mal?",
+   "tail": 0.3,
+   "cuts": [
+    {
+     "s": "park",
+     "trans": "whip",
+     "meter": [
+      1,
+      0
+     ],
+     "meterLabel": "DU",
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        0,
+        0
+       ],
+       "do": "point",
+       "face": "sus",
+       "hair": "strip"
+      }
+     },
+     "cam": {
+      "on": "ich",
+      "size": "bust",
+      "az": [
+       -8,
+       -2
+      ],
+      "el": 1,
+      "dist": [
+       1.06,
+       0.94
+      ]
+     }
+    },
+    {
+     "s": "park",
+     "meter": 0,
+     "talk": "ich",
+     "who": {
+      "ich": {
+       "fit": "tee",
+       "at": [
+        0,
+        0.5
+       ],
+       "do": "peek",
+       "face": "grin",
+       "hair": "strip"
+      },
+      "mila": {
+       "fit": "neu",
+       "at": [
+        1.05,
+        -0.3
+       ],
+       "rot": -16,
+       "do": "peek",
+       "face": "grin"
+      },
+      "deniz": {
+       "fit": "navy",
+       "at": [
+        -1.1,
+        -0.35
+       ],
+       "rot": 16,
+       "do": "peek",
+       "face": "grin"
+      }
+     },
+     "cam": {
+      "on": [
+       0,
+       2.68,
+       0
+      ],
+      "size": "half",
+      "az": [
+       3,
+       0
+      ],
+      "el": [
+       3,
+       5
+      ],
+      "dist": [
+       1.5,
+       1.18
+      ],
+      "abs": true
+     },
+     "sfx": [
+      {
+       "name": "boom",
+       "gain": 0.5,
+       "at": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
